@@ -1,0 +1,60 @@
+.pwa-install-trigger {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ min-height: 42px;
+ padding: 9px 16px;
+ border: 1px solid rgba(124, 92, 252, .28);
+ border-radius: 999px;
+ color: #5b34f0;
+ background: #fff;
+ font: inherit;
+ font-size: 12px;
+ font-weight: 800;
+ line-height: 1.2;
+ cursor: pointer;
+ transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.pwa-install-trigger:hover { border-color: #7c5cfc; background: #f7f4ff; transform: translateY(-1px); }
+.pwa-install-trigger:focus-visible { outline: 3px solid rgba(124, 92, 252, .38); outline-offset: 3px; }
+.pwa-install-trigger[hidden] { display: none !important; }
+.topline .pwa-install-trigger { min-height: 38px; padding: 7px 13px; white-space: nowrap; }
+.pwa-install-dialog {
+ width: min(92vw, 460px);
+ max-width: 460px;
+ padding: 0;
+ border: 1px solid rgba(124, 92, 252, .2);
+ border-radius: 24px;
+ color: #201a45;
+ background: #fff;
+ box-shadow: 0 24px 80px rgba(22, 18, 58, .28);
+}
+.pwa-install-dialog::backdrop { background: rgba(17, 13, 43, .58); backdrop-filter: blur(4px); }
+.pwa-install-dialog-content { padding: clamp(24px, 6vw, 36px); }
+.pwa-install-symbol {
+ width: 48px;
+ height: 48px;
+ display: grid;
+ place-items: center;
+ border-radius: 16px;
+ color: #fff;
+ background: linear-gradient(135deg, #4f75ed, #7c5cfc 58%, #e879c6);
+ font-size: 25px;
+ font-weight: 900;
+}
+.pwa-install-dialog h2 { margin: 18px 0 8px; color: #201a45; font-size: 23px; line-height: 1.15; }
+.pwa-install-dialog > div > p { margin: 0 0 20px; color: #68647c; font-size: 14px; line-height: 1.55; }
+.pwa-install-steps { padding: 15px 17px; border: 1px solid #ece9f8; border-radius: 15px; background: #f8f7fc; }
+.pwa-install-steps h3 { margin: 0 0 8px; color: #352d62; font-size: 13px; }
+.pwa-install-steps ol { margin: 0; padding-left: 20px; color: #5f5b72; font-size: 13px; line-height: 1.65; }
+.pwa-install-dialog-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+.pwa-install-dialog-actions button { min-width: 100px; }
+@media (max-width: 760px) {
+ .topline .pwa-install-trigger { align-self: flex-start; }
+ .pwa-install-dialog h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .pwa-install-trigger { transition: none; }
+ .pwa-install-trigger:hover { transform: none; }
+}
