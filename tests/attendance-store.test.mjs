@@ -6,6 +6,7 @@ import {recordWorkday,listWorkdays,createRequest,listRequests,resolveRequest,
 
 const token='<redacted>',slug='demo',otherSlug='demo-b';
 const setup=()=>{const fake=createAttendanceFakeDb();return {fake,deps:attendanceDeps(fake)};};
+const currentDate=new Date().toISOString().slice(0,10);
 const seedEmployee=(fake,org,over={})=>{const e={id:over.id||'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
  name:'María López',email:'maria@empresa.mx',position:'Operaria',area:'Almacén',estado:'activo',
  organization_id:org,created_at:'2026-01-01T00:00:00Z',...over};
@@ -15,7 +16,7 @@ const seedEmployees=fake=>{
  const juan=seedEmployee(fake,fake.orgA,{id:'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',name:'Juan Pérez',email:'juan@empresa.mx'});
  return {maria,juan};
 };
-const workday=(employeeId,over={})=>({employeeId,fecha:'2026-11-16',entrada:'09:00',salida:'18:00',notas:'',...over});
+const workday=(employeeId,over={})=>({employeeId,fecha:currentDate,entrada:'09:00',salida:'18:00',notas:'',...over});
 const request=(employeeId,over={})=>({employeeId,tipo:'vacaciones',fechaInicio:'2026-12-20',fechaFin:'2026-12-22',motivo:'Descanso con familia',...over});
 
 test('jornada: registrar, upsert por empleado+fecha, horas calculadas y listado',async()=>{
@@ -29,8 +30,8 @@ test('jornada: registrar, upsert por empleado+fecha, horas calculadas y listado'
  assert.equal(again.workday.id,first.workday.id);
  assert.equal(again.workday.minutes,480);
  assert.equal((await listWorkdays(token,slug,{employeeId:maria.id},deps)).workdays.length,1);
- await recordWorkday(token,slug,workday(juan.id,{fecha:'2026-11-16',entrada:'08:00',salida:'16:30'}),deps);
- assert.equal((await listWorkdays(token,slug,{from:'2026-11-16',to:'2026-11-16'},deps)).workdays.length,2);
+ await recordWorkday(token,slug,workday(juan.id,{fecha:currentDate,entrada:'08:00',salida:'16:30'}),deps);
+ assert.equal((await listWorkdays(token,slug,{from:currentDate,to:currentDate},deps)).workdays.length,2);
  assert.equal((await listWorkdays(token,slug,{employeeId:juan.id},deps)).workdays[0].minutes,510);
  assert.equal((await listWorkdays(token,slug,{employeeId:juan.id},deps)).workdays[0].employeeName,'Juan Pérez');
  // Sin salida: minutos null, registro válido.

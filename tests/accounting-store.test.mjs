@@ -6,10 +6,13 @@ import {listAccounts,createAccount,updateAccount,setAccountActive,seedChart,list
 
 const token='<redacted>',slug='demo',otherSlug='demo-b';
 const setup=()=>{const fake=createAccountingFakeDb();return {fake,deps:accountingDeps(fake)};};
-// Fecha dentro del mes en curso (o del anterior): los KPIs del tablero son
-// por mes real, así el test no depende del día en que se corre.
+// Fecha no futura dentro del mes actual (o del anterior): los KPIs del tablero
+// son por mes real, así el test no depende del día en que se corre.
 const monthDate=(offsetMonths,day)=>{
- const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+offsetMonths);d.setUTCDate(day);
+ const now=new Date();
+ const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+offsetMonths,1));
+ const lastDay=offsetMonths===0?now.getUTCDate():new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+ d.setUTCDate(Math.min(day,lastDay));
  return d.toISOString().slice(0,10);
 };
 const accountInput=(over={})=>({code:'1000',name:'Caja',type:'activo',...over});
@@ -102,16 +105,16 @@ test('pólizas: transiciones de estatus y tipo no editable con movimientos',asyn
 test('reportes: solo pólizas registradas entran; balanza, resultados, balance y CSV',async()=>{
  const {deps}=setup();
  const accounts=await seededChart(deps);
- // Mes en curso: venta 10000 + IVA 1600 cobrada, gasto 2000 pagado.
- await registeredEntry(deps,accounts,{date:monthDate(0,10),lines:[
+ // Mes cerrado anterior: venta 10000 + IVA 1600 cobrada, gasto 2000 pagado.
+ await registeredEntry(deps,accounts,{date:monthDate(-1,10),lines:[
   {accountId:accounts['1000'].id,debitCents:11600,creditCents:0},
   {accountId:accounts['4000'].id,debitCents:0,creditCents:10000},
   {accountId:accounts['2100'].id,debitCents:0,creditCents:1600}]});
- await registeredEntry(deps,accounts,{date:monthDate(0,12),concept:'Gasto de operación',lines:[
+ await registeredEntry(deps,accounts,{date:monthDate(-1,12),concept:'Gasto de operación',lines:[
   {accountId:accounts['5100'].id,debitCents:2000,creditCents:0},
   {accountId:accounts['1000'].id,debitCents:0,creditCents:2000}]});
  // Borrador: no debe entrar en ningún reporte.
- await createEntry(token,slug,{entryDate:monthDate(0,13),concept:'Borrador grande',lines:[
+ await createEntry(token,slug,{entryDate:monthDate(-1,13),concept:'Borrador grande',lines:[
   {accountId:accounts['1000'].id,debitCents:999900,creditCents:0},
   {accountId:accounts['4000'].id,debitCents:0,creditCents:999900}]},deps);
  const balanza=await getTrialBalance(token,slug,{},deps);
@@ -128,7 +131,7 @@ test('reportes: solo pólizas registradas entran; balanza, resultados, balance y
  assert.equal(sheet.totalLiabilitiesEquityCents,9600);
  assert.equal(sheet.balanced,true);
  // Rango: solo la venta del día 10.
- const range=await getTrialBalance(token,slug,{from:monthDate(0,10),to:monthDate(0,10)},deps);
+ const range=await getTrialBalance(token,slug,{from:monthDate(-1,10),to:monthDate(-1,10)},deps);
  assert.equal(range.totalDebitCents,11600);
  const csv=await exportTrialBalanceCsv(token,slug,{},deps);
  assert.equal(csv.filename,'hubie-contabilidad-balanza.csv');

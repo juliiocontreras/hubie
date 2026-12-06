@@ -13,7 +13,7 @@ export function createSalesOrdersFakeDb(seed={}){
  const orgB=seed.orgB||'22222222-2222-4222-8222-222222222222';
  const ownerId=seed.ownerId||'33333333-3333-4333-8333-333333333333';
  let tick=0;
- const now=()=>new Date(Date.parse('2026-11-16T00:00:00.000Z')+(++tick)*1000).toISOString();
+ const now=()=>new Date(Date.now()+(++tick)*1000).toISOString();
  const tables={
   orders:[],orderLines:[],quotes:[],collections:[],invoices:[],receivables:[]
  };
