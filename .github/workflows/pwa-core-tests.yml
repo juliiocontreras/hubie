@@ -1,7 +1,7 @@
 name: Hubie PWA Madre Tests
 on:
   push:
-    branches: [main, feat/pwa-madre-multitenant]
+    branches: [main, feat/pwa-madre-multitenant, feat/pwa-install-experience]
   pull_request:
     paths:
       - 'platform/**'
@@ -14,6 +14,8 @@ on:
       - 'encuesta/**'
       - 'assets/**'
       - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
       - 'turso/**'
       - '.github/workflows/pwa-core-tests.yml'
 permissions:
@@ -62,7 +64,33 @@ jobs:
           for file in server.mjs database.mjs admin.mjs auth.mjs google-oidc.mjs tenant.mjs platform/*.mjs assets/admin-console.js assets/app-console.js assets/app-records.js assets/tool-forms.js assets/demo-backend.js assets/appearance-ui.js assets/media-ui.js assets/attachments-ui.js assets/relationships-ui.js assets/satisfaction-public.js assets/ui-icons.js assets/app-workflows.js assets/operational-*.js; do
             node --check "$file"
           done
+      - name: Install Chromium and system dependencies
+        run: npx playwright-core install --with-deps chromium
       - name: Run unit and contract tests
-        run: npm test
+        run: |
+          export CHROMIUM_PATH="$(node -e 'console.log(require("playwright-core").chromium.executablePath())')"
+          npm test
       - name: Validate Turso schema
         run: python -m unittest discover -s tests -p 'test_*.py'
+
+  browser-compatibility:
+    name: Full suite (${{ matrix.browser }})
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install runtime and test dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install ${{ matrix.browser }} and system dependencies
+        run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - name: Run full test suite in ${{ matrix.browser }}
+        run: npm test
+        env:
+          HUBIE_TEST_BROWSER: ${{ matrix.browser }}

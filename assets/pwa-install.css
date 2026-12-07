@@ -17,9 +17,10 @@
  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .pwa-install-trigger:hover { border-color: #7c5cfc; background: #f7f4ff; transform: translateY(-1px); }
-.pwa-install-trigger:focus-visible { outline: 3px solid rgba(124, 92, 252, .38); outline-offset: 3px; }
+.pwa-install-trigger:active { transform: translateY(0); }
+.pwa-install-trigger:focus-visible { outline: 3px solid #5b34f0; outline-offset: 3px; }
 .pwa-install-trigger[hidden] { display: none !important; }
-.topline .pwa-install-trigger { min-height: 38px; padding: 7px 13px; white-space: nowrap; }
+.topline .pwa-install-trigger { min-height: 44px; padding: 7px 13px; white-space: nowrap; }
 .pwa-install-dialog {
  width: min(92vw, 460px);
  max-width: 460px;
