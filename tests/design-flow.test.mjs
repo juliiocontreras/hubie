@@ -46,7 +46,7 @@ test('estados vacíos: título, qué hacer y botón de acción', async () => {
   assert.match(css, /\.empty-state strong\{[^}]*font-size:\s*15px/);
 });
 
-test('coherencia visual: sin texto azul, botones con gradiente firma', async () => {
+test('coherencia visual: sin texto azul, botones con gradiente firma accesible', async () => {
   const refined = await read('../assets/pwa-refined.css');
   assert.match(refined, /\.eyebrow\{color:var\(--purple\)\}/,
     'el eyebrow de la PWA no debe ser azul (var(--blue) = #2f6bff)');
@@ -54,7 +54,8 @@ test('coherencia visual: sin texto azul, botones con gradiente firma', async () 
   assert.match(refined, /\.btn-link\{[^}]*color:#5b34f0/,
     'Madre usa .btn-link: debe existir con color morado, no el default del navegador');
   assert.match(refined, /\.btn-lg\{[^}]*min-height:48px/);
-  assert.match(refined, /\.btn-primary\{[^}]*background:var\(--grad-brand\)/);
+  assert.match(refined, /--grad-brand-accessible:linear-gradient\(135deg,#5b34f0 0%,#7b36d8 45%,#b52d7d 100%\)/);
+  assert.match(refined, /\.btn-primary\{[^}]*background:var\(--grad-brand-accessible\)/);
   const nav = await read('../assets/pwa-navigation.css');
   assert.doesNotMatch(nav, /color:#365c84|color:#1e3b5f|color:#1e3b60|color:#243f5c|color:#3b597d/,
     'la navegación no debe tener texto azul oscuro');
