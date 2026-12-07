@@ -9,6 +9,7 @@
  --pink:#ec4899;
  --cyan:#22d3ee;
  --grad-brand:linear-gradient(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%);
+ --grad-brand-accessible:linear-gradient(135deg,#5b34f0 0%,#7b36d8 45%,#b52d7d 100%);
  --bg:#f6f7fb;
  --radius:20px;
  --radius-sm:14px;
@@ -169,10 +170,10 @@ h3{letter-spacing:-.02em}
  transition:transform .2s ease,box-shadow .25s ease,filter .25s ease,background .2s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 9px 23px rgba(91,52,240,.16)}
 .btn:active{transform:translateY(0)}
-.btn-primary{border:1px solid rgba(255,255,255,.3);background:var(--grad-brand);
+.btn-primary{border:1px solid rgba(255,255,255,.3);background:var(--grad-brand-accessible);
  color:#fff;box-shadow:0 8px 25px rgba(124,92,252,.35);position:relative;overflow:hidden}
 .btn-primary::before{content:"";position:absolute;inset:0;
- background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.23) 48%,transparent 62%);
+ background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.10) 48%,transparent 62%);
  transform:translateX(-135%);transition:transform .65s ease;pointer-events:none}
 .btn-primary:hover::before{transform:translateX(140%)}
 .module-card,.company,.tool-option,.record,.line{border-radius:14px;padding:15px 17px}
@@ -307,7 +308,7 @@ h2{font-weight:900}
 .stat-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b5872}
 /* Pill buttons with the signature gradient. */
 .btn{border-radius:999px;padding:11px 20px}
-.btn-primary{background:var(--grad-brand);box-shadow:0 10px 26px rgba(124,92,252,.38)}
+.btn-primary{background:var(--grad-brand-accessible);box-shadow:0 10px 26px rgba(124,92,252,.38)}
 .btn-primary:hover{box-shadow:0 14px 32px rgba(236,72,153,.32)}
 /* One pastel tinted tile per tool (data-tint set in app-console.js).
    Line SVG icon inside, deep tone on a soft wash — never emoji. */
@@ -387,4 +388,9 @@ h2{font-weight:900}
 .empty-state .btn{justify-self:center;margin-top:6px}
 .status--current{background:#d8f6e9;color:#117751}
 .status--past-due{background:#fef3c7;color:#92400e}
+
+/* Use a light inner ring on dark sidebars and a deep outer ring on light themes. */
+.sidebar :is(button,a,input,select,textarea):focus-visible{
+ outline:3px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 6px #5b34f0
+}
 .status--suspended{background:#f6e1eb;color:#9e4765}

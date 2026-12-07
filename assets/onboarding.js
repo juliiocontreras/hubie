@@ -5,6 +5,7 @@ import {icon} from './ui-icons.js';
 // sin emojis como iconografía y sin barras de scroll visibles.
 const STEP_ICONS = {profile: 'palette', 'first-client': 'users', catalog: 'grid', quote: 'receipt', team: 'users', billing: 'money'};
 const INK = '#16123a', PURPLE = '#7c5cfc', PINK = '#ec4899';
+const PRIMARY_PURPLE = '#5b34f0';
 function checkSvg() {
  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16');
@@ -39,7 +40,7 @@ function injectStyles() {
 .onb-step-desc{font-size:13px;color:#5b5670;margin:2px 0 8px}
 .onb-step-actions{display:flex;gap:8px;flex-wrap:wrap}
 .onb-btn{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;color:${INK};background:#fff;border:1px solid #ddd9f2;border-radius:99px;padding:7px 14px;cursor:pointer}
-.onb-btn.primary{background:${PURPLE};border-color:${PURPLE};color:#fff}
+.onb-btn.primary{background:${PRIMARY_PURPLE};border-color:${PRIMARY_PURPLE};color:#fff}
 .onb-btn.danger{border-color:#f3c2c2;color:#9b1c1c}
 .onb-demo{margin-top:14px;padding-top:14px;border-top:1px dashed #e8e6f5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .onb-demo p{margin:0;font-size:13px;color:#5b5670;flex:1;min-width:200px}

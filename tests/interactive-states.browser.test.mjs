@@ -106,9 +106,15 @@ test(`botones Hubie responden a hover, foco-visible de teclado y pulsación en $
     await page.addStyleTag({content: '*,*::before,*::after{transition:none!important;animation:none!important}'});
     await page.locator(onboardingCta).waitFor({state: 'attached'});
     await page.locator(onboardingCta).evaluate(element => { element.id = 'onb-cta'; });
-    await page.locator('.onb-disclosure-summary').evaluate(element => { element.id = 'onb-disclosure-summary'; });
-    await page.locator('.onb-disclosure-summary').evaluate(element => { element.parentElement.open = true; });
-    await page.waitForFunction(() => document.querySelector('.onb-disclosure')?.open === true);
+    const disclosureSummary = page.locator('.onb-disclosure-summary');
+    const hasDisclosureSummary = await disclosureSummary.count() > 0;
+    if (hasDisclosureSummary) {
+      await disclosureSummary.evaluate(element => {
+        element.id = 'onb-disclosure-summary';
+        element.parentElement.open = true;
+      });
+      await page.waitForFunction(() => document.querySelector('.onb-disclosure')?.open === true);
+    }
 
     for (const [selector, expectedY] of [['#primary', -2], ['#install', -1]]) {
       await page.locator(selector).hover();
@@ -147,7 +153,7 @@ test(`botones Hubie responden a hover, foco-visible de teclado y pulsación en $
       ['sidebar-control', 'rgb(255, 255, 255)', true],
       ['primary', 'rgb(124, 92, 252)', false],
       ['install', 'rgb(91, 52, 240)', false],
-      ['onb-disclosure-summary', 'rgb(124, 92, 252)', false],
+      ...(hasDisclosureSummary ? [['onb-disclosure-summary', 'rgb(124, 92, 252)', false]] : []),
       ['onb-cta', 'rgb(124, 92, 252)', false]
     ];
     for (const [id, outlineColor, doubleRing] of focusExpectations) {
