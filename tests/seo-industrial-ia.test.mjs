@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
-const ORIGIN = 'https://hubie-pwa-staging.onrender.com';
+const ORIGIN = 'https://hubie-api.juliiocontreras.workers.dev';
 const PAGES = [
  ['gestion-recursos-saltillo.html', 'Gestión de recursos para la PyME industrial de Saltillo'],
  ['odoo-multitenant.html', 'Multitenant de verdad: todas tus empresas en una sola plataforma'],

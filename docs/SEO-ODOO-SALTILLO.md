@@ -44,7 +44,7 @@ Secundarias (para artículos del blog, pendientes):
   modelo vigente (setup + $949 MXN/mes + IVA); ahora dice la mensualidad.
 - `robots.txt` + `sitemap.xml` (nuevos): páginas públicas del sitio.
 - Las URLs canónicas, el sitemap y los JSON-LD usan el origen de staging
-  (`hubie-pwa-staging.onrender.com`) hasta tener dominio propio.
+  (`hubie-api.juliiocontreras.workers.dev`) hasta tener dominio propio.
 
 ## Pendiente (solo Julio)
 

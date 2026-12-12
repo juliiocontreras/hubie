@@ -36,6 +36,6 @@ Si tu grupo tiene varias razones sociales y estás evaluando Odoo multitenant, v
 
 ---
 
-**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-pwa-staging.onrender.com
+**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-api.juliiocontreras.workers.dev
 
 #Hubie #Multitenant #Odoo #Saltillo #Monterrey

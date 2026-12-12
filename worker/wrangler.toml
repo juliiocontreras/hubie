@@ -9,12 +9,12 @@ compatibility_flags = ["nodejs_compat"]
 # Google exige darla de alta como redirect_uri en Google Cloud Console
 # (pendiente de Julio; los valores Google de staging son placeholders).
 [vars]
-TURSO_DATABASE_URL = "libsql://hubie-test-juliiocontreras.aws-us-east-2.turso.io"
+TURSO_DATABASE_URL = "libsql://hubie-staging-juliiocontreras.aws-us-east-2.turso.io"
 RESEND_FROM = "Hubie <invitaciones@tapmarketing.site>"
 HUBIE_PUBLIC_ORIGIN = "https://hubie-api.juliiocontreras.workers.dev"
 HUBIE_AUTH_ENABLED = "true"
 HUBIE_INITIAL_ADMIN_EMAIL = "juliiocontreras@gmail.com"
-GOOGLE_CLIENT_ID = "test-staging-placeholder"
+GOOGLE_CLIENT_ID = "37711194100-1hi0iin66121vfm2kdat790l4nu99tju.apps.googleusercontent.com"
 
 # Sin [triggers]: la cuenta Free no tiene hueco de cron (5/5 ocupados).
 # Sin D1: la base Turso se queda; el Worker habla con ella por fetch.

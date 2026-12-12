@@ -38,6 +38,6 @@ Ordenar inventario, personal y proyectos no es un proyecto de tecnología. Es un
 
 ---
 
-**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-pwa-staging.onrender.com
+**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-api.juliiocontreras.workers.dev
 
 #Hubie #GestiónDeRecursos #Saltillo #Monterrey #PyME

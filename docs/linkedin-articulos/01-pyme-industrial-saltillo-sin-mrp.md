@@ -38,6 +38,6 @@ Si tu PyME industrial de Saltillo, Ramos Arizpe, Arteaga o Monterrey necesita or
 
 ---
 
-**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-pwa-staging.onrender.com
+**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-api.juliiocontreras.workers.dev
 
 #Hubie #PyMEIndustrial #Saltillo #ERP #ManufacturaMéxico

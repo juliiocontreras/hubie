@@ -34,6 +34,6 @@ Las PyMEs del corredor Saltillo–Monterrey no necesitan el sistema de una armad
 
 ---
 
-**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-pwa-staging.onrender.com
+**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-api.juliiocontreras.workers.dev
 
 #Hubie #Saltillo #Monterrey #PyME #Noreste

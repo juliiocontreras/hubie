@@ -7,7 +7,7 @@ Search Console, pendientes de Julio.
 Tres landings nuevas, mismo modelo de estilo que `odoo-saltillo.html`
 (misma cabecera, mismas clases CSS, mismos símbolos SVG de línea, mismo
 pie, JSON-LD SoftwareApplication + FAQPage, canonical al staging
-`https://hubie-pwa-staging.onrender.com`).
+`https://hubie-api.juliiocontreras.workers.dev`).
 
 ## Investigación por término (2026-11-24)
 

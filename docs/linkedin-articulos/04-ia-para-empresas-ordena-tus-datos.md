@@ -34,6 +34,6 @@ Si estás evaluando IA para tu empresa, empieza por la pregunta correcta: ¿mis 
 
 ---
 
-**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-pwa-staging.onrender.com
+**Conoce Hubie:** síguenos en LinkedIn — https://www.linkedin.com/company/hubie-mx/ — y visita nuestro sitio — https://hubie-api.juliiocontreras.workers.dev
 
 #Hubie #IAParaEmpresas #PyME #Saltillo #TransformaciónDigital
