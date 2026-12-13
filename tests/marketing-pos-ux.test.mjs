@@ -46,8 +46,8 @@ test('T029 cableado: app-workflows, app-records, icono mail y rutas del servidor
  const tool=catalog.tools.find(t=>t.id==='T029');
  assert.equal(tool.name,'Marketing');
  assert.equal(tool.group,'Marketing');
- assert.equal(tool.price,null);
- assert.equal(tool.pricing,'quote');
+ assert.equal(tool.price,4300);
+ assert.equal(tool.pricing,undefined);
 });
 
 test('T029 demo: el espejo en demo-backend cubre los endpoints y se habilita en comercio-demo',async()=>{
@@ -110,8 +110,8 @@ test('T030 cableado: app-workflows, app-records, icono de carrito y rutas del se
  const tool=catalog.tools.find(t=>t.id==='T030');
  assert.equal(tool.name,'Punto de venta');
  assert.equal(tool.group,'Finanzas');
- assert.equal(tool.price,null);
- assert.equal(tool.pricing,'quote');
+ assert.equal(tool.price,4900);
+ assert.equal(tool.pricing,undefined);
 });
 
 test('T030 demo: el espejo en demo-backend cubre los endpoints y se habilita en comercio-demo',async()=>{

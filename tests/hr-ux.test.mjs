@@ -111,13 +111,13 @@ test('RH cableado: app-workflows, app-records, iconos, rutas y catálogo',async(
   assert.ok(server.includes(asset),'asset PWA no permitido: '+asset);
  }
  const catalog=JSON.parse(await readFile('assets/catalog.json','utf8'));
- for(const [id,name] of [['T026','Empleados'],['T027','Asistencia y vacaciones'],['T031','Nómina']]){
+ for(const [id,name,price] of [['T026','Empleados',2800],['T027','Asistencia y vacaciones',3500],['T031','Nómina',4900]]){
   const tool=catalog.tools.find(t=>t.id===id);
   assert.ok(tool,'falta '+id+' en catalog.json');
   assert.equal(tool.name,name);
   assert.equal(tool.group,'Recursos Humanos');
-  assert.equal(tool.price,null);
-  assert.equal(tool.pricing,'quote');
+  assert.equal(tool.price,price);
+  assert.equal(tool.pricing,undefined);
  }
  const css=await readFile('assets/pwa-refined.css','utf8');
  assert.match(css,/\.hr-hero-grid/,'falta layout héroe RH');

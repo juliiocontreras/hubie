@@ -2,19 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalog, getSuite, getTool, normalizeTenantInput, resolveEnabledTools, validateRecord } from '../platform/catalog.mjs';
 
-test('la PWA Madre conserva las 30 Tools originales y añade encuesta, capacitaciones y las 9 tools Odoo sin precio inventado', () => {
+test('la PWA Madre conserva las 30 Tools originales y añade encuesta, capacitaciones y las 9 tools Odoo con los precios aprobados por Julio el 2026-12-13', () => {
  assert.equal(catalog.suites.length, 10);
  assert.equal(catalog.tools.length, 41);
  assert.equal(catalog.tools.filter(t=>!['T021','T022','T023','T024','T025','T026','T027','T028','T029','T030','T031'].includes(t.id)).length,30);
- assert.equal(getTool('T021').price,null);
- assert.equal(getTool('T021').pricing,'quote');
- assert.equal(getTool('T022').price,null);
- assert.equal(getTool('T022').pricing,'quote');
+ assert.equal(getTool('T021').price,2100);
+ assert.equal(getTool('T021').pricing,undefined);
+ assert.equal(getTool('T022').price,4900);
+ assert.equal(getTool('T022').pricing,undefined);
  assert.equal(getTool('T022').name,'Capacitaciones');
  assert.equal(getTool('T022').group,'Recursos Humanos');
- for(const [id,name,group] of [['T023','Contabilidad','Finanzas'],['T024','Pedidos de venta','Finanzas'],['T025','Proyectos','Operación'],['T026','Empleados','Recursos Humanos'],['T027','Asistencia y vacaciones','Recursos Humanos'],['T028','Mesa de ayuda','Operación'],['T029','Marketing','Marketing'],['T030','Punto de venta','Finanzas'],['T031','Nómina','Recursos Humanos']]){
-  assert.equal(getTool(id).price,null);
-  assert.equal(getTool(id).pricing,'quote');
+ for(const [id,name,group,price] of [['T023','Contabilidad','Finanzas',6100],['T024','Pedidos de venta','Finanzas',4300],['T025','Proyectos','Operación',3500],['T026','Empleados','Recursos Humanos',2800],['T027','Asistencia y vacaciones','Recursos Humanos',3500],['T028','Mesa de ayuda','Operación',3500],['T029','Marketing','Marketing',4300],['T030','Punto de venta','Finanzas',4900],['T031','Nómina','Recursos Humanos',4900]]){
+  assert.equal(getTool(id).price,price);
+  assert.equal(getTool(id).pricing,undefined);
   assert.equal(getTool(id).name,name);
   assert.equal(getTool(id).group,group);
  }

@@ -39,7 +39,6 @@ test('cotización rechaza montos que no vienen del catálogo', () => {
  for (const bad of [
   {}, {suiteId: 'S999'}, {suiteId: 'S001', toolIds: ['T999']},
   {suiteId: 'S001', toolIds: ['T001', 'T001']},
-  {suiteId: 'S001', toolIds: ['T021']}, // precio null: por definir
   {suiteId: 'S001', extras: [{id: 'E006', quantity: 1}]}, // solo cotización
   {suiteId: 'S001', extras: [{id: 'E001', quantity: 0}]},
   {suiteId: 'S001', extras: [{id: 'E001', quantity: 1.5}]},
@@ -50,6 +49,8 @@ test('cotización rechaza montos que no vienen del catálogo', () => {
  ]) assert.throws(() => quoteCheckout(bad), /Invalid checkout/);
  // Un tool Core incluido no suma nada aunque se pase explícito.
  assert.equal(quoteCheckout({suiteId: 'S001', toolIds: ['C001']}).setupTotalCents, 1148400);
+ // T021 con precio aprobado por Julio (2026-12-13): $2,100 sin IVA.
+ assert.equal(quoteCheckout({suiteId: 'S001', toolIds: ['T021']}).setupTotalCents, 1392000);
 });
 
 test('saldo en parcialidades: el resto va a la última y la suma cuadra', () => {

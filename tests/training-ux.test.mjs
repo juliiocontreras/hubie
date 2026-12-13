@@ -63,8 +63,8 @@ test('T022 cableado: app-workflows, app-records, icono academy y rutas del servi
  const tool=catalog.tools.find(t=>t.id==='T022');
  assert.equal(tool.name,'Capacitaciones');
  assert.equal(tool.group,'Recursos Humanos');
- assert.equal(tool.price,null);
- assert.equal(tool.pricing,'quote');
+ assert.equal(tool.price,4900);
+ assert.equal(tool.pricing,undefined);
 });
 
 test('T022 demo: el espejo en demo-backend cubre los endpoints y se habilita en comercio-demo',async()=>{
