@@ -13,7 +13,8 @@ export function createAttendanceFakeDb(seed={}){
  const memberId=seed.memberId||'55555555-5555-4555-8555-555555555555';
  const viewerId=seed.viewerId||'44444444-4444-4444-8444-444444444444';
  let tick=0;
- const now=()=>new Date(Date.parse('2026-11-16T00:00:00.000Z')+(++tick)*1000).toISOString();
+ const base=Date.now();
+ const now=()=>new Date(base+(++tick)*1000).toISOString();
  const tables={employees:[],workdays:[],requests:[]};
  const employeeById=(org,id)=>tables.employees.find(e=>e.organization_id===org&&e.id===id);
  const requestById=(org,id)=>tables.requests.find(x=>x.organization_id===org&&x.id===id);
