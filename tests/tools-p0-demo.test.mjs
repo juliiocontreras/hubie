@@ -202,3 +202,10 @@ test('C009 per-member tool permissions override the role default; suspension hid
  await demo.request('/api/admin/tenants/'+tenantId+'/members/'+member.id,{method:'PATCH',body:JSON.stringify({status:'active'})});
  assert.ok((await demo.request(base+'/config')).members.some(m=>m.email==='miembro@ejemplo.invalid'));
 });
+
+test('demo: la vitrina comercio-demo trae las 41 tools habilitadas (decisión de Julio 2026-12-13)',async()=>{
+ const demo=createDemoStore(catalog);
+ const config=await demo.request('/api/app/comercio-demo/config');
+ assert.equal(config.tools.length,catalog.tools.length);
+ assert.equal(config.tools.length,41);
+});
