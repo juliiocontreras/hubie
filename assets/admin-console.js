@@ -26,6 +26,7 @@ async function api(path,options={}){
 async function write(path,method,body){return api(path,{method,headers:{'content-type':'application/json'},body:JSON.stringify(body)});}
 function notice(message,error=false){const e=$('feedback');e.textContent=message;e.classList.toggle('error',error);}
 function screen(view){
+ notice('');
  if(view!=='appearance'&&state.platformAppearance&&themeUI)themeUI.applyAppearance(state.platformAppearance,document.documentElement,state.platformBackgrounds);
  for(const s of document.querySelectorAll('[id^="view-"]'))s.hidden=s.id!=='view-'+view;
  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view===view?'page':'false');
@@ -175,9 +176,9 @@ async function renderAdminNotifications(){
  }
  const data=await adminNotificationsCenter.refresh();
  if(data){
-  $('admin-notifications-pill').textContent=data.unread+' sin leer';
+  const pill=$('admin-notifications-pill');if(pill)pill.textContent=data.unread+' sin leer';
   const badge=$('admin-notifications-badge');
-  badge.hidden=!data.unread;badge.textContent=String(data.unread>99?'99+':data.unread);
+  if(badge){badge.hidden=!data.unread;badge.textContent=String(data.unread>99?'99+':data.unread);}
  }
 }
 async function loadTenants(){state.tenants=(await api('/api/admin/tenants')).tenants;renderTenants();}
@@ -213,7 +214,7 @@ function renderMembers(items){
  // TOOLS P0 (C009): permisos por módulo y por miembro. Las invitaciones por
  // correo las hace el frente invites (019); mientras tanto el alta directa
  // autoriza el acceso y el miembro entra con Google.
- host.append(node('p','Invitaciones por correo: pendiente del módulo de invitaciones (frente 019). El alta directa de abajo autoriza el acceso; el miembro entra con Google.','help'));
+ host.append(node('p','Invita por correo o autoriza el alta directa de abajo. el acceso; el miembro entra con Google.','help'));
  const p0tools=['C001','C002','C003','C004','C005','C006','C007','T013','T014','T015','T020'];
  const p0labels={C001:'Clientes',C002:'CRM',C003:'Expedientes',C004:'Agenda',C005:'Inventario',C006:'Catálogo',C007:'Gastos',T013:'Cotizaciones',T014:'Cobros',T015:'Facturación',T020:'Reportes'};
  for(const m of items){
@@ -411,21 +412,23 @@ async function saveDetail(ev){
 }
 async function addMember(ev){
  ev.preventDefault();if(!state.selected)return;
- const payload=Object.fromEntries(new FormData(ev.currentTarget));
- try{const d=await write('/api/admin/tenants/'+state.selected+'/members','POST',payload);renderMembers(d.members);ev.currentTarget.reset();notice(demoMode?'Usuario ficticio añadido a la demo; no se envían invitaciones.':'Usuario autorizado para esta empresa. Ya puede ingresar con Google.');}
+ const form=ev.currentTarget;const payload=Object.fromEntries(new FormData(form));
+ try{const d=await write('/api/admin/tenants/'+state.selected+'/members','POST',payload);renderMembers(d.members);form.reset();notice(demoMode?'Usuario ficticio añadido a la demo; no se envían invitaciones.':'Usuario autorizado para esta empresa. Ya puede ingresar con Google.');}
  catch(e){notice('No fue posible autorizar: '+e.message,true);}
 }
 let slugTouched=false;
+const setToggleLabel=(btn,open)=>{if(iconUI)btn.replaceChildren(iconUI.icon(open?'x':'menu',18),document.createTextNode(open?' Cerrar':' Menú'));else btn.textContent=open?'Cerrar':'Menú';};
+
 function closeMobileNav(){
  document.documentElement.classList.remove('mobile-nav-open');
- const button=$('sidebar-toggle');if(button){button.setAttribute('aria-expanded','false');button.textContent='☰ Menú';}
+ const button=$('sidebar-toggle');if(button){button.setAttribute('aria-expanded','false');setToggleLabel(button,false);}
 }
 function initEvents(){
  const toggle=$('sidebar-toggle');
  toggle?.addEventListener('click',()=>{
   const state=document.documentElement.classList.toggle('mobile-nav-open');
   toggle.setAttribute('aria-expanded',String(state));
-  toggle.textContent=state?'✕ Cerrar':'☰ Menú';
+  setToggleLabel(toggle,state);
  });
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMobileNav();});
  document.addEventListener('click',ev=>{
@@ -459,7 +462,7 @@ async function init(){
  if(demoMode){
   $('demo-banner').hidden=false;
   document.querySelector('.sidebar a[href="/app/"]').href='/app/?demo=1';
-  $('logout').textContent='↪  Salir de la demostración';
+  if(iconUI)$('logout').replaceChildren(iconUI.icon('logout',18),document.createTextNode('Salir de la demostración'));else $('logout').textContent='Salir de la demostración';
   const foot=document.querySelector('footer.help');if(foot)foot.textContent='Hubie Madre · MODO DEMO: cambios ficticios en este navegador, no guardados en Turso.';
   document.title='Hubie Madre · Demostración sin conexión';
  }

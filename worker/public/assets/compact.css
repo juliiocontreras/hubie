@@ -126,7 +126,7 @@
 .hc-gallery-section .hc-editorial-card small{display:block;text-align:left;font-size:10px;line-height:1.45;margin-top:4px}
 .hc-gallery-section .hc-editorial-card:last-child{grid-column:auto}
 @media(max-width:900px){.hc-gallery-section .hc-editorial-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.hc-gallery-section .hc-editorial-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:3px 2px 16px;scrollbar-width:thin}.hc-gallery-section .hc-editorial-card{flex:0 0 min(72vw,265px);scroll-snap-align:start}.hc-gallery-section .hc-editorial-card:last-child img{max-height:none}}
+@media(max-width:600px){.hc-gallery-section .hc-editorial-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:3px 2px 16px;scrollbar-width:none}.hc-gallery-section .hc-editorial-card{flex:0 0 min(72vw,265px);scroll-snap-align:start}.hc-gallery-section .hc-editorial-card:last-child img{max-height:none}}
 
 /* Supporting visual storytelling — Tools, Services and homepage */
 .hc-image-story{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:8px;margin-bottom:35px;padding:20px;background:#fff;border:1px solid #e0edf7;border-radius:28px}
@@ -186,3 +186,27 @@
 .hc-quote__summary h2{font-family:'Nunito',system-ui,sans-serif}
 .hc-suite b{font-family:'Nunito',system-ui,sans-serif}
 .hc-copy{border-color:rgba(255,255,255,.4)}
+
+/* RECTIFICACIÓN 2026-12-13 — explorador de Suites y vista sectorial
+   a la marca (antes azules Inter/Outfit). Solo presentación. */
+.hc-suite-explorer .hc-suite.is-selected{border-color:var(--suite-accent,#7c5cfc);box-shadow:0 0 0 2px var(--suite-accent,#7c5cfc),0 15px 30px rgba(22,18,58,.10)}
+.hc-suite-explorer .hc-suite__icon{background:linear-gradient(140deg,var(--suite-bg,#efeafe),#fff 70%);color:var(--suite-accent,#5b34f0)}
+.hc-suite-explorer .hc-suite:focus-visible{outline-color:#7c5cfc}
+.hc-sector-preview{--sector-color:#7c5cfc;box-shadow:0 18px 35px rgba(22,18,58,.12)}
+.hc-sector-preview__device{box-shadow:0 18px 35px rgba(22,18,58,.14)}
+.hc-sector-preview__bar{background:#16123a}
+.hc-sector-preview__bar small{color:#c9b8fd;font-family:'Nunito',sans-serif}
+.hc-sector-preview__content h3{font-family:'Nunito',sans-serif;font-weight:900;color:#16123a}
+.hc-sector-preview__content p{color:#5b5872}
+.hc-sector-preview__metrics span{border-color:#eceaf6;background:#f6f7fb}
+.hc-device__heading{color:#16123a;font-family:'Nunito',sans-serif}
+.hc-device__heading small{color:#8a87a3;font-family:'Nunito',sans-serif}
+.hc-device__stats b{color:#16123a;font-family:'Nunito',sans-serif}
+.hc-device__stats small{color:#5b5872;font-family:'Nunito',sans-serif}
+.hc-device__chart-label{color:#5b34f0;font-family:'Nunito',sans-serif}
+.hc-home-visual{background:#f6f7fb;color:#16123a}
+.hc-gallery-section .hc-editorial-gallery{scrollbar-width:none}
+.hc-gallery-section .hc-editorial-gallery::-webkit-scrollbar{display:none}
+/* Botones pastilla de altura uniforme en el cotizador. */
+.hc-filter button,.hc-copy{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.hc-cta{min-height:48px}

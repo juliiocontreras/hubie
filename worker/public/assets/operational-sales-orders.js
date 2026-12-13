@@ -138,7 +138,9 @@ export async function renderSalesOrders(ctx){
   line('Se copian las partidas, el cliente y los totales de la cotización. Un pedido activo por cotización.','help'),
   cf.quote.holder,createActions);
  createForm.addEventListener('submit',async ev=>{
-  ev.preventDefault();createSave.disabled=true;
+  ev.preventDefault();
+  if(!cf.quote.input.value){ctx.notice('Primero necesitas una cotización aceptada en Cotizaciones (T013).',true);return;}
+  createSave.disabled=true;
   try{
    const d=await write(base+'/orders','POST',{quoteId:cf.quote.input.value});
    ctx.notice('Pedido '+(d.order?.folioLabel||'')+' creado en borrador.');

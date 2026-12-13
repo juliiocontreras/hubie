@@ -38,7 +38,9 @@ export async function renderScanner(ctx){
   result.append(found);
  }
  async function resolve(code){
-  const data=await ctx.api(base+'/resolve',{method:'POST',body:JSON.stringify({code})});
+  let data;
+  try{data=await ctx.api(base+'/resolve',{method:'POST',body:JSON.stringify({code})});}
+  catch(e){ctx.notice('No se pudo buscar el código: '+e.message,true);return;}
   if(!data.found){result.replaceChildren();const none=container('card-soft');none.append(line('Código no encontrado','group-label'),line('El código '+data.code+' no coincide con ningún SKU del catálogo ni del inventario.','stat-label'));result.append(none);return;}
   show(data.item,data.code,data.matchedBy);
  }

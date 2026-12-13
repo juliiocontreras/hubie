@@ -92,7 +92,7 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},title='Pe
  }
  const preview=make('div',undefined,'theme-preview');
  const side=make('div',undefined,'theme-preview-sidebar');
- side.append(make('span','HUBIE','theme-mini-brand'),make('span','⌂ Inicio','theme-mini-active'),make('span','▦ Empresas','theme-mini-row'),make('span','◫ Herramientas','theme-mini-row'));
+ side.append(make('span','HUBIE','theme-mini-brand'),make('span','Inicio','theme-mini-active'),make('span','Empresas','theme-mini-row'),make('span','Herramientas','theme-mini-row'));
  const main=make('div',undefined,'theme-preview-main');
  main.append(make('span','VISTA PREVIA','theme-mini-caption'),make('strong','Tu espacio'),make('div',undefined,'theme-preview-metrics'),make('div',undefined,'theme-preview-meter'));
  for(const width of ['40%','30%','22%']){const bar=make('span');bar.style.width=width;main.querySelector('.theme-preview-metrics').append(bar);}

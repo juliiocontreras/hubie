@@ -74,7 +74,7 @@ export async function renderTasks(ctx){
    const card=container('record'),info=container('stack');
    const strong=document.createElement('strong');strong.textContent=t.title;info.append(strong);
    info.append(line(statuses[t.status]+' · '+(t.assigneeEmail||'Sin responsable')+
-    (t.dueOn?' · vence '+t.dueOn:' · sin vencimiento')+' · Prioridad '+t.priority+
+    (t.dueOn?' · vence '+t.dueOn:' · sin vencimiento')+' · Prioridad '+({low:'baja',normal:'normal',high:'alta'}[t.priority]||t.priority)+
     (t.overdue?' · VENCIDA':t.dueBucket==='today'?' · Vence hoy':''),'help'));
    if(t.notes)info.append(line(t.notes,'help'));
    card.append(info);

@@ -52,7 +52,12 @@ function createTenant(catalog,input,id=uuid()){
   training:{courses:[],sessions:[],employees:[],enrollments:[],attendance:[],progress:[],modules:[],attempts:[],evaluations:[],certificates:[],completions:[]},
   accounting:{accounts:[],entries:[],lines:[]},
   salesOrders:{orders:[],lines:[]},
-  receivables:[],
+  receivables:[],payables:[],suppliers:[],supplierDocuments:[],purchaseOrders:[],
+  warehouses:[],warehouseStock:[],transfers:[],lots:[],signatures:[],
+  portalAccess:[],portalRequests:[],
+  loyalty:{config:{pointsPerPeso:1,pointValueCents:10,minRedeemPoints:100,active:true},movements:[]},
+  commissions:{rules:[],entries:[]},
+  surveys:[],surveyInvitations:[],surveyResponses:[],expenseBudgets:[],
   projects:{projects:[],milestones:[]},helpdesk:{tickets:[],replies:[]},kanbanBoards:[],
   hr:{documents:[],workdays:[],requests:[],periods:[],concepts:[],receipts:[],receiptItems:[]},
   onboarding:{steps:{},demoSeeded:[]},
@@ -76,6 +81,24 @@ function initial(catalog){
  first.goals.push({month:new Date().toISOString().slice(0,7),targetCents:100000});
  first.events.push({id:uuid(),title:'Reunión de ejemplo',customer:'Contacto ficticio',clientId:first.clients[0].id,dealId:first.deals[0].id,resource:'sala-1',startsAt:'2026-11-12T16:00:00.000Z',endsAt:'2026-11-12T17:00:00.000Z',status:'scheduled',notes:''});
  // Historial de demostración: eventos de ejemplo por empresa, aislados.
+ // Semilla ficticia para Portal/Lealtad/Proveedores/Almacenes/Lotes/
+ // Comisiones/Cuentas por pagar/Encuestas: la demo muestra datos al abrir.
+ const demoSupplier={id:uuid(),name:'Proveedor de demostración',contact:'Ventas ficticias',email:'ventas@proveedor.invalid',phone:'',paymentTerms:'credito_30',notes:'Datos ficticios de demostración.',createdAt:now()};
+ first.suppliers.push(demoSupplier);
+ const demoWarehouse={id:uuid(),name:'Almacén central (demo)',location:'Bodega ficticia',responsible:'Equipo demo',createdAt:now()};
+ const demoWarehouse2={id:uuid(),name:'Sucursal demo',location:'Local ficticio',responsible:'Equipo demo',createdAt:now()};
+ first.warehouses.push(demoWarehouse,demoWarehouse2);
+ first.warehouseStock.push({id:uuid(),warehouseId:demoWarehouse.id,itemId:first.items[0].id,quantity:5});
+ first.lots.push({id:uuid(),itemId:first.items[0].id,lotCode:'LOTE-DEMO-1',quantity:5,expiresAt:new Date(Date.now()+45*86400000).toISOString().slice(0,10),receivedOn:new Date().toISOString().slice(0,10),createdAt:now()});
+ first.loyalty.movements.push({id:uuid(),clientId:first.clients[0].id,deltaPoints:120,kind:'earn',balanceAfter:120,note:'Puntos de demostración',createdAt:now()});
+ first.commissions.rules.push({id:uuid(),scope:'default',memberUserId:null,catalogItemId:null,percentBp:500,active:true,createdAt:now()});
+ first.payables.push({id:uuid(),supplierId:demoSupplier.id,purchaseOrderId:null,description:'Factura de demostración',totalCents:150000,paidCents:0,status:'pending',dueOn:new Date(Date.now()+15*86400000).toISOString().slice(0,10),notes:'',approvedBy:null,approvedAt:null,installments:[],createdAt:now()});
+ const demoSurvey={id:uuid(),title:'Calidad de atención (demo)',status:'active',createdAt:now(),questions:[
+  {id:'q1',type:'csat',label:'¿Qué tan satisfecho estás con nuestra atención?',required:true},
+  {id:'q2',type:'nps',label:'Del 0 al 10, ¿nos recomendarías?',required:true},
+  {id:'q3',type:'text',label:'¿Qué podemos mejorar?',required:false}]};
+ first.surveys.push(demoSurvey);
+ first.surveyResponses.push({id:uuid(),surveyId:demoSurvey.id,clientId:first.clients[0].id,answers:{q1:5,q2:9,q3:'Respuesta ficticia de demostración.'},createdAt:now()});
  first.audit.push(
   {id:uuid(),organizationId:first.id,actorUserId:'33333333-3333-4333-8333-333333333333',actorEmail:'superadmin@ejemplo.invalid',action:'tenant.created',targetType:'organization',targetId:first.id,occurredAt:'2026-11-10T10:00:00.000Z'},
   {id:uuid(),organizationId:first.id,actorUserId:'33333333-3333-4333-8333-333333333333',actorEmail:'superadmin@ejemplo.invalid',action:'tenant.member_added',targetType:'membership',targetId:'ejemplo@correo.invalid',occurredAt:'2026-11-11T10:00:00.000Z'});
@@ -251,6 +274,13 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
   tenant.salesOrders.orders=Array.isArray(tenant.salesOrders.orders)?tenant.salesOrders.orders:[];
   tenant.salesOrders.lines=Array.isArray(tenant.salesOrders.lines)?tenant.salesOrders.lines:[];
   tenant.receivables=Array.isArray(tenant.receivables)?tenant.receivables:[];
+  for(const k of ['payables','suppliers','supplierDocuments','purchaseOrders','warehouses','warehouseStock','transfers','lots','signatures','portalAccess','portalRequests','surveys','surveyInvitations','surveyResponses','expenseBudgets','cashboxes','cashboxMovements'])tenant[k]=Array.isArray(tenant[k])?tenant[k]:[];
+  tenant.loyalty=tenant.loyalty&&typeof tenant.loyalty==='object'?tenant.loyalty:{config:{pointsPerPeso:1,pointValueCents:10,minRedeemPoints:100,active:true},movements:[]};
+  tenant.loyalty.config=tenant.loyalty.config&&typeof tenant.loyalty.config==='object'?tenant.loyalty.config:{pointsPerPeso:1,pointValueCents:10,minRedeemPoints:100,active:true};
+  tenant.loyalty.movements=Array.isArray(tenant.loyalty.movements)?tenant.loyalty.movements:[];
+  tenant.commissions=tenant.commissions&&typeof tenant.commissions==='object'?tenant.commissions:{rules:[],entries:[]};
+  tenant.commissions.rules=Array.isArray(tenant.commissions.rules)?tenant.commissions.rules:[];
+  tenant.commissions.entries=Array.isArray(tenant.commissions.entries)?tenant.commissions.entries:[];
   for(const k of ['courses','sessions','employees','enrollments','attendance','progress','modules','attempts','evaluations','certificates','completions'])tenant.training[k]=Array.isArray(tenant.training[k])?tenant.training[k]:[];
   tenant.projects=tenant.projects&&typeof tenant.projects==='object'?tenant.projects:{projects:[],milestones:[]};
   tenant.projects.projects=Array.isArray(tenant.projects.projects)?tenant.projects.projects:[];
@@ -1434,6 +1464,503 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
      percent:goal.targetCents>0?Math.min(100,Math.round(metrics.paymentsCents*100/goal.targetCents)):0,
      remainingCents:Math.max(0,goal.targetCents-metrics.paymentsCents)}:null,
     series:weeks,chartSvg:''});
+  }
+  // ---- Tools P1-B/P2 en el espejo demo (T001/T002/T006/T008/T009/T010/
+  // T011/T016/T017/T018/T019/T021 + presupuestos C007). Mismo contrato que
+  // platform/operations-*.mjs; datos ficticios solo en esta pestaña.
+  const wf=(module,tool)=>{const mm=p.match(new RegExp('^/api/app/([a-z0-9-]+)/workflows/'+module+'(?:/(.+))?$'));
+   if(!mm)return null;const t=tenantBySlug(mm[1]);allowed(t,tool);
+   return {t,rest:mm[2]?mm[2].split('/'):[]};};
+  const liveOnly=list=>list.filter(x=>!x.archivedAt);
+  const clientName=(t,id)=>t.clients.find(c=>c.id===id)?.name||'Cliente';
+  let wfm=wf('portal','T001');
+  if(wfm){
+   const {t,rest}=wfm;
+   if(!rest.length&&method==='GET')return emit({
+    access:liveOnly(t.portalAccess).map(a=>({...a,clientName:clientName(t,a.clientId)})),
+    requests:t.portalRequests.map(r=>({...r,clientName:clientName(t,r.clientId)}))});
+   if(!rest.length&&method==='POST'){
+    const client=getRecord(t.clients,input.clientId);
+    const email=String(input.email||client.email||'').trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw error('Ingresa un correo válido para el acceso.');
+    const access={id:uuid(),clientId:client.id,email,status:'invited',lastLoginAt:null,createdAt:now()};
+    t.portalAccess.unshift(access);
+    const expires=new Date(Date.now()+24*3600000).toISOString();
+    return send({access:{...access,clientName:client.name},
+     activationUrl:'https://hubie-demo.invalid/portal.html?org='+t.slug+'&token=demo-'+access.id,
+     activationExpiresAt:expires});
+   }
+   if(rest[0]==='requests'&&method==='PATCH'){
+    const r=getRecord(t.portalRequests,rest[1]);r.status=input.status==='closed'?'closed':r.status;
+    return send({request:r});
+   }
+   if(rest.length===1&&method==='DELETE'){
+    const a=getRecord(t.portalAccess,rest[0]);a.status='revoked';return send({revoked:true});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('loyalty','T002');
+  if(wfm){
+   const {t,rest}=wfm;
+   const balance=id=>t.loyalty.movements.filter(m=>m.clientId===id).reduce((s,m)=>s+m.deltaPoints,0);
+   if(!rest.length&&method==='GET')return emit({config:t.loyalty.config,
+    clients:t.clients.filter(c=>!c.archivedAt).map(c=>({id:c.id,name:c.name,company:c.company||'',points:balance(c.id)})),
+    movements:[...t.loyalty.movements].reverse()});
+   if(rest[0]==='config'&&method==='PATCH'){
+    const cfg={pointsPerPeso:Number(input.pointsPerPeso),pointValueCents:Number(input.pointValueCents),
+     minRedeemPoints:Number(input.minRedeemPoints),active:input.active!==false};
+    if(!(cfg.pointsPerPeso>0)||!(cfg.pointValueCents>=0)||!(cfg.minRedeemPoints>=0))throw error('Reglas de lealtad no válidas.');
+    t.loyalty.config=cfg;return send({config:cfg});
+   }
+   if(rest[0]==='redeem'&&method==='POST'){
+    const client=getRecord(t.clients,input.clientId),points=Math.floor(Number(input.points));
+    if(!Number.isSafeInteger(points)||points<=0)throw error('Indica los puntos a canjear.');
+    if(points<t.loyalty.config.minRedeemPoints)throw error('El mínimo para canjear es '+t.loyalty.config.minRedeemPoints+' puntos.');
+    if(points>balance(client.id))throw error('El cliente no tiene puntos suficientes.');
+    const after=balance(client.id)-points;
+    t.loyalty.movements.push({id:uuid(),clientId:client.id,deltaPoints:-points,kind:'redeem',balanceAfter:after,note:String(input.note||''),createdAt:now()});
+    return send({redeemed:points,valueCents:points*t.loyalty.config.pointValueCents,balance:after});
+   }
+   if(rest[0]==='earn'&&method==='POST'){
+    const payment=getRecord(t.payments,rest[1]);
+    if(!payment.clientId)throw error('El cobro no está ligado a un cliente.');
+    if(t.loyalty.movements.some(m=>m.paymentId===payment.id))throw error('Ese cobro ya otorgó puntos.',409);
+    const awarded=Math.floor(payment.amountCents/100*t.loyalty.config.pointsPerPeso);
+    const after=balance(payment.clientId)+awarded;
+    t.loyalty.movements.push({id:uuid(),clientId:payment.clientId,paymentId:payment.id,deltaPoints:awarded,kind:'earn',balanceAfter:after,note:'',createdAt:now()});
+    return send({awarded,balance:after});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('signatures','T006');
+  if(wfm){
+   const {t,rest}=wfm;
+   if(!rest.length&&method==='GET')return emit({signatures:[...t.signatures].reverse()});
+   if(!rest.length&&method==='POST'){
+    if(!input.consentAccepted)throw error('Falta el consentimiento del firmante.');
+    if(!String(input.signerName||'').trim()||!String(input.targetId||'').trim())throw error('Indica documento y firmante.');
+    let hash='demo-sin-hash';
+    try{
+     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(input.signatureData||'')));
+     hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }catch{}
+    const signature={id:uuid(),targetType:String(input.targetType||'generic'),targetId:String(input.targetId),
+     signerName:String(input.signerName).trim(),signerEmail:String(input.signerEmail||''),signatureHash:hash,signedAt:now()};
+    t.signatures.push(signature);return send({signature});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('lots','T011');
+  if(wfm){
+   const {t,rest}=wfm,thresholdDays=30;
+   const lotView=l=>{
+    const item=t.items.find(i=>i.id===l.itemId);
+    let status='no_expiry',daysLeft=null;
+    if(l.expiresAt){daysLeft=Math.ceil((Date.parse(l.expiresAt)-Date.parse(new Date().toISOString().slice(0,10)))/86400000);
+     status=daysLeft<0?'expired':daysLeft<=thresholdDays?'expiring_soon':'valid';}
+    return {...l,itemTitle:item?item.title:'Ítem',status,daysLeft};
+   };
+   if(!rest.length&&method==='GET')return emit({thresholdDays,
+    items:liveOnly(t.items).map(i=>({id:i.id,sku:i.sku,title:i.title,quantity:i.quantity})),
+    lots:liveOnly(t.lots).map(lotView)});
+   if(!rest.length&&method==='POST'){
+    const item=getRecord(t.items,input.itemId);
+    if(!String(input.lotCode||'').trim()||!(Number(input.quantity)>0))throw error('Indica código de lote y cantidad.');
+    const lot={id:uuid(),itemId:item.id,lotCode:String(input.lotCode).trim(),quantity:Number(input.quantity),
+     expiresAt:input.expiresAt||null,receivedOn:input.receivedOn||null,createdAt:now()};
+    t.lots.push(lot);return send({lot:lotView(lot)});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('suppliers','T009');
+  if(wfm){
+   const {t,rest}=wfm;
+   const supplierView=s=>({...s,
+    purchaseOrders:t.purchaseOrders.filter(o=>o.supplierId===s.id&&!o.archivedAt).length,
+    documents:t.supplierDocuments.filter(d=>d.supplierId===s.id).length,
+    payables:t.payables.filter(pay=>pay.supplierId===s.id&&!['paid','cancelled'].includes(pay.status)).length});
+   if(!rest.length&&method==='GET')return emit({suppliers:liveOnly(t.suppliers).map(supplierView)});
+   if(!rest.length&&method==='POST'){
+    if(String(input.name||'').trim().length<2)throw error('Indica el nombre del proveedor.');
+    const s={id:uuid(),name:String(input.name).trim(),contact:String(input.contact||''),email:String(input.email||''),
+     phone:String(input.phone||''),paymentTerms:String(input.paymentTerms||'contado'),notes:String(input.notes||''),createdAt:now()};
+    t.suppliers.push(s);return send({supplier:supplierView(s)});
+   }
+   const s=getRecord(t.suppliers,rest[0]);
+   if(rest[1]==='documents'){
+    if(method==='GET')return emit({documents:t.supplierDocuments.filter(d=>d.supplierId===s.id)});
+    if(method==='POST'){
+     const doc={id:uuid(),supplierId:s.id,mediaId:String(input.mediaId||''),documentType:String(input.documentType||'Documento'),
+      fileName:'',notes:String(input.notes||''),createdAt:now()};
+     t.supplierDocuments.push(doc);return send({document:doc});
+    }
+   }
+   if(rest.length===1&&method==='PATCH'){
+    Object.assign(s,{name:String(input.name||s.name).trim(),contact:String(input.contact??s.contact),
+     email:String(input.email??s.email),phone:String(input.phone??s.phone),
+     paymentTerms:String(input.paymentTerms||s.paymentTerms),notes:String(input.notes??s.notes)});
+    return send({supplier:supplierView(s)});
+   }
+   if(rest.length===1&&method==='DELETE'){
+    if(t.purchaseOrders.some(o=>o.supplierId===s.id&&['draft','sent','partially_received'].includes(o.status)))
+     throw error('El proveedor tiene compras abiertas.',409);
+    s.archivedAt=now();return send({archived:true});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('warehouses','T010');
+  if(wfm){
+   const {t,rest}=wfm;
+   const warehouseView=w=>({...w,stock:t.warehouseStock.filter(x=>x.warehouseId===w.id&&x.quantity>0)
+    .map(x=>{const item=t.items.find(i=>i.id===x.itemId);return {itemId:x.itemId,sku:item?item.sku:'',title:item?item.title:'',quantity:x.quantity};})});
+   if(!rest.length&&method==='GET')return emit({warehouses:liveOnly(t.warehouses).map(warehouseView),
+    transfers:[...t.transfers].reverse().map(tr=>({...tr,
+     fromName:t.warehouses.find(w=>w.id===tr.fromWarehouseId)?.name||'Origen',
+     toName:t.warehouses.find(w=>w.id===tr.toWarehouseId)?.name||'Destino',
+     sku:t.items.find(i=>i.id===tr.itemId)?.sku||''})),
+    items:liveOnly(t.items).map(i=>({id:i.id,sku:i.sku,title:i.title,quantity:i.quantity}))});
+   if(rest[0]==='transfer'&&method==='POST'){
+    const from=getRecord(t.warehouses,input.fromWarehouseId),to=getRecord(t.warehouses,input.toWarehouseId);
+    const item=getRecord(t.items,input.itemId),quantity=Math.floor(Number(input.quantity));
+    if(from.id===to.id||!Number.isSafeInteger(quantity)||quantity<=0)throw error('Transferencia no válida.');
+    const origin=t.warehouseStock.find(x=>x.warehouseId===from.id&&x.itemId===item.id);
+    if(!origin||origin.quantity<quantity)throw error('Stock insuficiente en el almacén origen.',409);
+    origin.quantity-=quantity;
+    let dest=t.warehouseStock.find(x=>x.warehouseId===to.id&&x.itemId===item.id);
+    if(!dest){dest={id:uuid(),warehouseId:to.id,itemId:item.id,quantity:0};t.warehouseStock.push(dest);}
+    dest.quantity+=quantity;
+    const transfer={id:uuid(),fromWarehouseId:from.id,toWarehouseId:to.id,itemId:item.id,quantity,note:String(input.note||''),createdAt:now()};
+    t.transfers.push(transfer);return send({transfer});
+   }
+   if(!rest.length&&method==='POST'){
+    if(String(input.name||'').trim().length<2)throw error('Indica el nombre del almacén.');
+    const w={id:uuid(),name:String(input.name).trim(),location:String(input.location||''),responsible:String(input.responsible||''),createdAt:now()};
+    t.warehouses.push(w);return send({warehouse:warehouseView(w)});
+   }
+   const w=getRecord(t.warehouses,rest[0]);
+   if(rest.length===1&&method==='PATCH'){
+    Object.assign(w,{name:String(input.name||w.name).trim(),location:String(input.location??w.location),responsible:String(input.responsible??w.responsible)});
+    return send({warehouse:warehouseView(w)});
+   }
+   if(rest.length===1&&method==='DELETE'){
+    if(t.warehouseStock.some(x=>x.warehouseId===w.id&&x.quantity>0))throw error('El almacén tiene existencias.',409);
+    w.archivedAt=now();return send({archived:true});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('purchases','T008');
+  if(wfm){
+   const {t,rest}=wfm;
+   const orderView=o=>({...o,supplierName:t.suppliers.find(s=>s.id===o.supplierId)?.name||'Proveedor',
+    totalCents:o.lines.reduce((s,l)=>s+l.quantity*l.unitPriceCents,0),
+    orderedQuantity:o.lines.reduce((s,l)=>s+l.quantity,0),
+    receivedQuantity:o.lines.reduce((s,l)=>s+l.receivedQuantity,0)});
+   if(!rest.length&&method==='GET')return emit({orders:liveOnly(t.purchaseOrders).map(orderView),
+    suppliers:liveOnly(t.suppliers).map(s=>({id:s.id,name:s.name})),
+    items:liveOnly(t.items).map(i=>({id:i.id,sku:i.sku,title:i.title}))});
+   if(!rest.length&&method==='POST'){
+    const supplier=getRecord(t.suppliers,input.supplierId);
+    if(!Array.isArray(input.lines)||!input.lines.length)throw error('Agrega al menos una partida.');
+    const lines=input.lines.map(l=>{
+     if(!String(l.description||'').trim()||!(Number(l.quantity)>0))throw error('Partida no válida.');
+     return {id:uuid(),description:String(l.description).trim(),quantity:Number(l.quantity),
+      unitPriceCents:Math.max(0,Math.floor(Number(l.unitPriceCents)||0)),itemId:l.itemId||null,receivedQuantity:0};
+    });
+    const order={id:uuid(),supplierId:supplier.id,status:'draft',expectedOn:input.expectedOn||null,
+     notes:String(input.notes||''),lines,createdAt:now()};
+    t.purchaseOrders.push(order);return send({order:orderView(order)});
+   }
+   const order=getRecord(t.purchaseOrders,rest[0]);
+   if(rest.length===1&&method==='GET')return emit({order:orderView(order)});
+   if(rest[1]==='send'&&method==='POST'){order.status='sent';return send({order:orderView(order)});}
+   if(rest[1]==='cancel'&&method==='POST'){order.status='cancelled';return send({order:orderView(order)});}
+   if(rest[1]==='receive'&&method==='POST'){
+    for(const receipt of input.receipts||[]){
+     const line=getRecord(order.lines,receipt.lineId),quantity=Math.floor(Number(receipt.quantity));
+     if(!Number.isSafeInteger(quantity)||quantity<=0||line.receivedQuantity+quantity>line.quantity)
+      throw error('Cantidad a recibir no válida.');
+     line.receivedQuantity+=quantity;
+     if(line.itemId){
+      const item=t.items.find(i=>i.id===line.itemId);if(item)item.quantity+=quantity;
+      if(receipt.warehouseId){
+       let stock=t.warehouseStock.find(x=>x.warehouseId===receipt.warehouseId&&x.itemId===line.itemId);
+       if(!stock){stock={id:uuid(),warehouseId:receipt.warehouseId,itemId:line.itemId,quantity:0};t.warehouseStock.push(stock);}
+       stock.quantity+=quantity;
+      }
+     }
+    }
+    const done=order.lines.every(l=>l.receivedQuantity>=l.quantity);
+    order.status=done?'received':'partially_received';
+    return send({status:order.status,order:orderView(order)});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('cashbox','T016');
+  if(wfm){
+   const {t,rest}=wfm;
+   const boxView=b=>{
+    const movements=t.cashboxMovements.filter(m=>m.cashboxId===b.id);
+    const inCents=movements.filter(m=>m.direction==='in').reduce((s,m)=>s+m.amountCents,0);
+    const outCents=movements.filter(m=>m.direction==='out').reduce((s,m)=>s+m.amountCents,0);
+    return {...b,inCents,outCents,expectedCents:b.openingCents+inCents-outCents,movements};
+   };
+   if(!rest.length&&method==='GET'){
+    const boxes=liveOnly(t.cashboxes).map(boxView);
+    return emit({cashboxes:boxes,open:boxes.find(b=>b.status==='open')||null});
+   }
+   if(!rest.length&&method==='POST'){
+    if(t.cashboxes.some(b=>b.status==='open'&&!b.archivedAt))throw error('Ya hay una caja abierta.',409);
+    if(!String(input.responsible||'').trim())throw error('Indica el responsable de la caja.');
+    const box={id:uuid(),status:'open',openingCents:Math.max(0,Math.floor(Number(input.openingCents)||0)),
+     responsible:String(input.responsible).trim(),shift:String(input.shift||''),notes:String(input.notes||''),
+     countedCents:null,differenceCents:null,createdAt:now(),closedAt:null};
+    t.cashboxes.push(box);return send({cashbox:boxView(box)});
+   }
+   const box=getRecord(t.cashboxes,rest[0]);
+   if(rest[1]==='movements'&&method==='POST'){
+    if(box.status!=='open')throw error('La caja está cerrada.',409);
+    const amountCents=Math.floor(Number(input.amountCents));
+    if(!['in','out'].includes(input.direction)||!Number.isSafeInteger(amountCents)||amountCents<=0)
+     throw error('Movimiento no válido.');
+    const movement={id:uuid(),cashboxId:box.id,direction:input.direction,amountCents,
+     kind:String(input.kind||''),notes:String(input.notes||''),sourceType:String(input.sourceType||'manual'),
+     sourceId:input.sourceId||null,createdAt:now()};
+    t.cashboxMovements.push(movement);return send({movement});
+   }
+   if(rest[1]==='count'&&method==='POST'){
+    const countedCents=Math.max(0,Math.floor(Number(input.countedCents)||0));
+    return send({count:{countedCents,differenceCents:countedCents-boxView(box).expectedCents}});
+   }
+   if(rest[1]==='close'&&method==='POST'){
+    if(box.status!=='open')throw error('La caja ya está cerrada.',409);
+    box.countedCents=Math.max(0,Math.floor(Number(input.countedCents)||0));
+    box.differenceCents=box.countedCents-boxView(box).expectedCents;
+    box.status='closed';box.closedAt=now();
+    return send({cashbox:boxView(box)});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('receivables','T017');
+  if(wfm){
+   const {t,rest}=wfm;
+   const todayIso=new Date().toISOString().slice(0,10);
+   const bucketOf=r=>{
+    if(r.balanceCents<=0||!r.dueOn||r.dueOn>=todayIso)return 'corriente';
+    const days=Math.floor((Date.parse(todayIso)-Date.parse(r.dueOn))/86400000);
+    return days<=30?'vencido_30':days<=60?'vencido_60':days<=90?'vencido_90':'vencido_mas_90';
+   };
+   const view=r=>{
+    const quote=t.quotes.find(q=>q.id===r.quoteId);
+    const paidCents=(r.installments||[]).reduce((s,i)=>s+i.amountCents,0);
+    const balanceCents=Math.max(0,r.totalCents-paidCents);
+    return {...r,quoteTitle:quote?quote.title:'',clientName:quote?clientName(t,quote.clientId):'Cliente',
+     paidCents,balanceCents,bucket:bucketOf({...r,balanceCents})};
+   };
+   if(!rest.length&&method==='GET'){
+    const receivables=liveOnly(t.receivables).map(view);
+    const openQuoteIds=new Set(t.receivables.map(r=>r.quoteId));
+    return emit({receivables,
+     availableQuotes:liveOnly(t.quotes).filter(q=>q.status==='accepted'&&!openQuoteIds.has(q.id))
+      .map(q=>({id:q.id,title:q.title,clientName:clientName(t,q.clientId),totalCents:q.totalCents})),
+     aging:{totalCents:receivables.reduce((s,r)=>s+r.balanceCents,0),
+      overdueCents:receivables.filter(r=>r.bucket!=='corriente').reduce((s,r)=>s+r.balanceCents,0)}});
+   }
+   if(!rest.length&&method==='POST'){
+    const quote=getRecord(t.quotes,input.quoteId);
+    if(quote.status!=='accepted')throw error('La cotización debe estar aceptada.');
+    if(t.receivables.some(r=>r.quoteId===quote.id&&!r.archivedAt))throw error('Esa cotización ya tiene cuenta por cobrar.',409);
+    const receivable={id:uuid(),quoteId:quote.id,totalCents:quote.totalCents,dueOn:input.dueOn||null,
+     notes:String(input.notes||''),installments:[],createdAt:now()};
+    t.receivables.push(receivable);return send({receivable:view(receivable)});
+   }
+   const receivable=getRecord(t.receivables,rest[0]);
+   if(rest[1]==='installments'&&method==='POST'){
+    const amountCents=Math.floor(Number(input.amountCents));
+    if(!Number.isSafeInteger(amountCents)||amountCents<=0)throw error('Indica el monto del abono.');
+    receivable.installments=receivable.installments||[];
+    receivable.installments.push({id:uuid(),amountCents,paidOn:input.paidOn||todayIso,
+     method:String(input.method||'transferencia'),reference:String(input.reference||''),notes:String(input.notes||''),createdAt:now()});
+    return send({receivable:view(receivable)});
+   }
+   throw error('Not found',404);
+  }
+  wfm=wf('payables','T018');
+  if(wfm){
+   const {t,rest}=wfm;
+   const todayIso=new Date().toISOString().slice(0,10);
+   const view=pay=>{
+    const paidCents=(pay.installments||[]).reduce((s,i)=>s+i.amountCents,0);
+    const balanceCents=Math.max(0,pay.totalCents-paidCents);
+    return {...pay,supplierName:t.suppliers.find(s=>s.id===pay.supplierId)?.name||'Proveedor',
+     paidCents,balanceCents,overdue:balanceCents>0&&pay.dueOn&&pay.dueOn<todayIso&&!['paid','cancelled'].includes(pay.status)};
+   };
+   if(!rest.length&&method==='GET')return emit({payables:liveOnly(t.payables).map(view),
+    suppliers:liveOnly(t.suppliers).map(s=>({id:s.id,name:s.name})),
+    purchaseOrders:liveOnly(t.purchaseOrders).map(o=>({id:o.id,
+     supplierName:t.suppliers.find(s=>s.id===o.supplierId)?.name||'Proveedor',
+     totalCents:o.lines.reduce((s,l)=>s+l.quantity*l.unitPriceCents,0)}))});
+   if(!rest.length&&method==='POST'){
+    const supplier=getRecord(t.suppliers,input.supplierId);
+    const totalCents=Math.floor(Number(input.totalCents));
+    if(!String(input.description||'').trim()||!Number.isSafeInteger(totalCents)||totalCents<=0||!input.dueOn)
+     throw error('Indica concepto, total y vencimiento.');
+    const payable={id:uuid(),supplierId:supplier.id,purchaseOrderId:input.purchaseOrderId||null,
+     description:String(input.description).trim(),totalCents,status:'pending',dueOn:input.dueOn,
+     notes:String(input.notes||''),approvedBy:null,approvedAt:null,installments:[],createdAt:now()};
+    t.payables.push(payable);return send({payable:view(payable)});
+   }
+   const payable=getRecord(t.payables,rest[0]);
+   if(rest[1]==='approve'&&method==='POST'){
+    payable.status='approved';payable.approvedBy='demo';payable.approvedAt=now();
+    return send({payable:view(payable)});
+   }
+   if(rest[1]==='installments'&&method==='POST'){
+    const amountCents=Math.floor(Number(input.amountCents));
+    if(!Number.isSafeInteger(amountCents)||amountCents<=0)throw error('Indica el monto del abono.');
+    payable.installments=payable.installments||[];
+    payable.installments.push({id:uuid(),amountCents,paidOn:input.paidOn||todayIso,
+     method:String(input.method||'transferencia'),reference:String(input.reference||''),notes:String(input.notes||''),createdAt:now()});
+    return send({payable:view(payable)});
+   }
+   if(rest[1]==='pay'&&method==='POST'){payable.status='paid';return send({payable:view(payable)});}
+   if(rest[1]==='cancel'&&method==='POST'){payable.status='cancelled';return send({payable:view(payable)});}
+   throw error('Not found',404);
+  }
+  wfm=wf('commissions','T019');
+  if(wfm){
+   const {t,rest}=wfm;
+   if(!rest.length&&method==='GET')return emit({
+    rules:t.commissions.rules,entries:[...t.commissions.entries].reverse(),
+    members:t.members.filter(m=>m.status==='active').map(m=>({id:m.id,email:m.email,role:m.role})),
+    items:liveOnly(t.catalogItems).map(i=>({id:i.id,sku:i.sku||'',name:i.name||i.title||''})),
+    summary:{totalCents:t.commissions.entries.reduce((s,e)=>s+e.amountCents,0),count:t.commissions.entries.length}});
+   if(rest[0]==='rules'&&method==='POST'){
+    const percentBp=Math.floor(Number(input.percentBp));
+    if(!['default','member','product'].includes(input.scope)||!Number.isSafeInteger(percentBp)||percentBp<=0||percentBp>10000)
+     throw error('Regla de comisión no válida.');
+    const rule={id:uuid(),scope:input.scope,memberUserId:input.memberUserId||null,
+     catalogItemId:input.catalogItemId||null,percentBp,active:input.active!==false,createdAt:now()};
+    t.commissions.rules.push(rule);return send({rule});
+   }
+   if(rest[0]==='calculate'&&method==='POST'){
+    const from=String(input.from||''),to=String(input.to||from);
+    if(!/^\d{4}-\d{2}$/.test(from)||!/^\d{4}-\d{2}$/.test(to))throw error('Indica el periodo AAAA-MM.');
+    const rule=t.commissions.rules.find(r=>r.active&&r.scope==='default')||t.commissions.rules.find(r=>r.active);
+    let created=0;
+    if(rule)for(const payment of liveOnly(t.payments)){
+     const period=String(payment.paidOn||'').slice(0,7);
+     if(period<from||period>to)continue;
+     if(t.commissions.entries.some(e=>e.paymentId===payment.id))continue;
+     t.commissions.entries.push({id:uuid(),paymentId:payment.id,memberUserId:payment.memberUserId||null,
+      period,baseCents:payment.amountCents,percentBp:rule.percentBp,
+      amountCents:Math.round(payment.amountCents*rule.percentBp/10000),createdAt:now()});
+     created++;
+    }
+    return send({created});
+   }
+   throw error('Not found',404);
+  }
+  // Escáner T012: resuelve el código contra catálogo e inventario demo.
+  wfm=wf('scanner','T012');
+  if(wfm){
+   const {t,rest}=wfm;
+   if(rest[0]==='resolve'&&method==='POST'){
+    const code=String(input.code||'').trim();
+    if(!code)throw error('Indica un código.');
+    const catalogItem=liveOnly(t.catalogItems).find(i=>(i.sku||'').toLowerCase()===code.toLowerCase());
+    if(catalogItem)return emit({found:true,code,matchedBy:'SKU',
+     item:{name:catalogItem.name||catalogItem.title||'',sku:catalogItem.sku,source:'catalog',priceCents:catalogItem.priceCents}});
+    const stockItem=liveOnly(t.items).find(i=>(i.sku||'').toLowerCase()===code.toLowerCase());
+    if(stockItem)return emit({found:true,code,matchedBy:'SKU',
+     item:{name:stockItem.title,sku:stockItem.sku,source:'inventory',quantity:stockItem.quantity}});
+    const variant=t.variants.find(v=>!v.archivedAt&&(v.sku||'').toLowerCase()===code.toLowerCase());
+    if(variant){const parent=t.items.find(i=>i.id===variant.itemId);
+     return emit({found:true,code,matchedBy:'SKU de variante',
+      item:{name:(parent?parent.title:'')+' · '+variant.label,sku:variant.sku,source:'inventory',quantity:variant.quantity}});}
+    return emit({found:false,code});
+   }
+   throw error('Not found',404);
+  }
+  // Encuestas T021: /api/app/:slug/surveys (sin /workflows).
+  const surveyRoute=p.match(/^\/api\/app\/([a-z0-9-]+)\/surveys(?:\/(.+))?$/);
+  if(surveyRoute){
+   const t=tenantBySlug(surveyRoute[1]);allowed(t,'T021');
+   const rest=surveyRoute[2]?surveyRoute[2].split('/'):[];
+   const surveyView=s=>({...s,
+    invitations:t.surveyInvitations.filter(i=>i.surveyId===s.id).length,
+    responses:t.surveyResponses.filter(r=>r.surveyId===s.id).length});
+   if(!rest.length&&method==='GET')return emit({surveys:liveOnly(t.surveys).map(surveyView),
+    clients:t.clients.filter(c=>!c.archivedAt).map(c=>({id:c.id,name:c.name,company:c.company||''})),
+    deals:t.deals.filter(d=>!d.archivedAt).map(d=>({id:d.id,title:d.title}))});
+   if(!rest.length&&method==='POST'){
+    if(String(input.title||'').trim().length<3||!Array.isArray(input.questions)||!input.questions.length)
+     throw error('Indica nombre y al menos una pregunta.');
+    const survey={id:uuid(),title:String(input.title).trim(),status:'active',
+     questions:input.questions.map((q,i)=>({id:q.id||'q'+(i+1),type:q.type,label:String(q.label||''),required:!!q.required})),
+     createdAt:now()};
+    t.surveys.push(survey);return send({survey:surveyView(survey)});
+   }
+   const survey=getRecord(t.surveys,rest[0]);
+   if(rest.length===1&&method==='PATCH'){
+    survey.status=input.status==='closed'?'closed':'active';
+    return send({survey:surveyView(survey)});
+   }
+   if(rest[1]==='invitations'&&method==='POST'){
+    const invitation={id:uuid(),surveyId:survey.id,clientId:input.clientId||null,dealId:input.dealId||null,
+     path:'/encuesta/?org='+t.slug+'&token=demo-'+uuid(),createdAt:now(),
+     expiresAt:new Date(Date.now()+30*86400000).toISOString()};
+    t.surveyInvitations.push(invitation);return send({invitation});
+   }
+   if(rest[1]==='report'&&method==='GET'){
+    const responses=t.surveyResponses.filter(r=>r.surveyId===survey.id);
+    const csatQ=survey.questions.find(q=>q.type==='csat'),npsQ=survey.questions.find(q=>q.type==='nps');
+    const csatValues=csatQ?responses.map(r=>Number(r.answers[csatQ.id])).filter(v=>v>=1&&v<=5):[];
+    const npsValues=npsQ?responses.map(r=>Number(r.answers[npsQ.id])).filter(v=>v>=0&&v<=10):[];
+    const statistics={responses:responses.length,
+     invitations:t.surveyInvitations.filter(i=>i.surveyId===survey.id).length,
+     csatAverage:csatValues.length?Math.round(csatValues.reduce((s,v)=>s+v,0)/csatValues.length*10)/10:null,
+     csatPositivePercent:csatValues.length?Math.round(csatValues.filter(v=>v>=4).length/csatValues.length*100):null,
+     npsScore:npsValues.length?Math.round((npsValues.filter(v=>v>=9).length-npsValues.filter(v=>v<=6).length)/npsValues.length*100):null};
+    return emit({survey:surveyView(survey),statistics,
+     responses:responses.map(r=>({...r,clientName:r.clientId?clientName(t,r.clientId):null}))});
+   }
+   throw error('Not found',404);
+  }
+  // Presupuestos y reporte mensual de gastos (C007).
+  const expenseExtra=p.match(/^\/api\/app\/([a-z0-9-]+)\/workflows\/expenses\/(budgets|report)$/);
+  if(expenseExtra){
+   const t=tenantBySlug(expenseExtra[1]);allowed(t,'C007');
+   const month=url.searchParams.get('month')||new Date().toISOString().slice(0,7);
+   const monthExpenses=liveOnly(t.expenses).filter(e=>String(e.occurredOn||'').slice(0,7)===month);
+   const spentByCategory={};
+   for(const e of monthExpenses)spentByCategory[e.category]=(spentByCategory[e.category]||0)+e.amountCents;
+   const budgetView=b=>({...b,spentCents:spentByCategory[b.category]||0,over:(spentByCategory[b.category]||0)>b.limitCents});
+   if(expenseExtra[2]==='budgets'){
+    if(method==='GET')return emit({budgets:t.expenseBudgets.filter(b=>b.month===month).map(budgetView)});
+    if(method==='POST'){
+     const limitCents=Math.floor(Number(input.limitCents));
+     if(!input.category||!/^\d{4}-\d{2}$/.test(input.month||'')||!Number.isSafeInteger(limitCents)||limitCents<=0)
+      throw error('Presupuesto no válido.');
+     let budget=t.expenseBudgets.find(b=>b.month===input.month&&b.category===input.category);
+     if(budget)budget.limitCents=limitCents;
+     else{budget={id:uuid(),month:input.month,category:input.category,limitCents};t.expenseBudgets.push(budget);}
+     return send({budget:budgetView(budget)});
+    }
+   }
+   if(expenseExtra[2]==='report'&&method==='GET'){
+    const categories=[...new Set([...Object.keys(spentByCategory),
+     ...t.expenseBudgets.filter(b=>b.month===month).map(b=>b.category)])];
+    const byCategory=categories.map(category=>{
+     const budget=t.expenseBudgets.find(b=>b.month===month&&b.category===category);
+     const spentCents=spentByCategory[category]||0;
+     return {category,spentCents,limitCents:budget?budget.limitCents:null,over:!!budget&&spentCents>budget.limitCents};
+    });
+    const csv='categoria,gastado_mxn,limite_mxn\n'+byCategory.map(r=>r.category+','+(r.spentCents/100).toFixed(2)+','+(r.limitCents===null?'':(r.limitCents/100).toFixed(2))).join('\n')+'\n';
+    return emit({month,totalCents:monthExpenses.reduce((s,e)=>s+e.amountCents,0),count:monthExpenses.length,
+     byCategory,overBudget:byCategory.filter(r=>r.over).map(r=>r.category),
+     csv,filename:'gastos-'+month+'.csv'});
+   }
+   throw error('Not found',404);
   }
   // Commerce tools reales (T013/C006/C007/T014/T015/T020) en memoria para la demo.
   const quoteTotals=(lines,vat)=>{const sub=lines.reduce((s,l)=>s+l.lineTotalCents,0);const vatC=Math.round(sub*vat/100);return{subtotalCents:sub,vatCents:vatC,totalCents:sub+vatC};};

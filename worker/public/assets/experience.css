@@ -4,3 +4,45 @@
 @media(max-width:920px){.hx-hero__inner{grid-template-columns:1fr;padding:55px 30px}.hx-art{min-height:300px}.hx-orb{width:260px}.hx-showcase,.hx-contact{grid-template-columns:1fr}.hx-rail,.hx-catalog-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-banner{padding:45px 30px}}
 @media(max-width:580px){.hx-hero{border-width:5px;border-radius:26px 26px 45px 26px;min-height:0}.hx-hero__inner{padding:42px 20px}.hx-hero h1{font-size:clamp(37px,11vw,54px)}.hx-hero p{font-size:15px}.hx-art{min-height:245px}.hx-orb{width:200px}.hx-orb strong{font-size:45px}.hx-chip{font-size:10px;padding:9px}.hx-wrap{padding:60px 18px}.hx-heading{display:block}.hx-rail,.hx-catalog-list,.hx-form__grid{grid-template-columns:1fr}.hx-feature{min-height:260px;padding:27px}.hx-banner{display:block;border-radius:27px;margin:10px 12px 40px;padding:35px 25px}.hx-contact__aside,.hx-form{padding:25px;border-radius:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hx-orb,.hx-chip,.hx-hero:after{animation:none!important}.hx-tile,.hx-feature,.hx-button{transition:none!important}}
+/* ============================================================
+   RECTIFICACIÓN 2026-12-13 — Servicios/Shop/Contacto/Tools (.hx-*)
+   dejan el tema azul (Inter/Outfit) y usan la marca Hubie:
+   Nunito, Ink #16123a, morado #7c5cfc, rosa #ec4899, gradiente
+   firma 135deg, fondo #f6f7fb, tarjetas 20px. Solo presentación.
+   ============================================================ */
+.hubie-experience{font-family:'Nunito',system-ui,sans-serif;color:#16123a;background:#f6f7fb}
+.hubie-experience h1,.hubie-experience h2,.hubie-experience h3{font-family:'Nunito',system-ui,sans-serif;font-weight:900;letter-spacing:-.02em}
+.hx-hero{background:radial-gradient(circle at 90% 8%,rgba(236,72,153,.35),transparent 35%),linear-gradient(135deg,#16123a,#3b2a8f 55%,#7c5cfc);box-shadow:0 35px 65px rgba(22,18,58,.28)}
+.hx-kicker{color:#e9d5ff}
+.hx-kicker:before{background:#ec4899;box-shadow:0 0 0 5px rgba(236,72,153,.22)}
+.hx-hero h1 em{color:#f9a8d4}
+.hx-hero p{color:#e9e4ff}
+.hx-button{background:#fff;color:#16123a!important;box-shadow:0 12px 24px rgba(22,18,58,.25)}
+.hx-button:hover{box-shadow:0 20px 34px rgba(22,18,58,.35)}
+.hx-orb{background:linear-gradient(135deg,#7c5cfc,#a855f7 50%,#ec4899);box-shadow:inset 12px 12px 50px rgba(255,255,255,.35),25px 30px 60px rgba(22,18,58,.4)}
+.hx-orb strong{font-family:'Nunito',sans-serif}
+.hx-orb small{color:#fdeaf4}
+.hx-chip{color:#16123a;box-shadow:0 15px 40px rgba(22,18,58,.22)}
+.hx-eyebrow{color:#5b34f0}
+.hx-feature{border-radius:24px;background:linear-gradient(135deg,#f3edff,#fff);border-color:#eceaf6;box-shadow:0 18px 45px rgba(22,18,58,.08)}
+.hx-feature--dark{background:linear-gradient(135deg,#16123a,#3b2a8f)}
+.hx-feature--sky{background:linear-gradient(135deg,#fdeaf4,#fdf2f8)}
+.hx-tile{border-radius:20px;border-color:#eceaf6;box-shadow:0 12px 32px rgba(22,18,58,.06)}
+.hx-tile:hover{box-shadow:0 23px 46px rgba(22,18,58,.12)}
+.hx-tile__icon{background:#efeafe;color:#5b34f0}
+.hx-tile a{color:#5b34f0}
+.hx-filter button{border-color:#e3ddf9;color:#3d3a5c;font-family:'Nunito',sans-serif}
+.hx-filter button[aria-pressed=true]{background:#7c5cfc;border-color:#7c5cfc;color:#fff}
+.hx-filter button:focus-visible,.hx-button:focus-visible,.hx-tile a:focus-visible{outline-color:#7c5cfc}
+.hx-banner{background:linear-gradient(135deg,#7c5cfc,#a855f7 45%,#ec4899)}
+.hx-banner p{color:#fdeaf4}
+.hx-contact__aside{background:linear-gradient(145deg,#16123a,#3b2a8f);border-radius:24px}
+.hx-contact__aside p{color:#e9e4ff}
+.hx-form{border-radius:24px;border-color:#eceaf6;box-shadow:0 20px 50px rgba(22,18,58,.10)}
+.hx-field input,.hx-field select,.hx-field textarea{border-color:#e3ddf9;background:#f6f7fb;font-family:'Nunito',sans-serif;color:#16123a}
+.hx-form button{background:linear-gradient(135deg,#7c5cfc,#a855f7 45%,#ec4899);font-family:'Nunito',sans-serif;border-radius:999px}
+.hx-note{color:#5b5872}
+.hx-footer{color:#8a87a3}
+.hx-catalog-item{border-color:#eceaf6}
+.hx-catalog-item small{color:#5b5872}
+.hx-catalog-item a{color:#5b34f0}

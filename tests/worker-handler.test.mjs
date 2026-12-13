@@ -60,7 +60,7 @@ test('GET / sirve el index con enhanceHtml y caché pública de 300 s', async ()
  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
  const text = await res.text();
  assert.match(text, /hubie-brand/);
- assert.match(text, /family=Poppins/);
+ assert.match(text, /family=Nunito/);
  assert.doesNotMatch(text, /<header>viejo<\/header>/);
 });
 

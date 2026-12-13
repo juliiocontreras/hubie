@@ -50,7 +50,7 @@ p{color:var(--ink-soft);margin-bottom:12px}
 .do{color:var(--green)}
 ul.clean{list-style:none}
 ul.clean li{padding:8px 0;border-bottom:1px solid #f0eefa;display:flex;gap:10px;align-items:flex-start}
-ul.clean li:before{content:"▹";color:var(--purple);font-weight:900}
+ul.clean li:before{content:"";width:7px;height:7px;flex:none;margin-top:9px;border-right:2.5px solid var(--purple);border-bottom:2.5px solid var(--purple);transform:rotate(-45deg)}
 .toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .toc a{display:block;background:#fff;border:1px solid #eceaf6;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;color:var(--ink)}
 .toc a:hover{border-color:var(--purple);color:var(--purple)}
@@ -60,6 +60,12 @@ ul.clean li:before{content:"▹";color:var(--purple);font-weight:900}
 .nav a{font-weight:800;color:var(--ink-soft);padding:8px 12px;border-radius:999px}
 .footer{background:var(--ink);color:#cfcbe6;padding:40px 0;font-size:14px}
 @media(max-width:780px){.grid2,.grid3,.toc,.swatches,.swatches2{grid-template-columns:1fr 1fr}.table{font-size:13px}}
+/* Rectificación 2026-12-13: sin desborde horizontal en móvil */
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+.table{display:block;overflow-x:auto;max-width:100%}
+.table th,.table td{overflow-wrap:break-word}
+.card,.chip,.callout{min-width:0;overflow-wrap:break-word}
+@media(max-width:560px){.grid2,.grid3,.toc{grid-template-columns:1fr}.swatches,.swatches2{grid-template-columns:1fr 1fr}.container{padding:0 16px}section{padding:48px 0}.card{padding:20px}}
 </style>
 </head>
 <body>
@@ -69,7 +75,7 @@ ul.clean li:before{content:"▹";color:var(--purple);font-weight:900}
     <a href="index.html" style="display:flex;align-items:center;gap:8px;font-weight:900">
       <img src="assets/hubie-logo.svg" alt="Hubie" width="92" height="22">
     </a>
-    <a href="index.html">← Volver al sitio</a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al sitio</a>
   </div>
 </header>
 
@@ -125,7 +131,7 @@ ul.clean li:before{content:"▹";color:var(--purple);font-weight:900}
         <h3>Tono de voz</h3>
         <p><span class="pill">Haz</span> frases cortas, verbos de acción, segunda persona (tu negocio).</p>
         <p><span class="pill">Haz</span> positivo y alentador: Agenda llena, clientes felices.</p>
-        <p><span class="do">✓</span> Hubie organiza. Hubie recuerda. Hubie agenda. Hubie cobra.</p>
+        <p><span class="do"><svg class="hubie-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Hubie organiza. Hubie recuerda. Hubie agenda. Hubie cobra.</p>
         <p><span class="dont">✗</span> Solución de gestión empresarial integral de alto rendimiento.</p>
       </div>
     </div>
@@ -297,7 +303,7 @@ ul.clean li:before{content:"▹";color:var(--purple);font-weight:900}
       <div style="max-width:280px">
         <p style="margin:0"><b>Mark:</b> flecha con degradado cian-morado-rosa.</p>
         <p style="margin:6px 0 0"><b>Tipo:</b> Hubie en negrita; punto coral sobre la i.</p>
-        <p class="do" style="margin:6px 0 0">✓ Siempre con área de respiración.</p>
+        <p class="do" style="margin:6px 0 0"><svg class="hubie-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Siempre con área de respiración.</p>
         <p class="dont" style="margin:6px 0 0">✗ No cambiar colores ni estirar.</p>
       </div>
     </div>

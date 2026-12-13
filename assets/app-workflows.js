@@ -71,5 +71,10 @@ export async function openOperationalModule(ctx){
   key==='C008'?renderDashboard:key==='T003'?renderChecklists:key==='T004'?renderTasks:key==='T007'?renderForms:
   key==='T008'?renderPurchases:key==='T009'?renderSuppliers:key==='T010'?renderWarehouses:key==='T016'?renderCashbox:key==='T017'?renderReceivables:key==='T018'?renderPayables:
   key==='T001'?renderPortal:key==='T002'?renderLoyalty:key==='T005'?renderKanban:key==='T006'?renderSignatures:key==='T011'?renderLots:key==='T012'?renderScanner:key==='T019'?renderCommissions:renderStock;
- await runner({...ctx,signal,search});
+ try{await runner({...ctx,signal,search});}
+ catch(error){
+  // Un fallo de carga no debe quedar en silencio ni como error de consola:
+  // se avisa con honestidad y el panel queda vacío pero utilizable.
+  if(!signal.aborted)ctx.notice('No se pudo cargar '+ctx.tool.name+': '+(error?.message||'error inesperado')+'. Inténtalo de nuevo.',true);
+ }
 }

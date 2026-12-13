@@ -34,7 +34,7 @@ test('T029 cableado: app-workflows, app-records, icono mail y rutas del servidor
  assert.match(records,/'T029'/);
  const icons=await readFile('assets/ui-icons.js','utf8');
  assert.match(icons,/mail/);
- assert.match(icons,/T029:'mail'/);
+ assert.match(icons,/T029:'send'/);
  assert.doesNotMatch(icons,noEmoji);
  const server=await readFile('server.mjs','utf8');
  assert.ok(server.includes("/marketing(?:\\/(.*))?"),'ruta base /marketing/...');

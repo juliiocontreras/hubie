@@ -94,8 +94,8 @@ test('RH cableado: app-workflows, app-records, iconos, rutas y catálogo',async(
  assert.match(records,/'T031'/);
  const icons=await readFile('assets/ui-icons.js','utf8');
  assert.match(icons,/T026:'users'/);
- assert.match(icons,/T027:'calendar'/);
- assert.match(icons,/T031:'money'/);
+ assert.match(icons,/T027:'clock'/);
+ assert.match(icons,/T031:'wallet'/);
  assert.doesNotMatch(icons,noEmoji);
  const server=await readFile('server.mjs','utf8');
  assert.ok(server.includes("/employees(?:\\/(.*))?"),'ruta base /employees/...');

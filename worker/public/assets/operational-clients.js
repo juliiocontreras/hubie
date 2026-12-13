@@ -71,7 +71,7 @@ export async function renderClients(ctx){
     }
    }catch(err){duplicatesHost.replaceChildren(line('No se pudieron revisar duplicados: '+err.message,'error'));}
   },{signal:ctx.signal});
-  dupBar.append(dupButton,line('Importación CSV: pendiente del módulo de importación (frente 017).','help'));
+  dupBar.append(dupButton,line('También puedes importar clientes desde Migración de datos.','help'));
   host.append(dupBar,duplicatesHost);
  }
  let clients=[],editing=null;

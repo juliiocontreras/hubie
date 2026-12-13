@@ -219,7 +219,7 @@ async function showHistory(filters={}){
 }
 function closeMobileNav(){
  document.documentElement.classList.remove('mobile-nav-open');
- const button=$('sidebar-toggle');if(button){button.setAttribute('aria-expanded','false');button.textContent='☰ Menú';}
+ const button=$('sidebar-toggle');if(button){button.setAttribute('aria-expanded','false');button.replaceChildren(icon('menu',18),document.createTextNode(' Menú'));}
 }
 function toolButton(tool){
  const b=elt('button',undefined,'nav-item');b.type='button';b.dataset.tool=tool.id;
@@ -391,7 +391,7 @@ async function init(){
  toggle?.addEventListener('click',()=>{
   const expanded=document.documentElement.classList.toggle('mobile-nav-open');
   toggle.setAttribute('aria-expanded',String(expanded));
-  toggle.textContent=expanded?'✕ Cerrar':'☰ Menú';
+  toggle.replaceChildren(icon(expanded?'x':'menu',18),document.createTextNode(expanded?' Cerrar':' Menú'));
  });
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMobileNav();});
  document.addEventListener('click',ev=>{
@@ -401,7 +401,7 @@ async function init(){
 
  if(demoMode){
   $('demo-banner').hidden=false;
-  $('logout').textContent='↪  Salir de la demostración';
+  $('logout').replaceChildren(icon('logout',18),document.createTextNode('Salir de la demostración'));
   const foot=document.querySelector('footer');if(foot)foot.textContent='Hubie App · MODO DEMO: datos ficticios y temporales, sin conexión a Turso.';
   document.title='Hubie App · Demostración sin conexión';
  }

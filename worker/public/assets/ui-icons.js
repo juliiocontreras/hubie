@@ -38,13 +38,27 @@ const paths={
 };
 paths.survey=['rect:4 3 16 18 2','path:M8 8h8M8 12h3M8 16h3','path:M14 14l2 2 4-5'];
 paths.academy=['path:M2 9l10-5 10 5-10 5z','path:M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5','path:M22 9v5'];
+paths.menu=['path:M4 7h16M4 12h16M4 17h16'];
+paths.x=['path:M18 6 6 18M6 6l12 12'];
+paths.arrowRight=['path:M5 12h14M13 6l6 6-6 6'];
+paths.arrowUpRight=['path:M7 17L17 7M7 7h10v10'];
+paths.columns=['rect:3 4 5 16 1','rect:10 4 5 10 1','rect:17 4 4 13 1'];
+paths.pen=['path:M12 20h9','path:M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'];
+paths.barcode=['path:M4 5v14M8 5v14M11 5v10M15 5v14M19 5v14'];
+paths.globe=['circle:12 12 9','path:M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18'];
+paths.heart=['path:M12 20.5C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.2z'];
+paths.percent=['path:M19 5 5 19','circle:7 7 2.5','circle:17 17 2.5'];
+paths.wallet=['path:M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2','path:M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z','path:M16.5 14.5h.01'];
+paths.warehouse=['path:M3 21V9l9-6 9 6v12','path:M7 21v-8h10v8M7 17h10'];
+paths.scale=['path:M12 3v18M5 21h14','path:M12 6 6 6m6 0 6 0','path:M6 6l-2.5 6a3.5 3.5 0 0 0 5 0zM18 6l-2.5 6a3.5 3.5 0 0 0 5 0z'];
+paths.award=['circle:12 9 6','path:M8.5 14 7 22l5-3 5 3-1.5-8'];
 const toolIcons={
- C001:'users',C002:'target',C003:'folder',C004:'calendar',C005:'box',C006:'grid',C007:'money',
+ C001:'users',C002:'target',C003:'folder',C004:'calendar',C005:'box',C006:'grid',C007:'wallet',
  C008:'chart',C009:'shield',C010:'bell',
- T001:'briefcase',T002:'clipboard',T003:'file',T004:'list',T005:'receipt',
- T006:'chart',T007:'truck',T008:'calendar',T009:'users',T010:'money',
- T011:'box',T012:'file',T013:'receipt',T014:'briefcase',T015:'calendar',
- T016:'chart',T017:'clipboard',T018:'folder',T019:'settings',T020:'spark',T021:'survey',T022:'academy',T023:'money',T024:'truck',T025:'folder',T026:'users',T027:'calendar',T028:'help',T029:'mail',T030:'shoppingCart',T031:'money'
+ T001:'globe',T002:'heart',T003:'clipboard',T004:'list',T005:'columns',
+ T006:'pen',T007:'file',T008:'shoppingCart',T009:'building',T010:'warehouse',
+ T011:'layers',T012:'barcode',T013:'receipt',T014:'money',T015:'file',
+ T016:'wallet',T017:'money',T018:'money',T019:'percent',T020:'chart',T021:'survey',T022:'academy',T023:'scale',T024:'truck',T025:'briefcase',T026:'users',T027:'clock',T028:'help',T029:'send',T030:'shoppingCart',T031:'wallet'
 };
 export function icon(name,size=18){
  const svg=document.createElementNS(ns,'svg');
