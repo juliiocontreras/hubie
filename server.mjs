@@ -21,6 +21,7 @@ import { quoteCheckout, validateCheckoutEmail, validateOrganizationId } from './
 import { getBillingStatus, listBillingForAdmin, createCheckoutOrder, sweepPastDueSuspensions } from './platform/billing-store.mjs';
 import { getOnboardingProgress, completeOnboardingStep, resetOnboardingProgress, seedDemoData, clearDemoData, listDemoData, redeemSetupToken, issueSetupToken, getTenantOwner } from './platform/onboarding-store.mjs';
 import { getSuite } from './platform/catalog.mjs';
+import {linkSecret,verifyLinkSignature,makeLinkToken,syncCommerceSale,fetchCommerceStatus} from './platform/commerce-link.mjs';
 import { stripeConfigured, webhookSecretConfigured, createStripeClient, buildCheckoutSessionParams, createCheckoutSession, verifyWebhookEvent, handleStripeEvent } from './platform/billing-webhook.mjs';
 import {readSessionCookie,verifySession,revokeSession,requireTenantSession,createSession} from './auth.mjs';
 import {requireSuperAdmin,createTenant,listTenants,getAdminCatalog,getTenantAdmin,setTenantTool,updateTenant,listTenantMembers,addTenantMember,setTenantMemberStatus} from './admin.mjs';
@@ -178,6 +179,70 @@ createServer(async(req,res)=>{
   if(pathname==='/api/auth/google/callback'){
     if(req.method!=='GET'){res.writeHead(405);res.end();return;}
     try{if(!(await migrationsReady))throw Error('Database setup not ready');const query=new URL(req.url,'http://localhost').searchParams;const session=await completeGoogleLogin(query.get('state'),query.get('code'));res.writeHead(303,{'location':session.isSuperAdmin?'/madre/app.html':'/app/','set-cookie':'__Host-hubie_session='+encodeURIComponent(session.token)+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=86400','cache-control':'no-store'});res.end();}catch{res.writeHead(303,{'location':'/admin.html?login=failed','cache-control':'no-store'});res.end();}return;
+  }
+  // Integración Hubie Commerce (HUBIE_LINK_SECRET): servidor a servidor con
+  // firma HMAC y login compartido por token de enlace. No usan cookie ni
+  // Origin: la autenticación es la firma. Nunca escriben en Turso salvo a
+  // través de las funciones de Hubie (platform/commerce-link.mjs).
+  const commerceSyncPath=pathname==='/api/commerce/sync';
+  const commerceCompanyPath=pathname.match(/^\/api\/commerce\/companies\/([a-z0-9-]{3,63})$/);
+  if(commerceSyncPath||commerceCompanyPath){
+    const secret=linkSecret();
+    if(!secret){sendApi(res,503,{error:'Integración con Hubie Commerce no configurada'});return;}
+    const timestamp=req.headers['x-hubie-link-timestamp']||'';
+    const signature=req.headers['x-hubie-link-signature']||'';
+    let raw='';
+    try{
+      if(req.method==='POST'){
+        for await(const chunk of req){raw+=chunk;if(raw.length>64000)throw Error('Payload too large');}
+      }
+    }catch{sendApi(res,413,{error:'Payload too large'});return;}
+    const fullUrl=new URL(req.url,'http://localhost');
+    const pathWithQuery=fullUrl.pathname+fullUrl.search;
+    if(!verifyLinkSignature(secret,{timestamp,method:req.method,path:pathWithQuery,body:raw,signature})){
+      sendApi(res,401,{error:'Firma inválida'});return;
+    }
+    if(commerceCompanyPath){
+      if(req.method!=='GET'){res.writeHead(405);res.end();return;}
+      const tenant=await resolveTenant(commerceCompanyPath[1]);
+      sendApi(res,200,tenant?{exists:true,name:tenant.name}:{exists:false});
+      return;
+    }
+    if(req.method!=='POST'){res.writeHead(405);res.end();return;}
+    let body=null;
+    try{body=JSON.parse(raw||'{}');}catch{sendApi(res,400,{error:'Invalid JSON'});return;}
+    if(body?.event&&body.event!=='order.paid'){sendApi(res,400,{error:'Invalid event'});return;}
+    try{
+      const result=await syncCommerceSale(body);
+      sendApi(res,result.existing?200:201,{ok:true,...result});
+    }catch(error){
+      const message=error?.message||'';
+      const status=message==='Not found'?404:message==='Tool disabled'||message==='No owner'?409:message.startsWith('Invalid')?400:503;
+      sendApi(res,status,{error:status===503?'Operación temporalmente no disponible':message,code:message==='Tool disabled'?'tool_disabled':undefined});
+    }
+    return;
+  }
+  if(pathname==='/api/commerce/link/start'){
+    if(req.method!=='GET'){res.writeHead(405);res.end();return;}
+    const query=new URL(req.url,'http://localhost').searchParams;
+    const company=query.get('company')||'';
+    const ret=query.get('return')||'';
+    const retOk=/^https:\/\/hubie-commerce\.pages\.dev\/admin\//.test(ret)||/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/admin\//.test(ret);
+    try{
+      const secret=linkSecret();
+      if(!secret||!retOk)throw Error('Link no configurado');
+      const tenant=await resolveTenant(company);
+      if(!tenant)throw Error('Not found');
+      await requireTenantSession(readSessionCookie(req.headers.cookie),tenant.id,['owner','admin']);
+      const linkToken=makeLinkToken(secret,tenant.slug);
+      const sep=ret.includes('?')?'&':'?';
+      res.writeHead(303,{'location':ret+sep+'hubie_token='+encodeURIComponent(linkToken),'cache-control':'no-store'});
+      res.end();
+    }catch{
+      res.writeHead(303,{'location':'/admin.html?login=required','cache-control':'no-store'});
+      res.end();
+    }
+    return;
   }
   // Activación del cliente (018): canje del enlace de un solo uso (24 h).
   // Verifica el correo, abre sesión y lleva al cliente a su empresa. El
@@ -356,6 +421,20 @@ createServer(async(req,res)=>{
   }
   if(pathname==='/api/app/organizations'){
     return processApi(req,res,async({token})=>({organizations:await userOrganizations(token)}),{methods:['GET']});
+  }
+  // Tienda en línea de la empresa (Hubie Commerce): enlace + conteos. La
+  // sesión la verifica processApi; si Commerce no responde, devuelve
+  // {linked:false} sin tumbar el panel.
+  const commerceAppPath=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/commerce$/);
+  if(commerceAppPath){
+    return processApi(req,res,async({token})=>{
+      const tenant=await resolveTenant(commerceAppPath[1]);
+      if(!tenant)throw Error('Not found');
+      await requireTenantSession(token,tenant.id);
+      return fetchCommerceStatus({companySlug:tenant.slug,
+        commerceApiUrl:process.env.HUBIE_COMMERCE_API_URL||'https://hubie-commerce-api.juliiocontreras.workers.dev',
+        secret:linkSecret()});
+    },{methods:['GET']});
   }
   // Auditoría del propio tenant (P0): cualquier miembro ve solo su empresa.
   const appAudit=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/audit$/);

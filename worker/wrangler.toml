@@ -16,6 +16,13 @@ HUBIE_AUTH_ENABLED = "true"
 HUBIE_INITIAL_ADMIN_EMAIL = "juliiocontreras@gmail.com"
 GOOGLE_CLIENT_ID = "37711194100-1hi0iin66121vfm2kdat790l4nu99tju.apps.googleusercontent.com"
 
+# Integración con Hubie Commerce: la URL de su API y de su tienda.
+# HUBIE_LINK_SECRET es el secreto compartido (MISMO valor en ambos Workers):
+#   npx wrangler secret put HUBIE_LINK_SECRET
+# Sin él, /api/commerce/* responde 503 y el panel muestra "sin tienda".
+HUBIE_COMMERCE_API_URL = "https://hubie-commerce-api.juliiocontreras.workers.dev"
+HUBIE_COMMERCE_SITE_URL = "https://hubie-commerce.pages.dev"
+
 # Sin [triggers]: la cuenta Free no tiene hueco de cron (5/5 ocupados).
 # Sin D1: la base Turso se queda; el Worker habla con ella por fetch.
 
