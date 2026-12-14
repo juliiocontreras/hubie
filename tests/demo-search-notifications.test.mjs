@@ -32,7 +32,7 @@ test('demo: buscador de Madre no se confunde con un id de tenant', async () => {
  const result = await demo.request('/api/admin/tenants/search?q=comercio-demo');
  assert.equal(result.tenants.length, 1);
  assert.equal(result.tenants[0].slug, 'comercio-demo');
- assert.equal(result.tenants[0].billingStatus, 'none');
+ assert.equal(result.tenants[0].billingStatus, 'active'); // misma fuente que Cobros (pasada 2 auditoría)
  // Por correo del owner coinciden las dos demos (mismo superadmin ficticio).
  const byOwner = await demo.request('/api/admin/tenants/search?q=ejemplo.invalid');
  assert.equal(byOwner.tenants.length, 2);

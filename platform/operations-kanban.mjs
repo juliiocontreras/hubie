@@ -19,9 +19,9 @@ async function ensureSourceRecord(org,sourceToolId,sourceRecordId){
  if(!found.length)throw Error('Not found');
 }
 async function ensureBoard(org,boardId){
- const found=rows(await executeSql('SELECT id,source_tool_id FROM kanban_boards WHERE organization_id=? AND id=? AND archived_at IS NULL',[org,boardId]));
+ const found=rows(await executeSql('SELECT id,name,source_tool_id FROM kanban_boards WHERE organization_id=? AND id=? AND archived_at IS NULL',[org,boardId]));
  if(!found.length)throw Error('Not found');
- return {id:found[0][0],sourceToolId:found[0][1]};
+ return {id:found[0][0],name:found[0][1],sourceToolId:found[0][2]};
 }
 async function phasesFor(org,boardId){
  const result=await executeSql('SELECT id,title,position FROM kanban_phases WHERE organization_id=? AND board_id=? ORDER BY position,id',[org,boardId]);
@@ -61,7 +61,7 @@ export async function getKanbanBoard(token,slug,boardId){
   const result=await executeSql('SELECT id,title FROM tenant_tool_records WHERE organization_id=? AND archived_at IS NULL',[tenant.id]);
   for(const r of rows(result))titles[r[0]]=r[1];
  }
- return {board:{id:board.id,sourceToolId:board.sourceToolId,phases},
+ return {board:{id:board.id,name:board.name,sourceToolId:board.sourceToolId,phases},
   cards:rows(cards).map(c=>({id:c[0],phaseId:c[1],sourceToolId:c[2],sourceRecordId:c[3],assignedUserId:c[4],position:Number(c[5]),createdAt:c[6],title:titles[c[3]]||c[3]}))};
 }
 export async function createKanbanPhase(token,slug,boardId,input){

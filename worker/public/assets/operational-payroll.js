@@ -61,7 +61,7 @@ export async function renderPayroll(ctx){
   ev.preventDefault();periodSave.disabled=true;
   try{
    await write(base+'/periods','POST',{tipo:pf.tipo.input.value,fechaInicio:pf.inicio.input.value,fechaFin:pf.fin.input.value});
-   ctx.notice('Periodo creado.');periodForm.reset();await loadPeriods();
+   ctx.notice('Periodo creado.');periodForm.reset();await loadPeriods();await loadDashboard();
   }catch(e){ctx.notice('No se pudo crear el periodo: '+e.message,true);}
   finally{periodSave.disabled=false;}
  },{signal:ctx.signal});

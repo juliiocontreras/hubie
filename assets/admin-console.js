@@ -25,8 +25,41 @@ async function api(path,options={}){
 }
 async function write(path,method,body){return api(path,{method,headers:{'content-type':'application/json'},body:JSON.stringify(body)});}
 function notice(message,error=false){const e=$('feedback');e.textContent=message;e.classList.toggle('error',error);}
+// Una sola fuente de etiquetas para Madre: el estado de la empresa
+// (Activa/Suspendida) y el estado de cobro (Cobro: Al corriente…) son dos
+// conceptos distintos y se nombran igual en todas las vistas; nunca se
+// muestran códigos crudos (S004, owner) al usuario.
+const ROLE_LABELS={owner:'Propietario',admin:'Administrador',member:'Colaborador',viewer:'Solo lectura'};
+const roleLabel=role=>ROLE_LABELS[role]||role;
+const suiteName=id=>suiteList().find(s=>s.id===id)?.name||id||'Sin Suite';
+function tenantStatusPill(t){
+ return node('span',t.status==='active'?'Activa':'Suspendida','status'+(t.status==='active'?'':' off'));
+}
+function billingPill(t){
+ const label=t.billingStatusLabel||t.billingStatus||'Sin suscripción';
+ return node('span','Cobro: '+label,'status'+(t.billingStatus==='active'?'':' off'));
+}
+// Título propio por vista: el H1 no se repite en todas las secciones.
+const VIEW_HEADS={
+ overview:['PANEL ADMINISTRATIVO · HUBIE MADRE','Bienvenido a <span>Hubie Madre</span>','Tu negocio, organizado: controla tus empresas, personaliza cada Suite y administra sus herramientas. Todo conectado, en un solo lugar.'],
+ companies:['HUBIE MADRE · EMPRESAS','Empresas <span>registradas</span>','Cada empresa tiene su Suite, sus herramientas y sus datos aislados. Abre una para configurarla.'],
+ notifications:['HUBIE MADRE · NOTIFICACIONES','Notificaciones <span>de empresas</span>','Avisos de cotizaciones por vencer, citas, cobros vencidos y suscripciones en mora de todas las empresas.'],
+ billing:['HUBIE MADRE · COBROS','Cobros y <span>suscripciones</span>','Estado de cobro de cada empresa: mensualidad, saldo pendiente y días de vencimiento.'],
+ create:['HUBIE MADRE · NUEVA EMPRESA','Crear Suite <span>de cliente</span>','Elige una Suite como punto de partida y ajusta las herramientas sin alterar la plantilla original.'],
+ catalog:['HUBIE MADRE · CATÁLOGO','Catálogo de <span>Suites y Tools</span>','Las Suites y herramientas que puedes asignar a cada empresa, con su precio de configuración.'],
+ audit:['HUBIE MADRE · AUDITORÍA','Auditoría <span>de actividad</span>','Historial de actividad de la plataforma y de cada empresa, con filtros por empresa, actor, acción y fecha.'],
+ detail:['HUBIE MADRE · CONFIGURACIÓN','Configurar <span>cliente</span>','Identidad, herramientas, equipo y apariencia de la empresa seleccionada. Los cambios solo la afectan a ella.'],
+ appearance:['HUBIE MADRE · APARIENCIA','Apariencia de <span>Hubie Madre</span>','Fondos y estilo del panel administrativo. No cambia el estilo de los clientes.']
+};
 function screen(view){
  notice('');
+ const head=VIEW_HEADS[view];
+ if(head){
+  $('madre-eyebrow').textContent=head[0];
+  $('madre-h1').innerHTML=head[1];
+  $('madre-h1').setAttribute('aria-label',$('madre-h1').textContent);
+  $('madre-subline').textContent=head[2];
+ }
  if(view!=='appearance'&&state.platformAppearance&&themeUI)themeUI.applyAppearance(state.platformAppearance,document.documentElement,state.platformBackgrounds);
  for(const s of document.querySelectorAll('[id^="view-"]'))s.hidden=s.id!=='view-'+view;
  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view===view?'page':'false');
@@ -77,8 +110,8 @@ function renderCatalog(){
 }
 function companyRow(t){
  const btn=node('button',undefined,'company');btn.type='button';
- const meta=node('div',undefined,'company-meta');meta.append(node('strong',t.name),node('small',t.slug+' · '+(suiteList().find(s=>s.id===t.suiteId)?.name||t.suiteId||'Sin Suite')+(t.ownerEmail?' · Propietario: '+t.ownerEmail:'')));
- const status=node('span',t.status==='active'?'Activa':'Suspendida','status'+(t.status==='active'?'':' off'));
+ const meta=node('div',undefined,'company-meta');meta.append(node('strong',t.name),node('small',t.slug+' · '+suiteName(t.suiteId)+(t.ownerEmail?' · Propietario: '+t.ownerEmail:'')));
+ const status=tenantStatusPill(t);
  const badge=node('span',undefined,'company-icon');badge.append(iconUI.icon('building'));btn.append(badge,meta,status);
  btn.addEventListener('click',()=>openDetail(t.id));
  return btn;
@@ -152,8 +185,8 @@ async function searchTenantsServer(q){
   for(const t of data.tenants){
    const row=node('div',undefined,'aurora-row');
    const meta=node('span',undefined,'insight-meta');
-   meta.append(node('strong',t.name),node('small',t.slug+(t.ownerEmail?' · '+t.ownerEmail:'')));
-   const pill=node('span',t.billingStatusLabel||t.billingStatus,'status'+(t.billingStatus==='active'?'':' off'));
+   meta.append(node('strong',t.name),node('small',t.slug+(t.suiteId?' · '+suiteName(t.suiteId):'')+(t.ownerEmail?' · Propietario: '+t.ownerEmail:'')));
+   const pill=billingPill(t);
    const open=node('button','Ver empresa','btn');open.type='button';open.addEventListener('click',()=>openDetail(t.id));
    row.append(meta,pill,open);host.append(row);
   }
@@ -191,8 +224,8 @@ async function renderBilling(){
   for(const t of data.tenants){
    const row=node('div',undefined,'aurora-row');
    const meta=node('span',undefined,'insight-meta');
-   meta.append(node('strong',t.name),node('small',(t.suiteId||'Sin suite')+' · '+(t.billingStatusLabel||t.billingStatus)+(t.ownerEmail?' · Propietario: '+t.ownerEmail:'')+(t.balancePendingCents?' · Saldo pendiente '+money(t.balancePendingCents):'')+(t.daysPastDue?' · '+t.daysPastDue+' días vencido':'')));
-   const pill=node('span',t.billingStatusLabel||t.billingStatus,'status'+(t.billingStatus==='active'?'':' off'));
+   meta.append(node('strong',t.name),node('small',suiteName(t.suiteId)+(t.ownerEmail?' · Propietario: '+t.ownerEmail:'')+(t.balancePendingCents?' · Saldo pendiente '+money(t.balancePendingCents):'')+(t.daysPastDue?' · '+t.daysPastDue+' días vencido':'')));
+   const pill=billingPill(t);
    const open=node('button','Ver empresa','btn');open.type='button';open.addEventListener('click',()=>openDetail(t.id));
    row.append(meta,pill,open);host.append(row);
   }
@@ -201,7 +234,7 @@ async function renderBilling(){
   for(const o of data.pendingOrders){
    const row=node('div',undefined,'aurora-row');
    const meta=node('span',undefined,'insight-meta');
-   meta.append(node('strong',o.email),node('small','Suite '+o.suiteId+' · Total '+money(o.totalCents)+' · Anticipo '+money(o.depositCents)));
+   meta.append(node('strong',o.email),node('small',suiteName(o.suiteId)+' · Total '+money(o.totalCents)+' · Anticipo '+money(o.depositCents)));
    row.append(meta,node('span','Pagado · sin empresa','status off'));ordersHost.append(row);
   }
   if(!data.pendingOrders.length)ordersHost.append(node('div','Sin pagos pendientes de convertir.','empty'));
@@ -219,7 +252,7 @@ function renderMembers(items){
  const p0labels={C001:'Clientes',C002:'CRM',C003:'Expedientes',C004:'Agenda',C005:'Inventario',C006:'Catálogo',C007:'Gastos',T013:'Cotizaciones',T014:'Cobros',T015:'Facturación',T020:'Reportes'};
  for(const m of items){
   const line=node('div',undefined,'line'),detail=node('div');
-  detail.append(node('strong',m.email),node('small',m.role+' · '+(m.status==='active'?'Acceso activo':'Acceso suspendido')));
+  detail.append(node('strong',m.email),node('small',roleLabel(m.role)+' · '+(m.status==='active'?'Acceso activo':'Acceso suspendido')));
   line.append(detail);
   const perms=node('button','Permisos por módulo','btn');perms.type='button';
   const permsHost=node('div',undefined,'stack');permsHost.hidden=true;
@@ -250,7 +283,7 @@ function renderMembers(items){
      }catch(e){notice('No se pudieron guardar los permisos: '+e.message,true);}
      finally{save.disabled=false;}
     });
-    permsHost.append(save,node('p','Sin cambios guardados, manda el permiso del rol (viewer: lectura; member/admin/owner: escritura).','help'));
+    permsHost.append(save,node('p','Sin cambios guardados, manda el permiso del rol (Solo lectura: lectura; Colaborador, Administrador y Propietario: escritura).','help'));
    }catch(e){permsHost.replaceChildren(node('p','No se pudieron consultar los permisos: '+e.message,'error'));}
   });
   line.append(perms);
@@ -327,7 +360,7 @@ function renderDetail(t){
   return {backgrounds:t.backgrounds};
  };
 
- $('detail-subtitle').textContent='Identificador: '+t.slug+' · '+t.suiteId;
+ $('detail-subtitle').textContent='Identificador: '+t.slug+' · '+suiteName(t.suiteId)+' · '+(t.status==='active'?'Activa':'Suspendida');
  $('detail-open').href='/app/?'+(demoMode?'demo=1&':'')+'tenant='+encodeURIComponent(t.slug);
  themeUI.createAppearanceEditor($('tenant-appearance'),{
   initial:t.appearance,backgrounds:t.backgrounds,

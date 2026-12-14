@@ -10,6 +10,9 @@ const stages=['lead','qualified','proposal','negotiation','won','lost'];
 const caseKinds=['general','commercial','contract','service','administrative'];
 const caseStatuses=['open','in_progress','on_hold','completed'];
 const appearanceDefaults={dashboardPreset:'hubie',sidebarPreset:'midnight',dashboardColor:'#f6f7fb',sidebarColor:'#16123a'};
+// Una sola fuente para el estado de cobro demo: Cobros, el buscador de
+// Madre y el estado de suscripción deben decir lo mismo de cada empresa.
+const demoBilling=()=>({billingStatus:'active',billingStatusLabel:'Al corriente',monthlyFeeCents:110084,currentPeriodEnd:null,pastDueSince:null,daysPastDue:0,balancePendingCents:0});
 const appearanceFields=Object.keys(appearanceDefaults);
 const normalizeTheme=input=>{
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!appearanceFields.includes(k)))throw error('Invalid appearance');
@@ -184,8 +187,14 @@ function initial(catalog){
   {id:uuid(),title:'Revisar catálogo migrado',notes:'',assigneeUserId:ownerId,assigneeEmail:'superadmin@ejemplo.invalid',dueOn:dPlus(5),status:'pending',priority:'normal',sourceToolId:'T025',sourceRecordId:projA.id,notifiedAt:null,createdAt:now(),updatedAt:now()},
   {id:uuid(),title:'Probar checkout con tarjeta de prueba',notes:'',assigneeUserId:ownerId,assigneeEmail:'superadmin@ejemplo.invalid',dueOn:dPlus(20),status:'in_progress',priority:'high',sourceToolId:'T025',sourceRecordId:projA.id,notifiedAt:null,createdAt:now(),updatedAt:now()},
   {id:uuid(),title:'Aprobar diseño de inicio',notes:'',assigneeUserId:null,assigneeEmail:null,dueOn:dPlus(-3),status:'done',priority:'normal',sourceToolId:'T025',sourceRecordId:projA.id,notifiedAt:null,createdAt:now(),updatedAt:now()});
- const boardA={id:uuid(),name:'Tablero: Rediseño de tienda en línea',sourceToolId:'generic',
+ const boardA={id:uuid(),name:'Rediseño de tienda en línea',sourceToolId:'generic',
   phases:[{id:uuid(),title:'Por hacer',position:0},{id:uuid(),title:'En curso',position:1},{id:uuid(),title:'Hecho',position:2}],createdAt:now()};
+ boardA.cards=[
+  {id:uuid(),phaseId:boardA.phases[0].id,title:'Checkout en vivo'},
+  {id:uuid(),phaseId:boardA.phases[1].id,title:'Catálogo migrado'},
+  {id:uuid(),phaseId:boardA.phases[1].id,title:'Probar checkout con tarjeta de prueba'},
+  {id:uuid(),phaseId:boardA.phases[2].id,title:'Mockups aprobados'},
+  {id:uuid(),phaseId:boardA.phases[2].id,title:'Aprobar diseño de inicio'}];
  first.kanbanBoards.push(boardA);
  projA.kanbanBoardId=boardA.id;
  const hd=first.helpdesk;
@@ -782,8 +791,8 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
     return send({appearance:tenant.appearance});
   }
   if(p==='/api/admin/catalog'&&method==='GET')return emit({catalog});
-  if(p==='/api/admin/billing'&&method==='GET')return emit({tenants:state.tenants.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,billingStatus:'active',billingStatusLabel:'Al corriente',monthlyFeeCents:110084,currentPeriodEnd:null,pastDueSince:null,daysPastDue:0,balancePendingCents:0})),pendingOrders:[]});
-  if(p.startsWith('/api/billing/status')&&method==='GET')return emit({organizationId:'demo',status:'active',effectiveStatus:'active',statusLabel:'Al corriente',monthlyFeeCents:110084,currentPeriodEnd:null,pastDueSince:null,daysPastDue:0,balancePendingCents:0,balanceInstallmentsPending:0,nextBalanceDueAt:null,nextMonthlyChargeCents:110084});
+  if(p==='/api/admin/billing'&&method==='GET')return emit({tenants:state.tenants.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,ownerEmail:t.members.find(x=>x.role==='owner')?.email||null,...demoBilling()})),pendingOrders:[]});
+  if(p.startsWith('/api/billing/status')&&method==='GET'){const b=demoBilling();return emit({organizationId:'demo',status:b.billingStatus,effectiveStatus:b.billingStatus,statusLabel:b.billingStatusLabel,monthlyFeeCents:b.monthlyFeeCents,currentPeriodEnd:b.currentPeriodEnd,pastDueSince:b.pastDueSince,daysPastDue:b.daysPastDue,balancePendingCents:b.balancePendingCents,balanceInstallmentsPending:0,nextBalanceDueAt:null,nextMonthlyChargeCents:b.monthlyFeeCents});}
   if(p==='/api/admin/tenants'){
    if(method==='GET')return emit({tenants:state.tenants.map(({id,slug,name,status,suiteId})=>({id,slug,name,status,suiteId}))});
    if(method==='POST'){
@@ -2237,9 +2246,9 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
     const owner=t.members.find(x=>x.role==='owner')?.email||'';
     return t.name.toLowerCase().includes(needle)||t.slug.toLowerCase().includes(needle)||owner.toLowerCase().includes(needle);
    }).slice(0,20);
-   return emit({query:q,tenants:found.map(t=>({id:t.id,slug:t.slug,name:t.name,
+   return emit({query:q,tenants:found.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,
     ownerEmail:t.members.find(x=>x.role==='owner')?.email||null,
-    billingStatus:'none',billingStatusLabel:'Sin suscripción',pastDueSince:null}))});
+    ...demoBilling()}))});
   }
   if(p==='/api/admin/notifications'&&method==='GET'){
    const all=state.tenants.flatMap(t=>t.notifications.map(n=>({...n,organizationId:t.id,tenantName:t.name,tenantSlug:t.slug,typeLabel:n.type})));
@@ -2948,7 +2957,7 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
   // Kanban (T005) mínimo en demo: listar, crear y abrir tablero con sus
   // fases. Las tarjetas no se espejan (crear/mover tarjetas en demo no
   // está cubierto); el tablero de un proyecto se crea desde T025.
-  const kbRoute=p.match(/^\/api\/app\/([a-z0-9-]+)\/workflows\/kanban(?:\/([a-z0-9-]+))?$/);
+  const kbRoute=p.match(/^\/api\/app\/([a-z0-9-]+)\/workflows\/kanban(?:\/([a-z0-9-]+)(?:\/(phases|cards\/([a-z0-9-]+)\/move))?)?$/);
   if(kbRoute){
    const tenant=tenantBySlug(kbRoute[1]);
    allowed(tenant,'T005');
@@ -2959,15 +2968,34 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
      const name=String(input?.name||'').trim();
      if(name.length<2||!['C002','C003','generic'].includes(input?.sourceToolId??'generic'))throw error('Invalid kanban board');
      const board={id:uuid(),name,sourceToolId:input.sourceToolId??'generic',
-      phases:[{id:uuid(),title:'Por hacer',position:0},{id:uuid(),title:'En curso',position:1},{id:uuid(),title:'Hecho',position:2}],createdAt:now()};
+      phases:[{id:uuid(),title:'Por hacer',position:0},{id:uuid(),title:'En curso',position:1},{id:uuid(),title:'Hecho',position:2}],createdAt:now(),cards:[]};
+     // Las tarjetas nacen de los registros reales de la demo según la fuente.
+     const sourceRows=board.sourceToolId==='C002'?tenant.deals.map(d=>d.title)
+      :board.sourceToolId==='C003'?tenant.cases.map(c=>c.title):[];
+     board.cards=sourceRows.map(title=>({id:uuid(),phaseId:board.phases[0].id,title}));
      tenant.kanbanBoards.push(board);demoAudit(tenant,'kanban.board_created',board.id);
      return send({board:{id:board.id,name:board.name,sourceToolId:board.sourceToolId,phases:board.phases.map(p=>({title:p.title,position:p.position}))}});
     }
     throw error('Not found',404);
    }
-   if(method==='GET'){
-    const board=getRecord(tenant.kanbanBoards,boardId);
-    return emit({board:{id:board.id,sourceToolId:board.sourceToolId,phases:board.phases},cards:[]});
+   const board=getRecord(tenant.kanbanBoards,boardId);
+   board.cards=Array.isArray(board.cards)?board.cards:[];
+   if(kbRoute[3]==='phases'&&method==='POST'){
+    const title=String(input?.title||'').trim();
+    if(title.length<2)throw error('Invalid kanban phase');
+    const phase={id:uuid(),title,position:board.phases.length};
+    board.phases.push(phase);
+    return send({phase:{id:phase.id,title:phase.title,position:phase.position}});
+   }
+   if(kbRoute[4]&&method==='PATCH'){
+    const card=board.cards.find(c=>c.id===kbRoute[4]);
+    if(!card||!board.phases.some(ph=>ph.id===input?.phaseId))throw error('Not found',404);
+    card.phaseId=input.phaseId;
+    return send({ok:true,card:{id:card.id,phaseId:card.phaseId,title:card.title}});
+   }
+   if(method==='GET'&&!kbRoute[3]){
+    return emit({board:{id:board.id,name:board.name,sourceToolId:board.sourceToolId,phases:board.phases},
+     cards:board.cards.map(c=>({id:c.id,phaseId:c.phaseId,title:c.title}))});
    }
    throw error('Not found',404);
   }

@@ -227,7 +227,9 @@ export async function renderPos(ctx){
     lastTicket=out;
     cart.clear();
     ctx.notice('Venta '+out.sale.folioText+' cobrada: '+money(out.sale.totalCents)+'.');
-    drawCart();drawTicket();await loadDashboard();
+    // Recargar el catálogo: las existencias en pantalla deben reflejar la
+    // venta sin que el usuario recargue la página.
+    await loadCatalog();await loadDashboard();
    }catch(e){ctx.notice('No se pudo cobrar la venta: '+e.message,true);}
    finally{payBtn.disabled=false;}
   },{signal:ctx.signal});
