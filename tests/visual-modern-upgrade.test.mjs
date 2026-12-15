@@ -10,7 +10,7 @@ const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
 
 test('PWA keeps the brand gradient mesh, glass cards and hidden scrollbars', async () => {
   const css = await read('../assets/pwa-refined.css');
-  assert.match(css, /--grad-brand:\s*linear-gradient\(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%\)/);
+  assert.match(css, /--brand-1:\s*#7c5cfc/); assert.match(css, /--brand-2:\s*#ec4899/); assert.match(css, /--grad-brand:\s*linear-gradient\(135deg,var\(--brand-1\) 0%,var\(--brand-mid\) 45%,var\(--brand-2\) 100%\)/);
   assert.match(css, /--bg-card:\s*rgba\(255,255,255,\s*\.78\)/);
   assert.match(css, /backdrop-filter:\s*blur\(18px\)/);
   assert.match(css, /\*\{scrollbar-width:\s*none/);

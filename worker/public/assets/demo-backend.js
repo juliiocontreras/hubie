@@ -780,15 +780,28 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
    if(method==='GET')return emit({appearance:state.platformAppearance,backgrounds:state.platformBackgrounds});
    if(method==='PUT'){state.platformAppearance=normalizeTheme(input);return send({appearance:state.platformAppearance,backgrounds:state.platformBackgrounds});}
   }
+  // Colores de la suite desde Madre (demo): fondos + color principal/acento
+  // de ESA empresa ficticia; guardado honesto, nada sale del navegador.
+  const applyBrand=(tenant,input)=>{
+    for(const key of ['primaryColor','secondaryColor'])
+      if(input?.[key]!==undefined&&(typeof input[key]!=='string'||!/^#[0-9a-fA-F]{6}$/.test(input[key])))throw error('Invalid appearance');
+    for(const key of ['primaryColor','secondaryColor'])
+      if(input?.[key]!==undefined)tenant[key]=input[key].toLowerCase();
+    return {primaryColor:tenant.primaryColor,secondaryColor:tenant.secondaryColor};
+  };
   const themePath=p.match(/^\/api\/admin\/tenants\/([a-z0-9-]+)\/appearance$/);
+  if(themePath&&method==='GET'){
+    const tenant=tenantById(themePath[1]);
+    return emit({appearance:tenant.appearance,primaryColor:tenant.primaryColor,secondaryColor:tenant.secondaryColor,backgrounds:tenant.backgrounds});
+  }
   if(themePath&&method==='PUT'){
-    const tenant=tenantById(themePath[1]);tenant.appearance=normalizeTheme(input);
-    return send({appearance:tenant.appearance,backgrounds:tenant.backgrounds});
+    const tenant=tenantById(themePath[1]);const brand=applyBrand(tenant,input);const {primaryColor:_p,secondaryColor:_s,...theme}=input||{};tenant.appearance=normalizeTheme(theme);
+    return send({appearance:tenant.appearance,...brand,backgrounds:tenant.backgrounds});
   }
   const ownAppearancePath=p.match(/^\/api\/app\/([a-z0-9-]+)\/appearance$/);
   if(ownAppearancePath&&method==='PUT'){
-    const tenant=tenantBySlug(ownAppearancePath[1]);tenant.appearance=normalizeTheme(input);
-    return send({appearance:tenant.appearance});
+    const tenant=tenantBySlug(ownAppearancePath[1]);const brand=applyBrand(tenant,input);const {primaryColor:_p,secondaryColor:_s,...theme}=input||{};tenant.appearance=normalizeTheme(theme);
+    return send({appearance:tenant.appearance,...brand});
   }
   if(p==='/api/admin/catalog'&&method==='GET')return emit({catalog});
   if(p==='/api/admin/billing'&&method==='GET')return emit({tenants:state.tenants.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,ownerEmail:t.members.find(x=>x.role==='owner')?.email||null,...demoBilling()})),pendingOrders:[]});

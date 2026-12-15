@@ -27,11 +27,11 @@ test('sidebar: grupos sin caja, indicador activo y sin barra visible',async()=>{
  assert.match(upgrade,/\.sidebar-scroll\{[^}]*overflow-y:auto/,'centro desplazable');
  assert.match(upgrade,/\.sidebar-scroll\{[^}]*scrollbar-width:none/,'sin barra visible');
  assert.match(upgrade,/mask-image:linear-gradient/,'desvanecido como señal de scroll');
- assert.match(upgrade,/\.nav-item\[aria-current="page"\]::before\{[^}]*linear-gradient\(180deg,#7c5cfc,#ec4899\)/,
+ assert.match(upgrade,/\.nav-item\[aria-current="page"\]::before\{[^}]*linear-gradient\(180deg,var\(--brand-1\),var\(--brand-2\)\)/,
   'indicador activo con gradiente de marca');
  assert.match(upgrade,/\.nav-group\[open\]>\.nav-group-summary svg:last-child\{transform:rotate\(180deg\)\}/,
   'chevron gira 180° al abrir');
- assert.match(upgrade,/:focus-visible\{[^}]*outline:2px solid #ec4899/,'foco visible');
+ assert.match(upgrade,/:focus-visible\{[^}]*outline:2px solid var\(--brand-2\)/,'foco visible');
  assert.match(upgrade,/@media\(prefers-reduced-motion:reduce\)/,'movimiento reducido respetado');
  assert.match(upgrade,/html\.sidebar-light \.sidebar \.brand img\.logo-official\{filter:none\}/,
   'logo oficial en tinta sobre preset claro');

@@ -11,7 +11,7 @@ const KANBAN_CSS='.kanban-columns{display:flex;gap:12px;align-items:flex-start;o
  +'.kanban-columns::-webkit-scrollbar{display:none}'
  +'.kanban-column{flex:1 0 220px;max-width:320px;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #e5e3f0;border-radius:16px;background:#f6f7fb;color:#16123a}'
  +'.kanban-column h3{margin:0;font-size:14px;font-weight:800;color:#16123a;display:flex;justify-content:space-between;align-items:baseline;gap:8px}'
- +'.kanban-column h3 .kanban-count{font-size:12px;font-weight:700;color:#7c5cfc}'
+ +'.kanban-column h3 .kanban-count{font-size:12px;font-weight:700;color:var(--brand-1)}'
  +'.kanban-card{padding:10px 12px;border:1px solid #e5e3f0;border-radius:12px;background:#fff;color:#16123a;font-weight:600;box-shadow:0 1px 4px rgba(22,18,58,.06)}'
  +'.kanban-card[draggable="true"]{cursor:grab}'
  +'.kanban-empty{margin:0;padding:10px 12px;border:1px dashed #d9d4f2;border-radius:12px;color:#5b5675;font-size:13px;text-align:center}'

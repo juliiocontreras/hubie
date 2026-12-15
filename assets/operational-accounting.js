@@ -50,13 +50,13 @@ function incomeChart(series){
  area.setAttribute('fill','rgba(124,92,252,.10)');svg.append(area);
  const poly=document.createElementNS('http://www.w3.org/2000/svg','polyline');
  poly.setAttribute('points',points);poly.setAttribute('fill','none');
- poly.setAttribute('stroke','#7c5cfc');poly.setAttribute('stroke-width','2');
+ poly.style.stroke='var(--brand-1)';poly.setAttribute('stroke-width','2');
  poly.setAttribute('stroke-linecap','round');poly.setAttribute('stroke-linejoin','round');svg.append(poly);
  series.forEach((d,i)=>{
   if(d.cents<=0)return;
   const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
   c.setAttribute('cx',x(i));c.setAttribute('cy',y(d.cents));c.setAttribute('r','3');
-  c.setAttribute('fill','#7c5cfc');svg.append(c);
+  c.style.fill='var(--brand-1)';svg.append(c);
  });
  return svg;
 }

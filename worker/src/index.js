@@ -40,7 +40,7 @@ import {createInvitation,listInvitations,lookupInvitation,acceptInvitation,revok
 import {listAuditEvents,KNOWN_AUDIT_ACTIONS} from '../../platform/audit.mjs';
 import {emailConfigured} from '../../platform/email.mjs';
 import {userOrganizations,tenantConfig,toolRecords,saveToolRecord,archiveToolRecord} from '../../platform/records.mjs';
-import {getPlatformAppearance,setPlatformAppearance,setTenantAppearance,setOwnTenantAppearance} from '../../platform/appearance-store.mjs';
+import {getPlatformAppearance,setPlatformAppearance,getTenantAppearanceAdmin,setTenantAppearance,setOwnTenantAppearance} from '../../platform/appearance-store.mjs';
 import {mediaBackgroundUrls,uploadBackground,clearBackground,findBackground,authorizeOwnBackground,listAttachments,addAttachment,getAttachment,removeAttachment,updateCaseDocument} from '../../platform/media-store.mjs';
 import {listClients,createClient,updateClient,archiveClient} from '../../platform/operations-clients.mjs';
 import {listCases,createCase,updateCase,archiveCase,caseHistory} from '../../platform/operations-cases.mjs';
@@ -327,11 +327,11 @@ async function handleRequest(req,res,assets){
   }
   const adminAppearancePath=pathname.match(/^\/api\/admin\/tenants\/([0-9a-f-]{36})\/appearance$/);
   if(adminAppearancePath){
-    return processApi(req,res,async({actor,body})=>({appearance:await setTenantAppearance(adminAppearancePath[1],body,actor)}),{admin:true,methods:['PUT']});
+    return processApi(req,res,async({actor,body})=>req.method==='GET'?{...await getTenantAppearanceAdmin(adminAppearancePath[1]),backgrounds:await mediaBackgroundUrls('admin',adminAppearancePath[1])}:await setTenantAppearance(adminAppearancePath[1],body,actor),{admin:true,methods:['GET','PUT']});
   }
   const ownAppearancePath=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/appearance$/);
   if(ownAppearancePath){
-    return processApi(req,res,async({token,body})=>({appearance:await setOwnTenantAppearance(token,ownAppearancePath[1],body)}),{methods:['PUT']});
+    return processApi(req,res,async({token,body})=>await setOwnTenantAppearance(token,ownAppearancePath[1],body),{methods:['PUT']});
   }
   if(pathname==='/api/admin/catalog'){
     return processApi(req,res,async()=>({catalog:getAdminCatalog()}),{admin:true,methods:['GET']});

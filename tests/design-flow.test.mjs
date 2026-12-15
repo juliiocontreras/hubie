@@ -51,7 +51,7 @@ test('coherencia visual: sin texto azul, botones con gradiente firma', async () 
   assert.match(refined, /\.eyebrow\{color:var\(--purple\)\}/,
     'el eyebrow de la PWA no debe ser azul (var(--blue) = #2f6bff)');
   assert.doesNotMatch(refined, /\.eyebrow\{color:var\(--blue\)\}/);
-  assert.match(refined, /\.btn-link\{[^}]*color:#5b34f0/,
+  assert.match(refined, /\.btn-link\{[^}]*color:var\(--brand-1-strong\)/,
     'Madre usa .btn-link: debe existir con color morado, no el default del navegador');
   assert.match(refined, /\.btn-lg\{[^}]*min-height:48px/);
   assert.match(refined, /\.btn-primary\{[^}]*background:var\(--grad-brand\)/);
@@ -100,5 +100,5 @@ test('reglas de Julio intactas en los archivos tocados', async () => {
   const refined = await read('../assets/pwa-refined.css');
   assert.match(refined, /\*\{scrollbar-width:\s*none/);
   assert.match(refined, /\*::-webkit-scrollbar\{display:\s*none\}/);
-  assert.match(refined, /--grad-brand:\s*linear-gradient\(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%\)/);
+  assert.match(refined, /--brand-1:\s*#7c5cfc/); assert.match(refined, /--grad-brand:\s*linear-gradient\(135deg,var\(--brand-1\) 0%,var\(--brand-mid\) 45%,var\(--brand-2\) 100%\)/);
 });

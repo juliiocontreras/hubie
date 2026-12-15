@@ -52,13 +52,13 @@ html,body{max-width:100%;overflow-x:clip}
 .tool-group-title{list-style:none;display:flex;gap:10px;align-items:center;cursor:pointer;
  font-size:12px;font-weight:750;padding:13px 15px;color:#16123a}
 .tool-group-title::-webkit-details-marker{display:none}
-.tool-group-title::after{content:'+';margin-left:auto;font-size:20px;color:#7c5cfc}
+.tool-group-title::after{content:'+';margin-left:auto;font-size:20px;color:var(--brand-1)}
 .tool-group[open] .tool-group-title::after{content:'−'}
 .tool-group>.tool-grid{padding:7px 12px 13px}
 #detail-tools,#create-tools,#catalog-tools{display:block}
 .compact-tool-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
 .compact-tool-grid .tool-option{min-height:52px;padding:10px 12px;align-items:center}
-.compact-tool-grid .tool-option>.hubie-icon{width:19px;height:19px;flex:none;color:#5b34f0}
+.compact-tool-grid .tool-option>.hubie-icon{width:19px;height:19px;flex:none;color:var(--brand-1-strong)}
 /* Independent uploaded backgrounds; preserve contrast and active navigation. */
 html.has-dashboard-image body,
 html.has-dashboard-image .shell{
@@ -153,9 +153,9 @@ html.has-sidebar-image .sidebar{
 .pipeline-mini-row strong{text-align:right;font-size:12px;color:#16123a}
 .pipeline-mini-bar{height:10px;border-radius:20px;overflow:hidden;background:#eceaf6;position:relative}
 .pipeline-mini-bar::before{content:"";display:block;width:var(--bar-pct,0%);height:100%;
- background:linear-gradient(90deg,#7c5cfc,#ec4899);border-radius:20px;
- box-shadow:0 2px 8px rgba(124,92,252,.35);transition:width .5s ease}
-.premium-stat .premium-stat-icon{display:inline-grid;place-items:center;color:#5b34f0}
+ background:linear-gradient(90deg,var(--brand-1),var(--brand-2));border-radius:20px;
+ box-shadow:0 2px 8px color-mix(in srgb,var(--brand-1) 35%,transparent);transition:width .5s ease}
+.premium-stat .premium-stat-icon{display:inline-grid;place-items:center;color:var(--brand-1-strong)}
 .premium-stat .premium-stat-icon svg{width:24px;height:24px}
 @media(max-width:760px){.pipeline-mini-row{grid-template-columns:78px minmax(0,1fr) 20px}}
 
@@ -171,7 +171,7 @@ html.has-sidebar-image .sidebar{
 .attachment-group .toolbar{gap:6px}
 .attachment-group .toolbar .btn{font-size:11px}
 .document-versions{border-top:1px solid #dce8f4;padding-top:7px}
-.document-versions summary{cursor:pointer;font-size:11px;font-weight:750;color:#5b34f0;padding:5px 0}
+.document-versions summary{cursor:pointer;font-size:11px;font-weight:750;color:var(--brand-1-strong);padding:5px 0}
 .document-versions .attachment-row{margin-top:6px}
 .attachment-info small{display:block;line-height:1.4}
 @media(max-width:1024px){.document-meta-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -226,7 +226,7 @@ html.has-sidebar-image .sidebar{
 .survey-generated-link{display:flex;gap:12px;align-items:center;flex-wrap:wrap;
  background:#f3edff;border:1px solid #e3ddf9;border-radius:14px;padding:14px}
 .survey-generated-link .help{flex-basis:100%}
-.survey-link{overflow-wrap:anywhere;font-size:12px;color:#5b34f0;flex:1;min-width:150px}
+.survey-link{overflow-wrap:anywhere;font-size:12px;color:var(--brand-1-strong);flex:1;min-width:150px}
 .survey-response-list{display:grid;gap:10px;max-height:480px;overflow-y:auto;overscroll-behavior:contain}
 .survey-response{border-radius:13px;padding:14px;background:#fbf9ff;border:1px solid #eceaf6;display:grid;gap:6px}
 .survey-response .help{margin:0}
@@ -250,7 +250,7 @@ html.has-sidebar-image .sidebar{
 .module-grid{gap:16px}
 /* Tool-option icon chip: soft pastel tile behind the line SVG. */
 .tool-option>.hubie-icon{flex:none;width:30px;height:30px;padding:5px;border-radius:10px;
- background:#efeafe;color:#5b34f0;box-sizing:border-box}
+ background:#efeafe;color:var(--brand-1-strong);box-sizing:border-box}
 
 /* ============================================================
    SIDEBAR UPGRADE (2026-12-14, orden de Julio: «dale un upgrade
@@ -273,8 +273,8 @@ html.has-sidebar-image .sidebar{
 }
 html:not(.has-sidebar-image) .sidebar{
  background-image:
-  radial-gradient(430px 250px at 0% 0%,rgba(124,92,252,.30),transparent 62%),
-  radial-gradient(380px 280px at 110% 108%,rgba(236,72,153,.17),transparent 62%),
+  radial-gradient(430px 250px at 0% 0%,color-mix(in srgb,var(--brand-1) 30%,transparent),transparent 62%),
+  radial-gradient(380px 280px at 110% 108%,color-mix(in srgb,var(--brand-2) 17%,transparent),transparent 62%),
   var(--sidebar-scene);
 }
 html.sidebar-light .sidebar{
@@ -286,7 +286,7 @@ html.sidebar-light .sidebar{
 /* Marca fija arriba, con filete de gradiente de marca. */
 .sidebar-head{position:relative;flex:none;padding:20px 18px 15px}
 .sidebar-head::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;
- background:linear-gradient(90deg,rgba(124,92,252,.75),rgba(236,72,153,.55),transparent)}
+ background:linear-gradient(90deg,color-mix(in srgb,var(--brand-1) 75%,transparent),color-mix(in srgb,var(--brand-2) 55%,transparent),transparent)}
 .sidebar .brand{padding:0 4px;min-height:0;gap:12px}
 .sidebar .brand img{width:108px}
 .sidebar .brand strong{font-size:10.5px;font-weight:800;letter-spacing:.18em;line-height:1.5}
@@ -319,7 +319,7 @@ html.sidebar-light .sidebar-foot{background:linear-gradient(180deg,transparent,r
  background-size:14px!important;cursor:pointer;
  transition:border-color .22s ease,background-color .22s ease}
 .sidebar .workspace-switch select.search:hover{border-color:rgba(255,255,255,.38)!important}
-.sidebar .workspace-switch select.search:focus-visible{outline:2px solid #ec4899;outline-offset:2px}
+.sidebar .workspace-switch select.search:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 html.sidebar-light .sidebar .workspace-switch select.search{
  border-color:rgba(22,18,58,.18)!important;background-color:rgba(255,255,255,.55)!important}
 /* Encabezados de sección discretos, una sola línea base. */
@@ -338,16 +338,16 @@ html.sidebar-light .sidebar .workspace-switch select.search{
  transition:opacity .22s ease}
 .sidebar .nav-item:hover .hubie-icon,.sidebar .nav-item:hover>svg{opacity:1}
 .sidebar .nav-item:focus-visible,.nav-group-summary:focus-visible{
- outline:2px solid #ec4899;outline-offset:2px}
+ outline:2px solid var(--brand-2);outline-offset:2px}
 /* Activo evidente: pastilla clara + indicador de gradiente animado. */
-.sidebar .nav-item[aria-current="page"]{opacity:1;font-weight:800;color:#5b34f0;
+.sidebar .nav-item[aria-current="page"]{opacity:1;font-weight:800;color:var(--brand-1-strong);
  background:linear-gradient(100deg,#fff,#f0eaff);
- box-shadow:0 8px 22px rgba(91,52,240,.20)}
+ box-shadow:0 8px 22px color-mix(in srgb,var(--brand-1-strong) 20%,transparent)}
 .sidebar .nav-item[aria-current="page"] .hubie-icon,
 .sidebar .nav-item[aria-current="page"]>svg{opacity:1}
 .sidebar .nav-item[aria-current="page"]::before{content:"";position:absolute;left:7px;
  top:22%;bottom:22%;width:3px;border-radius:3px;
- background:linear-gradient(180deg,#7c5cfc,#ec4899);
+ background:linear-gradient(180deg,var(--brand-1),var(--brand-2));
  transform-origin:center;animation:nav-indicator .3s ease both}
 @keyframes nav-indicator{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
 /* Grupos sin caja: encabezado limpio, abierto con velo suave y línea guía. */
@@ -429,13 +429,13 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 /* Fondo sereno: un resplandor morado suave, sin lavado rosa. */
 :root{
  --dashboard-scene:
-  radial-gradient(720px 420px at 96% -6%,rgba(124,92,252,.13),transparent 62%),
+  radial-gradient(720px 420px at 96% -6%,color-mix(in srgb,var(--brand-1) 13%,transparent),transparent 62%),
   linear-gradient(180deg,#f8f7fd 0%,#f6f7fb 340px);
  --bg-card:#fff;
 }
 :where(html,.theme-preview)[data-dashboard-preset="hubie"]{
  --dashboard-scene:
-  radial-gradient(720px 420px at 96% -6%,rgba(124,92,252,.13),transparent 62%),
+  radial-gradient(720px 420px at 96% -6%,color-mix(in srgb,var(--brand-1) 13%,transparent),transparent 62%),
   linear-gradient(180deg,#f8f7fd 0%,#f6f7fb 340px);
 }
 .workspace::before,.workspace::after{display:none}
@@ -477,7 +477,7 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 .stack,.company-list,.record-list,.mini-list{gap:12px}
 .card-title{align-items:center;gap:14px}
 .card-title h2{font-size:20px;margin:0}
-.card-title .pill{background:#f3efff;border:0;box-shadow:none;color:#5b34f0;
+.card-title .pill{background:#f3efff;border:0;box-shadow:none;color:var(--brand-1-strong);
  font-size:11px;padding:6px 12px;min-height:0}
 @media(max-width:760px){.card{padding:18px}.section{margin-top:18px}}
 
@@ -500,8 +500,8 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 /* Módulos: rejilla que respira, tarjetas parejas con lift discreto. */
 .module-grid{grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
 .module-card{padding:16px 18px;border-radius:20px;min-height:78px}
-.module-card:hover{transform:translateY(-3px);border-color:rgba(124,92,252,.5);
- box-shadow:0 14px 28px rgba(91,52,240,.12)}
+.module-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--brand-1) 50%,transparent);
+ box-shadow:0 14px 28px color-mix(in srgb,var(--brand-1-strong) 12%,transparent)}
 .module-card:active{transform:translateY(-1px)}
 @media(max-width:760px){.module-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
  .module-card{min-height:72px;padding:14px}}
@@ -513,7 +513,7 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 .section .onb-step+.onb-step{border-top:1px solid #efeaf9}
 .section .onb-step.done{background:transparent}
 .section .onb-step-icon{width:38px;height:38px;border-radius:13px;flex:none;
- display:grid;place-items:center;background:#f3efff;color:#5b34f0}
+ display:grid;place-items:center;background:#f3efff;color:var(--brand-1-strong)}
 .section .onb-step.done .onb-step-icon{background:#e4f6ec;color:#117751}
 .section .onb-step-title{font-size:14.5px;font-weight:800;color:#16123a;margin:1px 0 3px}
 .section .onb-step-desc{font-size:13px;color:#5b5872;line-height:1.55;margin:0;max-width:640px}
@@ -524,15 +524,15 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 .section .onb-btn{min-height:42px;border-radius:999px;padding:9px 18px;font-weight:800;
  border:1px solid #ddd6f5;background:#fff;color:#16123a;cursor:pointer}
 .section .onb-btn.primary{background:var(--grad-brand);border-color:transparent;color:#fff;
- box-shadow:0 8px 22px rgba(124,92,252,.32)}
+ box-shadow:0 8px 22px color-mix(in srgb,var(--brand-1) 32%,transparent)}
 
 /* Toolbar de tool: buscador y conteo en una línea, acciones sin amontonar. */
 .toolbar{gap:10px}
 .toolbar .btn{font-size:12.5px}
 .workspace .search{background:#fff;border:1px solid #ddd6f5;border-radius:999px;
  min-height:44px;padding:10px 18px;box-shadow:0 4px 14px rgba(22,18,58,.04)}
-.workspace .search:focus-visible{outline:3px solid rgba(124,92,252,.35);outline-offset:1px;
- border-color:#7c5cfc}
+.workspace .search:focus-visible{outline:3px solid color-mix(in srgb,var(--brand-1) 35%,transparent);outline-offset:1px;
+ border-color:var(--brand-1)}
 
 /* Formularios: campos blancos, foco suave, ritmo parejo. */
 .field-grid,.tool-grid{gap:14px 18px}
@@ -541,25 +541,25 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 .field input,.field select,.field textarea{background:#fff;border:1px solid #ddd6f5;
  border-radius:12px;min-height:44px;padding:10px 13px;color:#16123a}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
- outline:3px solid rgba(124,92,252,.35);outline-offset:1px;border-color:#7c5cfc}
+ outline:3px solid color-mix(in srgb,var(--brand-1) 35%,transparent);outline-offset:1px;border-color:var(--brand-1)}
 .field input::placeholder,.field textarea::placeholder{color:#9a96b5}
 .group-label{letter-spacing:.14em}
 
 /* Botones: pastilla uniforme 44px, secundaria tinta sobre blanco. */
 .btn{min-height:44px;padding:10px 20px;color:#16123a;
  border:1px solid #ddd6f5;background:#fff;box-shadow:0 4px 14px rgba(22,18,58,.05)}
-.btn:hover{transform:translateY(-1px);border-color:rgba(124,92,252,.55);
- box-shadow:0 9px 22px rgba(91,52,240,.13)}
+.btn:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--brand-1) 55%,transparent);
+ box-shadow:0 9px 22px color-mix(in srgb,var(--brand-1-strong) 13%,transparent)}
 .btn:active{transform:translateY(0)}
 .btn-primary{color:#fff;border:1px solid transparent;background:var(--grad-brand);
- box-shadow:0 10px 26px rgba(124,92,252,.35)}
+ box-shadow:0 10px 26px color-mix(in srgb,var(--brand-1) 35%,transparent)}
 .btn-danger{background:#fff0f4;border-color:#f6cfdd;color:#ad4262}
-.btn-link{color:#5b34f0;box-shadow:none}
+.btn-link{color:var(--brand-1-strong);box-shadow:none}
 .record-actions .btn{min-height:40px;padding:8px 15px}
 
 /* Listas y registros: fila limpia con hover de borde. */
 .record,.company,.line{border-radius:16px;padding:15px 17px}
-.record:hover,.company:hover{border-color:rgba(124,92,252,.45)}
+.record:hover,.company:hover{border-color:color-mix(in srgb,var(--brand-1) 45%,transparent)}
 .record strong,.company strong{font-size:13.5px}
 .record small,.company small{font-size:11.5px}
 .aurora-row{border-radius:16px;padding:13px 15px}
@@ -568,7 +568,7 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 .status{font-weight:800;padding:5px 11px}
 
 /* Cover del dashboard: gradiente de marca, sombra contenida. */
-.cover{box-shadow:0 18px 36px rgba(124,92,252,.26);padding:26px 28px}
+.cover{box-shadow:0 18px 36px color-mix(in srgb,var(--brand-1) 26%,transparent);padding:26px 28px}
 .cover h2{font-size:clamp(24px,2.2vw,32px)}
 @media(max-width:760px){.cover{padding:20px}}
 

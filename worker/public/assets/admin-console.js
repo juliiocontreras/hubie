@@ -364,8 +364,9 @@ function renderDetail(t){
  $('detail-open').href='/app/?'+(demoMode?'demo=1&':'')+'tenant='+encodeURIComponent(t.slug);
  themeUI.createAppearanceEditor($('tenant-appearance'),{
   initial:t.appearance,backgrounds:t.backgrounds,
-  title:'Fondos de '+t.name,
-  description:'Añade imágenes o elige colores independientes para el dashboard y el menú de esta Suite.',
+  brand:{primaryColor:t.primaryColor,secondaryColor:t.secondaryColor},
+  title:'Colores de la suite',
+  description:'Color principal y acento de '+t.name+', más los fondos de su dashboard y panel lateral. Solo cambia esta empresa; Madre y las demás suites no se tocan.',
   live:false,
   onImageUpload:async(kind,file)=>savePhoto(kind,await write(bgPath+kind,'POST',file)),
   onImageRemove:async kind=>{
@@ -374,11 +375,12 @@ function renderDetail(t){
   },
   onSave:async theme=>{
    const result=await write('/api/admin/tenants/'+t.id+'/appearance','PUT',theme);
-   t.appearance=result.appearance;notice('Apariencia de '+t.name+' actualizada.');return result;
+   t.appearance=result.appearance;t.primaryColor=result.primaryColor;t.secondaryColor=result.secondaryColor;
+   notice('Colores de '+t.name+' actualizados. Se verán en su suite al cargar.');return result;
   }
  });
  const form=$('detail-form');
- for(const key of ['name','displayName','suiteId','primaryColor','secondaryColor','status','logoUrl'])form.elements[key].value=t[key]??'';
+ for(const key of ['name','displayName','suiteId','status','logoUrl'])form.elements[key].value=t[key]??'';
  const host=$('detail-tools');host.replaceChildren();
  const grouped=new Map();let count=t.tools.filter(x=>x.enabled).length;
  $('detail-tools-total').textContent=count+' activas / '+t.tools.length;

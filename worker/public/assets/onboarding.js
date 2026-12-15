@@ -4,7 +4,7 @@ import {icon} from './ui-icons.js';
 // (Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899), iconos SVG de línea,
 // sin emojis como iconografía y sin barras de scroll visibles.
 const STEP_ICONS = {profile: 'palette', 'first-client': 'users', catalog: 'grid', quote: 'receipt', team: 'users', billing: 'money'};
-const INK = '#16123a', PURPLE = '#7c5cfc', PINK = '#ec4899';
+const INK = '#16123a', PURPLE = 'var(--brand-1)', PINK = 'var(--brand-2)'; // colores de la suite
 function checkSvg() {
  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16');

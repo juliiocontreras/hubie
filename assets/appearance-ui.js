@@ -19,6 +19,28 @@ export function cleanAppearance(theme={}){
  dashboardColor:validColor(theme?.dashboardColor)?theme.dashboardColor.toLowerCase():'#f6f7fb',
  sidebarColor:validColor(theme?.sidebarColor)?theme.sidebarColor.toLowerCase():'#16123a'};
 }
+export const brandColorDefaults=Object.freeze({primaryColor:'#7c5cfc',secondaryColor:'#ec4899'});
+const rgbOf=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+const hexOf=rgb=>'#'+rgb.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixHex=(a,b,t)=>hexOf(rgbOf(a).map((v,i)=>v+(rgbOf(b)[i]-v)*t));
+// Colores de marca de la suite: --brand-1 (principal) y --brand-2 (acento)
+// tiñen gradiente, botones, activo del sidebar y focos. Con los colores
+// Hubie se retiran las variables y manda el CSS de marca, idéntico.
+export function applyBrandColors(primaryColor,secondaryColor,element=document.documentElement){
+ const primary=validColor(primaryColor)?primaryColor.toLowerCase():brandColorDefaults.primaryColor;
+ const secondary=validColor(secondaryColor)?secondaryColor.toLowerCase():brandColorDefaults.secondaryColor;
+ const vars=['--brand-1','--brand-2','--brand-mid','--brand-1-strong','--blue'];
+ if(primary===brandColorDefaults.primaryColor&&secondary===brandColorDefaults.secondaryColor){
+  for(const name of vars)element.style.removeProperty(name);
+  return {primaryColor:primary,secondaryColor:secondary};
+ }
+ element.style.setProperty('--brand-1',primary);
+ element.style.setProperty('--brand-2',secondary);
+ element.style.setProperty('--brand-mid',mixHex(primary,secondary,.45));
+ element.style.setProperty('--brand-1-strong',mixHex(primary,'#14082e',.28));
+ element.style.setProperty('--blue',primary);
+ return {primaryColor:primary,secondaryColor:secondary};
+}
 const isLight=hex=>{
  const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
  return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.42;
@@ -44,7 +66,7 @@ function presetField(label,values,current){
  for(const [value,title]of values)input.add(new Option(title,value));
  input.value=current;wrap.append(tag,input);return {wrap,input};
 }
-export function createAppearanceEditor(host,{initial={},backgrounds={},title='Personalizar interfaz',description='Personaliza cada superficie de manera independiente.',onSave,live=false,onImageUpload,onImageRemove}={}){
+export function createAppearanceEditor(host,{initial={},backgrounds={},brand=null,title='Personalizar interfaz',description='Personaliza cada superficie de manera independiente.',onSave,live=false,onImageUpload,onImageRemove}={}){
  let photos={dashboard:backgrounds?.dashboard||null,sidebar:backgrounds?.sidebar||null};
  const form=make('form',undefined,'theme-editor stack');
  const header=make('div',undefined,'theme-heading');header.append(make('h3',title),make('p',description,'help'));
@@ -55,6 +77,9 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},title='Pe
  const sc=make('input');sc.type='color';sc.value=cleanAppearance(initial).sidebarColor;
  const colorWrap=(name,input)=>{const wrap=make('div',undefined,'field');wrap.append(make('label',name),input);return wrap;};
  fields.append(dp.wrap,sp.wrap,colorWrap('Color del dashboard',dc),colorWrap('Color del panel lateral',sc));
+ const pc=make('input');pc.type='color';pc.value=validColor(brand?.primaryColor)?brand.primaryColor.toLowerCase():brandColorDefaults.primaryColor;
+ const sec=make('input');sec.type='color';sec.value=validColor(brand?.secondaryColor)?brand.secondaryColor.toLowerCase():brandColorDefaults.secondaryColor;
+ if(brand)fields.append(colorWrap('Color principal de la suite',pc),colorWrap('Color secundario (acento)',sec));
  const photosPanel=make('div',undefined,'theme-upload-grid');
  const message=make('p',undefined,'message');message.setAttribute('role','status');
  const photoInputs={};
@@ -94,28 +119,38 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},title='Pe
  const side=make('div',undefined,'theme-preview-sidebar');
  side.append(make('span','HUBIE','theme-mini-brand'),make('span','Inicio','theme-mini-active'),make('span','Empresas','theme-mini-row'),make('span','Herramientas','theme-mini-row'));
  const main=make('div',undefined,'theme-preview-main');
- main.append(make('span','VISTA PREVIA','theme-mini-caption'),make('strong','Tu espacio'),make('div',undefined,'theme-preview-metrics'),make('div',undefined,'theme-preview-meter'));
+ const previewActions=make('div',undefined,'theme-preview-actions');
+ previewActions.append(make('span','Botón principal','theme-mini-button'),make('span','Acento','theme-mini-accent'));
+ main.append(make('span','VISTA PREVIA','theme-mini-caption'),make('strong','Tu espacio'),make('div',undefined,'theme-preview-metrics'),make('div',undefined,'theme-preview-meter'),previewActions);
  for(const width of ['40%','30%','22%']){const bar=make('span');bar.style.width=width;main.querySelector('.theme-preview-metrics').append(bar);}
  preview.append(side,main);
  const controls=make('div',undefined,'toolbar');
  const save=make('button','Guardar colores y estilos','btn btn-primary');save.type='submit';
  const reset=make('button','Restaurar colores Hubie','btn');reset.type='button';controls.append(save,reset);
  form.append(header,fields,photosPanel,preview,controls,message);host.replaceChildren(form);
- function values(){return cleanAppearance({dashboardPreset:dp.input.value,sidebarPreset:sp.input.value,dashboardColor:dc.value,sidebarColor:sc.value});}
+ function values(){
+  const theme=cleanAppearance({dashboardPreset:dp.input.value,sidebarPreset:sp.input.value,dashboardColor:dc.value,sidebarColor:sc.value});
+  return brand?{...theme,primaryColor:pc.value.toLowerCase(),secondaryColor:sec.value.toLowerCase()}:theme;
+ }
  function sync(){
   const theme=values();applyAppearance(theme,preview,photos);if(live)applyAppearance(theme,document.documentElement,photos);
+  if(brand){applyBrandColors(pc.value,sec.value,preview);if(live)applyBrandColors(pc.value,sec.value,document.documentElement);}
   dc.disabled=theme.dashboardPreset!=='custom';sc.disabled=theme.sidebarPreset!=='custom';
  }
  function restore(t){
-  const theme=cleanAppearance(t);dp.input.value=theme.dashboardPreset;sp.input.value=theme.sidebarPreset;dc.value=theme.dashboardColor;sc.value=theme.sidebarColor;sync();
+  const theme=cleanAppearance(t);dp.input.value=theme.dashboardPreset;sp.input.value=theme.sidebarPreset;dc.value=theme.dashboardColor;sc.value=theme.sidebarColor;
+  if(brand&&validColor(t?.primaryColor))pc.value=t.primaryColor.toLowerCase();
+  if(brand&&validColor(t?.secondaryColor))sec.value=t.secondaryColor.toLowerCase();
+  sync();
  }
- reset.addEventListener('click',()=>{restore(appearanceDefaults);message.textContent='Colores originales preparados. Guarda para conservarlos. Las imágenes pueden quitarse por separado.';});
+ reset.addEventListener('click',()=>{restore({...appearanceDefaults,...brandColorDefaults});message.textContent='Colores originales preparados. Guarda para conservarlos. Las imágenes pueden quitarse por separado.';});
  form.addEventListener('submit',async e=>{
   e.preventDefault();save.disabled=true;message.textContent='Guardando configuración…';message.classList.remove('error');
-  try{const result=await onSave(values());restore(result?.appearance||result||values());message.textContent='Configuración guardada.';}
+  try{const result=await onSave(values());restore(result?.appearance?{...result.appearance,primaryColor:result.primaryColor,secondaryColor:result.secondaryColor}:result||values());message.textContent='Configuración guardada.';}
   catch(error){message.textContent='No se pudo guardar: '+error.message;message.classList.add('error');}
   finally{save.disabled=false;}
  });
+ for(const input of [dp.input,sp.input,dc,sc,pc,sec])input.addEventListener('input',sync);
  restore(initial);
  return {form,restore,getValue:values,getBackgrounds:()=>({...photos})};
 }

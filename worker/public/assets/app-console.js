@@ -1,6 +1,6 @@
 import {openRecords} from './app-records.js';
 import {closeOperationalModule} from './app-workflows.js';
-import {createAppearanceEditor,applyAppearance} from './appearance-ui.js';
+import {createAppearanceEditor,applyAppearance,applyBrandColors} from './appearance-ui.js';
 import {mountOnboardingGuide} from './onboarding.js';
 import {icon,toolIcon,toolTint,decorateSidebar} from './ui-icons.js';
 import {renderInvitations} from './invitations-ui.js';
@@ -101,8 +101,9 @@ function showAppearance(){
  const route='/api/app/'+encodeURIComponent(config.tenant.slug)+'/media/';
  createAppearanceEditor($('suite-appearance'),{
   initial:config.appearance,backgrounds:config.backgrounds,
-  title:'Fondos de '+config.tenant.displayName,
-  description:'Carga una imagen del dashboard y otra del panel lateral, o usa colores y acabados Hubie.',
+  brand:{primaryColor:config.tenant.primaryColor,secondaryColor:config.tenant.secondaryColor},
+  title:'Colores de tu Suite',
+  description:'Color principal y acento de tu empresa, más los fondos del dashboard y del panel lateral. Solo cambia tu Suite.',
   live:true,
   onImageUpload:async(kind,file)=>{
    const result=await write(route+kind,'POST',file);
@@ -116,7 +117,8 @@ function showAppearance(){
   },
   onSave:async appearance=>{
    const result=await write('/api/app/'+encodeURIComponent(config.tenant.slug)+'/appearance','PUT',appearance);
-   config.appearance=result.appearance;notice('Se ha guardado la apariencia de tu Suite.');return result;
+   config.appearance=result.appearance;config.tenant.primaryColor=result.primaryColor;config.tenant.secondaryColor=result.secondaryColor;
+   notice('Se han guardado los colores de tu Suite.');return result;
   }
  });
 }
@@ -273,7 +275,7 @@ async function openOrganization(slug){
   $('team-nav').hidden=!['owner','admin'].includes(config.tenant.role);
   $('history-nav').hidden=false;
   $('billing-nav').hidden=false;
-  document.documentElement.style.setProperty('--blue',config.tenant.primaryColor||'#7c5cfc');
+  applyBrandColors(config.tenant.primaryColor,config.tenant.secondaryColor);
   $('brand-name').textContent=config.tenant.displayName;
   // Un logo de tenant que falla (URL rota o archivo ausente) mostraba el icono
   // de imagen rota en el sidebar; con el fallback vuelve al logo oficial.

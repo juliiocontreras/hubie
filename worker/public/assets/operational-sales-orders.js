@@ -31,7 +31,7 @@ function sparkBars(daily){
   const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
   r.setAttribute('x',String(i*bw+1));r.setAttribute('y',String(34-h));
   r.setAttribute('width',String(Math.max(1,bw-2)));r.setAttribute('height',String(h));
-  r.setAttribute('rx','1');r.setAttribute('fill','#7c5cfc');svg.append(r);
+  r.setAttribute('rx','1');r.style.fill='var(--brand-1)';svg.append(r);
  });
  return svg;
 }
@@ -40,7 +40,7 @@ function shareBar(part,total){
  const wrap=container('stack');
  const track=el('div');track.className='share-track';
  track.style.cssText='height:8px;border-radius:4px;background:#ececf3;overflow:hidden';
- const fill=el('div');fill.style.cssText='height:100%;background:#7c5cfc;width:'+(total>0?Math.round(100*part/total):0)+'%';
+ const fill=el('div');fill.style.cssText='height:100%;background:var(--brand-1);width:'+(total>0?Math.round(100*part/total):0)+'%';
  track.append(fill);wrap.append(track);
  return wrap;
 }
@@ -225,7 +225,7 @@ export async function renderSalesOrders(ctx){
    timeline.append(el('strong','Avance del pedido'));
    const progress=el('div');progress.className='share-track';
    progress.style.cssText='height:8px;border-radius:4px;background:#ececf3;overflow:hidden';
-   const fill=el('div');fill.style.cssText='height:100%;background:#7c5cfc;width:'+(ORDER_PROGRESS[o.status]??0)+'%';
+   const fill=el('div');fill.style.cssText='height:100%;background:var(--brand-1);width:'+(ORDER_PROGRESS[o.status]??0)+'%';
    progress.append(fill);
    timeline.append(progress,line((ORDER_PROGRESS[o.status]??0)+'% completado · '+(ORDER_STATUSES[o.status]||o.status),'help'));
    const currentStep=ORDER_STEP_INDEX[o.status]??-1;
