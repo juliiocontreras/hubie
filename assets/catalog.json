@@ -74,6 +74,7 @@
     {
       "id": "C001",
       "name": "Clientes",
+      "description": "Tu cartera de clientes con datos, historial y seguimiento en un solo lugar.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -81,6 +82,7 @@
     {
       "id": "C002",
       "name": "CRM",
+      "description": "Prospectos y tratos por etapa, para que ninguna venta se enfríe.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -88,6 +90,7 @@
     {
       "id": "C003",
       "name": "Expedientes",
+      "description": "Documentos y expedientes de cada caso, ordenados y con versiones.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -95,6 +98,7 @@
     {
       "id": "C004",
       "name": "Agenda",
+      "description": "Citas y eventos de tu equipo, sin empalmes ni olvidos.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -102,6 +106,7 @@
     {
       "id": "C005",
       "name": "Inventario",
+      "description": "Existencias, entradas y salidas de tus productos al día.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -109,6 +114,7 @@
     {
       "id": "C006",
       "name": "Catálogo",
+      "description": "Productos y servicios con precio, listos para cotizar y vender.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -116,6 +122,7 @@
     {
       "id": "C007",
       "name": "Control de gastos",
+      "description": "Registra y clasifica los gastos de tu negocio mes a mes.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -123,6 +130,7 @@
     {
       "id": "C008",
       "name": "Dashboard",
+      "description": "El pulso de tu negocio: ventas, cobros y actividad de un vistazo.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -130,6 +138,7 @@
     {
       "id": "C009",
       "name": "Usuarios",
+      "description": "Quién entra a tu Suite y con qué permiso.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -137,6 +146,7 @@
     {
       "id": "C010",
       "name": "Notificaciones",
+      "description": "Avisos de citas, cotizaciones por vencer y cobros pendientes.",
       "group": "Core",
       "price": 0,
       "included": true
@@ -144,6 +154,7 @@
     {
       "id": "T001",
       "name": "Portal de clientes",
+      "description": "Un espacio para que tus clientes consulten y pidan sin llamarte.",
       "price": 4900,
       "group": "Clientes",
       "included": false
@@ -151,6 +162,7 @@
     {
       "id": "T002",
       "name": "Programa de lealtad",
+      "description": "Puntos y recompensas para que tus clientes regresen.",
       "price": 2800,
       "group": "Clientes",
       "included": false
@@ -158,6 +170,7 @@
     {
       "id": "T003",
       "name": "Checklists",
+      "description": "Listas de verificación para que cada proceso se haga igual, siempre.",
       "price": 2100,
       "group": "Operación",
       "included": false
@@ -165,6 +178,7 @@
     {
       "id": "T004",
       "name": "Tareas",
+      "description": "Pendientes de tu equipo con responsable y fecha.",
       "price": 2100,
       "group": "Operación",
       "included": false
@@ -172,6 +186,7 @@
     {
       "id": "T005",
       "name": "Kanban",
+      "description": "Tableros visuales para mover trabajo de una etapa a otra.",
       "price": 2800,
       "group": "Operación",
       "included": false
@@ -179,6 +194,7 @@
     {
       "id": "T006",
       "name": "Firmas digitales",
+      "description": "Firma documentos con evidencia de quién firmó y cuándo; no es e.firma.",
       "price": 3100,
       "group": "Operación",
       "included": false
@@ -186,6 +202,7 @@
     {
       "id": "T007",
       "name": "Formularios personalizados",
+      "description": "Formularios a tu medida para captar datos de clientes y equipo.",
       "price": 2800,
       "group": "Operación",
       "included": false
@@ -193,6 +210,7 @@
     {
       "id": "T008",
       "name": "Compras",
+      "description": "Órdenes de compra a proveedores, con su recepción y costo.",
       "price": 3900,
       "group": "Inventario",
       "included": false
@@ -200,6 +218,7 @@
     {
       "id": "T009",
       "name": "Proveedores",
+      "description": "Tus proveedores, contactos y condiciones de compra.",
       "price": 2800,
       "group": "Inventario",
       "included": false
@@ -207,6 +226,7 @@
     {
       "id": "T010",
       "name": "Almacenes",
+      "description": "Existencias por almacén y traspasos entre ellos.",
       "price": 3900,
       "group": "Inventario",
       "included": false
@@ -214,6 +234,7 @@
     {
       "id": "T011",
       "name": "Lotes y caducidades",
+      "description": "Lotes y fechas de caducidad bajo control, sin sorpresas.",
       "price": 4300,
       "group": "Inventario",
       "included": false
@@ -221,6 +242,7 @@
     {
       "id": "T012",
       "name": "Escáner QR/Barras",
+      "description": "Escanea códigos QR y de barras para mover inventario rápido.",
       "price": 3100,
       "group": "Inventario",
       "included": false
@@ -228,6 +250,7 @@
     {
       "id": "T013",
       "name": "Cotizaciones",
+      "description": "Cotizaciones con partidas e IVA, listas para enviar y aceptar.",
       "price": 4300,
       "group": "Finanzas",
       "included": false
@@ -235,6 +258,7 @@
     {
       "id": "T014",
       "name": "Cobros",
+      "description": "Cobros registrados y conciliados con tus ventas.",
       "price": 4300,
       "group": "Finanzas",
       "included": false
@@ -242,6 +266,7 @@
     {
       "id": "T015",
       "name": "Facturación",
+      "description": "Prepara tus facturas y lleva su control; el timbrado CFDI está en camino.",
       "price": 6100,
       "group": "Finanzas",
       "included": false
@@ -249,6 +274,7 @@
     {
       "id": "T016",
       "name": "Caja",
+      "description": "Apertura, movimientos y corte de caja de cada día.",
       "price": 2800,
       "group": "Finanzas",
       "included": false
@@ -256,6 +282,7 @@
     {
       "id": "T017",
       "name": "Cuentas por cobrar",
+      "description": "Lo que te deben tus clientes, con vencimientos y recordatorios.",
       "price": 3500,
       "group": "Finanzas",
       "included": false
@@ -263,6 +290,7 @@
     {
       "id": "T018",
       "name": "Cuentas por pagar",
+      "description": "Lo que debes a proveedores, con fechas para no pagar recargos.",
       "price": 3500,
       "group": "Finanzas",
       "included": false
@@ -270,6 +298,7 @@
     {
       "id": "T019",
       "name": "Comisiones",
+      "description": "Comisiones de tu equipo calculadas sobre lo vendido.",
       "price": 2800,
       "group": "Finanzas",
       "included": false
@@ -277,6 +306,7 @@
     {
       "id": "T020",
       "name": "Reportes avanzados",
+      "description": "Reportes para decidir con números, no con corazonadas.",
       "price": 3500,
       "group": "Analítica",
       "included": false
@@ -284,6 +314,7 @@
     {
       "id": "T021",
       "name": "Encuesta de Satisfacción",
+      "description": "Encuestas de satisfacción para saber cómo te perciben tus clientes.",
       "group": "Clientes",
       "price": 2100,
       "included": false
@@ -291,6 +322,7 @@
     {
       "id": "T022",
       "name": "Capacitaciones",
+      "description": "Cursos y evaluaciones para tu equipo, con constancia por folio.",
       "group": "Recursos Humanos",
       "price": 4900,
       "included": false
@@ -298,6 +330,7 @@
     {
       "id": "T023",
       "name": "Contabilidad",
+      "description": "Pólizas, cuentas y saldos de tu negocio, sin conexión al SAT.",
       "group": "Finanzas",
       "price": 6100,
       "included": false
@@ -305,6 +338,7 @@
     {
       "id": "T024",
       "name": "Pedidos de venta",
+      "description": "Pedidos de venta de la orden a la entrega, sin perder ninguno.",
       "group": "Finanzas",
       "price": 4300,
       "included": false
@@ -312,6 +346,7 @@
     {
       "id": "T025",
       "name": "Proyectos",
+      "description": "Proyectos con tareas, responsables y avance visible.",
       "group": "Operación",
       "price": 3500,
       "included": false
@@ -319,6 +354,7 @@
     {
       "id": "T026",
       "name": "Empleados",
+      "description": "Expediente y datos laborales de cada persona de tu equipo.",
       "group": "Recursos Humanos",
       "price": 2800,
       "included": false
@@ -326,6 +362,7 @@
     {
       "id": "T027",
       "name": "Asistencia y vacaciones",
+      "description": "Asistencia, retardos y vacaciones de tu personal.",
       "group": "Recursos Humanos",
       "price": 3500,
       "included": false
@@ -333,6 +370,7 @@
     {
       "id": "T028",
       "name": "Mesa de ayuda",
+      "description": "Solicitudes de soporte de tus clientes, atendidas en orden.",
       "group": "Operación",
       "price": 3500,
       "included": false
@@ -340,6 +378,7 @@
     {
       "id": "T029",
       "name": "Marketing",
+      "description": "Campañas para tus clientes, preparadas y medidas desde tu Suite.",
       "group": "Marketing",
       "price": 4300,
       "included": false
@@ -347,6 +386,7 @@
     {
       "id": "T030",
       "name": "Punto de venta",
+      "description": "Cobra en mostrador y descuenta el inventario al momento.",
       "group": "Finanzas",
       "price": 4900,
       "included": false
@@ -354,6 +394,7 @@
     {
       "id": "T031",
       "name": "Nómina",
+      "description": "Cálculo básico de nómina; sin timbrado CFDI ni IMSS/ISR.",
       "group": "Recursos Humanos",
       "price": 4900,
       "included": false

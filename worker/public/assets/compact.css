@@ -210,3 +210,38 @@
 /* Botones pastilla de altura uniforme en el cotizador. */
 .hc-filter button,.hc-copy{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .hc-cta{min-height:48px}
+
+/* DESIGN PASS 3 (2026-12-15) — cotizador y catálogo de tools al
+   nivel nuevo: paneles blanco sólido, resumen con ritmo y
+   botones pastilla de ancho parejo. Sin cambios de precios. */
+.hc-intro{padding:48px 24px 18px}
+.hc-intro h1{font-size:clamp(38px,4.4vw,56px)}
+.hc-panel{background:#fff;border:1px solid #e8e2f7;border-radius:20px;
+ box-shadow:0 8px 24px rgba(22,18,58,.05)}
+.hc-choice{background:#fff;border:1px solid #e8e2f7;border-radius:16px;
+ padding:13px 14px;transition:border-color .2s ease,background .2s ease}
+.hc-choice:hover{border-color:rgba(124,92,252,.5)}
+.hc-choice small{color:#5b5872;line-height:1.45}
+.hc-stage{border-radius:28px}
+.hc-quote__summary{border-radius:20px;padding:26px}
+.hc-total-line{margin:0;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hc-total-line strong{text-align:right}
+.hc-quote__summary .field label{display:block;font-size:12px;font-weight:800;
+ color:#e9e4ff;margin-bottom:7px}
+.hc-quote__summary .field input{width:100%;box-sizing:border-box;min-height:48px;
+ border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 17px;
+ background:#fff;color:#16123a;font:inherit;font-size:14px}
+.hc-quote__summary .field input:focus-visible{outline:3px solid rgba(236,72,153,.55);
+ outline-offset:1px}
+.hc-quote__summary .field input::placeholder{color:#9a96b5}
+.hc-quote__summary .hc-cta,.hc-quote__summary .hc-copy{width:100%;
+ justify-content:center;border-radius:999px;min-height:50px;margin-top:12px;
+ font-size:14px}
+.hc-quote__summary .hc-copy{background:transparent;color:#fff;
+ border:1px solid rgba(255,255,255,.45)}
+.hc-quote__summary .hc-copy:hover{border-color:#fff}
+#hubie-tool-catalog .hc-choice{align-items:flex-start;cursor:default}
+#hubie-tool-catalog .hc-choice b{font-size:13.5px}
+#hubie-tool-catalog .hc-choice a{flex:none;margin-left:auto;color:#5b34f0;
+ display:inline-flex;padding:4px}
+@media(prefers-reduced-motion:reduce){.hc-choice{transition:none}}

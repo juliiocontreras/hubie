@@ -591,3 +591,60 @@ dialog h2{font-size:21px}
  .module-card,.btn,.stat::before{transition:none}
  .module-card:hover,.btn:hover{transform:none}
 }
+
+/* ============================================================
+   DESIGN PASS 3 (2026-12-15, orden de Julio: «Continua»).
+   Entrada (login, invitación, acceso) y Mi cuenta al nivel del
+   sidebar y el contenido nuevo. Solo visual/distribución.
+   ============================================================ */
+/* Entrada: tarjeta centrada sobre fondo sereno, una columna con ritmo. */
+.login-page{display:grid;place-items:center;min-height:100dvh;max-width:none;
+ margin:0;padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
+.login-page .card{width:min(460px,100%);padding:36px 36px 30px;border-radius:24px;
+ box-shadow:0 24px 60px rgba(22,18,58,.10)}
+.login-page .card>img{display:block;width:132px;height:auto;margin:0 0 22px}
+.login-page .eyebrow{display:block;margin:0 0 10px}
+.login-page h1{font-size:clamp(30px,3vw,38px);line-height:1.1;margin:0 0 12px}
+.login-page .subline{font-size:14.5px;line-height:1.6;margin:0 0 20px;max-width:38ch}
+.login-page .message{font-size:13px;margin:0 0 14px}
+.login-page .message:empty{margin:0}
+.login-page .toolbar{display:grid;gap:10px;justify-content:stretch}
+.login-page .toolbar .btn{width:100%;min-height:50px;font-size:14px;border-radius:999px}
+.login-page .help{font-size:12.5px;line-height:1.6;margin:18px 0 0}
+@media(max-width:760px){
+ .login-page{padding:18px 14px calc(18px + env(safe-area-inset-bottom));place-items:start center}
+ .login-page .card{padding:28px 22px 24px;margin-top:6dvh}
+ .login-page .card>img{width:116px;margin-bottom:18px}
+}
+
+/* Mi cuenta: filas con divisor en vez de rectángulos anidados. */
+#billing-details,#team-members{gap:0}
+#billing-details .aurora-row,#team-members .line{background:transparent;border:0;
+ border-radius:0;box-shadow:none;padding:15px 2px}
+#billing-details .aurora-row+.aurora-row,#team-members .line+.line{
+ border-top:1px solid #efeaf9}
+#billing-details .insight-meta{display:flex;align-items:baseline;
+ justify-content:space-between;gap:18px}
+#billing-details .insight-meta strong{font-size:13px;color:#45416b}
+#billing-details .insight-meta small{font-size:14px;font-weight:800;color:#16123a;
+ text-align:right;margin:0}
+#team-members .line strong{font-size:13.5px}
+#team-members .line small{font-size:12px}
+
+/* Fondos y migración: selector de archivo en pastilla, sin caja punteada. */
+.theme-upload-card{background:#fff;border-color:#e8e2f7;border-radius:18px;padding:17px}
+.theme-upload-card input[type=file],.workspace input[type=file]{
+ border:1px solid #ddd6f5;background:#fff;border-radius:999px;padding:6px 8px;
+ font-size:12.5px;color:#45416b;min-height:46px}
+input[type=file]::file-selector-button{border:1px solid #ddd6f5;background:#f3efff;
+ color:#16123a;border-radius:999px;padding:8px 15px;margin-right:10px;
+ font:inherit;font-weight:800;cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--brand-1)}
+
+/* Vista previa de fondos: barras con velo lavanda, no blanco vacío. */
+.theme-preview-metrics>span{background:#fff;border:1px solid #e8e2f7;
+ box-shadow:0 4px 12px rgba(22,18,58,.05)}
+
+@media(prefers-reduced-motion:reduce){
+ .login-page .toolbar .btn{transition:none}
+}

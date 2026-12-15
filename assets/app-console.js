@@ -23,7 +23,10 @@ const write=(path,method,body)=>api(path,{method,headers:{'content-type':'applic
 function notice(s,error=false){$('feedback').textContent=s;$('feedback').classList.toggle('error',error);}
 const roles={owner:'Propietario',admin:'Administrador',member:'Colaborador',viewer:'Solo lectura'};
 function head(title,desc){$('page-heading').textContent=title;$('page-description').textContent=desc;}
+// Un solo ítem activo en el sidebar: cada vista limpia antes de marcar.
+function clearNav(){document.querySelectorAll('.sidebar [aria-current]').forEach(n=>n.removeAttribute('aria-current'));}
 function home(){
+ clearNav();
  closeMobileNav();
  closeOperationalModule();
  $('appearance').hidden=true;$('migration').hidden=true;$('notifications-view').hidden=true;
@@ -49,6 +52,7 @@ function home(){
 }
 async function showTool(id,options={}){
  closeMobileNav();
+ clearNav();
  const tool=config.tools.find(t=>t.id===id);if(!tool)return notice('La herramienta está desactivada.',true);
  // C010 ya no es un formulario genérico: su vista ES el centro de
  // notificaciones del tenant (assets/notifications.js).
@@ -60,7 +64,7 @@ async function showTool(id,options={}){
  $('migration-nav').removeAttribute('aria-current');
  document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-current',b.dataset.tool===id?'page':'false'));
  $('suite-name').textContent=config.tenant.suiteName+' / '+tool.group;
- head(tool.name,'Información exclusiva de '+config.tenant.displayName);
+ head(tool.name,tool.description||('Información de '+config.tenant.displayName));
  await openRecords({tool,config,api,write,elt,notice,initialClientId:options.clientId||null,initialRecordId:options.recordId||null,initialDealId:options.dealId||null,navigateToTool:(id,options)=>showTool(id,options)});
 }
 function navigateToSearchResult(item){
@@ -76,6 +80,7 @@ function navigateToSearchResult(item){
  void showTool(tool,options);
 }
 async function showNotifications(){
+ clearNav();
  closeMobileNav();
  closeOperationalModule();
  activeTool=config.tools.find(t=>t.id==='C010')||null;
@@ -83,12 +88,13 @@ async function showNotifications(){
  document.querySelectorAll('[data-tool]').forEach(n=>n.removeAttribute('aria-current'));
  document.querySelector('[data-home]').removeAttribute('aria-current');
  $('appearance-nav').removeAttribute('aria-current');
- head('Notificaciones','Avisos de '+config.tenant.displayName);
+ head('Notificaciones',activeTool?.description||('Avisos de '+config.tenant.displayName));
  $('notifications-unread-pill').textContent='Cargando…';
  const data=await notificationCenter?.refresh();
  if(data)$('notifications-unread-pill').textContent=data.unread+' sin leer';
 }
 function showAppearance(){
+ clearNav();
  closeMobileNav();
  if(!config||!['owner','admin'].includes(config.tenant.role))return notice('Solo el propietario o administrador puede editar los fondos.',true);
  closeOperationalModule();
@@ -122,6 +128,7 @@ function showAppearance(){
 }
 async function showBilling(){
  closeMobileNav();
+ clearNav();
  if(!config)return;
  closeOperationalModule();
  activeTool=null;$('home').hidden=true;$('module').hidden=true;$('appearance').hidden=true;$('billing').hidden=false;$('add-record').hidden=true;$('migration').hidden=true;$('team').hidden=true;$('history').hidden=true;$('notifications-view').hidden=true;
@@ -148,6 +155,7 @@ async function showBilling(){
  }
 }
 async function showMigration(){
+ clearNav();
  closeMobileNav();
  if(!config||!['owner','admin'].includes(config.tenant.role))return notice('Solo el propietario o administrador puede migrar datos.',true);
  closeOperationalModule();
@@ -165,6 +173,7 @@ async function showMigration(){
  }));
 }
 async function showTeam(){
+ clearNav();
  closeMobileNav();
  if(!config||!['owner','admin'].includes(config.tenant.role))return notice('Solo el propietario o administrador puede gestionar el equipo.',true);
  closeOperationalModule();
@@ -193,6 +202,7 @@ async function showTeam(){
  }catch(e){$('team-invitations').replaceChildren(elt('p','No se pudieron cargar las invitaciones: '+e.message,'help'));}
 }
 async function showHistory(filters={}){
+ clearNav();
  closeMobileNav();
  if(!config)return;
  closeOperationalModule();
