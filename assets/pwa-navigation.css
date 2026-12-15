@@ -417,3 +417,177 @@ html.sidebar-light .sidebar .workspace-switch select.search{
  .nav-group[open] .nav-group-items,
  html.mobile-nav-open .sidebar,html.mobile-nav-open body::after{animation:none}
 }
+
+/* ============================================================
+   DESIGN PASS 2 (2026-12-15, orden de Julio: «continua con el
+   upgrade al diseño»). El contenido principal al nivel del
+   sidebar nuevo: fondo sereno, una sola línea base, espaciados
+   con ritmo, menos rectángulos anidados y jerarquía clara.
+   Solo visual/distribución: sin cambios de rutas ni funciones.
+   Presets pearl/silver/sand/custom y dashboard oscuro intactos.
+   ============================================================ */
+/* Fondo sereno: un resplandor morado suave, sin lavado rosa. */
+:root{
+ --dashboard-scene:
+  radial-gradient(720px 420px at 96% -6%,rgba(124,92,252,.13),transparent 62%),
+  linear-gradient(180deg,#f8f7fd 0%,#f6f7fb 340px);
+ --bg-card:#fff;
+}
+:where(html,.theme-preview)[data-dashboard-preset="hubie"]{
+ --dashboard-scene:
+  radial-gradient(720px 420px at 96% -6%,rgba(124,92,252,.13),transparent 62%),
+  linear-gradient(180deg,#f8f7fd 0%,#f6f7fb 340px);
+}
+.workspace::before,.workspace::after{display:none}
+.workspace{max-width:1280px}
+@media(min-width:1025px){.workspace{padding:26px clamp(24px,3.2vw,52px) 76px}}
+
+/* Topline: una fila con ritmo; buscador, campana y rol a la misma altura. */
+.topline{flex-wrap:nowrap;gap:14px;padding:2px 0 14px}
+.topline .breadcrumb{flex:none}
+.topline .pill{min-height:42px;display:inline-flex;align-items:center;
+ background:#fff;border:1px solid #e8e2f7;box-shadow:0 4px 14px rgba(22,18,58,.05);
+ color:#16123a;font-size:12px;padding:0 16px}
+@media(max-width:760px){
+ .topline{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:12px}
+ .topline .breadcrumb{flex:1 1 100%}
+ .topline .pill{min-height:42px;padding:0 13px}
+}
+
+/* Encabezado de vista: título firme sin tamaño de cartel, acción a la derecha. */
+.page-head{align-items:center;gap:18px;margin:8px 0 22px}
+.page-head .eyebrow{font-size:10.5px;letter-spacing:.16em}
+.page-head h1,.login-page h1{font-size:clamp(28px,2.7vw,40px);line-height:1.08;margin:5px 0 7px}
+.page-head .subline{font-size:14px;max-width:620px;margin:0}
+.page-head .btn{flex:none}
+@media(max-width:760px){
+ .page-head{flex-direction:row;align-items:flex-start;margin:4px 0 18px}
+ .page-head h1{font-size:29px}
+ .page-head .btn{width:auto;min-height:44px}
+}
+
+/* Tarjetas: blanco sólido, un borde, una sombra suave. Sin cristal pesado. */
+.card,.card-soft,.stat,.module-card,.record,.company,.tool-option,.line,.aurora-row{
+ background:#fff;border:1px solid #e8e2f7;
+ box-shadow:0 8px 24px rgba(22,18,58,.05);
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.card{padding:22px}
+.section{gap:16px;margin-top:22px}
+.stack,.company-list,.record-list,.mini-list{gap:12px}
+.card-title{align-items:center;gap:14px}
+.card-title h2{font-size:20px;margin:0}
+.card-title .pill{background:#f3efff;border:0;box-shadow:none;color:#5b34f0;
+ font-size:11px;padding:6px 12px;min-height:0}
+@media(max-width:760px){.card{padding:18px}.section{margin-top:18px}}
+
+/* KPIs: número firme, etiqueta con tick de gradiente, sin mancha rosa. */
+.stat{min-height:108px;padding:18px 20px}
+.stat::before{display:none}
+.stat-label{display:flex;align-items:center;gap:8px}
+.stat-label::before{content:"";width:16px;height:3px;border-radius:99px;flex:none;
+ background:var(--grad-brand)}
+.stat-number{font-size:34px;line-height:1.15;margin-top:8px}
+.stat .help{margin-top:4px}
+.client-dashboard-kpis{gap:14px}
+.client-dashboard-kpis .stat{min-height:108px}
+.client-dashboard-kpis .stat-number{font-size:32px}
+.premium-stat .stat-number{margin-top:6px}
+.premium-stat .stat-label::before{display:none}
+@media(max-width:760px){.stat{min-height:96px;padding:16px}.stat-number{font-size:30px}
+ .cards,.client-dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+
+/* Módulos: rejilla que respira, tarjetas parejas con lift discreto. */
+.module-grid{grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.module-card{padding:16px 18px;border-radius:20px;min-height:78px}
+.module-card:hover{transform:translateY(-3px);border-color:rgba(124,92,252,.5);
+ box-shadow:0 14px 28px rgba(91,52,240,.12)}
+.module-card:active{transform:translateY(-1px)}
+@media(max-width:760px){.module-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+ .module-card{min-height:72px;padding:14px}}
+
+/* Primeros pasos: filas con divisor, sin cajas tintadas anidadas. */
+.section .onb-steps{display:grid;gap:0;margin-top:6px}
+.section .onb-step{display:flex;gap:14px;align-items:flex-start;padding:16px 2px;
+ background:transparent;border:0;border-radius:0;box-shadow:none}
+.section .onb-step+.onb-step{border-top:1px solid #efeaf9}
+.section .onb-step.done{background:transparent}
+.section .onb-step-icon{width:38px;height:38px;border-radius:13px;flex:none;
+ display:grid;place-items:center;background:#f3efff;color:#5b34f0}
+.section .onb-step.done .onb-step-icon{background:#e4f6ec;color:#117751}
+.section .onb-step-title{font-size:14.5px;font-weight:800;color:#16123a;margin:1px 0 3px}
+.section .onb-step-desc{font-size:13px;color:#5b5872;line-height:1.55;margin:0;max-width:640px}
+.section .onb-step-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+.section .onb-progress{height:8px;border-radius:99px;background:#ece7fa;overflow:hidden}
+.section .onb-count{font-size:12px;color:#5b5872;margin:8px 0 0}
+.section .onb-step.done .onb-step-title{color:#16123a}
+.section .onb-btn{min-height:42px;border-radius:999px;padding:9px 18px;font-weight:800;
+ border:1px solid #ddd6f5;background:#fff;color:#16123a;cursor:pointer}
+.section .onb-btn.primary{background:var(--grad-brand);border-color:transparent;color:#fff;
+ box-shadow:0 8px 22px rgba(124,92,252,.32)}
+
+/* Toolbar de tool: buscador y conteo en una línea, acciones sin amontonar. */
+.toolbar{gap:10px}
+.toolbar .btn{font-size:12.5px}
+.workspace .search{background:#fff;border:1px solid #ddd6f5;border-radius:999px;
+ min-height:44px;padding:10px 18px;box-shadow:0 4px 14px rgba(22,18,58,.04)}
+.workspace .search:focus-visible{outline:3px solid rgba(124,92,252,.35);outline-offset:1px;
+ border-color:#7c5cfc}
+
+/* Formularios: campos blancos, foco suave, ritmo parejo. */
+.field-grid,.tool-grid{gap:14px 18px}
+.field{gap:6px}
+.field label{font-size:12px;font-weight:800;color:#45416b}
+.field input,.field select,.field textarea{background:#fff;border:1px solid #ddd6f5;
+ border-radius:12px;min-height:44px;padding:10px 13px;color:#16123a}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+ outline:3px solid rgba(124,92,252,.35);outline-offset:1px;border-color:#7c5cfc}
+.field input::placeholder,.field textarea::placeholder{color:#9a96b5}
+.group-label{letter-spacing:.14em}
+
+/* Botones: pastilla uniforme 44px, secundaria tinta sobre blanco. */
+.btn{min-height:44px;padding:10px 20px;color:#16123a;
+ border:1px solid #ddd6f5;background:#fff;box-shadow:0 4px 14px rgba(22,18,58,.05)}
+.btn:hover{transform:translateY(-1px);border-color:rgba(124,92,252,.55);
+ box-shadow:0 9px 22px rgba(91,52,240,.13)}
+.btn:active{transform:translateY(0)}
+.btn-primary{color:#fff;border:1px solid transparent;background:var(--grad-brand);
+ box-shadow:0 10px 26px rgba(124,92,252,.35)}
+.btn-danger{background:#fff0f4;border-color:#f6cfdd;color:#ad4262}
+.btn-link{color:#5b34f0;box-shadow:none}
+.record-actions .btn{min-height:40px;padding:8px 15px}
+
+/* Listas y registros: fila limpia con hover de borde. */
+.record,.company,.line{border-radius:16px;padding:15px 17px}
+.record:hover,.company:hover{border-color:rgba(124,92,252,.45)}
+.record strong,.company strong{font-size:13.5px}
+.record small,.company small{font-size:11.5px}
+.aurora-row{border-radius:16px;padding:13px 15px}
+.aurora-row strong{font-size:13px}
+.aurora-row small{font-size:11px}
+.status{font-weight:800;padding:5px 11px}
+
+/* Cover del dashboard: gradiente de marca, sombra contenida. */
+.cover{box-shadow:0 18px 36px rgba(124,92,252,.26);padding:26px 28px}
+.cover h2{font-size:clamp(24px,2.2vw,32px)}
+@media(max-width:760px){.cover{padding:20px}}
+
+/* Diálogos y hojas: radio amplio, fondo tinta suave con desenfoque. */
+dialog{border-radius:24px;padding:26px;box-shadow:0 30px 80px rgba(22,18,58,.35)}
+dialog::backdrop{background:rgba(22,18,58,.45);backdrop-filter:blur(4px);
+ -webkit-backdrop-filter:blur(4px)}
+dialog h2{font-size:21px}
+
+/* Estados vacíos: blanco, borde punteado lavanda, aire. */
+.empty{background:#fff;border:1px dashed #c9b8f5;border-radius:20px;
+ padding:36px 22px;font-size:13.5px;line-height:1.6;backdrop-filter:none}
+.empty-state{padding:38px 22px}
+
+/* Mensaje de feedback: sin hueco fantasma cuando está vacío. */
+.message:empty{min-height:0;margin:0}
+.message{margin:0 0 4px}
+
+@media(prefers-reduced-motion:reduce){
+ .module-card,.btn,.stat::before{transition:none}
+ .module-card:hover,.btn:hover{transform:none}
+}
