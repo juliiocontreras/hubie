@@ -1,4 +1,4 @@
-import {recordWebhookEvent, markWebhookEventProcessed, findCheckoutOrderBySession, activateTenantFromCheckout, applySubscriptionUpdate, applyPastDue, applyInvoicePaid, suspendIfGraceExpired} from './billing-store.mjs';
+import {recordWebhookEvent, markWebhookEventProcessed, findCheckoutOrderBySession, activateTenantFromCheckout, activateToolFromCheckout, applySubscriptionUpdate, applyPastDue, applyInvoicePaid, suspendIfGraceExpired} from './billing-store.mjs';
 import {provisionTenantFromPaidOrder} from './onboarding-store.mjs';
 // Webhook y Checkout de Stripe (modo prueba, cuenta tapmkt).
 // El cliente de Stripe se inyecta (o se crea con la clave de entorno) para que
@@ -34,6 +34,26 @@ export function buildCheckoutSessionParams({quote, email, organizationId = null,
    vat_cents: String(quote.setupVatCents ?? 0),
    deposit_cents: String(quote.depositCents), balance_cents: String(quote.balanceCents),
    balance_installments: String(quote.balanceInstallments), monthly_fee_cents: String(quote.monthlyFeeCents)
+  }
+ };
+}
+// Compra de herramienta adicional: sesión payment de un solo cargo por la
+// configuración de la tool + IVA. La mensualidad no cambia (no hay
+// suscripción nueva). Al volver, la suite aterriza en Mi suscripción.
+export function buildToolCheckoutSessionParams({quote, email, organizationId, orderId, origin, slug}) {
+ if (!quote || quote.type !== 'tool_addon' || !email || !organizationId || !orderId || !origin) throw Error('Invalid checkout');
+ const back = `${origin}/app/?view=billing&tenant=${encodeURIComponent(slug ?? '')}`;
+ return {
+  mode: 'payment',
+  customer_email: email,
+  line_items: [
+   {price_data: {currency: 'mxn', product_data: {name: `Configuración de ${quote.toolName} — Hubie (IVA incluido)`}, unit_amount: quote.setupTotalCents}, quantity: 1}
+  ],
+  success_url: `${back}&tool=ok`,
+  cancel_url: `${back}&tool=cancelado`,
+  metadata: {
+   order_id: orderId, organization_id: organizationId, type: 'tool_addon',
+   tool_id: quote.toolId, total_cents: String(quote.setupTotalCents)
   }
  };
 }
@@ -78,6 +98,14 @@ export async function scheduleBalanceInvoices(stripe, {customerId, installmentsC
 async function handleCheckoutCompleted(session, {stripe, deps}) {
  const order = await findCheckoutOrderBySession(session.id, deps);
  if (!order) return {ignored: true, reason: 'order not found'};
+ if (order.quote?.type === 'tool_addon') {
+  // Solo se activa con pago confirmado; un checkout completado sin pagar
+  // (método asíncrono) no activa nada.
+  if (session.payment_status && session.payment_status !== 'paid') return {ignored: true, reason: 'payment not completed'};
+  const organizationId = session.metadata?.organization_id || order.organizationId;
+  if (!organizationId) return {ignored: true, reason: 'no organization in metadata'};
+  return activateToolFromCheckout({organizationId, order, session}, deps);
+ }
  let organizationId = session.metadata?.organization_id || order.organizationId || null;
  const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null;
  // Alta autoservicio (018): pago público sin tenant → se crea el tenant con

@@ -99,3 +99,21 @@ export function validateOrganizationId(value) {
  if (typeof value !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) throw Error('Invalid checkout');
  return value;
 }
+
+// Compra de una herramienta adicional por cuenta propia (Julio 2026-12-15):
+// pago único de configuración de la tool (precio de catálogo + IVA 16%),
+// sin anticipo ni saldo y sin tocar la mensualidad de plataforma $949.
+// Las tools incluidas (precio 0) no se venden: las activa Madre sin costo.
+export function quoteToolAddon(toolId) {
+ const tool = getTool(toolId);
+ if (!tool || !tool.price) throw Error('Invalid tool');
+ const setupSubtotalCents = toCents(tool.price);
+ const setupVatCents = Math.round(setupSubtotalCents * VAT_RATE);
+ const setupTotalCents = setupSubtotalCents + setupVatCents;
+ return {
+  type: 'tool_addon', toolId: tool.id, toolName: tool.name,
+  setupSubtotalCents, setupVatCents, setupTotalCents,
+  depositCents: setupTotalCents, balanceCents: 0, monthlyFeeCents: 0,
+  currency: 'MXN', pricesIncludeTax: PRICES_INCLUDE_TAX, vatRate: VAT_RATE
+ };
+}

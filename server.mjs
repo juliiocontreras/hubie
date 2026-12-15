@@ -22,7 +22,8 @@ import { getBillingStatus, listBillingForAdmin, createCheckoutOrder, sweepPastDu
 import { getOnboardingProgress, completeOnboardingStep, resetOnboardingProgress, seedDemoData, clearDemoData, listDemoData, redeemSetupToken, issueSetupToken, getTenantOwner } from './platform/onboarding-store.mjs';
 import { getSuite } from './platform/catalog.mjs';
 import {linkSecret,verifyLinkSignature,makeLinkToken,syncCommerceSale,fetchCommerceStatus} from './platform/commerce-link.mjs';
-import { stripeConfigured, webhookSecretConfigured, createStripeClient, buildCheckoutSessionParams, createCheckoutSession, verifyWebhookEvent, handleStripeEvent } from './platform/billing-webhook.mjs';
+import { stripeConfigured, webhookSecretConfigured, createStripeClient, buildCheckoutSessionParams, buildToolCheckoutSessionParams, createCheckoutSession, verifyWebhookEvent, handleStripeEvent } from './platform/billing-webhook.mjs';
+import { listToolAddons, prepareToolPurchase } from './platform/tool-purchase.mjs';
 import {readSessionCookie,verifySession,revokeSession,requireTenantSession,createSession} from './auth.mjs';
 import {requireSuperAdmin,createTenant,listTenants,getAdminCatalog,getTenantAdmin,setTenantTool,updateTenant,listTenantMembers,addTenantMember,setTenantMemberStatus} from './admin.mjs';
 import {createInvitation,listInvitations,lookupInvitation,acceptInvitation,revokeInvitation,resendInvitation} from './platform/invitations.mjs';
@@ -106,7 +107,7 @@ async function applyCoreSchema(){
  const health=await databaseHealth();
  if(health.status!=='connected'){console.error('Core migration skipped: database '+health.status+' '+(health.reason||''));return;}
  const failures=[];
- for(const migration of ['001_core.sql','002_multitenant.sql','003_identity.sql','004_platform_admin.sql','005_google_oidc.sql','006_pwa_records.sql','007_operational_workflows.sql','008_clients.sql','009_appearance.sql','010_media.sql','011_cases.sql','012_case_documents.sql','013_entity_relationships.sql','014_satisfaction.sql','015_billing.sql','016_commerce.sql','017_media_limit.sql','018_onboarding.sql','020_notifications.sql','021_tools_p0.sql','022_tools_p1a.sql','023_tools_p1b.sql','024_tools_p2.sql','025_drop_tenant_domains.sql','026_training.sql','027_catalog_columns.sql','028_accounting.sql','029_sales_orders.sql','030_projects.sql','031_employees.sql','032_attendance.sql','033_helpdesk.sql','034_marketing.sql','035_pos.sql','036_payroll.sql']){
+ for(const migration of ['001_core.sql','002_multitenant.sql','003_identity.sql','004_platform_admin.sql','005_google_oidc.sql','006_pwa_records.sql','007_operational_workflows.sql','008_clients.sql','009_appearance.sql','010_media.sql','011_cases.sql','012_case_documents.sql','013_entity_relationships.sql','014_satisfaction.sql','015_billing.sql','016_commerce.sql','017_media_limit.sql','018_onboarding.sql','020_notifications.sql','021_tools_p0.sql','022_tools_p1a.sql','023_tools_p1b.sql','024_tools_p2.sql','025_drop_tenant_domains.sql','026_training.sql','027_catalog_columns.sql','028_accounting.sql','029_sales_orders.sql','030_projects.sql','031_employees.sql','032_attendance.sql','033_helpdesk.sql','034_marketing.sql','035_pos.sql','036_payroll.sql','037_tool_addon_payment.sql']){
   const sql=await readFile(resolve(root,'turso/migrations',migration),'utf8');
   const statements=executableStatements(sql);
   for(let i=0;i<statements.length;i++){
@@ -161,7 +162,7 @@ async function processApi(req,res,fn,{admin=false,methods=['GET'],maxBytes=16000
   return sendApi(res,req.method==='POST'?201:200,result);
  }catch(error){
   const message=error?.message||'';
-  const status=message==='Unauthorized'?401:message==='Forbidden'||message==='Tool disabled'||message==='Authentication required'?403:['Not found','Client not found','Deal not found','Template not found','Evidence not found','Assignee not found'].includes(message)?404:['Schedule conflict','Duplicate SKU','Duplicate variant SKU','Insufficient stock','Duplicate client email','Duplicate employee email','Duplicate enrollment','Duplicate attendance','Duplicate relation','Relation mismatch','Duplicate invitation','Duplicate loyalty earn','Duplicate lot','Duplicate kanban card','Duplicate commission rule','Duplicate commission entry','Insufficient loyalty points','Insufficient lot stock'].includes(message)?409:message==='Invitation expired'||message==='Invitation already used'?410:message==='Token expired'||message==='Token consumed'?400:message==='Unsupported media type'?415:message==='Payload too large'?413:message==='Storage quota exceeded'?409:message.startsWith('Invalid')||message==='Payload too large'||message==='Read only tool'?400:503;
+  const status=message==='Unauthorized'?401:message==='Forbidden'||message==='Tool disabled'||message==='Authentication required'?403:['Not found','Client not found','Deal not found','Template not found','Evidence not found','Assignee not found'].includes(message)?404:['Schedule conflict','Duplicate SKU','Duplicate variant SKU','Insufficient stock','Duplicate client email','Duplicate employee email','Duplicate enrollment','Duplicate attendance','Duplicate relation','Relation mismatch','Duplicate invitation','Duplicate loyalty earn','Duplicate lot','Duplicate kanban card','Duplicate commission rule','Duplicate commission entry','Insufficient loyalty points','Insufficient lot stock','Tool already active'].includes(message)?409:message==='Invitation expired'||message==='Invitation already used'?410:message==='Token expired'||message==='Token consumed'?400:message==='Unsupported media type'?415:message==='Payload too large'?413:message==='Storage quota exceeded'?409:message.startsWith('Invalid')||message==='Payload too large'||message==='Read only tool'?400:503;
   return sendApi(res,status,{error:status===503?'Operación temporalmente no disponible':message});
  }
 }
@@ -178,7 +179,7 @@ createServer(async(req,res)=>{
   }
   if(pathname==='/api/auth/google/callback'){
     if(req.method!=='GET'){res.writeHead(405);res.end();return;}
-    try{if(!(await migrationsReady))throw Error('Database setup not ready');const query=new URL(req.url,'http://localhost').searchParams;const session=await completeGoogleLogin(query.get('state'),query.get('code'));res.writeHead(303,{'location':session.isSuperAdmin?'/madre/app.html':'/app/','set-cookie':'__Host-hubie_session='+encodeURIComponent(session.token)+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=86400','cache-control':'no-store'});res.end();}catch{res.writeHead(303,{'location':'/admin.html?login=failed','cache-control':'no-store'});res.end();}return;
+    try{if(!(await migrationsReady))throw Error('Database setup not ready');const query=new URL(req.url,'http://localhost').searchParams;const session=await completeGoogleLogin(query.get('state'),query.get('code'));res.writeHead(303,{'location':session.isSuperAdmin?'/madre/app.html':'/app/','set-cookie':'__Host-hubie_session='+encodeURIComponent(session.token)+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=86400','cache-control':'no-store'});res.end();}catch{res.writeHead(303,{'location':'/madre/app.html?login=failed','cache-control':'no-store'});res.end();}return;
   }
   // Integración Hubie Commerce (HUBIE_LINK_SECRET): servidor a servidor con
   // firma HMAC y login compartido por token de enlace. No usan cookie ni
@@ -239,7 +240,7 @@ createServer(async(req,res)=>{
       res.writeHead(303,{'location':ret+sep+'hubie_token='+encodeURIComponent(linkToken),'cache-control':'no-store'});
       res.end();
     }catch{
-      res.writeHead(303,{'location':'/admin.html?login=required','cache-control':'no-store'});
+      res.writeHead(303,{'location':'/madre/app.html?login=required','cache-control':'no-store'});
       res.end();
     }
     return;
@@ -1375,6 +1376,39 @@ createServer(async(req,res)=>{
       return await getBillingStatus(tenant.id);
     },{methods:['GET']});
   }
+  // Añadir herramientas por cuenta propia (Julio 2026-12-15): owner/admin
+  // compra la configuración de una tool con Stripe Checkout (modo prueba);
+  // la tool se activa en el webhook al confirmarse el pago, nunca antes.
+  const toolAddonsPath=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/tools\/available$/);
+  if(toolAddonsPath){
+    return processApi(req,res,async({token})=>{
+      const tenant=await resolveTenant(toolAddonsPath[1]);
+      if(!tenant)throw Error('Not found');
+      await requireTenantSession(token,tenant.id,['owner','admin']);
+      return {tools:await listToolAddons(tenant.id)};
+    },{methods:['GET']});
+  }
+  const toolPurchasePath=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/tools\/purchase$/);
+  if(toolPurchasePath){
+    return processApi(req,res,async({token,body})=>{
+      const tenant=await resolveTenant(toolPurchasePath[1]);
+      if(!tenant)throw Error('Not found');
+      const session=await requireTenantSession(token,tenant.id,['owner','admin']);
+      const quote=await prepareToolPurchase({organizationId:tenant.id,role:session.role,toolId:body?.toolId});
+      if(!stripeConfigured())throw Error('Stripe no configurado');
+      const settings=await executeSql('SELECT suite_id FROM tenant_settings WHERE organization_id=?',[tenant.id]);
+      const user=await executeSql('SELECT email FROM users WHERE id=?',[session.userId]);
+      const email=rowsOf(user)[0]?.[0];
+      if(!email)throw Error('Not found');
+      const fullQuote={...quote,suiteId:rowsOf(settings)[0]?.[0]||'S001',buyerUserId:session.userId};
+      const stripe=await createStripeClient();
+      const orderId=randomUUID();
+      const origin=(process.env.HUBIE_PUBLIC_ORIGIN||'').replace(/\/$/,'')||('http://localhost:'+port);
+      const checkout=await createCheckoutSession(stripe,buildToolCheckoutSessionParams({quote:fullQuote,email,organizationId:tenant.id,orderId,origin,slug:tenant.slug}));
+      await createCheckoutOrder({id:orderId,email,quote:fullQuote,stripeSessionId:checkout.id,stripeCustomerId:typeof checkout.customer==='string'?checkout.customer:null,organizationId:tenant.id});
+      return {url:checkout.url,sessionId:checkout.id,orderId,toolId:quote.toolId,totalCents:quote.setupTotalCents};
+    },{methods:['POST']});
+  }
   if(pathname==='/api/admin/billing'){
     return processApi(req,res,async()=>await listBillingForAdmin(),{admin:true,methods:['GET']});
   }
@@ -1475,6 +1509,9 @@ createServer(async(req,res)=>{
     return processApi(req,res,async()=>await generateNotificationsForAllTenants(),{admin:true,methods:['POST']});
 
   }
+  // /favicon.ico: no hay binario .ico en el repo (push-files es solo texto);
+  // redirige al SVG oficial de marca, que los navegadores aceptan como icono.
+  if(pathname==='/favicon.ico'){res.writeHead(302,{'location':'/assets/favicon.svg','cache-control':'public, max-age=86400'});res.end();return;}
   if(pathname==='/healthz'){
     const db=await databaseHealth();
     let schemaReady=false;

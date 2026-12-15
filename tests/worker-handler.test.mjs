@@ -64,11 +64,17 @@ test('GET / sirve el index con enhanceHtml y caché pública de 300 s', async ()
  assert.doesNotMatch(text, /<header>viejo<\/header>/);
 });
 
-test('GET /admin.html es app shell: tal cual y no-store', async () => {
+test('GET /admin.html (retirado, redirige a Madre) se sirve tal cual y no-store', async () => {
  const res = await call('/admin.html');
  assert.equal(res.status, 200);
  assert.equal(res.headers.get('cache-control'), 'no-store');
  assert.equal(await res.text(), assetFiles.get('/admin.html'));
+});
+
+test('GET /favicon.ico redirige al SVG oficial de marca', async () => {
+ const res = await call('/favicon.ico');
+ assert.equal(res.status, 302);
+ assert.equal(res.headers.get('location'), '/assets/favicon.svg');
 });
 
 test('GET /invitacion sirve el HTML crudo sin enhance y con no-store', async () => {

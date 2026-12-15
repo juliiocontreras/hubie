@@ -153,6 +153,45 @@ async function showBilling(){
   $('billing-status-pill').textContent='No disponible';
   const host=$('billing-details');host.replaceChildren();host.append(elt('p','No se pudo cargar tu estado de cobro: '+e.message,'help'));
  }
+ void renderToolAddons();
+}
+// Añadir herramientas por cuenta propia: precio de configuración + IVA del
+// catálogo (servidor), pago con Stripe Checkout; en demo se simula y se dice.
+async function renderToolAddons(){
+ const card=$('tool-addons');if(!card)return;
+ if(!['owner','admin'].includes(config.tenant.role)){card.hidden=true;return;}
+ card.hidden=false;
+ const host=$('tool-addons-list');
+ try{
+  const {tools}=await api('/api/app/'+encodeURIComponent(config.tenant.slug)+'/tools/available');
+  host.replaceChildren();
+  for(const tool of tools){
+   const item=elt('article',undefined,'tool-addon');
+   const meta=elt('div',undefined,'tool-addon-meta');
+   meta.append(elt('strong',tool.name),elt('small',tool.description||tool.group));
+   const price=elt('div',undefined,'tool-addon-price');
+   price.append(elt('strong',currency(tool.totalCents)),elt('small',currency(tool.priceCents)+' + IVA'));
+   item.append(meta,price);
+   if(tool.enabled){
+    item.append(elt('span','Activa','pill tool-addon-active'));
+   }else{
+    const buy=elt('button',demoMode?'Simular activación (demo)':'Añadir','btn btn-primary tool-addon-buy');
+    buy.type='button';
+    buy.addEventListener('click',async()=>{
+     buy.disabled=true;
+     try{
+      const r=await write('/api/app/'+encodeURIComponent(config.tenant.slug)+'/tools/purchase','POST',{toolId:tool.id});
+      if(r.demo){notice(r.message);await renderToolAddons();}
+      else if(r.url)location.href=r.url;
+     }catch(e){notice('No se pudo iniciar la compra: '+e.message,true);buy.disabled=false;}
+    });
+    item.append(buy);
+   }
+   host.append(item);
+  }
+ }catch(e){
+  host.replaceChildren(elt('p','No se pudieron cargar las herramientas: '+e.message,'help'));
+ }
 }
 async function showMigration(){
  clearNav();
@@ -301,6 +340,13 @@ async function openOrganization(slug){
   $('tenant-select').value=slug;
   const u=new URL(location.href);u.searchParams.set('tenant',slug);history.replaceState({},'',u);
   nav();home();notice('');
+  const params=new URLSearchParams(location.search);
+  if(params.get('view')==='billing'){
+   void showBilling().then(()=>{
+    if(params.get('tool')==='ok')notice('Pago recibido. Tu herramienta se activa en cuanto Stripe lo confirme; recarga si aún no aparece.');
+    if(params.get('tool')==='cancelado')notice('Compra cancelada; no se hizo ningún cargo.',true);
+   });
+  }
   // Guía de primer uso (018): tarjeta en el inicio + Soporte en "Mi cuenta".
   mountOnboardingGuide({api,write,getConfig:()=>config,notice,showTool,showBilling,showAppearance});
   // Búsqueda global (/, Ctrl+K) y campana de notificaciones del tenant.

@@ -12,7 +12,9 @@ const caseStatuses=['open','in_progress','on_hold','completed'];
 const appearanceDefaults={dashboardPreset:'hubie',sidebarPreset:'midnight',dashboardColor:'#f6f7fb',sidebarColor:'#16123a'};
 // Una sola fuente para el estado de cobro demo: Cobros, el buscador de
 // Madre y el estado de suscripción deben decir lo mismo de cada empresa.
-const demoBilling=()=>({billingStatus:'active',billingStatusLabel:'Al corriente',monthlyFeeCents:110084,currentPeriodEnd:null,pastDueSince:null,daysPastDue:0,balancePendingCents:0});
+// Demo honesta (Julio 2026-12-15): las empresas ficticias no fingen pagos;
+// dicen «Sin suscripción» en Resumen, Empresas, buscador, Cobros y ficha.
+const demoBilling=()=>({billingStatus:'none',billingStatusLabel:'Sin suscripción',monthlyFeeCents:110084,currentPeriodEnd:null,pastDueSince:null,daysPastDue:0,balancePendingCents:0});
 const appearanceFields=Object.keys(appearanceDefaults);
 const normalizeTheme=input=>{
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!appearanceFields.includes(k)))throw error('Invalid appearance');
@@ -322,7 +324,7 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
  // lista de acciones es la de platform/audit.mjs (fuente de verdad); el
  // token vive en claro solo en sessionStorage de esta pestaña (demo), en
  // producción solo se guarda su hash (platform/invitations.mjs).
- const demoAuditActions=['agenda.appointment_created','agenda.appointment_status','agenda.appointment_updated','appearance.platform_updated','appearance.tenant_updated','archived','cases.created','cases.document_updated','cases.updated','catalog.archived','catalog.created','catalog.updated','clients.archived','clients.created','clients.updated','crm.deal_archived','crm.deal_created','crm.deal_updated','entities.linked','entities.unlinked','expenses.archived','expenses.created','expenses.updated','inventory.item_created','inventory.item_updated','inventory.stock_moved','invoices.archived','invoices.created','media.attachment_removed','media.attachment_uploaded','payments.archived','payments.created','payments.updated','quotes.archived','quotes.created','quotes.updated','survey.response_received','training.attempt_recorded','training.certificate_issued','training.course_created','training.enrollment_created','accounting.account_created','accounting.entry_created','accounting.entry_registered','sales_orders.order_created','sales_orders.payment_created','sales_orders.invoice_created','sales_orders.receivable_created','projects.project_created','projects.milestone_completed','projects.board_created','helpdesk.ticket_created','helpdesk.ticket_assigned','helpdesk.reply_added','kanban.board_created','marketing.campaign_created','marketing.campaign_sent','pos.sale_created','tenant.created','tenant.invitation_accepted','tenant.invitation_created','tenant.invitation_resent','tenant.invitation_revoked','tenant.member_activated','tenant.member_added','tenant.member_suspended','tenant.record_archived','tenant.record_created','tenant.record_updated','tenant.tool_disabled','tenant.tool_enabled','tenant.updated'];
+ const demoAuditActions=['agenda.appointment_created','agenda.appointment_status','agenda.appointment_updated','appearance.platform_updated','appearance.tenant_updated','archived','cases.created','cases.document_updated','cases.updated','catalog.archived','catalog.created','catalog.updated','clients.archived','clients.created','clients.updated','crm.deal_archived','crm.deal_created','crm.deal_updated','entities.linked','entities.unlinked','expenses.archived','expenses.created','expenses.updated','inventory.item_created','inventory.item_updated','inventory.stock_moved','invoices.archived','invoices.created','media.attachment_removed','media.attachment_uploaded','payments.archived','payments.created','payments.updated','quotes.archived','quotes.created','quotes.updated','survey.response_received','training.attempt_recorded','training.certificate_issued','training.course_created','training.enrollment_created','accounting.account_created','accounting.entry_created','accounting.entry_registered','sales_orders.order_created','sales_orders.payment_created','sales_orders.invoice_created','sales_orders.receivable_created','projects.project_created','projects.milestone_completed','projects.board_created','helpdesk.ticket_created','helpdesk.ticket_assigned','helpdesk.reply_added','kanban.board_created','marketing.campaign_created','marketing.campaign_sent','pos.sale_created','tenant.created','tenant.invitation_accepted','tenant.invitation_created','tenant.invitation_resent','tenant.invitation_revoked','tenant.member_activated','tenant.member_added','tenant.member_suspended','tenant.record_archived','tenant.record_created','tenant.record_updated','tenant.tool_disabled','tenant.tool_enabled','tenant.tool_purchased','tenant.updated'];
  const demoAudit=(t,action,targetId)=>{t.audit.unshift({id:uuid(),organizationId:t.id,actorUserId:'33333333-3333-4333-8333-333333333333',actorEmail:'superadmin@ejemplo.invalid',action,targetType:'organization_invitation',targetId,occurredAt:now()});};
  const demoInviteStatus=i=>i.consumedAt?'consumed':Date.parse(i.expiresAt)<=Date.now()?'expired':'pending';
  const demoPublicInvite=i=>({id:i.id,organizationId:i.organizationId,email:i.email,role:i.role,expiresAt:i.expiresAt,consumedAt:i.consumedAt,createdAt:i.createdAt,status:demoInviteStatus(i)});
@@ -812,7 +814,27 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
   }
   if(p==='/api/admin/catalog'&&method==='GET')return emit({catalog});
   if(p==='/api/admin/billing'&&method==='GET')return emit({tenants:state.tenants.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,ownerEmail:t.members.find(x=>x.role==='owner')?.email||null,...demoBilling()})),pendingOrders:[]});
-  if(p.startsWith('/api/billing/status')&&method==='GET'){const b=demoBilling();return emit({organizationId:'demo',status:b.billingStatus,effectiveStatus:b.billingStatus,statusLabel:b.billingStatusLabel,monthlyFeeCents:b.monthlyFeeCents,currentPeriodEnd:b.currentPeriodEnd,pastDueSince:b.pastDueSince,daysPastDue:b.daysPastDue,balancePendingCents:b.balancePendingCents,balanceInstallmentsPending:0,nextBalanceDueAt:null,nextMonthlyChargeCents:b.monthlyFeeCents});}
+  if(p.startsWith('/api/billing/status')&&method==='GET'){const b=demoBilling();return emit({organizationId:'demo',status:b.billingStatus,effectiveStatus:b.billingStatus,statusLabel:b.billingStatusLabel,monthlyFeeCents:b.monthlyFeeCents,currentPeriodEnd:b.currentPeriodEnd,pastDueSince:b.pastDueSince,daysPastDue:b.daysPastDue,balancePendingCents:b.balancePendingCents,balanceInstallmentsPending:0,nextBalanceDueAt:null,nextMonthlyChargeCents:0});}
+  const toolAddonsPath=p.match(/^\/api\/app\/([a-z0-9-]+)\/tools\/(available|purchase)$/);
+  if(toolAddonsPath){
+    const tenant=tenantBySlug(toolAddonsPath[1]);
+    if(toolAddonsPath[2]==='available'&&method==='GET'){
+      return emit({tools:catalog.tools.filter(t=>t.price>0).map(t=>{
+        const vat=Math.round(t.price*100*0.16);
+        return {id:t.id,name:t.name,description:t.description||'',group:t.group||'',priceCents:t.price*100,vatCents:vat,totalCents:t.price*100+vat,vatRate:0.16,enabled:Boolean(tenant.tools.find(x=>x.id===t.id)?.enabled)};
+      })});
+    }
+    if(toolAddonsPath[2]==='purchase'&&method==='POST'){
+      // Demo honesta: no hay pago real; se simula la activación y se dice.
+      const tool=tenant.tools.find(x=>x.id===input?.toolId);
+      const cat=catalog.tools.find(x=>x.id===input?.toolId);
+      if(!tool||!cat||!cat.price)throw error('Invalid tool',400);
+      if(tool.enabled)throw error('Tool already active',409);
+      tool.enabled=true;
+      demoAudit(tenant,'tenant.tool_purchased',tool.id);
+      return send({demo:true,toolId:tool.id,message:'Activación simulada en la demostración; no se hizo ningún cargo.'});
+    }
+  }
   if(p==='/api/admin/tenants'){
    if(method==='GET')return emit({tenants:state.tenants.map(({id,slug,name,status,suiteId})=>({id,slug,name,status,suiteId}))});
    if(method==='POST'){

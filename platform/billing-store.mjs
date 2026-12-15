@@ -187,3 +187,29 @@ export async function sweepPastDueSuspensions(now = new Date(), deps = {}) {
  }
  return {checked: subs.length, suspended, suspendedCount: suspended.length};
 }
+
+// Compra de herramienta adicional confirmada por webhook: activa la tool en
+// tenant_tools de esa empresa, registra el pago y audita. Idempotente por
+// tres vías: el evento de Stripe se deduplica en recordWebhookEvent, una
+// orden ya convertida no se reprocesa, y el pago se guarda una sola vez por
+// sesión. Si el pago se abandona nunca llega el evento y nada se activa.
+export async function activateToolFromCheckout({organizationId, order, session}, deps = {}) {
+ if (order.status === 'converted') return {organizationId, toolId: order.quote.toolId, alreadyConverted: true};
+ const existingPayment = rows(await db(deps).sql(
+  'SELECT id FROM tenant_payments WHERE stripe_checkout_session_id=? AND type=?',
+  [session?.id ?? null, 'tool_addon']))[0];
+ const now = new Date().toISOString();
+ const statements = [
+  {sql: 'INSERT INTO tenant_tools(organization_id,tool_id,enabled) VALUES(?,?,1) ON CONFLICT(organization_id,tool_id) DO UPDATE SET enabled=1',
+   args: [organizationId, order.quote.toolId]},
+  ...(existingPayment ? [] : [{
+   sql: 'INSERT INTO tenant_payments(organization_id,id,type,amount_cents,currency,status,stripe_invoice_id,stripe_checkout_session_id,installments_total,installment_number,due_at,paid_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+   args: [organizationId, randomUUID(), 'tool_addon', order.totalCents, 'MXN', 'paid', null, session?.id ?? null, 1, 1, null, now]
+  }]),
+  {sql: 'INSERT INTO audit_events(id,organization_id,actor_user_id,action,target_type,target_id) VALUES(?,?,?,?,?,?)',
+   args: [randomUUID(), organizationId, order.quote.buyerUserId ?? null, 'tenant.tool_purchased', 'tool', order.quote.toolId]},
+  {sql: "UPDATE billing_checkout_orders SET status='converted',organization_id=? WHERE id=?", args: [organizationId, order.id]}
+ ];
+ await db(deps).batch(statements);
+ return {organizationId, toolId: order.quote.toolId, activated: true};
+}

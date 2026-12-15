@@ -9,7 +9,7 @@ export function createFakeDb(seed = {}) {
   users: seed.users ?? [],
   memberships: seed.memberships ?? [],
   tenant_settings: seed.tenant_settings ?? [],
-  tenant_tools: [],
+  tenant_tools: seed.tenant_tools ?? [],
   audit_events: [],
   tenant_subscriptions: seed.tenant_subscriptions ?? [],
   tenant_payments: seed.tenant_payments ?? [],
@@ -52,6 +52,19 @@ export function createFakeDb(seed = {}) {
   if (sql.startsWith("INSERT INTO memberships(organization_id,user_id,role,status) VALUES(?,?,'owner','active')")) {
    tables.memberships.push({organization_id: args[0], user_id: args[1], role: 'owner', status: 'active'});
    return ok([], 1);
+  }
+  if (sql.startsWith('INSERT INTO tenant_tools(organization_id,tool_id,enabled) VALUES(?,?,1) ON CONFLICT')) {
+   const existing = tables.tenant_tools.find(x => x.organization_id === args[0] && x.tool_id === args[1]);
+   if (existing) existing.enabled = 1;
+   else tables.tenant_tools.push({organization_id: args[0], tool_id: args[1], enabled: 1});
+   return ok([], 1);
+  }
+  if (sql.startsWith('SELECT tool_id FROM tenant_tools WHERE organization_id=? AND enabled=1')) {
+   return ok(tables.tenant_tools.filter(x => x.organization_id === args[0] && x.enabled === 1).map(x => [x.tool_id]));
+  }
+  if (sql.startsWith('SELECT id FROM tenant_payments WHERE stripe_checkout_session_id=? AND type=?')) {
+   const p = tables.tenant_payments.find(x => x.stripe_checkout_session_id === args[0] && x.type === args[1]);
+   return ok(p ? [[p.id]] : []);
   }
   if (sql.startsWith('INSERT INTO tenant_tools(organization_id,tool_id,enabled)')) {
    tables.tenant_tools.push({organization_id: args[0], tool_id: args[1], enabled: args[2]});

@@ -27,7 +27,7 @@ export const KNOWN_AUDIT_ACTIONS = [
  'tenant.invitation_resent', 'tenant.invitation_revoked',
  'tenant.member_activated', 'tenant.member_added', 'tenant.member_suspended',
  'tenant.record_archived', 'tenant.record_created', 'tenant.record_updated',
- 'tenant.tool_disabled', 'tenant.tool_enabled', 'tenant.updated'
+ 'tenant.tool_disabled', 'tenant.tool_enabled', 'tenant.tool_purchased', 'tenant.updated'
 ];
 export const AUDIT_DEFAULT_LIMIT = 50;
 export const AUDIT_MAX_LIMIT = 200;

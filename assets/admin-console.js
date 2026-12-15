@@ -542,7 +542,7 @@ async function init(){
    $('google-entry').hidden=true;
    $('login-message').textContent='El acceso real requiere configurar Google y Turso. Puedes explorar una demostración segura con datos ficticios.';
   }else{
-   $('login-message').textContent=e.status===403?'Tu cuenta no tiene permiso de Super Admin. Puedes abrir la PWA de cliente.':'Accede con tu cuenta autorizada para gestionar Hubie Madre.';
+   $('login-message').textContent=e.status===403?'Tu cuenta no tiene permiso de Super Admin. Puedes abrir la PWA de cliente.':new URLSearchParams(location.search).get('login')==='failed'?'El acceso con Google no se completó. Inténtalo de nuevo.':'Accede con tu cuenta autorizada para gestionar Hubie Madre.';
   }
  }
  if('serviceWorker'in navigator)navigator.serviceWorker.register('/madre/sw.js',{scope:'/madre/'}).catch(()=>{});
