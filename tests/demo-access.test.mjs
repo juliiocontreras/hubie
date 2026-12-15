@@ -61,7 +61,10 @@ test('independent backgrounds persist in demo per tenant and in Madre without ch
  assert.deepEqual((await demo.request('/api/app/'+a.slug+'/config')).appearance,custom);
  assert.deepEqual((await demo.request('/api/app/'+b.slug+'/config')).appearance,bBefore);
  assert.equal((await demo.request('/api/admin/appearance')).appearance.dashboardPreset,'pearl');
- await demo.request('/api/app/'+b.slug+'/appearance',{method:'PUT',body:JSON.stringify({...bBefore,sidebarPreset:'platinum'})});
+ // Solo Madre manda en los colores (Julio 2026-12-15): la empresa ya no
+ // puede cambiar su preset por su propio endpoint.
+ await assert.rejects(()=>demo.request('/api/app/'+b.slug+'/appearance',{method:'PUT',body:JSON.stringify({...bBefore,sidebarPreset:'platinum'})}),/Forbidden/);
+ assert.deepEqual((await demo.request('/api/app/'+b.slug+'/config')).appearance,bBefore);
  assert.equal((await demo.request('/api/app/'+a.slug+'/config')).appearance.sidebarColor,'#0c2445');
  await assert.rejects(()=>demo.request('/api/admin/appearance',{method:'PUT',body:JSON.stringify({...custom,sidebarColor:'url(https://bad.example)'})}),/Invalid appearance/);
 });

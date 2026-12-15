@@ -66,7 +66,10 @@ function presetField(label,values,current){
  for(const [value,title]of values)input.add(new Option(title,value));
  input.value=current;wrap.append(tag,input);return {wrap,input};
 }
-export function createAppearanceEditor(host,{initial={},backgrounds={},brand=null,title='Personalizar interfaz',description='Personaliza cada superficie de manera independiente.',onSave,live=false,onImageUpload,onImageRemove}={}){
+// photosOnly: vista de la propia empresa. Solo Madre manda en los colores
+// (Julio 2026-12-15), así que sin campos de color ni preset; la empresa
+// conserva subir/quitar su foto de fondo, que se guarda al momento.
+export function createAppearanceEditor(host,{initial={},backgrounds={},brand=null,title='Personalizar interfaz',description='Personaliza cada superficie de manera independiente.',onSave,live=false,onImageUpload,onImageRemove,photosOnly=false}={}){
  let photos={dashboard:backgrounds?.dashboard||null,sidebar:backgrounds?.sidebar||null};
  const form=make('form',undefined,'theme-editor stack');
  const header=make('div',undefined,'theme-heading');header.append(make('h3',title),make('p',description,'help'));
@@ -110,7 +113,7 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},brand=nul
     const result=await onImageRemove(kind);
     photos={...photos,...(result?.backgrounds||{}),[kind]:null};
     remove.hidden=true;state.textContent='Sin imagen: se utiliza el fondo configurado';
-    sync();message.textContent='Imagen eliminada; se muestra el color o estilo elegido.';
+    sync();message.textContent='Imagen eliminada; se muestra el fondo configurado.';
    }catch(error){message.textContent=error.message;message.classList.add('error');}
    finally{remove.disabled=false;}
   });
@@ -127,8 +130,11 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},brand=nul
  const controls=make('div',undefined,'toolbar');
  const save=make('button','Guardar colores y estilos','btn btn-primary');save.type='submit';
  const reset=make('button','Restaurar colores Hubie','btn');reset.type='button';controls.append(save,reset);
- form.append(header,fields,photosPanel,preview,controls,message);host.replaceChildren(form);
+ if(photosOnly)form.append(header,photosPanel,preview,message);
+ else form.append(header,fields,photosPanel,preview,controls,message);
+ host.replaceChildren(form);
  function values(){
+  if(photosOnly)return cleanAppearance(initial);
   const theme=cleanAppearance({dashboardPreset:dp.input.value,sidebarPreset:sp.input.value,dashboardColor:dc.value,sidebarColor:sc.value});
   return brand?{...theme,primaryColor:pc.value.toLowerCase(),secondaryColor:sec.value.toLowerCase()}:theme;
  }
@@ -145,7 +151,7 @@ export function createAppearanceEditor(host,{initial={},backgrounds={},brand=nul
  }
  reset.addEventListener('click',()=>{restore({...appearanceDefaults,...brandColorDefaults});message.textContent='Colores originales preparados. Guarda para conservarlos. Las imágenes pueden quitarse por separado.';});
  form.addEventListener('submit',async e=>{
-  e.preventDefault();save.disabled=true;message.textContent='Guardando configuración…';message.classList.remove('error');
+  e.preventDefault();if(photosOnly)return;save.disabled=true;message.textContent='Guardando configuración…';message.classList.remove('error');
   try{const result=await onSave(values());restore(result?.appearance?{...result.appearance,primaryColor:result.primaryColor,secondaryColor:result.secondaryColor}:result||values());message.textContent='Configuración guardada.';}
   catch(error){message.textContent='No se pudo guardar: '+error.message;message.classList.add('error');}
   finally{save.disabled=false;}

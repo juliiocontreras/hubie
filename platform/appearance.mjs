@@ -41,3 +41,14 @@ export function splitAppearanceBody(body={}){
  const {primaryColor,secondaryColor,...appearance}=body;
  return {appearance,brand:normalizeBrandColors({primaryColor,secondaryColor})};
 }
+// Decisión de Julio (2026-12-15): solo Madre manda en los colores de cada
+// suite. La propia empresa conserva su foto de fondo (endpoint de media),
+// pero su endpoint de apariencia rechaza color principal, acento, presets y
+// colores de fondo aunque lleguen en el payload directo.
+export const suiteColorFields=Object.freeze([...fields,'primaryColor','secondaryColor']);
+export function assertOwnAppearanceAllowed(input={}){
+ if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Invalid appearance');
+ if(Object.keys(input).some(k=>suiteColorFields.includes(k)))throw Error('Forbidden');
+ if(Object.keys(input).length)throw Error('Invalid appearance');
+ return {};
+}

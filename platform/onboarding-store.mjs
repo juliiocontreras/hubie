@@ -17,7 +17,7 @@ const SETUP_TOKEN_TTL_MS = 24 * 3600 * 1000;
 export const SETUP_TOKEN_TTL_HOURS = 24;
 
 export const ONBOARDING_STEPS = [
- {key: 'profile', title: 'Completa tu perfil', description: 'Agrega el nombre, el logo y los colores de tu empresa para que tus clientes te reconozcan.', toolId: null},
+ {key: 'profile', title: 'Completa tu perfil', description: 'Agrega el nombre y el logo de tu empresa para que tus clientes te reconozcan.', toolId: null},
  {key: 'first-client', title: 'Agrega tu primer cliente', description: 'Registra a tu primer cliente con su nombre, su correo y su teléfono.', toolId: 'C001'},
  {key: 'catalog', title: 'Crea tu catálogo', description: 'Agrega tu primer producto o servicio con su precio.', toolId: 'C006'},
  {key: 'quote', title: 'Crea tu primera cotización', description: 'Arma una cotización con partidas y compártela con tu cliente.', toolId: 'T013'},

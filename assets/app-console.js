@@ -90,20 +90,23 @@ async function showNotifications(){
 }
 function showAppearance(){
  closeMobileNav();
- if(!config||!['owner','admin'].includes(config.tenant.role))return notice('Solo el propietario o administrador puede editar la apariencia.',true);
+ if(!config||!['owner','admin'].includes(config.tenant.role))return notice('Solo el propietario o administrador puede editar los fondos.',true);
  closeOperationalModule();
  activeTool=null;$('home').hidden=true;$('module').hidden=true;$('appearance').hidden=false;$('billing').hidden=true;$('add-record').hidden=true;$('migration').hidden=true;$('team').hidden=true;$('history').hidden=true;$('notifications-view').hidden=true;
  document.querySelectorAll('[data-tool]').forEach(n=>n.removeAttribute('aria-current'));
  document.querySelector('[data-home]').removeAttribute('aria-current');
  $('migration-nav').removeAttribute('aria-current');
  $('appearance-nav').setAttribute('aria-current','page');
- head('Personalizar tu Suite','Selecciona el fondo del dashboard y del menú lateral sin modificar otras empresas.');
+ head('Personalizar tu Suite','La imagen de fondo de tu dashboard y tu panel lateral, sin modificar otras empresas.');
  const route='/api/app/'+encodeURIComponent(config.tenant.slug)+'/media/';
+ // Solo Madre manda en los colores (Julio 2026-12-15): la empresa conserva
+ // su foto de fondo; sin campos de color ni preset en esta vista.
  createAppearanceEditor($('suite-appearance'),{
   initial:config.appearance,backgrounds:config.backgrounds,
   brand:{primaryColor:config.tenant.primaryColor,secondaryColor:config.tenant.secondaryColor},
-  title:'Colores de tu Suite',
-  description:'Color principal y acento de tu empresa, más los fondos del dashboard y del panel lateral. Solo cambia tu Suite.',
+  photosOnly:true,
+  title:'Fondos de tu Suite',
+  description:'Sube o quita la imagen de fondo de tu dashboard y tu panel lateral. Los colores de tu suite los define tu proveedor.',
   live:true,
   onImageUpload:async(kind,file)=>{
    const result=await write(route+kind,'POST',file);
@@ -114,11 +117,6 @@ function showAppearance(){
    const result=await api(route+kind,{method:'DELETE'});
    config.backgrounds={...config.backgrounds,...(result.backgrounds||{}),[kind]:null};
    return {backgrounds:config.backgrounds};
-  },
-  onSave:async appearance=>{
-   const result=await write('/api/app/'+encodeURIComponent(config.tenant.slug)+'/appearance','PUT',appearance);
-   config.appearance=result.appearance;config.tenant.primaryColor=result.primaryColor;config.tenant.secondaryColor=result.secondaryColor;
-   notice('Se han guardado los colores de tu Suite.');return result;
   }
  });
 }

@@ -29,7 +29,7 @@ const demoMedia=input=>{
  return {id:uuid(),filename:input.filename.slice(0,120),mime:input.mime,data:input.data,size:Math.floor(input.data.length*.75)};
 };
 const onboardingSteps=[
- {key:'profile',title:'Completa tu perfil',description:'Agrega el nombre, el logo y los colores de tu empresa para que tus clientes te reconozcan.',toolId:null},
+ {key:'profile',title:'Completa tu perfil',description:'Agrega el nombre y el logo de tu empresa para que tus clientes te reconozcan.',toolId:null},
  {key:'first-client',title:'Agrega tu primer cliente',description:'Registra a tu primer cliente con su nombre, su correo y su teléfono.',toolId:'C001'},
  {key:'catalog',title:'Crea tu catálogo',description:'Agrega tu primer producto o servicio con su precio.',toolId:'C006'},
  {key:'quote',title:'Crea tu primera cotización',description:'Arma una cotización con partidas y compártela con tu cliente.',toolId:'T013'},
@@ -800,8 +800,15 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
   }
   const ownAppearancePath=p.match(/^\/api\/app\/([a-z0-9-]+)\/appearance$/);
   if(ownAppearancePath&&method==='PUT'){
-    const tenant=tenantBySlug(ownAppearancePath[1]);const brand=applyBrand(tenant,input);const {primaryColor:_p,secondaryColor:_s,...theme}=input||{};tenant.appearance=normalizeTheme(theme);
-    return send({appearance:tenant.appearance,...brand});
+    // Solo Madre manda en los colores (Julio 2026-12-15): la empresa conserva
+    // su foto de fondo (media), pero color principal, acento, presets y
+    // colores de fondo se rechazan aunque vengan en el payload directo.
+    const tenant=tenantBySlug(ownAppearancePath[1]);
+    const colorFields=['dashboardPreset','sidebarPreset','dashboardColor','sidebarColor','primaryColor','secondaryColor'];
+    if(!input||typeof input!=='object'||Array.isArray(input))throw error('Invalid appearance');
+    if(Object.keys(input).some(k=>colorFields.includes(k)))throw error('Forbidden',403);
+    if(Object.keys(input).length)throw error('Invalid appearance');
+    return send({appearance:tenant.appearance,primaryColor:tenant.primaryColor,secondaryColor:tenant.secondaryColor});
   }
   if(p==='/api/admin/catalog'&&method==='GET')return emit({catalog});
   if(p==='/api/admin/billing'&&method==='GET')return emit({tenants:state.tenants.map(t=>({id:t.id,slug:t.slug,name:t.name,suiteId:t.suiteId,ownerEmail:t.members.find(x=>x.role==='owner')?.email||null,...demoBilling()})),pendingOrders:[]});

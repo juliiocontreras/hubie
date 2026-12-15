@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {normalizeBrandColors,splitAppearanceBody,brandColorDefaults} from '../platform/appearance.mjs';
+import {normalizeBrandColors,splitAppearanceBody,brandColorDefaults,assertOwnAppearanceAllowed,suiteColorFields} from '../platform/appearance.mjs';
 import {createDemoStore} from '../assets/demo-backend.js';
 import {catalog} from '../platform/catalog.mjs';
 
@@ -48,20 +48,50 @@ test('demo: Madre cambia los colores de una suite sin tocar a la otra',async()=>
  assert.equal((await demo.request('/api/admin/tenants/'+a.id+'/appearance')).primaryColor,'#0e7a5f');
 });
 
-test('demo: la propia empresa puede cambiar sus colores (última escritura gana)',async()=>{
+// Decisión de Julio (2026-12-15): solo Madre manda en los colores. La empresa
+// conserva su foto de fondo, pero su endpoint rechaza colores y presets.
+test('solo Madre manda: la empresa no puede cambiar colores ni preset por su endpoint',async()=>{
+ assert.deepEqual([...suiteColorFields].sort(),['dashboardColor','dashboardPreset','primaryColor','secondaryColor','sidebarColor','sidebarPreset']);
+ assert.deepEqual(assertOwnAppearanceAllowed({}),{});
+ for(const field of suiteColorFields)
+  assert.throws(()=>assertOwnAppearanceAllowed({[field]:'#123abc'}),/Forbidden/,field);
+ assert.throws(()=>assertOwnAppearanceAllowed({otraCosa:1}),/Invalid appearance/);
+
  const demo=createDemoStore(catalog);
  const {tenants}=await demo.request('/api/admin/tenants');
  const [a]=tenants;
  await demo.request('/api/admin/tenants/'+a.id+'/appearance',{method:'PUT',body:JSON.stringify({
   dashboardPreset:'hubie',sidebarPreset:'midnight',dashboardColor:'#f6f7fb',sidebarColor:'#16123a',
   primaryColor:'#0e7a5f',secondaryColor:'#f2a007'})});
- const own=await demo.request('/api/app/'+a.slug+'/appearance',{method:'PUT',body:JSON.stringify({
+ // Payload directo con todo: rechazado y sin mutar lo que puso Madre.
+ await assert.rejects(()=>demo.request('/api/app/'+a.slug+'/appearance',{method:'PUT',body:JSON.stringify({
+  dashboardPreset:'pearl',sidebarPreset:'graphite',dashboardColor:'#fff4ed',sidebarColor:'#ccd6e8',
+  primaryColor:'#123abc',secondaryColor:'#def012'})}),/Forbidden/);
+ // Cada campo por separado también.
+ for(const field of suiteColorFields)
+  await assert.rejects(()=>demo.request('/api/app/'+a.slug+'/appearance',{method:'PUT',
+   body:JSON.stringify({[field]:field.endsWith('Preset')?'pearl':'#123abc'})}),/Forbidden/,field);
+ const config=await demo.request('/api/app/'+a.slug+'/config');
+ assert.equal(config.tenant.primaryColor,'#0e7a5f');
+ assert.equal(config.tenant.secondaryColor,'#f2a007');
+ assert.equal(config.appearance.dashboardPreset,'hubie');
+ assert.equal(config.appearance.sidebarPreset,'midnight');
+ // Sin campos de color: devuelve lo vigente, sin escribir.
+ const own=await demo.request('/api/app/'+a.slug+'/appearance',{method:'PUT',body:JSON.stringify({})});
+ assert.equal(own.primaryColor,'#0e7a5f');
+ // Su foto de fondo sí: subir y quitar por el endpoint de media.
+ const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=';
+ const uploaded=await demo.request('/api/app/'+a.slug+'/media/dashboard',{method:'POST',
+  body:JSON.stringify({mime:'image/png',data:png,filename:'fondo.png'})});
+ assert.match(uploaded.backgrounds.dashboard,/^data:image\/png;base64,/);
+ const removed=await demo.request('/api/app/'+a.slug+'/media/dashboard',{method:'DELETE'});
+ assert.equal(removed.backgrounds.dashboard,null);
+ // Y Madre sigue pudiendo todo.
+ const madre=await demo.request('/api/admin/tenants/'+a.id+'/appearance',{method:'PUT',body:JSON.stringify({
   dashboardPreset:'pearl',sidebarPreset:'graphite',dashboardColor:'#fff4ed',sidebarColor:'#ccd6e8',
   primaryColor:'#123abc',secondaryColor:'#def012'})});
- assert.equal(own.primaryColor,'#123abc');
- const config=await demo.request('/api/app/'+a.slug+'/config');
- assert.equal(config.tenant.primaryColor,'#123abc');
- assert.equal(config.appearance.dashboardPreset,'pearl');
+ assert.equal(madre.primaryColor,'#123abc');
+ assert.equal(madre.appearance.dashboardPreset,'pearl');
 });
 
 test('endpoint admin de colores: solo superadmin, GET y PUT, en servidor y Worker',async()=>{
@@ -75,6 +105,7 @@ test('endpoint admin de colores: solo superadmin, GET y PUT, en servidor y Worke
  assert.match(store,/UPDATE tenant_settings SET primary_color=\?,secondary_color=\?/);
  assert.match(store,/appearance\.tenant_updated/,'auditoría del cambio de colores');
  assert.match(store,/requireTenantSession\(token,tenant\.id,\['owner','admin'\]\)/,'la propia empresa: solo owner/admin');
+ assert.match(store,/assertOwnAppearanceAllowed\(input\?\? \{\}\)|assertOwnAppearanceAllowed\(input/,'endpoint propio rechaza colores');
 });
 
 test('UI: sección Colores de la suite en la ficha y variables de marca en la PWA',async()=>{
@@ -88,6 +119,12 @@ test('UI: sección Colores de la suite en la ficha y variables de marca en la PW
  assert.doesNotMatch(detailForm,/name="primaryColor"/,'sin campos de color duplicados en la ficha');
  const app=await readFile('assets/app-console.js','utf8');
  assert.match(app,/applyBrandColors\(config\.tenant\.primaryColor,config\.tenant\.secondaryColor\)/);
+ // Cliente sin colores: solo fondos/foto, con el texto discreto.
+ assert.match(app,/photosOnly:true/);
+ assert.match(app,/title:'Fondos de tu Suite'/);
+ assert.match(app,/Los colores de tu suite los define tu proveedor/);
+ assert.doesNotMatch(app,/Colores de tu Suite/);
+ assert.doesNotMatch(app,/\/appearance','PUT'/,'la vista cliente ya no guarda colores');
  const refined=await readFile('assets/pwa-refined.css','utf8');
  assert.match(refined,/--brand-1:#7c5cfc/);
  assert.match(refined,/--brand-2:#ec4899/);
@@ -95,4 +132,5 @@ test('UI: sección Colores de la suite en la ficha y variables de marca en la PW
  const editor=await readFile('assets/appearance-ui.js','utf8');
  assert.match(editor,/Color principal de la suite/);
  assert.match(editor,/applyBrandColors\(pc\.value,sec\.value,preview\)/,'vista previa en vivo');
+ assert.match(editor,/if\(photosOnly\)form\.append\(header,photosPanel,preview,message\)/,'photosOnly sin campos ni guardar');
 });

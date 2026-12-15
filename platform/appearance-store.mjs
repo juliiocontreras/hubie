@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {executeSql,executeBatch} from '../database.mjs';
-import {appearanceDefaults,brandColorDefaults,normalizeAppearance,splitAppearanceBody} from './appearance.mjs';
+import {appearanceDefaults,brandColorDefaults,normalizeAppearance,splitAppearanceBody,assertOwnAppearanceAllowed} from './appearance.mjs';
 import {requireTenantSession} from '../auth.mjs';
 import {resolveTenant} from '../tenant.mjs';
 const rows=r=>r?.rows?.map(row=>row.map(cell=>cell?.value??null))??[];
@@ -37,8 +37,8 @@ export async function getTenantAppearanceAdmin(organizationId){
  return {appearance:await getTenantAppearance(organizationId),...await getTenantBrandColors(organizationId)};
 }
 // Guarda fondos (tenant_appearance) y, si vienen en el cuerpo, colores de
-// marca (tenant_settings) de UNA empresa, con auditoría. Lo usan Madre
-// (superadmin) y la propia empresa (owner/admin): última escritura gana.
+// marca (tenant_settings) de UNA empresa, con auditoría. Solo Madre
+// (superadmin): la empresa ya no puede pisar los colores (Julio 2026-12-15).
 export async function setTenantAppearance(organizationId,input,actorId){
  const {appearance,brand}=splitAppearanceBody(input);
  const t=normalizeAppearance(appearance);
@@ -60,9 +60,15 @@ export async function setTenantAppearance(organizationId,input,actorId){
  await executeBatch(statements);
  return {appearance:t,...colors};
 }
+// Endpoint propio de la empresa: solo Madre manda en los colores, así que
+// cualquier intento de cambiar color principal, acento, preset o color de
+// fondo se rechaza (403) aunque venga en el payload directo. La foto de
+// fondo sigue siendo de la empresa, por su endpoint de media. Sin campos
+// de color, devuelve la apariencia vigente sin escribir nada.
 export async function setOwnTenantAppearance(token,slug,input){
  const tenant=await resolveTenant(slug);
  if(!tenant)throw Error('Not found');
- const session=await requireTenantSession(token,tenant.id,['owner','admin']);
- return setTenantAppearance(tenant.id,input,session.userId);
+ await requireTenantSession(token,tenant.id,['owner','admin']);
+ assertOwnAppearanceAllowed(input??{});
+ return {appearance:await getTenantAppearance(tenant.id),...await getTenantBrandColors(tenant.id)};
 }
