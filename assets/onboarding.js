@@ -68,7 +68,7 @@ export function mountOnboardingGuide({api, write, getConfig, notice, showTool, s
   supportBtn.id = 'support-nav';
   supportBtn.className = 'nav-item';
   supportBtn.type = 'button';
-  supportBtn.textContent = 'Soporte';
+  supportBtn.append(icon('help', 18), document.createTextNode('Soporte'));
   const logout = document.getElementById('logout');
   logout?.parentNode?.insertBefore(supportBtn, logout);
   supportBtn.addEventListener('click', () => {

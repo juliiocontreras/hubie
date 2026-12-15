@@ -251,3 +251,169 @@ html.has-sidebar-image .sidebar{
 /* Tool-option icon chip: soft pastel tile behind the line SVG. */
 .tool-option>.hubie-icon{flex:none;width:30px;height:30px;padding:5px;border-radius:10px;
  background:#efeafe;color:#5b34f0;box-sizing:border-box}
+
+/* ============================================================
+   SIDEBAR UPGRADE (2026-12-14, orden de Julio: «dale un upgrade
+   al panel izquierdo»). Menos es más: sin rectángulos por grupo,
+   jerarquía por encabezados discretos y línea guía, marca fija
+   arriba, cuenta fija abajo y el centro desplaza sin barra
+   visible (desvanecido en los bordes como señal). Aplica a la
+   PWA cliente y a Madre, que comparten patrón.
+   ============================================================ */
+.shell{grid-template-columns:264px minmax(0,1fr)}
+.sidebar{
+ --nav-hover:rgba(255,255,255,.09);
+ --nav-open:rgba(255,255,255,.055);
+ --nav-line:rgba(255,255,255,.20);
+ --nav-chip:rgba(255,255,255,.13);
+ --nav-divider:rgba(255,255,255,.13);
+ position:sticky;top:0;height:100vh;height:100dvh;min-height:0;max-height:none;
+ display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;
+ border-radius:0 22px 22px 0;
+}
+html:not(.has-sidebar-image) .sidebar{
+ background-image:
+  radial-gradient(430px 250px at 0% 0%,rgba(124,92,252,.30),transparent 62%),
+  radial-gradient(380px 280px at 110% 108%,rgba(236,72,153,.17),transparent 62%),
+  var(--sidebar-scene);
+}
+html.sidebar-light .sidebar{
+ --nav-hover:rgba(22,18,58,.07); --nav-open:rgba(22,18,58,.045);
+ --nav-line:rgba(22,18,58,.16);
+ --nav-chip:rgba(22,18,58,.09);
+ --nav-divider:rgba(22,18,58,.12);
+}
+/* Marca fija arriba, con filete de gradiente de marca. */
+.sidebar-head{position:relative;flex:none;padding:20px 18px 15px}
+.sidebar-head::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;
+ background:linear-gradient(90deg,rgba(124,92,252,.75),rgba(236,72,153,.55),transparent)}
+.sidebar .brand{padding:0 4px;min-height:0;gap:12px}
+.sidebar .brand img{width:108px}
+.sidebar .brand strong{font-size:10.5px;font-weight:800;letter-spacing:.18em;line-height:1.5}
+/* Con preset claro el logo oficial va en su tinta, no en blanco. */
+html.sidebar-light .sidebar .brand img.logo-official{filter:none}
+/* Centro desplazable sin barra visible; el desvanecido avisa que hay más. */
+.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ padding:18px 12px 20px;scrollbar-width:none;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 24px),transparent 100%);
+ mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 24px),transparent 100%)}
+.sidebar-scroll::-webkit-scrollbar{display:none}
+/* Cuenta fija abajo: cerrar sesión siempre a la vista. */
+.sidebar-foot{flex:none;padding:9px 12px calc(12px + env(safe-area-inset-bottom));
+ border-top:1px solid var(--nav-divider);
+ background:linear-gradient(180deg,transparent,rgba(0,0,0,.13))}
+html.sidebar-light .sidebar-foot{background:linear-gradient(180deg,transparent,rgba(22,18,58,.05))}
+.sidebar-foot .nav-label{margin:4px 10px 7px}
+.sidebar-foot .nav-item{min-height:40px}
+/* Selector de espacio de trabajo: una sola etiqueta discreta, pastilla cristal. */
+.workspace-switch{padding:2px 2px 6px}
+.workspace-switch label{display:block;margin:0 10px 8px;font-size:10px;font-weight:800;
+ letter-spacing:.16em;text-transform:uppercase;color:var(--sidebar-ink);opacity:.52}
+.sidebar .workspace-switch select.search{
+ appearance:none;-webkit-appearance:none;width:100%;min-height:44px;margin:0;
+ padding:10px 38px 10px 13px;border-radius:13px;font-size:13.5px;font-weight:750;
+ color:var(--sidebar-ink)!important;border:1px solid rgba(255,255,255,.20)!important;
+ background-color:rgba(255,255,255,.10)!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfc8f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 13px center!important;
+ background-size:14px!important;cursor:pointer;
+ transition:border-color .22s ease,background-color .22s ease}
+.sidebar .workspace-switch select.search:hover{border-color:rgba(255,255,255,.38)!important}
+.sidebar .workspace-switch select.search:focus-visible{outline:2px solid #ec4899;outline-offset:2px}
+html.sidebar-light .sidebar .workspace-switch select.search{
+ border-color:rgba(22,18,58,.18)!important;background-color:rgba(255,255,255,.55)!important}
+/* Encabezados de sección discretos, una sola línea base. */
+.sidebar .nav-label{margin:19px 10px 8px;font-size:10px;font-weight:800;
+ letter-spacing:.16em;text-transform:uppercase;opacity:.52}
+.sidebar-scroll>.nav-label:first-child{margin-top:2px}
+.sidebar .nav-sub-label{margin-top:19px}
+.sidebar .nav-stack{gap:2px}
+/* Ítems: densidad cómoda, icono alineado con la etiqueta. */
+.sidebar .nav-item{position:relative;display:flex;align-items:center;gap:12px;
+ min-height:42px;padding:9px 12px 9px 16px;border-radius:12px;
+ font-size:13.5px;font-weight:650;line-height:1.3;color:var(--sidebar-ink);
+ opacity:.88;transition:background .22s ease,color .22s ease,opacity .22s ease,box-shadow .22s ease}
+.sidebar .nav-item:hover{opacity:1;background:var(--nav-hover);transform:none}
+.sidebar .nav-item .hubie-icon,.sidebar .nav-item>svg{flex:none;width:19px;height:19px;opacity:.72;
+ transition:opacity .22s ease}
+.sidebar .nav-item:hover .hubie-icon,.sidebar .nav-item:hover>svg{opacity:1}
+.sidebar .nav-item:focus-visible,.nav-group-summary:focus-visible{
+ outline:2px solid #ec4899;outline-offset:2px}
+/* Activo evidente: pastilla clara + indicador de gradiente animado. */
+.sidebar .nav-item[aria-current="page"]{opacity:1;font-weight:800;color:#5b34f0;
+ background:linear-gradient(100deg,#fff,#f0eaff);
+ box-shadow:0 8px 22px rgba(91,52,240,.20)}
+.sidebar .nav-item[aria-current="page"] .hubie-icon,
+.sidebar .nav-item[aria-current="page"]>svg{opacity:1}
+.sidebar .nav-item[aria-current="page"]::before{content:"";position:absolute;left:7px;
+ top:22%;bottom:22%;width:3px;border-radius:3px;
+ background:linear-gradient(180deg,#7c5cfc,#ec4899);
+ transform-origin:center;animation:nav-indicator .3s ease both}
+@keyframes nav-indicator{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+/* Grupos sin caja: encabezado limpio, abierto con velo suave y línea guía. */
+.nav-group{border:0;border-radius:14px;margin:2px 0;background:transparent;
+ transition:background .25s ease}
+.nav-group[open]{background:var(--nav-open)}
+.nav-group-summary{display:flex;align-items:center;gap:12px;min-height:42px;
+ padding:9px 12px 9px 16px;border-radius:12px;font-size:13.5px;font-weight:800;
+ color:var(--sidebar-ink);opacity:.94;cursor:pointer;list-style:none;
+ transition:background .22s ease,opacity .22s ease}
+.nav-group-summary:hover{background:var(--nav-hover);opacity:1}
+.nav-group-summary>svg:first-child{flex:none;width:19px;height:19px;opacity:.78}
+.nav-group-summary span{flex:1;min-width:0;line-height:1.3}
+.nav-group-summary small{flex:none;background:var(--nav-chip);padding:2px 8px;
+ border-radius:999px;font-size:10.5px;font-weight:800;opacity:.9;
+ font-variant-numeric:tabular-nums}
+.nav-group-summary svg:last-child{flex:none;width:15px;height:15px;opacity:.55;
+ transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.nav-group[open]>.nav-group-summary svg:last-child{transform:rotate(180deg)}
+.nav-group-items{position:relative;display:grid;gap:2px;padding:2px 6px 11px 14px}
+.nav-group-items::before{content:"";position:absolute;left:25px;top:5px;bottom:15px;width:1px;
+ background:linear-gradient(180deg,var(--nav-line),transparent)}
+.nav-group-items .nav-item{min-height:40px;padding:8px 12px 8px 16px;font-size:13px}
+.nav-group[open] .nav-group-items{animation:nav-group-in .28s ease both}
+@keyframes nav-group-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(min-width:761px) and (max-width:1024px){
+ .shell{grid-template-columns:236px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .shell{display:block}
+ .sidebar{display:block;height:auto;min-height:0;padding:0;border-radius:0 0 20px 20px}
+ /* La regla móvil anterior esconde .sidebar>div:not(.brand); la marca ahora
+    vive en .sidebar-head, que debe verse siempre (logo + botón Menú). */
+ .sidebar>div.sidebar-head{display:flex}
+ .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px}
+ .sidebar-head::after{display:none}
+ .sidebar .brand{min-height:44px;padding:0}
+ .sidebar .brand img{width:92px}
+ .sidebar-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.13);color:var(--sidebar-ink);
+  font-size:13px;font-weight:800;cursor:pointer}
+ .sidebar-scroll,.sidebar-foot{display:none}
+ html.mobile-nav-open .sidebar{position:fixed;inset:0 auto 0 0;width:min(322px,87vw);
+  height:100vh;height:100dvh;z-index:70;display:flex;flex-direction:column;
+  border-radius:0 22px 22px 0;box-shadow:0 0 60px rgba(22,18,58,.45);
+  animation:nav-drawer-in .3s cubic-bezier(.32,.72,.24,1) both}
+ html.mobile-nav-open body::after{animation:nav-backdrop-in .3s ease both}
+ @keyframes nav-drawer-in{from{transform:translateX(-26px);opacity:.4}to{transform:none;opacity:1}}
+ @keyframes nav-backdrop-in{from{opacity:0}to{opacity:1}}
+ html.mobile-nav-open .sidebar-head{padding:14px 16px 12px}
+ html.mobile-nav-open .sidebar>div.sidebar-head{display:flex}
+ html.mobile-nav-open .sidebar-head::after{display:block;left:16px;right:16px}
+ html.mobile-nav-open .sidebar-scroll{display:block;flex:1;min-height:0;margin:0}
+ html.mobile-nav-open .sidebar-foot{display:block}
+ html.mobile-nav-open .sidebar .nav-stack{display:grid;gap:2px;margin:0}
+ html.mobile-nav-open .sidebar .nav-label{display:block}
+ html.mobile-nav-open .sidebar .nav-item{min-height:44px;font-size:14px}
+ html.mobile-nav-open .nav-group-summary{min-height:44px;font-size:14px}
+ html.mobile-nav-open .nav-group-items .nav-item{min-height:44px;font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sidebar .nav-item,.sidebar .nav-item .hubie-icon,.nav-group,.nav-group-summary,
+ .nav-group-summary svg:last-child,.sidebar .workspace-switch select.search{transition:none}
+ .sidebar .nav-item[aria-current="page"]::before,
+ .nav-group[open] .nav-group-items,
+ html.mobile-nav-open .sidebar,html.mobile-nav-open body::after{animation:none}
+}

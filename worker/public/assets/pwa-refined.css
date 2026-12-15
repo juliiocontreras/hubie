@@ -48,7 +48,8 @@
 }
 :where(html,.theme-preview)[data-dashboard-preset="custom"]{--dashboard-scene:var(--custom-dashboard)}
 :where(html,.theme-preview)[data-sidebar-preset="midnight"]{
- --sidebar-scene:linear-gradient(160deg,#0c1b36 0%,#173b60 50%,#0b213e);
+ /* Midnight en clave de marca: tinta con morado, no azul marino genérico. */
+ --sidebar-scene:linear-gradient(165deg,#171233 0%,#2b1d6e 52%,#16123a 100%);
  --sidebar-ink:#f5f9ff;
 }
 :where(html,.theme-preview)[data-sidebar-preset="steel"]{

@@ -242,10 +242,13 @@ function nav(){
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(tool);
  }
+ // Icono propio por categoría: el sidebar no repite el mismo glifo en cada grupo.
+ const groupIcons={'Core':'grid','Clientes':'users','Operación':'columns','Inventario':'warehouse',
+  'Finanzas':'wallet','Analítica':'chart','Recursos Humanos':'academy','Marketing':'send'};
  for(const [name,items]of groups){
   const detail=elt('details',undefined,'nav-group');
   const summary=elt('summary',undefined,'nav-group-summary');
-  summary.append(icon('layers'),elt('span',name),elt('small',String(items.length)),icon('chevron',14));
+  summary.append(icon(groupIcons[name]||'layers'),elt('span',name),elt('small',String(items.length)),icon('chevron',14));
   detail.append(summary);
   const list=elt('div',undefined,'nav-group-items');
   for(const item of items)list.append(toolButton(item));
