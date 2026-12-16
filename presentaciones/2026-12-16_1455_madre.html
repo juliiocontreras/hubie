@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#1E293B; --card2:#172033;
+    --line:#334155; --text:#E2E8F0; --muted:#94A3B8;
+    --red:#E40613; --green:#22C55E; --amber:#F59E0B; --blue:#38BDF8;
+    --radius:16px; --shadow:0 18px 50px rgba(2,6,23,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(800px 500px at 95% 0%, rgba(56,189,248,.10), transparent 55%),
+      linear-gradient(180deg,#0B1220 0%, var(--bg) 40%, #0B1220 100%);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Nunito",Arial,sans-serif;
+    line-height:1.55; font-size:16px;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:34px 22px 70px}
+  header.hero{
+    position:relative; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(30,41,59,.65) 45%,rgba(56,189,248,.08));
+    border-radius:22px; padding:30px 30px 26px; box-shadow:var(--shadow);
+  }
+  header.hero:before{
+    content:""; position:absolute; inset:0 auto auto 0; width:100%; height:5px;
+    background:linear-gradient(90deg,var(--red),#ff5a68,var(--blue));
+  }
+  .kicker{color:#ff8b96; font-weight:800; letter-spacing:.16em; font-size:12px; text-transform:uppercase}
+  h1{margin:8px 0 6px; font-size:clamp(28px,4vw,44px); line-height:1.1; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .sub{color:#c7d2e0; max-width:900px; margin:0 0 18px}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .pill{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:rgba(15,23,42,.55); color:#dbe3ee; padding:7px 11px; border-radius:999px; font-size:13px}
+  .pill.red{border-color:rgba(228,6,19,.65); background:rgba(228,6,19,.14); color:#ffd9dd}
+  .pill.green{border-color:rgba(34,197,94,.55); background:rgba(34,197,94,.12); color:#baf7d0}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:18px}
+  .card{background:linear-gradient(180deg,rgba(30,41,59,.92),rgba(23,32,51,.92)); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:0 10px 30px rgba(2,6,23,.25)}
+  .card h2{margin:0 0 8px; font-size:19px; letter-spacing:-.01em}
+  .card h3{margin:0 0 6px; font-size:15px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .stat .num{font-size:30px; font-weight:900; letter-spacing:-.03em; line-height:1.1}
+  .stat .label{color:#c7d2e0; font-size:13px; margin-top:2px}
+  .stat .hint{color:var(--muted); font-size:12px; margin-top:6px}
+  section{margin-top:34px}
+  h2.sec{font-size:24px; margin:0 0 4px; letter-spacing:-.02em}
+  .secsub{color:var(--muted); margin:0 0 16px; font-size:14px}
+  .rule{height:1px; background:linear-gradient(90deg,var(--red),transparent); margin:0 0 18px}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:11px 12px; border-bottom:1px solid rgba(51,65,85,.85); vertical-align:top}
+  th{color:#c7d2e0; font-size:12px; text-transform:uppercase; letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(56,189,248,.05)}
+  .before{color:#ffb3bb; background:rgba(228,6,19,.12)}
+  .after{color:#baf7d0; background:rgba(34,197,94,.10)}
+  .delta{color:#fde68a; white-space:nowrap}
+  .ok{color:#baf7d0}
+  .bad{color:#ffb3bb}
+  .warn{color:#fde68a}
+  .sev{display:inline-block; font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid var(--line)}
+  .sev.alto{color:#ffd9dd; background:rgba(228,6,19,.18); border-color:rgba(228,6,19,.6)}
+  .sev.medio{color:#fde68a; background:rgba(245,158,11,.14); border-color:rgba(245,158,11,.55)}
+  .sev.bajo{color:#bfdbfe; background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.45)}
+  ul.clean{list-style:none; padding:0; margin:0}
+  ul.clean li{position:relative; padding:9px 0 9px 30px; border-bottom:1px solid rgba(51,65,85,.6)}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li:before{content:"✓"; position:absolute; left:0; top:9px; color:var(--green); font-weight:900}
+  ul.clean li.problem:before{content:"!"; color:var(--red); font-weight:900}
+  ul.clean li.info:before{content:"•"; color:var(--blue); font-weight:900; left:2px}
+  .bar{height:12px; border-radius:999px; background:rgba(15,23,42,.9); border:1px solid var(--line); overflow:hidden; margin:7px 0 2px}
+  .bar > span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--red),#ff6b78)}
+  .bar.green > span{background:linear-gradient(90deg,#16a34a,#4ade80)}
+  .bar.blue > span{background:linear-gradient(90deg,#0284c7,#7dd3fc)}
+  .bar.amber > span{background:linear-gradient(90deg,#b45309,#fbbf24)}
+  .metric{display:grid; grid-template-columns:1fr auto; gap:2px 14px; align-items:center}
+  .metric .name{grid-column:1}
+  .metric .val{grid-column:2; text-align:right; font-weight:800}
+  .metric .bar{grid-column:1 / -1}
+  .opts{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .opt{border:1px solid var(--line); border-radius:var(--radius); padding:16px; background:rgba(15,23,42,.45)}
+  .opt.recommended{border-color:rgba(228,6,19,.75); background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(30,41,59,.7))}
+  .opt .letter{font-weight:900; color:var(--red); font-size:18px}
+  .opt h4{margin:4px 0 6px; font-size:16px}
+  .note{border-left:4px solid var(--amber); background:rgba(245,158,11,.10); padding:12px 14px; border-radius:10px; color:#fde68a; font-size:14px}
+  .note.blue{border-left-color:var(--blue); background:rgba(56,189,248,.10); color:#dbeafe}
+  .note.green{border-left-color:var(--green); background:rgba(34,197,94,.10); color:#baf7d0}
+  footer{margin-top:40px; border-top:1px solid var(--line); padding-top:18px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  @media (max-width:640px){ .wrap{padding:22px 14px 50px} header.hero{padding:22px 18px} table{font-size:13px} th,td{padding:9px} }
+  @media print{
+    body{background:#fff;color:#111827}
+    .card,header.hero,.opt{box-shadow:none;background:#fff}
+    .muted,.secsub{color:#4b5563}
+    .bar{background:#e5e7eb}
+    a{color:#1d4ed8}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PPA v2.0 · Project Performance Auditor · Barrida automática</div>
+    <h1>PPA Audit Report <span>— Hubie Madre</span></h1>
+    <p class="sub">Auditoría de rendimiento, accesibilidad y mantenimiento del panel administrativo multiltenant de Hubie SaaS. Alcance real del repositorio el 2026-12-16; verificación ejecutada con la suite completa y el build del Worker.</p>
+    <div class="meta">
+      <span class="pill red">📅 Miércoles 16 de diciembre de 2026 · 14:55 CST (UTC-6)</span>
+      <span class="pill">📁 Repo: <code>juliiocontreras/hubie</code></span>
+      <span class="pill">🌿 Rama: <code>feature/PPA-2026-12-16</code></span>
+      <span class="pill">🔖 Commit: <code>7dd73f1</code></span>
+      <span class="pill green">✅ Tests 544/544</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card stat">
+      <div class="num">523</div>
+      <div class="label">archivos analizados</div>
+      <div class="hint">excluye <code>node_modules</code>, <code>.git</code> e imágenes; 4.90 MB / 72,011 líneas</div>
+    </div>
+    <div class="card stat">
+      <div class="num">42</div>
+      <div class="label">HTML auditados</div>
+      <div class="hint">60 imágenes, 0 sin alt, 0 IDs duplicados, 0 tags mal cerrados</div>
+    </div>
+    <div class="card stat">
+      <div class="num">544</div>
+      <div class="label">tests passing</div>
+      <div class="hint">suite completa <code>node --test</code>, 0 fallos antes y después</div>
+    </div>
+    <div class="card stat">
+      <div class="num">60 → 0</div>
+      <div class="label">botones sin <code>type</code></div>
+      <div class="hint">inputs sin tipo: 18 → 0 · dialogs sin nombre: 2 → 0</div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">Resumen ejecutivo</h2>
+    <div class="rule"></div>
+    <p>Hubie Madre es el panel central de la plataforma: crea empresas, asigna Suites y Tools, gestiona cobros, miembros, invitaciones y auditoría. El código base estaba sano: sin errores de sintaxis, sin <code>eval</code>, sin <code>localStorage</code> con tokens y con 544/544 tests verdes. Los hallazgos son sobre todo de <b>accesibilidad y robustez de formularios</b> (botones/inputs sin tipo explícito, dialogs sin nombre accesible) y de <b>deuda menor</b> (una función muerta, estilos inline cosméticos y candidatos a limpieza CSS). Se aplicaron las correcciones seguras en una rama, sin tocar <code>main</code>.</p>
+    <div class="note green" style="margin-top:14px"><b>Resultado:</b> 12 hallazgos identificados; 5 corregidos en esta rama (60→0 botones sin type, 18→0 inputs sin type, 2→0 dialogs sin nombre, 4 landmarks nombrados, 1 función muerta eliminada). Los 12 avisos de html-validate restantes son estilos inline cosméticos, que se dejaron intactos para no romper el diseño.</div>
+  </section>
+
+  <section>
+    <h2 class="sec">🔍 Problemas encontrados</h2>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>Hallazgo</th><th style="width:110px">Severidad</th><th style="width:120px">Estado</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>60 botones sin <code>type</code></b> (Madre 38 etiquetas por copias, App 22): por defecto son <code>submit</code>; si alguno entra en un formulario, puede enviarlo sin querer.</td><td><span class="sev alto">Alto</span></td><td><span class="ok">✅ Corregido</span></td></tr>
+        <tr><td>2</td><td><b>18 inputs sin <code>type</code></b> (10 Madre, 4 App, 4 Contacto): el navegador asume <code>texto</code>; falta semántica y validación explícita.</td><td><span class="sev alto">Alto</span></td><td><span class="ok">✅ Corregido</span></td></tr>
+        <tr><td>3</td><td><b>2 dialogs sin nombre accesible</b> (<code>#record-dialog</code> en la App): un modal sin <code>aria-labelledby</code> no tiene nombre para lectores de pantalla.</td><td><span class="sev medio">Medio</span></td><td><span class="ok">✅ Corregido</span></td></tr>
+        <tr><td>4</td><td><b>4 landmarks sin nombre único</b> (nav de Configuración y pie de sidebar en Madre; nav “Mi cuenta” y nav de sesión en App): la navegación por landmarks resulta ambigua.</td><td><span class="sev medio">Medio</span></td><td><span class="ok">✅ Corregido</span></td></tr>
+        <tr><td>5</td><td><b>1 función muerta</b>: <code>loadMembers(id)</code> en <code>assets/admin-console.js</code>, definida y nunca llamada; <code>openDetail</code> usa <code>renderMembers</code> directo.</td><td><span class="sev bajo">Bajo</span></td><td><span class="ok">✅ Eliminada</span></td></tr>
+        <tr><td>6</td><td><b>12 estilos inline</b> en los 3 archivos clave (Madre 4, App 6, Contacto 2): lint <code>no-inline-style</code>. Son ajustes cosméticos deliberados (colores de marca, grid, margen).</td><td><span class="sev bajo">Bajo</span></td><td><span class="warn">⏸️ Pendiente</span></td></tr>
+        <tr><td>7</td><td><b>47 clases CSS sin uso estático</b> (styles.css 22, navigation.css 11, compact.css 9, experience.css 4, pwa-refined.css 1) y <b>13 reglas duplicadas exactas</b> en 5 hojas. Pueden ser override responsive o clases dinámicas; no se eliminaron por riesgo visual.</td><td><span class="sev medio">Medio</span></td><td><span class="warn">⏸️ Candidatas</span></td></tr>
+        <tr><td>8</td><td><b>Catálogo con <code>complete: false</code></b> aunque tiene 10 Suites, 41 Tools y 6 extras, sin IDs duplicados y todas las Tools con precio. La bandera no se actualizó tras la validación de precios de 2026-12-13.</td><td><span class="sev bajo">Bajo</span></td><td><span class="warn">⏸️ Pendiente</span></td></tr>
+        <tr><td>9</td><td><b>Logo oficial PNG de 207,689 B</b> (1220×320) en pantallas de login. Docs y tests lo protegen (“nunca alterar el logo oficial”), así que no se reemplazó por SVG/WebP.</td><td><span class="sev bajo">Bajo</span></td><td><span class="warn">⏸️ Requiere decisión</span></td></tr>
+        <tr><td>10</td><td><b>42 asignaciones <code>innerHTML</code></b> en JS: las revisadas usan <code>escape()</code> o constantes internas (título de vista, catálogo, gráficos). No se encontró interpolación directa de datos de usuario.</td><td><span class="sev bajo">Bajo</span></td><td><span class="ok">🟢 Revisado</span></td></tr>
+        <tr><td>11</td><td><b><code>document.write</code></b> en <code>operational-commerce.js</code> para la ventana de impresión, con escapado de <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> y comillas. Patrón legado pero funcional.</td><td><span class="sev bajo">Bajo</span></td><td><span class="warn">⏸️ Sin acción</span></td></tr>
+        <tr><td>12</td><td><b>Rutas legacy</b> <code>madre/index.html</code>, <code>template/index.html</code>, <code>panel/index.html</code> y <code>data/*.json</code> no existen: fueron eliminadas por el dead-code cleanup y los tests las prohíben. Las equivalentes reales son <code>madre/app.html</code>, <code>app/index.html</code>, <code>worker/public/</code> y <code>assets/catalog.json</code>. <b>No es un fallo.</b></td><td><span class="sev bajo">Info</span></td><td><span class="ok">🟢 Es diseño</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note blue" style="margin-top:14px"><b>Nota de alcance:</b> la orden de barrida citaba rutas de una versión anterior. El árbol real ya las rechaza por test (<code>deadcode-cleanup.test.mjs</code>), así que la auditoría se hizo sobre la estructura viva: <code>madre/app.html</code>, <code>app/index.html</code>, <code>worker/public/</code>, <code>assets/</code>, <code>worker/src/index.js</code> y <code>tests/</code>.</div>
+  </section>
+
+  <section>
+    <h2 class="sec">🔧 Optimizaciones realizadas</h2>
+    <div class="rule"></div>
+    <ul class="clean">
+      <li><b>60 etiquetas de botón</b> en las fuentes raíz y su copia de despliegue: 17 en Madre + 11 en App con <code>type="button"</code>; los 2 botones de envío reales de Madre quedaron explícitos en <code>type="submit"</code>.</li>
+      <li><b>18 inputs</b> con <code>type="text"</code> o <code>type="search"</code> explícito (Madre 5, App 2, Contacto 2 por fuente; duplicados en <code>worker/public</code>).</li>
+      <li><b>Dialog de registro</b> de la App con <code>aria-labelledby="dialog-heading"</code>; el <code>h2</code> ya tenía id.</li>
+      <li><b>4 landmarks</b> nombrados: “Configuración” y “Acceso y sesión” en Madre; “Mi cuenta” y “Sesión” en App. El gráfico de pipeline pasó a <code>role="img"</code> con su etiqueta.</li>
+      <li><b>Función muerta <code>loadMembers</code></b> eliminada de <code>admin-console.js</code> (1 función, ~110 B).</li>
+      <li><b>Cabecera JSDoc</b> en <code>admin-console.js</code> con contratos de rendimiento/seguridad (api/write, textContent vs innerHTML, errores sin filtrar tokens).</li>
+      <li><b>Doctype en mayúsculas</b> en Madre y App, y <code>for</code> redundante removido del label de búsqueda (el input está anidado).</li>
+      <li><b>Build sincronizado</b> con <code>node scripts/build-worker-assets.mjs</code>: 108 archivos en <code>worker/public</code>, sin archivos prohibidos; 8 archivos modificados, +98/−74 líneas.</li>
+    </ul>
+    <div class="note green" style="margin-top:14px"><b>Verificación:</b> <code>node --test</code> → 544 pass / 0 fail; <code>node --check assets/admin-console.js</code> → OK; <code>html-validate</code> → Madre 33→4, App 23→6, Contacto 2→2 (restantes solo estilos inline); <code>git diff --check</code> → limpio.</div>
+  </section>
+
+  <section>
+    <h2 class="sec">📊 Comparación de código (antes / después)</h2>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Delta</th><th>Qué cambió</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code></td><td class="before">21,286 B · 78 L</td><td class="after">21,728 B · 78 L</td><td class="delta">+442 B / +0 L</td><td>types, landmarks, doctype, label</td></tr>
+        <tr><td><code>app/index.html</code></td><td class="before">13,961 B · 31 L</td><td class="after">14,271 B · 31 L</td><td class="delta">+310 B / +0 L</td><td>types, dialog ARIA, role img, doctype</td></tr>
+        <tr><td><code>contacto.html</code></td><td class="before">24,257 B · 132 L</td><td class="after">24,413 B · 132 L</td><td class="delta">+156 B / +0 L</td><td>2 inputs con type=text</td></tr>
+        <tr><td><code>assets/admin-console.js</code></td><td class="before">34,902 B · 550 L</td><td class="after">35,893 B · 562 L</td><td class="delta">+991 B / +12 L</td><td>JSDoc +13 L, −1 función muerta</td></tr>
+        <tr class="muted"><td><code>worker/public/...</code> (copias)</td><td class="before">synced</td><td class="after">synced</td><td class="delta">mismo delta</td><td>regenerado por build</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:12px">El crecimiento es pequeño y propositivo: tipos explícitos y atributos ARIA cuestan ~900 B en las tres páginas; el JS gana 991 B por la documentación y pierde la función muerta. No hay cambios de layout ni de estilos.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">📈 Métricas de mejora</h2>
+    <div class="rule"></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Accesibilidad / robustez</h3>
+        <div class="metric"><span class="name">Botones sin type</span><span class="val">60 → 0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Inputs sin type</span><span class="val">18 → 0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Dialogs sin nombre</span><span class="val">2 → 0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Landmarks nombrados</span><span class="val">0 → 4</span><span class="bar blue"><span style="width:80%"></span></span></div>
+        <div class="metric"><span class="name">Errores html-validate (3 archivos)</span><span class="val">58 → 12</span><span class="bar amber"><span style="width:21%"></span></span></div>
+      </div>
+      <div class="card">
+        <h3>Código / rendimiento</h3>
+        <div class="metric"><span class="name">Funciones muertas en consola</span><span class="val">1 → 0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Tests pasando</span><span class="val">544 / 544</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Errores de sintaxis JS</span><span class="val">0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Tamaño añadido (3 páginas)</span><span class="val">+908 B</span><span class="bar amber"><span style="width:12%"></span></span></div>
+        <div class="metric"><span class="name">Tamaño JS consola</span><span class="val">+991 B</span><span class="bar amber"><span style="width:13%"></span></span></div>
+      </div>
+      <div class="card">
+        <h3>Salud general del repo</h3>
+        <div class="metric"><span class="name">Archivos analizados</span><span class="val">523</span><span class="bar blue"><span style="width:72%"></span></span></div>
+        <div class="metric"><span class="name">Imágenes sin alt</span><span class="val">0 / 60</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">IDs duplicados</span><span class="val">0</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">JSON inválidos</span><span class="val">0 / 5</span><span class="bar green"><span style="width:100%"></span></span></div>
+        <div class="metric"><span class="name">Clases CSS candidatas a eliminar</span><span class="val">47</span><span class="bar amber"><span style="width:62%"></span></span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px"><b>Lectura:</b> las mejoras de accesibilidad son 100% cerradas en los tres focos. Los 12 avisos restantes son estilos inline cosméticos; las 47 clases CSS y 13 reglas duplicadas son <b>candidatas</b>, no basura confirmado, porque pueden corresponder a estados dinámicos o overrides media query. La deuda de tamaño es marginal (+908 B en páginas de ~14–24 KB).</div>
+  </section>
+
+  <section>
+    <h2 class="sec">🧪 Verificación ejecutada</h2>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>Verificación</th><th>Resultado</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Suite completa <code>node --test</code></td><td class="ok">544 pass / 0 fail (~18 s)</td><td>Antes y después de los parches; sin tests modificados</td></tr>
+        <tr><td><code>node --check assets/admin-console.js</code></td><td class="ok">OK</td><td>Sintaxis JS válida</td></tr>
+        <tr><td><code>html-validate</code> Madre / App / Contacto</td><td class="warn">33→4 / 23→6 / 2→2</td><td>Restantes solo <code>no-inline-style</code> cosmético</td></tr>
+        <tr><td><code>node scripts/build-worker-assets.mjs</code></td><td class="ok">108 archivos</td><td>Sin archivos prohibidos; <code>worker/public</code> sincronizado</td></tr>
+        <tr><td><code>git diff --check</code></td><td class="ok">Limpio</td><td>Sin espacios en blanco problemáticos</td></tr>
+        <tr><td><code>git diff --stat</code></td><td class="ok">8 archivos, +98/−74</td><td>Fuentes raíz + copias de despliegue</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">🌳 Opciones de despliegue</h2>
+    <div class="rule"></div>
+    <div class="opts">
+      <div class="opt recommended">
+        <span class="letter">A)</span>
+        <h4>Rama secundaria — recomendado</h4>
+        <p class="small muted">Ya creada y committeada: <code>feature/PPA-2026-12-16</code> @ <code>7dd73f1</code>. Incluye las correcciones de accesibilidad y la eliminación de la función muerta. Sin cambios en <code>main</code>.</p>
+        <p class="small">Siguiente: revisar diff → push a <code>origin</code> → pull request → merge.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">B)</span>
+        <h4>Sobrescribir directamente</h4>
+        <p class="small muted">Aplicar en <code>main</code> sin rama. Más rápido, pero salta revisión y deja el historial sin trazabilidad de la auditoría. No recomendado para un cambio de accesibilidad que toca formularios.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">C)</span>
+        <h4>Solo reporte</h4>
+        <p class="small muted">Dejar la rama como artefacto y no desplegar. Útil si Julio prefiere validar visualmente primero o esperar el siguiente paso de diseño.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">D)</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p class="small muted">Aplicar solo lo de accesibilidad y dejar candidatas CSS, <code>complete:false</code> y el logo para una segunda pasada. Es lo más conservador si hay prisa por producción.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px"><b>Estado actual:</b> la opción A está aplicada localmente (rama + commit). <b>No se ha hecho push a origin ni merge a main.</b> Los archivos no rastreados <code>_backup_summary.py</code>, <code>_serve.js</code>, <code>_validate.py</code> y <code>data/backup/</code> quedaron fuera del commit; requieren decisión de limpieza o inclusión.</div>
+  </section>
+
+  <section>
+    <h2 class="sec">❓ Pregunta de aprobación</h2>
+    <div class="rule"></div>
+    <p>¿Apruebas el <b>push</b> de <code>feature/PPA-2026-12-16</code> y un pull request hacia <code>main</code>, o prefieres <b>C</b> (solo reporte) o <b>D</b> (parcial)? Si aceptas A, el siguiente paso es revisar las 8 nuevas líneas de JSDoc y los 30 cambios de atributos en las fuentes raíz antes de fusionar.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3>📁 Proyecto auditado</h3><p class="small muted">Hubie SaaS · WebApp Madre (panel admin multiltenant) + su PWA de cliente y catálogo. Rama <code>feature/PPA-2026-12-16</code>.</p></div>
+      <div class="card"><h3>🔍 Problemas</h3><p class="small muted">12 hallazgos: 5 corregidos y 7 observaciones (estilos inline, candidatas CSS, catálogo, logo, document.write y rutas legacy).</p></div>
+      <div class="card"><h3>🔧 Optimizaciones</h3><p class="small muted">60 botones y 18 inputs tipados, dialog ARIA, 4 landmarks, función muerta eliminada, JSDoc, doctype y build sincronizado.</p></div>
+      <div class="card"><h3>📊 Presentación</h3><p class="small muted"><code>presentaciones/2026-12-16_1455_madre.html</code> (este archivo).</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>PPA v2.0 · Hubie SaaS · 2026-12-16 · Reporte generado por auditoría automatizada</span>
+    <span>Base: <code>b713495</code> · Cambio: <code>7dd73f1</code> · Rama: <code>feature/PPA-2026-12-16</code></span>
+  </footer>
+
+</div>
+</body>
+</html>
