@@ -1,3 +1,16 @@
+/**
+ * Hubie Madre — consola administrativa multiltenant.
+ *
+ * Rendimiento y seguridad:
+ * - Toda la comunicación va por api()/write(); el demo usa demo-backend.js
+ *   y nunca toca la red. Las respuestas se cachean con no-store.
+ * - Los textos se insertan con textContent (node()), no innerHTML con
+ *   datos del usuario; innerHTML solo se usa para plantillas internas.
+ * - Los errores de red/API se muestran en #feedback con el mensaje del
+ *   servidor, sin filtrar tokens ni rutas internas.
+ *
+ * @module admin-console
+ */
 'use strict';
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const demoApi=async(path,options)=> (await import('./demo-backend.js')).demoRequest(path,options);
@@ -328,7 +341,6 @@ function renderMembers(items){
  }
  if(!items.length)host.append(node('p','Aún no hay miembros. Autoriza el primer correo con el formulario de abajo.','help'));
 }
-async function loadMembers(id){renderMembers((await api('/api/admin/tenants/'+id+'/members')).members);}
 async function loadInvitations(id){
  const data=await api('/api/admin/tenants/'+id+'/invitations');
  const refresh=async()=>{const fresh=await api('/api/admin/tenants/'+id+'/invitations');return {invitations:fresh.invitations};};
