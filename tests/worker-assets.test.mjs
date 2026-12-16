@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import {access, mkdtemp, readFile, rm, writeFile, mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {ROOT_FILES, SUBDIRS, ASSETS_DIR, verifyPublicDir, buildWorkerAssets} from '../scripts/build-worker-assets.mjs';
 
-const repo = new URL('..', import.meta.url).pathname;
+const repo = fileURLToPath(new URL('..', import.meta.url));
 const forbidden = /\.(mjs|sql|map)$/i;
 
 test('la lista permitida no incluye nada prohibido', () => {

@@ -3,18 +3,36 @@
 // conteo de tablas. Nunca toca Turso cloud ni la base viva.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {createClient} from '@libsql/client';
 import {MIGRATIONS, CORE_TABLES, migrateDatabase} from '../scripts/migrate-test-db.mjs';
 
-const run = promisify(execFile);
+function resolveNode() {
+ const candidates = ['C:/Program Files/nodejs/node.exe', process.execPath, process.env.NODE, 'node'];
+ for (const candidate of candidates) {
+  if (!candidate || (candidate.includes('\\') && !existsSync(candidate))) continue;
+  try { execFileSync(candidate, ['-v'], {stdio: 'ignore'}); return candidate; } catch { /* siguiente */ }
+ }
+ return process.execPath;
+}
+const nodeBin = resolveNode();
 const tempDb = async t => {
  const dir = await mkdtemp(join(tmpdir(), 'hubie-migrate-'));
- t.after(() => rm(dir, {recursive: true, force: true}));
+ t.after(async () => {
+  // Windows retiene el archivo hasta que se suelten los handles de libSQL.
+  for (let attempt = 0; attempt < 20; attempt++) {
+   try { await rm(dir, {recursive: true, force: true}); return; }
+   catch (error) {
+    if (!['EBUSY', 'EPERM'].includes(error?.code)) throw error;
+    await new Promise(r => setTimeout(r, 100));
+   }
+  }
+ });
  return {dir, url: 'file:' + join(dir, 'test.db')};
 };
 
@@ -69,12 +87,21 @@ test('la 027 deja sku en tenant_catalog_items y acepta INSERT con sku', async t 
  }
 });
 
+const repo = fileURLToPath(new URL('..', import.meta.url));
+function runNodeCli(args, options) {
+ try {
+  return {code: 0, stdout: execFileSync(nodeBin, args, {...options, encoding: 'utf8'}).toString()};
+ } catch (error) {
+  return {code: error.status ?? 1, stdout: String(error.stdout ?? '')};
+ }
+}
+
 test('CLI: sin --apply sale con código 2; con --apply migra y reporta 127 tablas', async t => {
- await assert.rejects(run('node', ['scripts/migrate-test-db.mjs'], {cwd: new URL('..', import.meta.url).pathname}),
-  error => error.code === 2);
+ const first = runNodeCli(['scripts/migrate-test-db.mjs'], {cwd: repo});
+ assert.equal(first.code, 2, 'sin --apply debe salir con código 2');
  const {url} = await tempDb(t);
- const {stdout} = await run('node', ['scripts/migrate-test-db.mjs', '--apply'], {
-  cwd: new URL('..', import.meta.url).pathname,
+ const {stdout} = runNodeCli(['scripts/migrate-test-db.mjs', '--apply'], {
+  cwd: repo,
   env: {...process.env, TURSO_DATABASE_URL: url, TURSO_AUTH_TOKEN: 'local-sin-token'}
  });
  assert.match(stdout, /127 tablas/);
