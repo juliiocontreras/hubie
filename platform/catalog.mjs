@@ -3,7 +3,7 @@ import catalogData from '../assets/catalog.json' with { type: 'json' };
 // el bundler de Wrangler incluye el JSON en el bundle. En Node 22+ el
 // import con atributo type:'json' es nativo.
 const source=catalogData;
-// Catalog version 2 is the project's confirmed Hubie Tabla Datos Simple v5.
+// Catalog version 3 is the project's confirmed Hubie Tabla Datos Simple v5.
 // Do not derive prices from data/suites.json (an incompatible older catalogue).
 export const catalog=Object.freeze(source);
 const suiteMap=new Map(catalog.suites.map(s=>[s.id,s]));
