@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Catálogo de Datos</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#1E293B; --card2:#172033;
+    --line:#334155; --text:#E2E8F0; --muted:#94A3B8;
+    --red:#E40613; --green:#22C55E; --amber:#F59E0B; --blue:#38BDF8; --purple:#A78BFA;
+    --radius:16px; --shadow:0 18px 50px rgba(2,6,23,.45);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--text); background:
+      radial-gradient(900px 500px at 10% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(800px 500px at 95% 0%, rgba(56,189,248,.10), transparent 55%),
+      linear-gradient(180deg,#0B1220 0%, var(--bg) 40%, #0B1220 100%);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Nunito",Arial,sans-serif;
+    line-height:1.55; font-size:16px;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:34px 22px 70px}
+  .hero{
+    position:relative; overflow:hidden; border:1px solid var(--line); border-radius:22px;
+    background:linear-gradient(135deg,rgba(228,6,19,.16),rgba(30,41,59,.7) 48%,rgba(56,189,248,.10));
+    padding:30px 28px; box-shadow:var(--shadow);
+  }
+  .hero .kicker{color:var(--red); font-weight:800; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  .hero h1{margin:8px 0 6px; font-size:clamp(24px,3.4vw,38px); line-height:1.15}
+  .hero p{margin:0; color:var(--muted)}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .pill{font-size:13px; border:1px solid var(--line); background:rgba(15,23,42,.55); padding:7px 12px; border-radius:999px; color:var(--text)}
+  .pill b{color:#fff}
+  .pill.red{border-color:rgba(228,6,19,.55); color:#FFD9DC}
+  h2{font-size:21px; margin:38px 0 14px; display:flex; align-items:center; gap:10px}
+  h2 .n{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:10px; background:rgba(228,6,19,.16); border:1px solid rgba(228,6,19,.4); font-size:15px}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:0 10px 30px rgba(2,6,23,.25)}
+  .card h3{margin:0 0 8px; font-size:16px}
+  .card p, .card li{color:var(--muted); font-size:14.5px; margin:6px 0}
+  .card ul{margin:8px 0 0; padding-left:18px}
+  .card b{color:#fff}
+  .prob{border-left:4px solid var(--amber)}
+  .prob.crit{border-left-color:var(--red)}
+  .prob.info{border-left-color:var(--blue)}
+  .tag{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .tag.high{color:#FFD9DC; border-color:rgba(228,6,19,.6); background:rgba(228,6,19,.14)}
+  .tag.med{color:#FDE68A; border-color:rgba(245,158,11,.5); background:rgba(245,158,11,.12)}
+  .tag.low{color:#BAE6FD; border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.12)}
+  code, .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px}
+  pre{background:#0B1220; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; margin:10px 0 0; font-size:13px; line-height:1.5}
+  pre .red{color:#FF9AA6} pre .grn{color:#86EFAC} pre .mut{color:#94A3B8} pre .yel{color:#FCD34D}
+  table{width:100%; border-collapse:collapse; font-size:14px; margin-top:10px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em}
+  td b{color:#fff}
+  .bar{height:12px; border-radius:999px; background:rgba(15,23,42,.8); border:1px solid var(--line); overflow:hidden}
+  .bar > span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--red),#FF6B6B)}
+  .bar.blue > span{background:linear-gradient(90deg,#0EA5E9,var(--blue))}
+  .bar.green > span{background:linear-gradient(90deg,#16A34A,var(--green))}
+  .metric{display:flex; justify-content:space-between; gap:12px; font-size:14px; margin:12px 0 4px}
+  .metric span:first-child{color:var(--muted)}
+  .metric b{color:#fff}
+  .ops{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:14px}
+  .opt{border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(15,23,42,.5)}
+  .opt .letra{font-weight:900; color:var(--red); font-size:18px}
+  .opt h4{margin:4px 0 6px; font-size:15.5px}
+  .opt p{margin:0; font-size:13.5px; color:var(--muted)}
+  .opt.rec{border-color:rgba(34,197,94,.6); background:rgba(34,197,94,.08)}
+  .opt.rec .letra{color:var(--green)}
+  footer{margin-top:34px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .two{display:grid; gap:16px; grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">PPA v2.0 · Barrida automática</div>
+    <h1>PPA Audit Report — Hubie Catálogo de Datos</h1>
+    <p>Auditoría de la capa de datos y del pipeline de build del SaaS Hubie (catálogo de suites, tools y extras, validación en <code>platform/catalog.mjs</code> y espejo <code>worker/public</code>).</p>
+    <div class="meta">
+      <span class="pill"><b>Fecha</b> 2026-12-16 19:35 CST</span>
+      <span class="pill"><b>Repo</b> hubie (juliiocontreras)</span>
+      <span class="pill"><b>Rama</b> feature/PPA-2026-12-16</span>
+      <span class="pill"><b>Commit</b> 4e263d7</span>
+      <span class="pill red"><b>Alcance</b> datos + build (madre/app ya auditado 14:55)</span>
+    </div>
+  </div>
+
+  <h2><span class="n">1</span> Alcance y estado previo</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Qué se escaneó</h3>
+      <ul>
+        <li><code>madre/app.html</code> y <code>app/index.html</code> — ya auditados y corregidos hoy a las 14:55 (commits <code>7dd73f1</code>, <code>aedfe4c</code>).</li>
+        <li><code>assets/catalog.json</code> — fuente de precio vigente (v3, 441 líneas, 11,491 bytes).</li>
+        <li><code>platform/catalog.mjs</code> — validación y resolución por id.</li>
+        <li><code>scripts/build-worker-assets.mjs</code> — build de <code>worker/public</code>.</li>
+        <li><code>data/</code> — respaldos legados y su validador <code>_validate.py</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué ya está resuelto (no se toca)</h3>
+      <ul>
+        <li><code>template/</code> y <code>panel/</code>: eliminados el 13/11/2026 como código muerto (<code>docs/DEADCODE-REPORT.md</code>). No son fallos.</li>
+        <li><code>data/*.json</code>: eliminados por catálogo incompatible (14 suites / 30 tools vs v5). Respaldado en <code>data/backup/legados/</code>.</li>
+        <li>Build: <code>assets/</code> y <code>worker/public/assets/</code> coinciden 81/81 archivos, sin diferencias.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Métricas del repositorio</h3>
+      <ul>
+        <li>Tamaño total: <b>6.8 MB</b> (sin <code>node_modules</code>/<code>.git</code>)</li>
+        <li>549 tests automatizados; 143 archivos de test</li>
+        <li>Peso del catálogo: <b>11,491 B</b> · 441 líneas</li>
+        <li>Suite: 10 suites + 41 tools (10 incluidas, 31 de pago) + 6 extras</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span> Problemas encontrados</h2>
+
+  <div class="card prob crit">
+    <h3><span class="tag high">Alta</span> Los respaldos de <code>data/</code> no están en git</h3>
+    <p><code>git status</code> muestra <code>?? data/</code>: las copias legadas (7 JSON, 114–46 entradas) viven <b>solo en el working directory</b>. Si se limpia el directorio o se cambia de máquina, la historia de precios de 2026-09-01 queda sin respaldo versionado. El propio <code>_validate.py</code> lo advierte: "requiere autorización para commitearlos".</p>
+    <pre>$ git status --short
+?? _backup_catalog.py
+?? _backup_summary.py
+?? _serve.js
+?? _validate.py
+?? data/</pre>
+  </div>
+
+  <div class="card prob">
+    <h3><span class="tag med">Media</span> Procedencia del catálogo no verificable</h3>
+    <p><code>assets/catalog.json</code> declara <code>"complete": false</code> y <code>"source": "Hubie_Tabla_Datos_Simple_v5.xlsx (project transcript)"</code>, pero ese .xlsx no existe en el repo. No hay checksum ni rastro de edición: un cambio de precio no puede rastrearse hasta su fuente.</p>
+    <p>Impacto bajo hoy (los precios son los vigentes y pasan validación), alto si se audita o hereda el catálogo.</p>
+  </div>
+
+  <div class="card prob">
+    <h3><span class="tag med">Media</span> Extras con precio no disponibles en el flujo de cotización</h3>
+    <p><code>assets/catalog-ui.js</code> sí renderiza <code>catalog.extras</code> (E001–E006, incl. "Usuario adicional" 990 y "Nueva sucursal" 4,900 MXN), pero <code>assets/quote.js</code> solo filtra <code>catalog.tools</code>. Resultado: un cliente no puede agregar un extra en cotización, aunque exista en catálogo y en facturación (<code>platform/billing-domain.mjs</code> sí los lee).</p>
+    <p>Es una brecha de cobertura de flujo, no un dato corrupto. Corregirla implica tocar la UI de cotización: se propone, no se aplica sin aprobación.</p>
+  </div>
+
+  <div class="card prob info">
+    <h3><span class="tag low">Baja</span> Comentario con versión obsoleta y sin test de invariantes</h3>
+    <p><code>platform/catalog.mjs</code> comentaba "Catalog version 2" mientras el JSON es <code>version: 3</code>. Y no había ningún aserción sobre duplicados de id ni precios inválidos: un catálogo con dos <code>S007</code> pasaría despeinado en <code>getSuite()</code> sin que ningún test lo detectara.</p>
+  </div>
+
+  <h2><span class="n">3</span> Optimizaciones realizadas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>✅ Test de integridad del catálogo (nuevo)</h3>
+      <p><code>tests/catalog-integrity.test.mjs</code> — 66 líneas, 5 tests. Verifica:</p>
+      <ul>
+        <li>ids únicos por colección (suites/tools/extras)</li>
+        <li>precios numéricos y ≥ 0, con <code>price: null</code> solo cuando <code>pricing: "quote"</code></li>
+        <li>prefijos de id consistentes (<code>S###</code>, <code>[CT]###</code>, <code>E###</code>)</li>
+        <li>reglas de cobro coherentes (anticipo 0–1, pagos entero ≥ 1, cuota ≥ 0)</li>
+        <li>cobertura incluido/de pago exhaustiva y <code>users</code> entero ≥ 1</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✅ Comentario corregido</h3>
+      <p><code>platform/catalog.mjs:7</code> — "Catalog version <span class="red">2</span>" → <span class="grn">3</span>, alineado con <code>catalog.json</code>. Sin cambios de comportamiento: 0 líneas añadidas, 0 eliminadas, 0 bytes.</p>
+    </div>
+    <div class="card">
+      <h3>✅ Verificación completa</h3>
+      <p><code>npm test</code> → <b>549 pass / 0 fail / 0 skipped</b> (27.8 s), incluido el nuevo archivo y los tests de dead-code que protegen la eliminación de <code>data/</code>. Commit <code>4e263d7</code> en la rama PPA.</p>
+    </div>
+  </div>
+
+  <h2><span class="n">4</span> Comparación de código (antes / después)</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Comentario de versión</h3>
+      <pre><span class="mut">// antes</span>
+<span class="red">// Catalog version 2 is the project's</span>
+<span class="mut">// confirmed Hubie Tabla Datos Simple v5.</span>
+
+<span class="mut">// después</span>
+<span class="grn">// Catalog version 3 is the project's</span>
+<span class="mut">// confirmed Hubie Tabla Datos Simple v5.</span></pre>
+      <p class="mono" style="font-size:13px">Δ líneas: 0 · Δ bytes: 0 · Δ comportamiento: 0</p>
+    </div>
+    <div class="card">
+      <h3>Cobertura de datos</h3>
+      <pre><span class="mut">// antes</span>
+catálogo validado a mano
+con _validate.py (Python)
+→ 0 pruebas automatizadas
+  sobre duplicados y precios
+
+<span class="mut">// después</span>
+tests/catalog-integrity.test.mjs
+→ 5 tests · 66 líneas
+→ 100% de las colecciones
+  recorridas en cada ejecución</pre>
+      <p class="mono" style="font-size:13px">Suite: 549/549 tras el cambio</p>
+    </div>
+  </div>
+
+  <h2><span class="n">5</span> Métricas de mejora</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Tests y regresiones</h3>
+      <div class="metric"><span>Suite completa</span><b>549/549 pass</b></div>
+      <div class="bar green" style="margin-bottom:12px"><span style="width:100%"></span></div>
+      <div class="metric"><span>Tests nuevos de datos</span><b>5</b></div>
+      <div class="bar blue" style="margin-bottom:12px"><span style="width:83%"></span></div>
+      <div class="metric"><span>Regresiones introducidas</span><b>0</b></div>
+      <div class="bar green"><span style="width:100%"></span></div>
+    </div>
+    <div class="card">
+      <h3>Integridad del catálogo</h3>
+      <div class="metric"><span>IDs duplicados</span><b>0</b></div>
+      <div class="bar green" style="margin-bottom:12px"><span style="width:100%"></span></div>
+      <div class="metric"><span>Precios inválidos</span><b>0</b></div>
+      <div class="bar green" style="margin-bottom:12px"><span style="width:100%"></span></div>
+      <div class="metric"><span>Sync build (assets/ ↔ worker/public)</span><b>81/81</b></div>
+      <div class="bar green"><span style="width:100%"></span></div>
+    </div>
+    <div class="card">
+      <h3>Tamaño y desempeño</h3>
+      <div class="metric"><span>Cambio en código de producción</span><b>0 B</b></div>
+      <div class="bar" style="margin-bottom:12px"><span style="width:0%"></span></div>
+      <div class="metric"><span>Test añadido</span><b>3,054 B / 66 L</b></div>
+      <div class="bar blue" style="margin-bottom:12px"><span style="width:45%"></span></div>
+      <div class="metric"><span>Catálogo (sin cambios)</span><b>11,491 B</b></div>
+      <div class="bar"><span style="width:100%"></span></div>
+      <p style="font-size:13px;margin:12px 0 0">Rendimiento y accesibilidad: <b>sin cambios</b> — no se tocó UI ni runtime del navegador en esta barrida.</p>
+    </div>
+  </div>
+
+  <h2><span class="n">6</span> Decisiones pendientes (necesitan tu visto bueno)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Decisión</th><th>Por qué</th><th>Riesgo de esperar</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Commitear <code>data/backup/</code> (7 JSON legados + resumen)</td><td>Solo existe en working directory; hay historia de precios que no está en git</td><td>Pérdida total de la rescisión histórica</td></tr>
+      <tr><td>2</td><td>Añadir <code>extras</code> a <code>assets/quote.js</code></td><td>E001/E002 con precio no se pueden cotizar</td><td>Venta perdida de upsell (990–4,900 MXN)</td></tr>
+      <tr><td>3</td><td>Fijar <code>"complete": true</code> + checksum del .xlsx origen</td><td>Procedencia del catálogo no verificable</td><td>No se puede auditar ni heredar precios</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">7</span> Opciones de despliegue</h2>
+  <div class="ops">
+    <div class="opt rec">
+      <div class="letra">A</div>
+      <h4>Mantener rama y mergear tras revisión</h4>
+      <p><code>feature/PPA-2026-12-16</code> ya contiene <code>4e263d7</code> (test + comentario). Se fusiona a <code>main</code> cuando Julio revise el diff. Revertible con un botón.</p>
+    </div>
+    <div class="opt">
+      <div class="letra">B</div>
+      <h4>Sobrescribir main directamente</h4>
+      <p>No recomendado: <code>main</code> queda con un test y un comentario sin PR ni revisión, y se pierde el rastro PPA.</p>
+    </div>
+    <div class="opt">
+      <div class="letra">C</div>
+      <h4>Solo reporte (no ejecutar)</h4>
+      <p>Se revierte <code>4e263d7</code> y se conserva únicamente este informe. Útil si el test se considera ruido.</p>
+    </div>
+    <div class="opt">
+      <div class="letra">D</div>
+      <h4>Ejecutar parcialmente</h4>
+      <p>Aplicar solo el test (recomendado) y descartar el cambio de comentario, o al revés. Ambos son independientes y revertibles.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>PPA v2.0 · Auditoría automática 24/7 · generado 2026-12-16 19:35 CST</span>
+    <span>Sin cambios en madre/app.html ni app/index.html (auditados 14:55) · no se pusheó a remoto</span>
+  </footer>
+
+</div>
+</body>
+</html>
