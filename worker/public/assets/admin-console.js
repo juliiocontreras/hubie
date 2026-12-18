@@ -546,8 +546,14 @@ function initEvents(){
  $('logout').addEventListener('click',async()=>{if(demoMode){location.href='/madre/app.html';return;}await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'});location.reload();});
 }
 async function init(){
- [themeUI,iconUI,invitationsUI,auditUI]=await Promise.all([import('./appearance-ui.js'),import('./ui-icons.js'),import('./invitations-ui.js'),import('./audit-ui.js')]);
- if(demoMode){
+  try{
+    [themeUI,iconUI,invitationsUI,auditUI]=await Promise.all([import('./appearance-ui.js'),import('./ui-icons.js'),import('./invitations-ui.js'),import('./audit-ui.js')]);
+  }catch(e){
+    $('login').hidden=false;
+    $('login-message').textContent='No se pudieron cargar los módulos del panel. Recarga la página o usa la demostración.';
+    return;
+  }
+  if(demoMode){
   $('demo-banner').hidden=false;
   document.querySelector('.sidebar a[href="/app/"]').href='/app/?demo=1';
   if(iconUI)$('logout').replaceChildren(iconUI.icon('logout',18),document.createTextNode('Salir de la demostración'));else $('logout').textContent='Salir de la demostración';
@@ -555,7 +561,7 @@ async function init(){
   document.title='Hubie Madre · Demostración sin conexión';
  }
  initEvents();
- iconUI.decorateSidebar(document.querySelector('.sidebar'));
+ if(iconUI)iconUI.decorateSidebar(document.querySelector('.sidebar'));
  if(demoMode)document.querySelector('.sidebar .brand').href='/madre/app.html?demo=1';
  try{
   const [catalogData,tenantData,platformData]=await Promise.all([api('/api/admin/catalog'),api('/api/admin/tenants'),api('/api/admin/appearance')]);
