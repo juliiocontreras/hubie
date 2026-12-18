@@ -1314,7 +1314,7 @@ async function handleRequest(req,res,assets){
       const handled=await handleStripeEvent(event,{stripe});
       if(handled?.activationPath&&handled?.setupTokenIssued){
         const origin=(process.env.HUBIE_PUBLIC_ORIGIN||'').replace(/\/$/,'')||('http://localhost:'+port);
-        console.info('Onboarding: alta autoservicio para '+handled.organizationId+' — enlace de activación de un solo uso (24 h): '+origin+handled.activationPath);
+        console.info('Onboarding: alta autoservicio para '+handled.organizationId+' — enlace de activación de un solo uso (24 h); ruta: '+origin+String(handled.activationPath||'').split('?')[0]+' [token omitido]');
       }
       return sendApi(res,200,{received:true});
     }catch(error){

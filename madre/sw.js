@@ -1,7 +1,7 @@
-const CACHE='hubie-madre-pwa-premium-v2';
+const CACHE='hubie-madre-pwa-premium-v4';
 const FILES=['/madre/app.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/admin-console.js',
- '/assets/demo-backend.js','/assets/catalog.json','/assets/favicon.svg'];
+ '/assets/demo-backend.js','/assets/import-ui.js','/assets/notifications.js','/assets/invitations-ui.js','/assets/audit-ui.js','/assets/catalog.json','/assets/favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hubie-madre-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

@@ -25,3 +25,8 @@ global) y sin azul en texto. */
 .pill-info{background:#ece9ff;color:var(--brand-1-strong)}
 @media(min-width:761px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1025px){.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Accesibilidad: enlace para saltar al contenido y aviso sin JavaScript. */
+.skip-link{position:fixed;left:12px;top:12px;z-index:300;transform:translateY(-160%);background:#fff;color:#16123a;padding:12px 16px;border:2px solid #E40613;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
+.noscript{position:fixed;left:12px;right:12px;bottom:12px;z-index:300;padding:14px 16px;background:#fff4d8;border:2px solid #f1bb52;color:#6b461b;border-radius:14px;font-size:13px;font-weight:700;line-height:1.5}

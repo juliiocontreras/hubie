@@ -29,6 +29,13 @@ function emptyAction(title,hint,ctaLabel,onClick){
  btn.addEventListener('click',onClick);wrap.append(btn);
  return wrap;
 }
+/**
+ * Llamada a la API de Madre. En modo demo delega en demo-backend.js.
+ * @param {string} path Ruta de la API.
+ * @param {RequestInit} [options] Método, cabeceras y cuerpo de fetch.
+ * @returns {Promise<any>} JSON parseado de la respuesta.
+ * @throws {Error} Si la respuesta no es OK; incluye el estado HTTP en .status.
+ */
 async function api(path,options={}){
  if(demoMode)return demoApi(path,options);
  const r=await fetch(path,{credentials:'same-origin',cache:'no-store',...options});
@@ -36,6 +43,13 @@ async function api(path,options={}){
  if(!r.ok)throw Object.assign(new Error(data.error||'Error al conectar'),{status:r.status});
  return data;
 }
+/**
+ * Escribe JSON en la API. Es el único camino de escritura del panel.
+ * @param {string} path Ruta de la API.
+ * @param {string} method Método HTTP (PUT, PATCH, POST...).
+ * @param {unknown} body Cuerpo a serializar como JSON.
+ * @returns {Promise<any>} Respuesta parseada.
+ */
 async function write(path,method,body){return api(path,{method,headers:{'content-type':'application/json'},body:JSON.stringify(body)});}
 function notice(message,error=false){const e=$('feedback');e.textContent=message;e.classList.toggle('error',error);}
 // Una sola fuente de etiquetas para Madre: el estado de la empresa
@@ -64,6 +78,10 @@ const VIEW_HEADS={
  detail:['HUBIE MADRE · CONFIGURACIÓN','Configurar <span>cliente</span>','Identidad, herramientas, equipo y apariencia de la empresa seleccionada. Los cambios solo la afectan a ella.'],
  appearance:['HUBIE MADRE · APARIENCIA','Apariencia de <span>Hubie Madre</span>','Fondos y estilo del panel administrativo. No cambia el estilo de los clientes.']
 };
+/**
+ * Cambia de vista: muestra la sección pedida, actualiza el H1 y marca aria-current.
+ * @param {string} view Clave de la vista (overview, companies, billing...).
+ */
 function screen(view){
  notice('');
  const head=VIEW_HEADS[view];
@@ -75,7 +93,10 @@ function screen(view){
  }
  if(view!=='appearance'&&state.platformAppearance&&themeUI)themeUI.applyAppearance(state.platformAppearance,document.documentElement,state.platformBackgrounds);
  for(const s of document.querySelectorAll('[id^="view-"]'))s.hidden=s.id!=='view-'+view;
- for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view===view?'page':'false');
+ for(const b of document.querySelectorAll('[data-view]')){
+  if(b.dataset.view===view)b.setAttribute('aria-current','page');
+  else b.removeAttribute('aria-current');
+ }
  if(view==='billing')void renderBilling();
  if(view==='audit')void loadAudit(state.auditFilters||{});
  if(view==='notifications')void renderAdminNotifications();
@@ -260,7 +281,7 @@ function renderMembers(items){
  // TOOLS P0 (C009): permisos por módulo y por miembro. Las invitaciones por
  // correo las hace el frente invites (019); mientras tanto el alta directa
  // autoriza el acceso y el miembro entra con Google.
- host.append(node('p','Invita por correo o autoriza el alta directa de abajo. el acceso; el miembro entra con Google.','help'));
+ host.append(node('p','Invita por correo o autoriza el alta directa de abajo. El miembro entra con Google.','help'));
  const p0tools=['C001','C002','C003','C004','C005','C006','C007','T013','T014','T015','T020'];
  const p0labels={C001:'Clientes',C002:'CRM',C003:'Expedientes',C004:'Agenda',C005:'Inventario',C006:'Catálogo',C007:'Gastos',T013:'Cotizaciones',T014:'Cobros',T015:'Facturación',T020:'Reportes'};
  for(const m of items){
@@ -435,11 +456,21 @@ async function renderAdminImport(t){
   onSubmit:async csv=>post('catalog',{csv})}));
  host.append(createMigrationPanel({notice,onSubmit:async payload=>post('migration',{payload})}));
 }
+/**
+ * Carga y pinta la ficha de una empresa: tenant, miembros, invitaciones y apariencia.
+ * @param {string} id ID interno del tenant.
+ * @returns {Promise<void>} Resuelve cuando las vistas secundarias terminan de cargar.
+ */
 async function openDetail(id){
  state.selected=id;screen('detail');$('detail-heading').textContent='Cargando empresa…';
  try{const [t,m]=await Promise.all([api('/api/admin/tenants/'+id),api('/api/admin/tenants/'+id+'/members')]);renderDetail(t.tenant);renderMembers(m.members);await loadInvitations(id).catch(e=>notice('No se pudieron cargar las invitaciones: '+e.message,true));}
  catch(e){notice('No fue posible cargar la empresa: '+e.message,true);}
 }
+/**
+ * Crea una empresa desde el formulario de la vista Crear.
+ * @param {SubmitEvent} ev Evento submit del formulario.
+ * @returns {Promise<void>}
+ */
 async function createCompany(ev){
  ev.preventDefault();const form=ev.currentTarget;const btn=form.querySelector('button[type=submit]');btn.disabled=true;
  const payload=Object.fromEntries(new FormData(form));
@@ -451,12 +482,22 @@ async function createCompany(ev){
  }catch(e){notice('No se pudo crear la empresa: '+e.message,true);}
  finally{btn.disabled=false;}
 }
+/**
+ * Guarda la configuración de la empresa abierta.
+ * @param {SubmitEvent} ev Evento submit del formulario.
+ * @returns {Promise<void>}
+ */
 async function saveDetail(ev){
  ev.preventDefault();if(!state.selected)return;
  const payload=Object.fromEntries(new FormData(ev.currentTarget));
  try{const d=await write('/api/admin/tenants/'+state.selected,'PATCH',payload);renderDetail(d.tenant);await loadTenants();notice('Configuración actualizada.');}
  catch(e){notice('No se guardó: '+e.message,true);}
 }
+/**
+ * Autoriza a un miembro por correo o alta directa.
+ * @param {SubmitEvent} ev Evento submit del formulario.
+ * @returns {Promise<void>}
+ */
 async function addMember(ev){
  ev.preventDefault();if(!state.selected)return;
  const form=ev.currentTarget;const payload=Object.fromEntries(new FormData(form));
@@ -473,9 +514,9 @@ function closeMobileNav(){
 function initEvents(){
  const toggle=$('sidebar-toggle');
  toggle?.addEventListener('click',()=>{
-  const state=document.documentElement.classList.toggle('mobile-nav-open');
-  toggle.setAttribute('aria-expanded',String(state));
-  setToggleLabel(toggle,state);
+   const open=document.documentElement.classList.toggle('mobile-nav-open');
+   toggle.setAttribute('aria-expanded',String(open));
+   setToggleLabel(toggle,open);
  });
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMobileNav();});
  document.addEventListener('click',ev=>{
