@@ -477,8 +477,11 @@ async function createCompany(ev){
  payload.toolIds=Array.from($('create-tools').querySelectorAll('input:checked')).map(x=>x.dataset.toolId);
  try{
   const {tenant}=await write('/api/admin/tenants','POST',payload);
-  await loadTenants();notice('Empresa creada. Ahora puedes configurar su marca, Tools y usuarios.');
+  await loadTenants();
   await openDetail(tenant.id);
+  // El cambio de vista limpia #feedback (screen()), así que el mensaje de
+  // éxito debe enviarse después de abrir el detalle, no antes.
+  notice('Empresa creada. Ahora puedes configurar su marca, Tools y usuarios.');
  }catch(e){notice('No se pudo crear la empresa: '+e.message,true);}
  finally{btn.disabled=false;}
 }
