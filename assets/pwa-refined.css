@@ -14,8 +14,7 @@
  --purple:var(--brand-1);
  --purple-deep:var(--brand-1-strong);
  --pink:var(--brand-2);
- --cyan:#22d3ee;
- --grad-brand:linear-gradient(135deg,var(--brand-1) 0%,var(--brand-mid) 45%,var(--brand-2) 100%);
+  --grad-brand:linear-gradient(135deg,var(--brand-1) 0%,var(--brand-mid) 45%,var(--brand-2) 100%);
  --bg:#f6f7fb;
  --radius:20px;
  --radius-sm:14px;
@@ -24,8 +23,7 @@
   linear-gradient(145deg,#f6f7fb 0%,#f3edff 55%,#f6f7fb 100%);
  --sidebar-scene:linear-gradient(157deg,#16123a 0%,#3b2a8f 56%,#16123a 100%);
  --sidebar-ink:#f3f8ff;
- --soft-accent:#efeafe;
- --custom-dashboard:#f6f7fb;
+  --custom-dashboard:#f6f7fb;
  --custom-sidebar:#16123a;
  --bg-card:rgba(255,255,255,.82);
  --ink:#16123a;

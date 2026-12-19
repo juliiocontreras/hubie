@@ -108,7 +108,7 @@ img{height:auto}
 @media(max-width:600px){.hubie-card-grid{grid-template-columns:1fr;gap:14px}.hubie-page-hero{padding:52px 0 56px}.hubie-page-section{padding:52px 0}.hubie-bottom-cta{flex-direction:column;align-items:flex-start}.hubie-page-actions>a,.tools-actions>a{width:100%}.hubie-product-card{padding:24px}}
 
 /* Hubie visual refresh: light, vibrant, accessible */
-:root{--hubie-ink:#16123a;--hubie-blue:#7c5cfc;--hubie-purple:#a855f7}
+:root{--hubie-ink:#16123a}
 .site-header{background:rgba(255,255,255,.84);border-bottom:1px solid rgba(112,134,186,.16);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
 .hubie-navigation summary,.hubie-navigation>a{transition:background .2s,color .2s,transform .2s}
 .hubie-navigation summary:hover,.hubie-navigation>a:hover{transform:translateY(-1px)}

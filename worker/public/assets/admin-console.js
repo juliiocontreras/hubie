@@ -488,10 +488,15 @@ async function createCompany(ev){
  * @returns {Promise<void>}
  */
 async function saveDetail(ev){
- ev.preventDefault();if(!state.selected)return;
- const payload=Object.fromEntries(new FormData(ev.currentTarget));
+ ev.preventDefault();
+ if(!state.selected){notice('Selecciona una empresa antes de guardar.');return;}
+ const form=ev.currentTarget;
+ const btn=form.querySelector('button[type=submit]');
+ if(btn)btn.disabled=true;
+ const payload=Object.fromEntries(new FormData(form));
  try{const d=await write('/api/admin/tenants/'+state.selected,'PATCH',payload);renderDetail(d.tenant);await loadTenants();notice('Configuración actualizada.');}
  catch(e){notice('No se guardó: '+e.message,true);}
+ finally{if(btn)btn.disabled=false;}
 }
 /**
  * Autoriza a un miembro por correo o alta directa.
@@ -499,10 +504,15 @@ async function saveDetail(ev){
  * @returns {Promise<void>}
  */
 async function addMember(ev){
- ev.preventDefault();if(!state.selected)return;
- const form=ev.currentTarget;const payload=Object.fromEntries(new FormData(form));
+ ev.preventDefault();
+ if(!state.selected){notice('Selecciona una empresa antes de autorizar un usuario.');return;}
+ const form=ev.currentTarget;
+ const btn=form.querySelector('button[type=submit]');
+ if(btn)btn.disabled=true;
+ const payload=Object.fromEntries(new FormData(form));
  try{const d=await write('/api/admin/tenants/'+state.selected+'/members','POST',payload);renderMembers(d.members);form.reset();notice(demoMode?'Usuario ficticio añadido a la demo; no se envían invitaciones.':'Usuario autorizado para esta empresa. Ya puede ingresar con Google.');}
  catch(e){notice('No fue posible autorizar: '+e.message,true);}
+ finally{if(btn)btn.disabled=false;}
 }
 let slugTouched=false;
 const setToggleLabel=(btn,open)=>{if(iconUI)btn.replaceChildren(iconUI.icon(open?'x':'menu',18),document.createTextNode(open?' Cerrar':' Menú'));else btn.textContent=open?'Cerrar':'Menú';};

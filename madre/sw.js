@@ -1,4 +1,4 @@
-const CACHE='hubie-madre-pwa-premium-v5';
+const CACHE='hubie-madre-pwa-premium-v6';
 const FILES=['/madre/app.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/admin-console.js',
  '/assets/demo-backend.js','/assets/import-ui.js','/assets/notifications.js','/assets/invitations-ui.js','/assets/audit-ui.js','/assets/catalog.json','/assets/search.css','/assets/hubie-logo-official.png','/assets/favicon.svg'];

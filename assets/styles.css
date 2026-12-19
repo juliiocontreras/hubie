@@ -3,33 +3,16 @@
    ============================================================ */
 :root{
   /* COLORES - AZUL PRIMARIO + DEGRADADOS COLORIDOS */
-  --color-primary: #3b82f6;          /* Azul primario (profesional y vibrante) */
-  --color-primary-dark: #2563eb;
-  --color-primary-light: #93c5fd;
-  
-  /* DEGRADADOS PARA ESPACIO FLUIDO (minimalista con acentos) */
   --grad-primary: linear-gradient(135deg, #3b82f6, #06b6d4);   /* Azul → Cian */
-  --grad-secondary: linear-gradient(135deg, #8b5cf6, #ec4899); /* Violeta → Rosa */
-  --grad-tertiary: linear-gradient(135deg, #10b981, #f59e0b);  /* Verde → Ámbar */
   
   /* FONDOS Y SUPERFICIES */
   --color-background: #ffffff;       /* Fondos blancos (como pediste) */
-  --color-surface: #f8fafc;          /* Gris muy claro para tarjetas */
-  --color-muted: #f1f5f9;            /* Para fondos secundarios */
   
   /* TEXTOS */
   --color-text-primary: #1e293b;     /* Gris oscuro casi negro */
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
   
-  /* TIPÓGRAFIA */
+  /* TIPOGRAFIA */
   --font-sans: 'Poppins', sans-serif; /* Tu tipografía especificada */
-  
-  /* ESPACIADO (sistema 4px para minimalismo) */
-  --spacing-4: 1rem;    /* 16px */
-  --spacing-6: 1.5rem;  /* 24px */
-  --spacing-8: 2rem;    /* 32px */
-  --spacing-12: 3rem;   /* 48px */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -334,7 +317,7 @@ body{background:radial-gradient(ellipse at 92% 10%,#d9f3ff 0,transparent 28%),li
 :root{
   --ink:#16123a;--ink-soft:#5b5872;--ink-faint:#8a87a3;--bg-soft:#f6f7fb;
   --purple:#7c5cfc;--purple-deep:#5b34f0;--blue:#2f6bff;--green:#22c55e;--orange:#f97316;
-  --pink:#ec4899;--cyan:#22d3ee;
+  --pink:#ec4899;
   --font-sans:'Nunito',system-ui,sans-serif;
   --grad-brand:linear-gradient(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%);
   --grad-primary:linear-gradient(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%);
