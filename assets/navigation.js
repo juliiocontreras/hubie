@@ -10,10 +10,10 @@ header.innerHTML='<div class="container nav"><a href="/index.html" class="hubie-
 +'<button class="hubie-menu-toggle" type="button" aria-expanded="false" aria-controls="hubie-main-nav" aria-label="Abrir menú">'+menuIcon+' <span>Menú</span></button>'
 +'<nav id="hubie-main-nav" class="hubie-navigation" aria-label="Navegación principal">'
 +'<a href="/index.html">Inicio</a>'
-+'<details><summary>Suites'+chevron+'</summary><div class="hubie-submenu"><a href="/suite.html">Explorar Suites</a><a href="/suite.html">Beauty · Health · Realty · Commerce · Food · Office · Jobs · Pet · Academy · Events</a></div></details>'
++'<details><summary>Suites'+chevron+'</summary><div class="hubie-submenu"><a href="/suite.html">Explorar Suites</a></div></details>'
 +'<details><summary>Tools'+chevron+'</summary><div class="hubie-submenu"><a href="/tools.html">Explorar herramientas</a><a href="/tools.html#crm">CRM y clientes</a><a href="/tools.html#inventario">Inventario</a><a href="/tools.html#agenda">Agenda</a></div></details>'
 +'<details><summary>Soluciones'+chevron+'</summary><div class="hubie-submenu"><a href="/servicios.html">Servicios profesionales</a><a href="/shop.html">Hubie Shop</a></div></details>'
-+'<a href="/precios.html">Cotizador</a><a href="/contacto.html">Contacto</a>'
++'<a href="/precios.html">Cotizador</a>'
 +'</nav><a href="/contacto.html" class="btn btn--primary btn--sm hubie-header-cta">Solicitar información</a></div>';
 const toggle=header.querySelector('.hubie-menu-toggle'),nav=header.querySelector('.hubie-navigation');
 const groups=Array.from(nav.querySelectorAll('details'));

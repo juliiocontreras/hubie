@@ -87,9 +87,49 @@ img{height:auto}
 @media(prefers-reduced-motion:reduce){.hubie-submenu{animation:none!important}.tool-option,.hubie-navigation summary,.hubie-navigation>a{transition:none!important;transform:none!important}}
 
 /* Home hierarchy and product-grid refinements */
-.hero .h-hero,.hero h1{font-size:clamp(2.25rem,4.15vw,3.75rem)!important;line-height:1.13!important;letter-spacing:-.045em!important;max-width:610px!important;text-wrap:balance}
+.hero .h-hero,.hero h1{font-size:clamp(34px,4.2vw,52px)!important;line-height:1.13!important;letter-spacing:-.045em!important;max-width:610px!important;text-wrap:balance}
 .hero{min-height:auto}
 .hero p{max-width:550px;line-height:1.7}
-@media(max-width:620px){.hero .h-hero,.hero h1{font-size:clamp(2rem,8.2vw,2.75rem)!important;max-width:100%!important}}
+@media(max-width:620px){.hero .h-hero,.hero h1{font-size:34px!important;max-width:100%!important}}
 .hero:before{transform:translate3d(0,var(--hubie-scroll-y,0px),0)}
 @media(prefers-reduced-motion:reduce){.hero:before{transform:none!important}}
+
+/* ============================================================
+   UPGRADE GENERAL PÚBLICAS (2026-12-19, Julio). Una sola
+   escala en todas las páginas (antes tres generaciones:
+   H1 76/60/56px y H2 54/44/43px según la página), apoyo
+   ligero que no compite con el título, ritmo de secciones
+   parejo y texto de página con respiro de tarjeta.
+   Va en navigation.css porque enhanceHtml lo inyecta al
+   final en todas las públicas.
+   ============================================================ */
+.hero h1,.hx-hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em}
+main h2,.hx-heading h2,.hx-banner h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em}
+main h3,.hx-feature h3{font-size:clamp(19px,2vw,23px);line-height:1.25}
+.lead{font-weight:400;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.6;color:#4c4870}
+.hx-hero p,.hx-heading p{font-weight:400;line-height:1.6}
+.svc-card p,.tool p,.pillar p,.step p,.branch-card p,.hx-tile p,.rama p{
+ font-weight:400;color:#625e7a;line-height:1.55}
+section{padding:72px 0}
+.hx-wrap{padding-top:72px;padding-bottom:72px}
+.section-head{margin-bottom:40px}
+.container{padding-left:24px;padding-right:24px}
+.svc-card,.pillar,.hx-tile{padding:24px}
+.btn{border-radius:999px}
+@media(max-width:760px){
+ section{padding:52px 0}
+ .hx-wrap{padding:52px 20px}
+ .container{padding-left:20px;padding-right:20px}
+ .section-head{margin-bottom:30px}
+ .svc-card,.pillar,.hx-tile{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+.h-hero,.hc-intro h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em}
+.hc-stage h2,.hc-head h2{font-size:clamp(26px,3vw,38px);line-height:1.15}
+.hc-intro p,.hc-head p{font-weight:400;line-height:1.6;color:#4c4870}
+.hc-suite small,.hc-choice small{font-weight:500;color:#625e7a}
+.hero .h-hero{font-size:clamp(34px,4.2vw,52px)}
+.h-sec{font-size:clamp(26px,3vw,38px);line-height:1.15}
+@media(max-width:760px){.hero .h-hero{font-size:34px}}
+.hero p{font-weight:400}
+@media(max-width:760px){.tag{font-size:10px;letter-spacing:.06em;white-space:nowrap}}
