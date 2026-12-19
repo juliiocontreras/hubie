@@ -4,11 +4,9 @@
 // SIN conexión al SAT ni timbrado: cálculo y reportes sobre los movimientos
 // del tenant. Montos siempre en centavos enteros. Precios base SIN IVA.
 export const ACCOUNT_TYPES=new Set(['activo','pasivo','capital','ingreso','gasto']);
-export const ACCOUNT_TYPE_LABELS={activo:'Activo',pasivo:'Pasivo',capital:'Capital',ingreso:'Ingreso',gasto:'Gasto'};
 export const ACCOUNT_NATURES=new Set(['deudora','acreedora']);
 export const ACCOUNT_NATURE_BY_TYPE={activo:'deudora',gasto:'deudora',pasivo:'acreedora',capital:'acreedora',ingreso:'acreedora'};
 export const ENTRY_STATUSES=new Set(['borrador','registrada','cancelada']);
-export const ENTRY_STATUS_LABELS={borrador:'Borrador',registrada:'Registrada',cancelada:'Cancelada'};
 export const ENTRY_SOURCES=new Set(['manual','sales_order','payment','invoice','expense']);
 const ENTRY_TRANSITIONS={borrador:['registrada','cancelada'],registrada:['cancelada'],cancelada:[]};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

@@ -31,11 +31,11 @@ test('enhanceHtml reescribe productos.html a shop.html y conserva Nunito (marca)
  assert.doesNotMatch(out, /family=Poppins/);
 });
 
-test('enhanceHtml inyecta navigation.css, el script del menú y los JS de catálogo/ambiente', () => {
+test('enhanceHtml inyecta navigation.css, el script del menú y el JS de ambiente', () => {
  const out = enhanceHtml(page);
  assert.match(out, /href="\/assets\/navigation\.css"/);
  assert.match(out, /hubie-menu-toggle/);
- assert.match(out, /src="\/assets\/catalog-ui\.js"/);
+ assert.doesNotMatch(out, /catalog-ui\.js/);
  assert.match(out, /src="\/assets\/ambient-motion\.js"/);
 });
 
@@ -52,7 +52,7 @@ test('enhance.mjs es copia literal de server.mjs (nav/header/footer/enhance)', a
  const server = await readFile(new URL('../server.mjs', import.meta.url), 'utf8');
  const enhance = await readFile(new URL('../worker/src/enhance.mjs', import.meta.url), 'utf8');
  for (const piece of ['hubie-menu-toggle', 'hubie-navigation', 'hubie-brand',
-  'hubie-site-footer', '© 2026 Hubie', 'catalog-ui.js', 'ambient-motion.js',
+  'hubie-site-footer', '© 2026 Hubie', 'ambient-motion.js',
   'productos', 'family=Nunito']) {
   assert.match(enhance, new RegExp(piece), piece);
   assert.match(server, new RegExp(piece), piece);

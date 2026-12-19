@@ -72,7 +72,7 @@ test('landing shares the brand tokens, Nunito and hidden scrollbars', async () =
   assert.match(css, /--font-sans:\s*'Nunito'/);
   assert.match(css, /\*::-webkit-scrollbar\{display:\s*none\}/);
   assert.match(css, /\.ic--lavender\{background:#f3e8ff;color:#9333ea\}/);
-  assert.match(css, /\.btn--primary,\.btn--blue\{background:\s*var\(--grad-brand\)/);
+  assert.match(css, /\.btn--primary\{background:\s*var\(--grad-brand\)/);
   const home = await read('../index.html');
   assert.match(home, /family=Nunito:wght@400;600;700;800;900/);
   assert.doesNotMatch(home, /family=Poppins/);

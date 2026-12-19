@@ -4,13 +4,9 @@
 import {buildCsv} from './commerce-domain.mjs';
 
 export const appointmentStatuses=Object.freeze(['scheduled','confirmed','completed','cancelled']);
-export const appointmentStatusLabels=Object.freeze({
- scheduled:'Programada',confirmed:'Confirmada',completed:'Completada',cancelled:'Cancelada'});
 export const taskStatuses=Object.freeze(['pending','in_progress','done']);
-export const taskStatusLabels=Object.freeze({pending:'Pendiente',in_progress:'En curso',done:'Hecha'});
 export const taskPriorities=Object.freeze(['low','normal','high']);
 export const formFieldTypes=Object.freeze(['text','number','date','select','checkbox']);
-export const checklistStatuses=Object.freeze(['open','completed']);
 
 const trimmed=(v,max=180)=>typeof v==='string'&&v.trim().length<=max?v.trim():null;
 const positiveInt=(x,max=1_000_000_000)=>Number.isSafeInteger(x)&&x>=0&&x<=max;

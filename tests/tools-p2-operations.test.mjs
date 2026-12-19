@@ -8,7 +8,7 @@ const operations={
  'platform/operations-kanban.mjs':['listKanbanBoards','createKanbanBoard','getKanbanBoard','createKanbanPhase','deleteKanbanPhase','createKanbanCard','moveKanbanCard','archiveKanbanCard'],
  'platform/operations-signatures.mjs':['listSignatures','createSignature','getSignature'],
  'platform/operations-lots.mjs':['listLots','createLot','adjustLot','archiveLot','listExpiringLots'],
- 'platform/operations-scanner.mjs':['resolveCode','scannerCapabilities'],
+ 'platform/operations-scanner.mjs':['resolveCode'],
  'platform/operations-commissions.mjs':['listCommissions','createCommissionRule','archiveCommissionRule','calculateCommissions','recordProductCommission']
 };
 const assets={

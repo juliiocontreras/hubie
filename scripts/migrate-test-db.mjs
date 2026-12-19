@@ -1,4 +1,4 @@
-// Aplica las migraciones 001–036 de turso/migrations/ a una base Turso
+// Aplica las migraciones 001–037 de turso/migrations/ a una base Turso
 // (o libSQL local) dada SOLO por variables de entorno. Herramienta CLI de
 // Node, fuera del Worker: el Worker nunca migra en arranque.
 // Uso:
@@ -26,7 +26,7 @@ export const MIGRATIONS = [
  '024_tools_p2.sql', '025_drop_tenant_domains.sql', '026_training.sql',
  '027_catalog_columns.sql', '028_accounting.sql', '029_sales_orders.sql',
  '030_projects.sql', '031_employees.sql', '032_attendance.sql', '033_helpdesk.sql',
- '034_marketing.sql', '035_pos.sql', '036_payroll.sql'
+ '034_marketing.sql', '035_pos.sql', '036_payroll.sql', '037_tool_addon_payment.sql'
 ];
 export const CORE_TABLES = ['organizations', 'users', 'memberships', 'organization_invitations', 'audit_events'];
 
@@ -59,7 +59,7 @@ export async function migrateDatabase({url, authToken, migrationsDir = new URL('
    log(`${migration}: ${statements.length} sentencias, ${applied} aplicadas, ${already} ya aplicadas`);
   }
   // marketing_leads se creaba inline en server.mjs:137, fuera de las
-  // migraciones 001–036: mismo CREATE TABLE IF NOT EXISTS aquí, para que
+  // migraciones 001–037: mismo CREATE TABLE IF NOT EXISTS aquí, para que
   // la base de pruebas tenga las mismas 127 tablas que el esquema vivo.
   await client.execute('CREATE TABLE IF NOT EXISTS marketing_leads (id TEXT PRIMARY KEY, nombre TEXT NOT NULL, negocio TEXT, giro TEXT, email TEXT NOT NULL, tel TEXT, mensaje TEXT, created_at TEXT NOT NULL)');
   summary.marketingLeads = true;

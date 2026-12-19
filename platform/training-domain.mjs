@@ -13,7 +13,6 @@ export const COURSE_MODALITIES=new Set(['presencial','en línea','mixta']);
 export const COURSE_STATUSES=new Set(['borrador','activo','archivado']);
 export const MODULE_TYPES=new Set(['learning','certification']);
 export const MODULE_STATUSES=new Set(['borrador','activo','archivado']);
-export const ENROLLMENT_STATUSES=new Set(['inscrito','en curso','completado','cancelado']);
 export const ATTENDANCE_STATUSES=new Set(['presente','ausente','justificado']);
 export const DEFAULT_MIN_SCORE=70;
 export const FOLIO_PREFIX='CAP';

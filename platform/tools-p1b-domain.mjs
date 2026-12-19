@@ -8,9 +8,7 @@ export const purchaseOrderStatuses=Object.freeze(['draft','sent','partially_rece
 export const purchaseOrderStatusLabels=Object.freeze({draft:'Borrador',sent:'Enviada',partially_received:'Recibida parcialmente',received:'Recibida',cancelled:'Cancelada'});
 export const payableStatuses=Object.freeze(['pending','approved','paid','cancelled']);
 export const payableStatusLabels=Object.freeze({pending:'Pendiente',approved:'Aprobada',paid:'Pagada',cancelled:'Cancelada'});
-export const cashboxStatuses=Object.freeze(['open','closed']);
 export const cashboxDirections=Object.freeze(['in','out']);
-export const agingBuckets=Object.freeze(['corriente','vencido_30','vencido_60','vencido_90','vencido_mas_90']);
 export const agingBucketLabels=Object.freeze({corriente:'Corriente',vencido_30:'Vencido 1–30 días',vencido_60:'Vencido 31–60 días',vencido_90:'Vencido 61–90 días',vencido_mas_90:'Vencido más de 90 días'});
 
 const clean=(value,max)=>typeof value==='string'&&value.trim().length<=max?value.trim():null;

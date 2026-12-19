@@ -1,4 +1,3 @@
-import {randomBytes} from 'node:crypto';
 // T025 Proyectos: validación/normalización pura, sin acceso a BD.
 // Estilo de training-domain.mjs: funciones puras que lanzan
 // 'Invalid ...' con claves estrictas (sin campos extra).

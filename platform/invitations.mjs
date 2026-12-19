@@ -23,6 +23,12 @@ const db = deps => ({
  batch: deps?.executeBatch ?? executeBatch,
  sendEmail: deps?.sendEmail ?? sendInvitationEmail
 });
+// El envío nunca tumba la creación/reenvío: si el remitente lanza, la
+// invitación ya guardada devuelve su enlace con emailReason de fallo.
+async function trySendEmail(d, args) {
+ try { return await d.sendEmail(args); }
+ catch { return {sent: false, reason: 'email-send-failed'}; }
+}
 const rowsOf = r => r?.rows?.map(row => row.map(c => c?.value ?? null)) ?? [];
 const affected = r => Number(r?.rowsAffected ?? r?.affected_row_count ?? 0);
 
@@ -70,7 +76,7 @@ export async function createInvitation({organizationId, email, role = 'member', 
    args: [randomUUID(), organizationId, createdBy, INVITATION_ACTIONS.created, 'organization_invitation', id]}
  ]);
  const inviteUrl = invitationUrl(origin, token);
- const sent = await d.sendEmail({to: clean, inviteUrl, tenantName: name, role});
+ const sent = await trySendEmail(d, {to: clean, inviteUrl, tenantName: name, role});
  return {invitation: {id, organizationId, email: clean, role, expiresAt, status: 'pending'}, token, inviteUrl, emailSent: sent.sent, emailReason: sent.sent ? null : (sent.reason || 'email-send-failed')};
 }
 
@@ -146,6 +152,6 @@ export async function resendInvitation({organizationId, invitationId, actorId, o
  if (!affected(result?.[0])) throw Error('Invitation already used');
  const name = await tenantName(d, organizationId);
  const inviteUrl = invitationUrl(origin, token);
- const sent = await d.sendEmail({to: inv.email, inviteUrl, tenantName: name, role: inv.role});
+ const sent = await trySendEmail(d, {to: inv.email, inviteUrl, tenantName: name, role: inv.role});
  return {invitation: {...inv, expiresAt, status: 'pending'}, token, inviteUrl, emailSent: sent.sent, emailReason: sent.sent ? null : (sent.reason || 'email-send-failed')};
 }

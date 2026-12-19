@@ -9,7 +9,6 @@ import {normalizeClient} from './clients-domain.mjs';
 import {normalizeCatalogItem,normalizeExpense,normalizeQuote} from './commerce-domain.mjs';
 
 export const MAX_IMPORT_ROWS=500;
-export const MAX_IMPORT_SECTIONS=4;
 
 const stripAccents=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const normKey=s=>stripAccents(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

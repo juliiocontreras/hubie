@@ -14,7 +14,6 @@ const rows = r => r?.rows?.map(row => row.map(x => x?.value ?? null)) ?? [];
 const db = deps => ({sql: deps?.executeSql ?? executeSql, batch: deps?.executeBatch ?? executeBatch});
 const digest = token => createHash('sha256').update(token).digest('hex');
 const SETUP_TOKEN_TTL_MS = 24 * 3600 * 1000;
-export const SETUP_TOKEN_TTL_HOURS = 24;
 
 export const ONBOARDING_STEPS = [
  {key: 'profile', title: 'Completa tu perfil', description: 'Agrega el nombre y el logo de tu empresa para que tus clientes te reconozcan.', toolId: null},

@@ -5,7 +5,6 @@
 // una cotización aceptada de T013 (como createInvoice) y orquesta lo que ya
 // existe (cobro T014, factura T015, CxC T017).
 export const ORDER_STATUSES=new Set(['borrador','confirmado','en preparación','enviado','entregado','cancelado']);
-export const ORDER_STATUS_LABELS={borrador:'Borrador',confirmado:'Confirmado','en preparación':'En preparación',enviado:'Enviado',entregado:'Entregado',cancelado:'Cancelado'};
 const ORDER_TRANSITIONS={
  borrador:['confirmado','cancelado'],
  confirmado:['en preparación','cancelado'],

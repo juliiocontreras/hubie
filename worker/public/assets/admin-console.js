@@ -63,6 +63,9 @@ function screen(view){
  if(view!=='appearance'&&state.platformAppearance&&themeUI)themeUI.applyAppearance(state.platformAppearance,document.documentElement,state.platformBackgrounds);
  for(const s of document.querySelectorAll('[id^="view-"]'))s.hidden=s.id!=='view-'+view;
  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-current',b.dataset.view===view?'page':'false');
+ // El CTA «Crear nueva empresa» del encabezado sobra dentro de la propia
+ // vista Crear: ahí ya está el formulario.
+ const createCta=$('create-company-cta');if(createCta)createCta.hidden=view==='create';
  if(view==='billing')void renderBilling();
  if(view==='audit')void loadAudit(state.auditFilters||{});
  if(view==='notifications')void renderAdminNotifications();
@@ -119,7 +122,7 @@ function companyRow(t){
 function renderSuiteDistribution(){
  const host=$('madre-suite-distribution');if(!host)return;
  host.replaceChildren();host.classList.add('pipeline-mini');
- // El conteo vive aquí y no en platform/suite-distribution.mjs: /platform/*
+ // El conteo vive aquí y no en un módulo de plataforma: /platform/*
  // no se sirve al navegador (404 por diseño, lo comprueba el smoke test de CI),
  // así que importar ese módulo dejaría el "Calculando distribución…" para
  // siempre. La lógica es la misma: agrupar tenants por suiteId, con el nombre
@@ -166,12 +169,15 @@ function renderTenants(){
  }
  filterCompanies();
 }
+// Un solo buscador de empresas: el de la topline. El filtro local de la
+// vista Empresas se retiró; con menos de 2 caracteres este filtro pinta la
+// lista y con 2+ manda la búsqueda en servidor (también por correo).
 function filterCompanies(){
- const q=$('filter-companies').value.toLowerCase().trim();
+ const q=$('global-search').value.toLowerCase().trim();
  const host=$('companies');host.replaceChildren();
  const found=state.tenants.filter(t=>(t.name+' '+t.slug).toLowerCase().includes(q));
  for(const t of found)host.append(companyRow(t));
- if(!found.length)host.append(emptyAction('No se encontraron empresas','Ninguna empresa coincide con ese texto. Prueba con otro término o limpia la búsqueda.','Limpiar búsqueda',()=>{$('filter-companies').value='';filterCompanies();}));
+ if(!found.length)host.append(emptyAction('No se encontraron empresas','Ninguna empresa coincide con ese texto. Prueba con otro término o limpia la búsqueda.','Limpiar búsqueda',()=>{$('global-search').value='';filterCompanies();}));
 }
 // Buscador de empresas de Madre (servidor): nombre, slug o correo del owner,
 // con estado de cobro. Con menos de 2 caracteres vuelve al filtro local.
@@ -190,7 +196,7 @@ async function searchTenantsServer(q){
    const open=node('button','Ver empresa','btn');open.type='button';open.addEventListener('click',()=>openDetail(t.id));
    row.append(meta,pill,open);host.append(row);
   }
-  if(!data.tenants.length)host.append(emptyAction('No se encontraron empresas','Ninguna empresa coincide con ese texto, ni por nombre, identificador o correo del propietario.','Limpiar búsqueda',()=>{$('filter-companies').value='';$('global-search').value='';filterCompanies();}));
+  if(!data.tenants.length)host.append(emptyAction('No se encontraron empresas','Ninguna empresa coincide con ese texto, ni por nombre, identificador o correo del propietario.','Limpiar búsqueda',()=>{$('global-search').value='';filterCompanies();}));
  }catch(e){
   host.replaceChildren();
   host.append(node('div','No se pudo buscar en el servidor: '+e.message+'. Se muestra el filtro local.','empty'));
@@ -328,14 +334,13 @@ function renderMembers(items){
  }
  if(!items.length)host.append(node('p','Aún no hay miembros. Autoriza el primer correo con el formulario de abajo.','help'));
 }
-async function loadMembers(id){renderMembers((await api('/api/admin/tenants/'+id+'/members')).members);}
 async function loadInvitations(id){
  const data=await api('/api/admin/tenants/'+id+'/invitations');
  const refresh=async()=>{const fresh=await api('/api/admin/tenants/'+id+'/invitations');return {invitations:fresh.invitations};};
  invitationsUI.renderInvitations($('invitations'),{invitations:data.invitations,emailConfigured:data.emailConfigured,canManage:true},{
-  onInvite:async payload=>{const r=await write('/api/admin/tenants/'+id+'/invitations','POST',payload);const f=await refresh();return {...f,lastInvite:r,message:r.emailSent?'Invitación enviada a '+r.invitation.email+'.':'Enlace listo para compartir (correo no configurado).'};},
+  onInvite:async payload=>{const r=await write('/api/admin/tenants/'+id+'/invitations','POST',payload);const f=await refresh();return {...f,lastInvite:r,message:invitationsUI.inviteEmailNotice(r).message};},
   onRevoke:async invId=>{await api('/api/admin/tenants/'+id+'/invitations/'+invId,{method:'DELETE'});const f=await refresh();return {...f,message:'Invitación revocada.'};},
-  onResend:async invId=>{const r=await write('/api/admin/tenants/'+id+'/invitations/'+invId+'/resend','POST',{});const f=await refresh();return {...f,lastInvite:r,message:r.emailSent?'Invitación reenviada a '+r.invitation.email+'.':'Enlace nuevo listo para compartir (correo no configurado).'};}
+  onResend:async invId=>{const r=await write('/api/admin/tenants/'+id+'/invitations/'+invId+'/resend','POST',{});const f=await refresh();return {...f,lastInvite:r,message:invitationsUI.inviteEmailNotice(r,{resent:true}).message};}
  });
 }
 async function loadAudit(filters={}){
@@ -471,7 +476,6 @@ function initEvents(){
  });
  const search=$('global-search');
  search?.addEventListener('input',()=>{
-  $('filter-companies').value=search.value;
   const q=search.value.trim();
   if(q)screen('companies');
   clearTimeout(tenantSearchTimer);
@@ -483,10 +487,11 @@ function initEvents(){
  }));
 
  document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>screen(btn.dataset.view)));
+ // El logo hace lo mismo que Resumen, sin recargar la página.
+ document.querySelector('.sidebar .brand')?.addEventListener('click',ev=>{ev.preventDefault();closeMobileNav();screen('overview');});
  $('create-form').addEventListener('submit',createCompany);
  $('detail-form').addEventListener('submit',saveDetail);
  $('member-form').addEventListener('submit',addMember);
- $('filter-companies').addEventListener('input',filterCompanies);
  $('reset-tools').addEventListener('click',()=>{for(const c of $('create-tools').querySelectorAll('input'))c.checked=!!toolList().find(t=>t.id===c.dataset.toolId)?.included;});
  $('create-slug').addEventListener('input',()=>{slugTouched=true;});
  $('create-name').addEventListener('input',ev=>{if(!slugTouched)$('create-slug').value=ev.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,63);});
@@ -503,7 +508,6 @@ async function init(){
  }
  initEvents();
  iconUI.decorateSidebar(document.querySelector('.sidebar'));
- if(demoMode)document.querySelector('.sidebar .brand').href='/madre/app.html?demo=1';
  try{
   const [catalogData,tenantData,platformData]=await Promise.all([api('/api/admin/catalog'),api('/api/admin/tenants'),api('/api/admin/appearance')]);
   state.platformAppearance=platformData.appearance;

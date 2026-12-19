@@ -11,12 +11,6 @@ import {normalizeScanCode,resolveScanCode,scannerSupport} from './tools-p2-domai
 const rows=r=>r?.rows?.map(row=>row.map(c=>c?.value??null))??[];
 const audit=(org,user,action,id)=>({sql:'INSERT INTO audit_events(id,organization_id,actor_user_id,action,target_type,target_id) VALUES(?,?,?,?,?,?)',args:[randomUUID(),org,user,action,'catalog_item',id]});
 
-export function scannerCapabilities(){
- // El servidor no puede saber las capacidades del navegador; la detección
- // real ocurre en el cliente (scanner-p2.js) y se expone aquí para la UI.
- return {needsBarcodeDetector:true,needsCamera:true,
-  note:'El escaneo por cámara requiere BarcodeDetector y cámara; sin ellos la UI ofrece entrada manual.'};
-}
 export async function resolveCode(token,slug,input){
  const {tenant,session}=await authorizeTool(token,slug,'T012');
  const code=normalizeScanCode(input?.code);

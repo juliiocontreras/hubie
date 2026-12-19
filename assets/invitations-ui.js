@@ -2,8 +2,10 @@
 // cada consola: recibe el host, el modelo y los handlers de API. El enlace
 // solo existe justo después de crear o reenviar (el token no se guarda);
 // por eso el panel lo muestra una sola vez, con botón Copiar.
-// Sin correo configurado el texto dice "enlace listo para compartir
-// (correo no configurado)": nunca se afirma un envío que no salió.
+// El texto sigue a emailReason: sin correo configurado dice "enlace listo
+// para compartir (correo no configurado)" y si el envío falló lo dice tal
+// cual; en ambos el enlace queda listo para compartir y nunca se afirma
+// un envío que no salió.
 // Sin emojis como iconografía; sin barras de scroll visibles.
 const ROLE_LABELS = {admin: 'Administrador', member: 'Colaborador', viewer: 'Solo lectura'};
 const STATUS_LABELS = {pending: 'Pendiente', consumed: 'Aceptada', expired: 'Expirada'};
@@ -16,6 +18,26 @@ function node(tag, text, cls) {
 function fmtDate(iso) {
  try { return new Date(iso).toLocaleDateString('es-MX', {day: 'numeric', month: 'short', year: 'numeric'}); }
  catch { return iso; }
+}
+// Aviso según el resultado real del correo (emailSent/emailReason del API).
+// Exportado para que las consolas digan lo mismo y para probarlo sin DOM.
+export function inviteEmailNotice(lastInvite, {resent = false} = {}) {
+ if (!lastInvite) return null;
+ if (lastInvite.emailSent) return {
+  title: (resent ? 'Invitación reenviada a ' : 'Invitación enviada a ') + lastInvite.invitation.email,
+  detail: 'El enlace llegó por correo y vence en 7 días.',
+  message: (resent ? 'Invitación reenviada a ' : 'Invitación enviada a ') + lastInvite.invitation.email + '.'
+ };
+ if (lastInvite.emailReason === 'email-not-configured') return {
+  title: 'Enlace listo para compartir (correo no configurado)',
+  detail: 'El correo no está configurado, así que la invitación se guardó sin enviar. Comparte este enlace; vence en 7 días y solo se puede usar una vez.',
+  message: (resent ? 'Enlace nuevo listo para compartir (correo no configurado).' : 'Enlace listo para compartir (correo no configurado).')
+ };
+ return {
+  title: 'Enlace listo para compartir (no se pudo enviar el correo)',
+  detail: 'El correo no se pudo enviar, así que la invitación se guardó sin enviar. Comparte este enlace; vence en 7 días y solo se puede usar una vez.',
+  message: (resent ? 'Enlace nuevo listo para compartir (no se pudo enviar el correo).' : 'Enlace listo para compartir (no se pudo enviar el correo).')
+ };
 }
 export function renderInvitations(host, model, handlers) {
  if (!host) return;
@@ -37,12 +59,9 @@ export function renderInvitations(host, model, handlers) {
   host.append(statusEl);
   if (current.lastInvite) {
    const box = node('div', undefined, 'card-soft');
-   box.append(node('strong', current.lastInvite.emailSent
-    ? 'Invitación enviada a ' + current.lastInvite.invitation.email
-    : 'Enlace listo para compartir (correo no configurado)'));
-   box.append(node('p', current.lastInvite.emailSent
-    ? 'El enlace llegó por correo y vence en 7 días.'
-    : 'El correo no está configurado, así que la invitación se guardó sin enviar. Comparte este enlace; vence en 7 días y solo se puede usar una vez.', 'help'));
+   const notice = inviteEmailNotice(current.lastInvite);
+   box.append(node('strong', notice.title));
+   box.append(node('p', notice.detail, 'help'));
    const row = node('div', undefined, 'toolbar');
    const link = node('span', current.lastInvite.inviteUrl, 'help');
    link.style.wordBreak = 'break-all';

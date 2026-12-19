@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {executeSql,executeBatch} from '../database.mjs';
 import {authorizeTool} from './records.mjs';
 import {normalizeStockItem,normalizeStockUpdate,normalizeStockMovement} from './workflows.mjs';
-import {normalizeVariant,normalizeVariantUpdate,isVariantLow,isVariantExpired,isVariantExpiringSoon} from './tools-p1a-domain.mjs';
+import {normalizeVariant,normalizeVariantUpdate,isVariantExpired,isVariantExpiringSoon} from './tools-p1a-domain.mjs';
 const rows=r=>r?.rows?.map(row=>row.map(c=>c?.value??null))??[];
 const affected=r=>Number(r?.affected_row_count??r?.rowsAffected??0);
 const itemRow=a=>({id:a[0],sku:a[1],title:a[2],location:a[3],quantity:Number(a[4]),lowStock:Number(a[5]),isLow:Number(a[4])<=Number(a[5])});

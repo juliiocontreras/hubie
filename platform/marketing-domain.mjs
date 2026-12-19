@@ -7,7 +7,6 @@ import {clientStatuses} from './clients-domain.mjs';
 // status (prospect/active/inactive) y company (texto libre). No hay ciudad
 // ni etiquetas en clientes: no se inventan campos de segmentación.
 export const CAMPAIGN_STATUSES=new Set(['borrador','programada','enviada']);
-export const SEND_STATUSES=new Set(['pendiente','enviado','fallido','sin_envio']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function strictKeys(input,allowed,label){

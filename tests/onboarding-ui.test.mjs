@@ -19,7 +19,9 @@ test('la guía de primer uso usa los textos exactos y la marca Hubie, sin emojis
  assert.ok(js.includes('Cargar datos de ejemplo'));
  assert.ok(js.includes('Eliminar datos de ejemplo'));
  assert.ok(js.includes('Volver a ver la guía'));
- assert.ok(js.includes('Soporte'));
+ // El botón del pie del sidebar se llama como lo que abre: la guía.
+ assert.ok(js.includes('Guía de primer uso'));
+ assert.ok(!js.includes("createTextNode('Soporte')"));
  assert.ok(js.includes('#16123a') && js.includes('#7c5cfc') && js.includes('#ec4899'));
  assert.ok(js.includes('scrollbar-width:none'));
  // Sin emojis como iconografía (rangos emoji) ni letras/caracteres como iconos.

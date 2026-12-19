@@ -22,5 +22,5 @@ export function enhanceHtml(html){
  updated=updated.replace(/href=["'](?:\.\/)?productos\.html(["'])/g,'href="/shop.html"');
  if(!updated.includes('family=Nunito'))updated=updated.replace('</head>','<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head>');
  updated=updated.replace('</head>',navStyles+'</head>');
- return updated.replace('</body>',navScript+'<script src="/assets/catalog-ui.js" defer></script><script src="/assets/ambient-motion.js" defer></script></body>');
+ return updated.replace('</body>',navScript+'<script src="/assets/ambient-motion.js" defer></script></body>');
 }

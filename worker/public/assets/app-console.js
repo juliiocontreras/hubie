@@ -3,7 +3,7 @@ import {closeOperationalModule} from './app-workflows.js';
 import {createAppearanceEditor,applyAppearance,applyBrandColors} from './appearance-ui.js';
 import {mountOnboardingGuide} from './onboarding.js';
 import {icon,toolIcon,toolTint,decorateSidebar} from './ui-icons.js';
-import {renderInvitations} from './invitations-ui.js';
+import {renderInvitations,inviteEmailNotice} from './invitations-ui.js';
 import {renderAudit} from './audit-ui.js';
 import {createGlobalSearch,bindSearchShortcut} from './search.js';
 import {createTenantNotificationCenter,bellIcon} from './notifications.js';
@@ -24,7 +24,15 @@ function notice(s,error=false){$('feedback').textContent=s;$('feedback').classLi
 const roles={owner:'Propietario',admin:'Administrador',member:'Colaborador',viewer:'Solo lectura'};
 function head(title,desc){$('page-heading').textContent=title;$('page-description').textContent=desc;}
 // Un solo ítem activo en el sidebar: cada vista limpia antes de marcar.
-function clearNav(){document.querySelectorAll('.sidebar [aria-current]').forEach(n=>n.removeAttribute('aria-current'));}
+// La campana de la topline también se limpia aquí; solo la vista de
+// notificaciones la vuelve a marcar.
+function clearNav(){document.querySelectorAll('.sidebar [aria-current]').forEach(n=>n.removeAttribute('aria-current'));$('notifications-bell')?.removeAttribute('aria-current');}
+// Herramientas que se ofrecen en la navegación (sidebar y tarjetas «Mis
+// herramientas»): C010 Notificaciones vive solo en la campana de la topline,
+// y C009 Usuarios se oculta a owner/admin porque ya gestionan el equipo en
+// Mi cuenta → Equipo (member/viewer lo conservan si lo tienen autorizado).
+// Ninguna sale del catálogo ni de los permisos: solo de la navegación.
+const navTools=()=>config.tools.filter(t=>t.id!=='C010'&&!(t.id==='C009'&&['owner','admin'].includes(config.tenant.role)));
 function home(){
  clearNav();
  closeMobileNav();
@@ -42,7 +50,7 @@ function home(){
  $('appearance-nav').removeAttribute('aria-current');
  document.querySelector('[data-home]').setAttribute('aria-current','page');
  const host=$('module-cards');host.replaceChildren();
- for(const tool of config.tools){
+ for(const tool of navTools()){
   const b=elt('button',undefined,'module-card');b.type='button';
   const details=elt('span');details.append(elt('strong',tool.name),elt('small',tool.included?'Core incluido':tool.group));
   const badge=elt('span',undefined,'company-icon');badge.dataset.tint=toolTint(tool.id);badge.append(toolIcon(tool.id));b.append(badge,details);
@@ -88,6 +96,7 @@ async function showNotifications(){
  document.querySelectorAll('[data-tool]').forEach(n=>n.removeAttribute('aria-current'));
  document.querySelector('[data-home]').removeAttribute('aria-current');
  $('appearance-nav').removeAttribute('aria-current');
+ $('notifications-bell').setAttribute('aria-current','page');
  head('Notificaciones',activeTool?.description||('Avisos de '+config.tenant.displayName));
  $('notifications-unread-pill').textContent='Cargando…';
  const data=await notificationCenter?.refresh();
@@ -234,9 +243,9 @@ async function showTeam(){
   const data=await api('/api/app/'+slug+'/invitations');
   const refresh=async()=>{const fresh=await api('/api/app/'+slug+'/invitations');return {invitations:fresh.invitations};};
   renderInvitations($('team-invitations'),{invitations:data.invitations,emailConfigured:data.emailConfigured,canManage:true},{
-   onInvite:async payload=>{const r=await write('/api/app/'+slug+'/invitations','POST',payload);const f=await refresh();return {...f,lastInvite:r,message:r.emailSent?'Invitación enviada a '+r.invitation.email+'.':'Enlace listo para compartir (correo no configurado).'};},
+   onInvite:async payload=>{const r=await write('/api/app/'+slug+'/invitations','POST',payload);const f=await refresh();return {...f,lastInvite:r,message:inviteEmailNotice(r).message};},
    onRevoke:async invId=>{await api('/api/app/'+slug+'/invitations/'+invId,{method:'DELETE'});const f=await refresh();return {...f,message:'Invitación revocada.'};},
-   onResend:async invId=>{const r=await write('/api/app/'+slug+'/invitations/'+invId+'/resend','POST',{});const f=await refresh();return {...f,lastInvite:r,message:r.emailSent?'Invitación reenviada a '+r.invitation.email+'.':'Enlace nuevo listo para compartir (correo no configurado).'};}
+   onResend:async invId=>{const r=await write('/api/app/'+slug+'/invitations/'+invId+'/resend','POST',{});const f=await refresh();return {...f,lastInvite:r,message:inviteEmailNotice(r,{resent:true}).message};}
   });
  }catch(e){$('team-invitations').replaceChildren(elt('p','No se pudieron cargar las invitaciones: '+e.message,'help'));}
 }
@@ -279,13 +288,13 @@ function toolButton(tool){
 function nav(){
  const host=$('tools-nav');host.replaceChildren();
  const featured=new Set(['C001','C002','C004','C005','T013']);
- const active=config.tools.filter(t=>featured.has(t.id));
+ const active=navTools().filter(t=>featured.has(t.id));
  if(active.length){
   const label=elt('div','Accesos rápidos','nav-label nav-sub-label');host.append(label);
   for(const tool of active)host.append(toolButton(tool));
  }
  const groups=new Map();
- for(const tool of config.tools){
+ for(const tool of navTools()){
   if(featured.has(tool.id))continue;
   const key=tool.group||'Otras herramientas';
   if(!groups.has(key))groups.set(key,[]);
@@ -347,8 +356,9 @@ async function openOrganization(slug){
     if(params.get('tool')==='cancelado')notice('Compra cancelada; no se hizo ningún cargo.',true);
    });
   }
-  // Guía de primer uso (018): tarjeta en el inicio + Soporte en "Mi cuenta".
-  mountOnboardingGuide({api,write,getConfig:()=>config,notice,showTool,showBilling,showAppearance});
+  // Guía de primer uso (018): tarjeta en el inicio + «Guía de primer uso»
+  // en el pie del sidebar (navega a Vista general y baja a la guía).
+  mountOnboardingGuide({api,write,getConfig:()=>config,notice,showTool,showBilling,showAppearance,showHome:home});
   // Búsqueda global (/, Ctrl+K) y campana de notificaciones del tenant.
   const searchInput=$('global-search-input');
   searchInput.dataset.slug=slug;
@@ -399,18 +409,6 @@ async function loadHomeInsights(current){
   const btn=$({'C001':'insight-open-clients','C002':'insight-open-crm','C004':'insight-open-agenda','C005':'insight-open-stock'}[item.id]);
   btn.hidden=!enabled.has(item.id);
  }
- $('home-quick-actions').replaceChildren();
- // La acción principal es crear: Cotizaciones abre el diálogo de alta en un
- // solo toque (showTool + clic en el CTA de la página). El resto abre su módulo.
- for(const [tool,label,primary,direct] of [['T013','Nueva cotización',true,true],['C001','Nuevo cliente'],['C004','Nueva cita'],['C005','Agregar producto']]){
-  if(!enabled.has(tool)||current.tenant.role==='viewer')continue;
-  const button=elt('button',label,'btn'+(primary?' btn-primary':''));
-  button.prepend(toolIcon(tool));
-  button.type='button';
-  if(direct)button.addEventListener('click',async()=>{await showTool(tool);const first=document.querySelector('#op-quote-title');if(first){first.focus();first.scrollIntoView({block:'nearest'});}else $('add-record').click();});
-  else button.addEventListener('click',()=>showTool(tool));
-  $('home-quick-actions').append(button);
- }
  if(!kpi.children.length)kpi.append(elt('p','No hay módulos operativos activados.','help'));
  const available=info.filter(item=>enabled.has(item.id));
  const results=await Promise.allSettled(available.map(item=>api('/api/app/'+slug+'/workflows/'+item.route)));
@@ -456,8 +454,6 @@ async function init(){
  document.addEventListener('click',ev=>{
   if(document.documentElement.classList.contains('mobile-nav-open')&&ev.target instanceof Element&&!ev.target.closest('.sidebar'))closeMobileNav();
  });
- if(demoMode)document.querySelector('.sidebar .brand').href='/app/?demo=1';
-
  if(demoMode){
   $('demo-banner').hidden=false;
   $('logout').replaceChildren(icon('logout',18),document.createTextNode('Salir de la demostración'));
@@ -466,6 +462,9 @@ async function init(){
  }
  $('tenant-select').addEventListener('change',e=>openOrganization(e.target.value));
  document.querySelector('[data-home]').addEventListener('click',home);
+ // El logo hace lo mismo que Vista general, sin recargar (la recarga perdía
+ // el ?tenant= de la URL y el estado de la sesión demo).
+ document.querySelector('.sidebar .brand').addEventListener('click',ev=>{ev.preventDefault();if(config)home();});
  $('notifications-bell').addEventListener('click',()=>void showNotifications());
  $('appearance-nav').addEventListener('click',showAppearance);
  $('migration-nav').addEventListener('click',showMigration);

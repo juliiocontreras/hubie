@@ -53,7 +53,6 @@ const MODULES = [
   sql: `SELECT id,sku,title,quantity FROM tenant_inventory_items WHERE organization_id=? AND archived_at IS NULL AND (title LIKE ? ESCAPE '\\' OR sku LIKE ? ESCAPE '\\') ORDER BY sku LIMIT ${PER_MODULE_LIMIT}`,
   map: (r, slug) => ({id: r[0], title: r[2], detail: [r[1], 'Existencias: ' + Number(r[3])].filter(Boolean).join(' · '), link: '/app/?tenant=' + slug + '&tool=C005&record=' + r[0]})}
 ];
-export const SEARCH_MODULE_LABELS = Object.fromEntries(MODULES.map(m => [m.module, m.label]));
 
 export async function searchTenant(organizationId, slug, rawQuery, deps = {}, {enabledTools = null} = {}) {
  const query = normalizeSearchQuery(rawQuery);

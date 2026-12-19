@@ -1,7 +1,7 @@
 // Contrato UX de integración (2026-11-14): las listas commerce reales
 // (T013/C006/C007/T014/T015) muestran "Sin resultados" + Limpiar búsqueda
-// cuando la búsqueda no coincide, y la acción rápida "Nueva cotización"
-// enfoca el formulario real en vez de pulsar el botón oculto #add-record.
+// cuando la búsqueda no coincide. El bloque «Acciones rápidas» del
+// dashboard se retiró (2026-12-19) por duplicar el sidebar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -22,8 +22,8 @@ test('commerce: las 5 listas usan emptyState con Sin resultados + Limpiar búsqu
  assert.equal((src.match(/emptyState\(q,'/g) || []).length, 5);
 });
 
-test('acción rápida Nueva cotización enfoca el formulario real de T013', async () => {
+test('sin Acciones rápidas: T013 se abre desde el sidebar', async () => {
  const src = await read('../assets/app-console.js');
- assert.match(src, /#op-quote-title/);
- assert.match(src, /\.focus\(\)/);
+ assert.doesNotMatch(src, /home-quick-actions/);
+ assert.match(src, /const featured=new Set\(\['C001','C002','C004','C005','T013'\]\)/);
 });

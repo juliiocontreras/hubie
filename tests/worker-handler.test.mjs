@@ -150,6 +150,17 @@ test('tope de cuerpo por defecto (16.000 B) da 413 antes de tocar la base', asyn
  assert.equal((await res.json()).error, 'Payload too large');
 });
 
+test('adjunto de 11 MB da 413 con mensaje de tamaño en español, antes de tocar la base', async () => {
+ // 11.000.000 de bytes en base64 = 14.666.668 caracteres: supera el tope
+ // de transporte de la ruta (13,6 MB) y el mensaje es el de la política.
+ const body = JSON.stringify({filename: 'grande.pdf', mime: 'application/pdf',
+  data: 'A'.repeat(Math.ceil(11_000_000 / 3) * 4)});
+ const res = await call('/api/app/demo-slug/tools/C001/records/33333333-3333-4333-8333-333333333333/attachments',
+  {method: 'POST', headers: {'content-type': 'application/json', origin: ORIGIN}, body});
+ assert.equal(res.status, 413);
+ assert.equal((await res.json()).error, 'El archivo supera el máximo de 10 MB.');
+});
+
 test('contenido no JSON da 415 antes de tocar la base', async () => {
  const res = await call('/api/app/demo-slug/tools/C001/records', {method: 'POST',
   headers: {'content-type': 'text/plain', origin: ORIGIN}, body: 'hola'});

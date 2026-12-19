@@ -4,7 +4,6 @@
 // guardan. NO hay saldos ni políticas: los días aprobados en el año son un
 // conteo de solicitudes aprobadas, nada más.
 export const REQUEST_TYPES=new Set(['vacaciones','permiso']);
-export const REQUEST_STATUSES=new Set(['pendiente','aprobada','rechazada']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const dateOnly=/^\d{4}-\d{2}-\d{2}$/;
 const timeOnly=/^([01]\d|2[0-3]):[0-5]\d$/;
@@ -41,11 +40,6 @@ export function workdayMinutes(entrada,salida){
  if(!entrada||!salida)return null;
  const diff=timeToMinutes(salida)-timeToMinutes(entrada);
  return diff>0?diff:null;
-}
-export function formatHours(minutes){
- if(minutes===null||minutes===undefined)return '—';
- const h=Math.floor(minutes/60),m=minutes%60;
- return h+' h '+(m<10?'0':'')+m+' min';
 }
 export function normalizeWorkday(input){
  strictKeys(input,['employeeId','fecha','entrada','salida','notas'],'Invalid workday');

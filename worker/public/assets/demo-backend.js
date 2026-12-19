@@ -27,7 +27,9 @@ const makeBackgrounds=t=>({dashboard:t?.dashboard||null,sidebar:t?.sidebar||null
 const dataUrl=media=>'data:'+media.mime+';base64,'+media.data;
 const allowedMime=['image/png','image/jpeg','image/webp','application/pdf','text/plain','text/csv','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 const demoMedia=input=>{
- if(!allowedMime.includes(input?.mime)||typeof input?.data!=='string'||input.data.length>2700000||!/^[A-Za-z0-9+/=]+$/.test(input.data)||typeof input.filename!=='string')throw error('Invalid media');
+ if(!allowedMime.includes(input?.mime))throw error('Tipo de archivo no permitido. Tipos permitidos: PNG, JPG, WebP, PDF, TXT, CSV, DOCX y XLSX.');
+ if(typeof input?.data==='string'&&input.data.length>2700000)throw error('En la demo, el archivo supera el máximo de 2 MB.');
+ if(typeof input?.data!=='string'||!/^[A-Za-z0-9+/=]+$/.test(input.data)||typeof input.filename!=='string')throw error('El archivo no se pudo leer: los datos recibidos no son válidos. Vuelve a intentarlo.');
  return {id:uuid(),filename:input.filename.slice(0,120),mime:input.mime,data:input.data,size:Math.floor(input.data.length*.75)};
 };
 const onboardingSteps=[
@@ -704,7 +706,8 @@ export function createDemoStore(catalog,{load=()=>null,save=()=>{}}={}){
    const kind=(platformMedia||adminMedia||suiteMedia)[platformMedia?1:2];
    if(method==='POST'){
     const file=demoMedia(input);
-    if(!file.mime.startsWith('image/')||file.size>900000)throw error('Invalid media');
+    if(!file.mime.startsWith('image/'))throw error('Tipo de imagen no permitido. Tipos permitidos: PNG, JPG y WebP.');
+    if(file.size>900000)throw error('La imagen supera el máximo de 900 KB.');
     target[kind]=dataUrl(file);return send({backgrounds:makeBackgrounds(target)});
    }
    if(method==='DELETE'){target[kind]=null;return send({backgrounds:makeBackgrounds(target),removed:true});}

@@ -9,7 +9,6 @@ import {authorizeTool} from './records.mjs';
 import {normalizeSignature,SIGNATURE_DISCLAIMER,SIGNATURE_CONSENT_TEXT} from './tools-p2-domain.mjs';
 
 const rows=r=>r?.rows?.map(row=>row.map(c=>c?.value??null))??[];
-const changed=r=>Number(r?.rowsAffected??r?.affected_row_count??0)>0;
 const audit=(org,user,action,id)=>({sql:'INSERT INTO audit_events(id,organization_id,actor_user_id,action,target_type,target_id) VALUES(?,?,?,?,?,?)',args:[randomUUID(),org,user,action,'signature',id]});
 
 async function ensureTarget(org,targetType,targetId){

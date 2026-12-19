@@ -3,7 +3,7 @@ import {executeSql,executeBatch} from '../database.mjs';
 import {requireTenantSession} from '../auth.mjs';
 import {resolveTenant} from '../tenant.mjs';
 import {authorizeTool} from './records.mjs';
-import {validateMediaUpload} from './media-policy.mjs';
+import {validateMediaUpload,MEDIA_ERRORS} from './media-policy.mjs';
 import {normalizeCaseDocumentMetadata} from './case-document-domain.mjs';
 const rows=r=>r?.rows?.map(row=>row.map(cell=>cell?.value??null))??[];
 const bgKinds=['dashboard_bg','sidebar_bg'];
@@ -12,7 +12,7 @@ const tableForTool=id=>({'C001':'tenant_client_profiles','C002':'tenant_crm_deal
 const mediaPublic=(scope,key,kind)=>scope==='madre'?'/api/admin/media/'+kind:scope==='admin'?'/api/admin/tenants/'+key+'/media/'+kind:'/api/app/'+key+'/media/'+kind;
 export async function latestBackground(scope,key,kind){
  const realKind=kindMap[kind];
- if(!realKind)throw Error('Invalid media');
+ if(!realKind)throw Error(MEDIA_ERRORS.invalid);
  const q=scope==='madre'?
   ['SELECT id FROM pwa_media WHERE scope=? AND organization_id IS NULL AND kind=? ORDER BY rowid DESC LIMIT 1',['madre',realKind]]:
   ['SELECT id FROM pwa_media WHERE scope=? AND organization_id=? AND kind=? ORDER BY rowid DESC LIMIT 1',['tenant',key,realKind]];
@@ -26,7 +26,7 @@ export async function mediaBackgroundUrls(scope,key,slug=key){
  };
 }
 export async function uploadBackground(scope,key,kind,input,actorId){
- if(!kindMap[kind])throw Error('Invalid media');
+ if(!kindMap[kind])throw Error(MEDIA_ERRORS.invalid);
  const media=validateMediaUpload(input,'background');
  const id=randomUUID();
  const organizationId=scope==='madre'?null:key;
@@ -40,7 +40,7 @@ export async function uploadBackground(scope,key,kind,input,actorId){
  return {id,bytes:media.bytes};
 }
 export async function clearBackground(scope,key,kind){
- if(!kindMap[kind])throw Error('Invalid media');
+ if(!kindMap[kind])throw Error(MEDIA_ERRORS.invalid);
  const org=scope==='madre'?'organization_id IS NULL':'organization_id=?';
  const args=scope==='madre'?['madre',kindMap[kind]]:['tenant',kindMap[kind],key];
  await executeSql('DELETE FROM pwa_media WHERE scope=? AND kind=? AND '+org,args);
@@ -56,7 +56,7 @@ function asDownload(row,disposition='attachment'){
  if(!row)throw Error('Not found');
  const [name,mime,b64,size]=row;
  const buffer=Buffer.from(b64,'base64');
- if(buffer.length!==Number(size))throw Error('Invalid media');
+ if(buffer.length!==Number(size))throw Error(MEDIA_ERRORS.invalid);
  return {filename:name,mime,buffer,disposition};
 }
 export async function authorizeOwnBackground(token,slug,write=false){
@@ -65,14 +65,14 @@ export async function authorizeOwnBackground(token,slug,write=false){
  const session=await requireTenantSession(token,tenant.id,write?['owner','admin']:['owner','admin','member','viewer']);
  return {tenant,session};
 }
-async function checkRecord(org,toolId,recordId){
- if(!/^[0-9a-f-]{36}$/.test(recordId))throw Error('Invalid media');
+async function checkRecord(org,toolId,recordId,sql=executeSql){
+ if(!/^[0-9a-f-]{36}$/.test(recordId))throw Error(MEDIA_ERRORS.invalid);
  const table=tableForTool(toolId);
  const query=table==='tenant_tool_records'?
   'SELECT id FROM '+table+' WHERE organization_id=? AND id=? AND tool_id=? AND archived_at IS NULL':
   'SELECT id FROM '+table+' WHERE organization_id=? AND id=? AND '+(table==='tenant_schedule_events'?'1=1':'archived_at IS NULL');
  const args=table==='tenant_tool_records'?[org,recordId,toolId]:[org,recordId];
- if(!rows(await executeSql(query,args)).length)throw Error('Not found');
+ if(!rows(await sql(query,args)).length)throw Error('Not found');
 }
 export async function listAttachments(token,slug,toolId,recordId){
  const {tenant}=await authorizeTool(token,slug,toolId);
@@ -98,18 +98,21 @@ export async function listAttachments(token,slug,toolId,recordId){
    }:{})
  }))};
 }
-export async function addAttachment(token,slug,toolId,recordId,input){
- const {tenant,session}=await authorizeTool(token,slug,toolId,true);
+// deps {executeSql, executeBatch, authorize} opcionales para tests con
+// fakes (patrón invitations.mjs / employees-store.mjs); sin deps, los reales.
+export async function addAttachment(token,slug,toolId,recordId,input,deps){
+ const db={executeSql:deps?.executeSql||executeSql,executeBatch:deps?.executeBatch||executeBatch,authorize:deps?.authorize||authorizeTool};
+ const {tenant,session}=await db.authorize(token,slug,toolId,true);
  if(['C008','C009'].includes(toolId))throw Error('Read only tool');
- await checkRecord(tenant.id,toolId,recordId);
+ await checkRecord(tenant.id,toolId,recordId,db.executeSql);
  const media=validateMediaUpload(input,'attachment');
  const caseMode=toolId==='C003';
  const meta=caseMode?normalizeCaseDocumentMetadata({
   documentType:input.documentType,expiresOn:input.expiresOn,replaceDocumentId:input.replaceDocumentId
  }):null;
- const count=rows(await executeSql('SELECT COUNT(*),COALESCE(SUM(size_bytes),0) FROM pwa_media WHERE organization_id=?',[tenant.id]))[0]||[0,0];
+ const count=rows(await db.executeSql('SELECT COUNT(*),COALESCE(SUM(size_bytes),0) FROM pwa_media WHERE organization_id=?',[tenant.id]))[0]||[0,0];
  if(Number(count[1])+media.bytes>60_000_000)throw Error('Storage quota exceeded');
- const existing=rows(await executeSql('SELECT COUNT(*) FROM pwa_media WHERE organization_id=? AND kind=? AND tool_id=? AND record_id=?',[tenant.id,'attachment',toolId,recordId]));
+ const existing=rows(await db.executeSql('SELECT COUNT(*) FROM pwa_media WHERE organization_id=? AND kind=? AND tool_id=? AND record_id=?',[tenant.id,'attachment',toolId,recordId]));
  if(Number(existing[0]?.[0]||0)>=12)throw Error('Storage quota exceeded');
  const id=randomUUID();
  const commands=[
@@ -123,9 +126,9 @@ export async function addAttachment(token,slug,toolId,recordId,input){
   let legacy=false;
   if(meta.replaceDocumentId){
    documentId=meta.replaceDocumentId;
-   const matches=rows(await executeSql('SELECT id FROM tenant_case_documents WHERE organization_id=? AND case_id=? AND id=?',[tenant.id,recordId,documentId]));
+   const matches=rows(await db.executeSql('SELECT id FROM tenant_case_documents WHERE organization_id=? AND case_id=? AND id=?',[tenant.id,recordId,documentId]));
    if(!matches.length){
-    const old=rows(await executeSql('SELECT id FROM pwa_media WHERE scope=? AND organization_id=? AND kind=? AND tool_id=? AND record_id=? AND id=?',['tenant',tenant.id,'attachment','C003',recordId,documentId]));
+    const old=rows(await db.executeSql('SELECT id FROM pwa_media WHERE scope=? AND organization_id=? AND kind=? AND tool_id=? AND record_id=? AND id=?',['tenant',tenant.id,'attachment','C003',recordId,documentId]));
     if(!old.length)throw Error('Not found');
     legacy=true;
    }
@@ -148,7 +151,7 @@ export async function addAttachment(token,slug,toolId,recordId,input){
   commands.push({sql:"INSERT INTO tenant_case_events(organization_id,id,case_id,action,description,actor_user_id) VALUES(?,?,?,'document_added',?,?)",
    args:[tenant.id,randomUUID(),recordId,(meta.replaceDocumentId?'Nueva versión: ':'Documento añadido: ')+media.filename,session.userId]});
  }
- await executeBatch(commands);
+ await db.executeBatch(commands);
  return {id,filename:media.filename,bytes:media.bytes,downloadUrl:'/api/app/'+encodeURIComponent(slug)+'/attachments/'+id,
   ...(caseMode?{documentId}:{})};
 }

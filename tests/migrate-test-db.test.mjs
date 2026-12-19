@@ -1,5 +1,5 @@
 // Script de migraciones a Turso de pruebas (scripts/migrate-test-db.mjs):
-// aplica 001–036 contra una base local file: y verifica idempotencia y
+// aplica 001–037 contra una base local file: y verifica idempotencia y
 // conteo de tablas. Nunca toca Turso cloud ni la base viva.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,12 +36,12 @@ const tempDb = async t => {
  return {dir, url: 'file:' + join(dir, 'test.db')};
 };
 
-test('lista de migraciones: 35 archivos 001–036 sin 019, mismo orden que server', () => {
- assert.equal(MIGRATIONS.length, 35);
+test('lista de migraciones: 36 archivos 001–037 sin 019, mismo orden que server', () => {
+ assert.equal(MIGRATIONS.length, 36);
  assert.equal(MIGRATIONS[0], '001_core.sql');
- assert.equal(MIGRATIONS.at(-1), '036_payroll.sql');
+ assert.equal(MIGRATIONS.at(-1), '037_tool_addon_payment.sql');
  assert.ok(!MIGRATIONS.includes('019_core.sql') && !MIGRATIONS.some(m => m.startsWith('019')));
- assert.equal(new Set(MIGRATIONS).size, 35);
+ assert.equal(new Set(MIGRATIONS).size, 36);
  assert.deepEqual(CORE_TABLES, ['organizations', 'users', 'memberships', 'organization_invitations', 'audit_events']);
 });
 

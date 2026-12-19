@@ -11,7 +11,6 @@ const thisMonth=()=>new Date().toISOString().slice(0,7);
 const fmtDate=iso=>iso?new Date(iso+'T00:00:00').toLocaleDateString('es-MX',{dateStyle:'medium'}):'—';
 const mxn=cents=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(cents||0)/100);
 const pesosToCents=value=>{const n=Number(value);if(!Number.isFinite(n)||n<0)throw Error('Ingresa un monto válido.');return Math.round(n*100);};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function statRow(host,entries){
  host.replaceChildren();
  for(const [label,value] of entries){

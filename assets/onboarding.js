@@ -1,6 +1,6 @@
 import {icon} from './ui-icons.js';
-// Guía de primer uso (018): tarjeta en el inicio de la app + botón Soporte
-// en "Mi cuenta" para volver a verla. Textos exactos en español, marca Hubie
+// Guía de primer uso (018): tarjeta en el inicio de la app + botón «Guía de
+// primer uso» en el pie del sidebar para volver a verla. Textos exactos en español, marca Hubie
 // (Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899), iconos SVG de línea,
 // sin emojis como iconografía y sin barras de scroll visibles.
 const STEP_ICONS = {profile: 'palette', 'first-client': 'users', catalog: 'grid', quote: 'receipt', team: 'users', billing: 'money'};
@@ -48,7 +48,7 @@ function injectStyles() {
 `;
  document.head.append(style);
 }
-export function mountOnboardingGuide({api, write, getConfig, notice, showTool, showBilling, showAppearance}) {
+export function mountOnboardingGuide({api, write, getConfig, notice, showTool, showBilling, showAppearance, showHome}) {
  injectStyles();
  const config = getConfig();
  if (!config?.tenant) return;
@@ -68,14 +68,19 @@ export function mountOnboardingGuide({api, write, getConfig, notice, showTool, s
   supportBtn.id = 'support-nav';
   supportBtn.className = 'nav-item';
   supportBtn.type = 'button';
-  supportBtn.append(icon('help', 18), document.createTextNode('Soporte'));
   const logout = document.getElementById('logout');
   logout?.parentNode?.insertBefore(supportBtn, logout);
-  supportBtn.addEventListener('click', () => {
-   render(true);
-   card.scrollIntoView({behavior: 'smooth', block: 'start'});
-  });
  }
+ supportBtn.replaceChildren(icon('help', 18), document.createTextNode('Guía de primer uso'));
+ // La guía vive en Vista general: primero se navega ahí (si estás en un
+ // módulo, el scroll solo no mostraba nada) y luego se baja hasta la tarjeta.
+ // onclick se reasigna en cada montaje para que el cierre sea el de la
+ // empresa abierta, no el de la primera.
+ supportBtn.onclick = () => {
+  showHome?.();
+  void render(true);
+  requestAnimationFrame(() => card.scrollIntoView({behavior: 'smooth', block: 'start'}));
+ };
  const activated = new URLSearchParams(location.search).get('onboarding');
  if (activated === 'activated') notice('Tu cuenta está activada. Bienvenido a Hubie.');
  if (activated === 'invalid') notice('Ese enlace de activación ya no es válido. Pide uno nuevo en Hubie Madre.', true);

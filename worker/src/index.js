@@ -23,7 +23,6 @@ import {recordWorkday,listWorkdays,createRequest,listRequests,resolveRequest,vac
 import {listPeriods,createPeriod,listConcepts,createConcept,updateConcept,deleteConcept,calculatePayroll,markPeriodPaid,listReceipts,getReceipt,dashboard as payrollDashboard} from '../../platform/payroll-store.mjs';
 import {listSegments,createSegment,updateSegment,deleteSegment,listCampaigns,createCampaign,updateCampaign,setCampaignStatus,getCampaign,previewRecipients,listSends,sendCampaign,dashboard as marketingDashboard} from '../../platform/marketing-store.mjs';
 import {catalogForSale,listSales,getSale,createSale,dashboard as posDashboard} from '../../platform/pos-store.mjs';
-import {sqlStatements,executableStatements} from '../../platform/migration-parser.mjs';
 import { databaseHealth, databaseConfigured, executeSql } from '../../database.mjs';
 import { resolveTenant, getTenantTools } from '../../tenant.mjs';
 import { searchTenant, searchTenants } from '../../platform/search.mjs';
@@ -43,6 +42,7 @@ import {emailConfigured} from '../../platform/email.mjs';
 import {userOrganizations,tenantConfig,toolRecords,saveToolRecord,archiveToolRecord} from '../../platform/records.mjs';
 import {getPlatformAppearance,setPlatformAppearance,getTenantAppearanceAdmin,setTenantAppearance,setOwnTenantAppearance} from '../../platform/appearance-store.mjs';
 import {mediaBackgroundUrls,uploadBackground,clearBackground,findBackground,authorizeOwnBackground,listAttachments,addAttachment,getAttachment,removeAttachment,updateCaseDocument} from '../../platform/media-store.mjs';
+import {MEDIA_ERRORS} from '../../platform/media-policy.mjs';
 import {listClients,createClient,updateClient,archiveClient} from '../../platform/operations-clients.mjs';
 import {listCases,createCase,updateCase,archiveCase,caseHistory} from '../../platform/operations-cases.mjs';
 import {listEntityLinks,linkEntities,unlinkEntities,relationCandidates} from '../../platform/entity-links-store.mjs';
@@ -107,7 +107,7 @@ async function readApiBody(req,maxBytes=16000){
  for await(const chunk of req){size+=chunk.length;if(size>maxBytes)throw Error('Payload too large');raw+=chunk.toString('utf8');}
  try{return JSON.parse(raw);}catch{throw Error('Invalid JSON');}
 }
-async function processApi(req,res,fn,{admin=false,methods=['GET'],maxBytes=16000}={}){
+async function processApi(req,res,fn,{admin=false,methods=['GET'],maxBytes=16000,payloadTooLargeMessage=null}={}){
  if(!configurationStatus().readyForLive)return sendApi(res,503,{error:'Autenticación o base de datos no configurada'});
  if(!(await migrationsReady))return sendApi(res,503,{error:'La base de datos no está inicializada'});
  if(!methods.includes(req.method)){res.writeHead(405,{'allow':methods.join(', ')});res.end();return;}
@@ -120,8 +120,8 @@ async function processApi(req,res,fn,{admin=false,methods=['GET'],maxBytes=16000
   return sendApi(res,req.method==='POST'?201:200,result);
  }catch(error){
   const message=error?.message||'';
-  const status=message==='Unauthorized'?401:message==='Forbidden'||message==='Tool disabled'||message==='Authentication required'?403:['Not found','Client not found','Deal not found','Template not found','Evidence not found','Assignee not found'].includes(message)?404:['Schedule conflict','Duplicate SKU','Duplicate variant SKU','Insufficient stock','Duplicate client email','Duplicate employee email','Duplicate enrollment','Duplicate attendance','Duplicate relation','Relation mismatch','Duplicate invitation','Duplicate loyalty earn','Duplicate lot','Duplicate kanban card','Duplicate commission rule','Duplicate commission entry','Insufficient loyalty points','Insufficient lot stock','Tool already active'].includes(message)?409:message==='Invitation expired'||message==='Invitation already used'?410:message==='Token expired'||message==='Token consumed'?400:message==='Unsupported media type'?415:message==='Payload too large'?413:message==='Storage quota exceeded'?409:message.startsWith('Invalid')||message==='Payload too large'||message==='Read only tool'?400:503;
-  return sendApi(res,status,{error:status===503?'Operación temporalmente no disponible':message});
+  const status=message==='Unauthorized'?401:message==='Forbidden'||message==='Tool disabled'||message==='Authentication required'?403:['Not found','Client not found','Deal not found','Template not found','Evidence not found','Assignee not found'].includes(message)?404:['Schedule conflict','Duplicate SKU','Duplicate variant SKU','Insufficient stock','Duplicate client email','Duplicate employee email','Duplicate enrollment','Duplicate attendance','Duplicate relation','Relation mismatch','Duplicate invitation','Duplicate loyalty earn','Duplicate lot','Duplicate kanban card','Duplicate commission rule','Duplicate commission entry','Insufficient loyalty points','Insufficient lot stock','Tool already active'].includes(message)?409:message==='Invitation expired'||message==='Invitation already used'?410:message==='Token expired'||message==='Token consumed'?400:message==='Unsupported media type'?415:message==='Payload too large'?413:message==='Storage quota exceeded'?409:message.startsWith('Invalid')||Object.values(MEDIA_ERRORS).includes(message)||message==='Read only tool'?400:503;
+  return sendApi(res,status,{error:status===503?'Operación temporalmente no disponible':(message==='Payload too large'&&payloadTooLargeMessage?payloadTooLargeMessage:message)});
  }
 }
 async function handleRequest(req,res,assets){
@@ -279,7 +279,7 @@ async function handleRequest(req,res,assets){
         if(mediaTenantOwn){const {tenant,session}=await authorizeOwnBackground(token,scoped.key,true);org=tenant.id;owner=session.userId;}
         if(req.method==='DELETE')return clearBackground(scoped.scope,org,scoped.kind);
         return {media:await uploadBackground(scoped.scope,org,scoped.kind,body,owner)};
-      },{admin:!mediaTenantOwn,methods:['POST','DELETE'],maxBytes:1_300_000});
+      },{admin:!mediaTenantOwn,methods:['POST','DELETE'],maxBytes:1_300_000,payloadTooLargeMessage:MEDIA_ERRORS.backgroundTooLarge});
     }
     return processApi(req,res,async({token})=>({removed:await removeAttachment(token,mediaAttachment[1],mediaAttachment[2])}),{methods:['DELETE']});
   }
@@ -287,7 +287,7 @@ async function handleRequest(req,res,assets){
     return processApi(req,res,async({token,body})=>req.method==='GET'?
       listAttachments(token,mediaAttachList[1],mediaAttachList[2],mediaAttachList[3]):
       {attachment:await addAttachment(token,mediaAttachList[1],mediaAttachList[2],mediaAttachList[3],body)},
-     {methods:['GET','POST'],maxBytes:13_600_000});
+     {methods:['GET','POST'],maxBytes:13_600_000,payloadTooLargeMessage:MEDIA_ERRORS.attachmentTooLarge});
   }
   const documentEditPath=pathname.match(/^\/api\/app\/([a-z0-9-]{3,63})\/case-documents\/([0-9a-f-]{36})$/);
   if(documentEditPath){

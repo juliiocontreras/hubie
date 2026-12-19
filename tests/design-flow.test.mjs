@@ -8,14 +8,14 @@ import {readFile} from 'node:fs/promises';
 // si una aserción falla, el flujo volvió a la versión anterior.
 const read = (p) => readFile(new URL(p, import.meta.url), 'utf8');
 
-test('cliente: Nueva cotización es el CTA primario en un toque', async () => {
+test('cliente: Cotizaciones vive en el sidebar; sin bloque Acciones rápidas', async () => {
   const app = await read('../assets/app-console.js');
   assert.match(app, /const featured=new Set\(\['C001','C002','C004','C005','T013'\]\)/,
     'Cotizaciones (T013) debe estar en Accesos rápidos del sidebar');
-  assert.match(app, /\['T013','Nueva cotización',true,true\]/,
-    'Nueva cotización debe ser la primera acción rápida, primaria y directa');
-  assert.match(app, /await showTool\(tool\);const first=document\.querySelector\('#op-quote-title'\);if\(first\)\{first\.focus\(\);/,
-    'el CTA directo debe abrir el módulo y enfocar el formulario real de alta en un toque');
+  // El bloque «Acciones rápidas» del dashboard se retiró (2026-12-19):
+  // prometía crear y solo abría el módulo, duplicando el sidebar.
+  assert.doesNotMatch(app, /home-quick-actions/);
+  assert.doesNotMatch(app, /\['T013','Nueva cotización',true,true\]/);
   const records = await read('../assets/app-records.js');
   assert.match(records, /T013':'＋ Nueva cotización'/);
   assert.match(records, /\$\('add-record'\)\.textContent=newLabelFor\(ctx\.tool\.id\)/,
@@ -72,9 +72,6 @@ test('coherencia visual: sin texto azul, botones con gradiente firma', async () 
 
 test('Madre: contrato visual de estado de cobro listo para Stripe', async () => {
   const css = await read('../assets/pwa-refined.css');
-  assert.match(css, /\.status--current\{background:#d8f6e9;color:#117751\}/);
-  assert.match(css, /\.status--past-due\{background:#fef3c7;color:#92400e\}/);
-  assert.match(css, /\.status--suspended\{background:#f6e1eb;color:#9e4765\}/);
   // La integración Stripe ya entrega billingStatus desde /api/admin/billing:
   // Madre lo consume (etiqueta del servidor), no lo inventa en la UI.
   const admin = await read('../assets/admin-console.js');

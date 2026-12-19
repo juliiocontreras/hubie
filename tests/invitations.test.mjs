@@ -6,7 +6,8 @@ import {
  INVITATION_TTL_DAYS, createInvitation, listInvitations, lookupInvitation,
  acceptInvitation, revokeInvitation, resendInvitation
 } from '../platform/invitations.mjs';
-import {emailConfigured, sendInvitationEmail} from '../platform/email.mjs';
+import {emailConfigured, sendInvitationEmail, resendFrom, DEFAULT_RESEND_FROM} from '../platform/email.mjs';
+import {inviteEmailNotice} from '../assets/invitations-ui.js';
 import {createDemoStore} from '../assets/demo-backend.js';
 import {catalog} from '../platform/catalog.mjs';
 
@@ -188,4 +189,76 @@ test('demo: invitar, aceptar por enlace público y auditar, sin cruzar empresas'
  assert.ok(auditAll.some(e => e.organizationId === b.id));
  const auditFiltered = (await demo.request('/api/admin/audit?tenant=' + b.id)).events;
  assert.ok(auditFiltered.length > 0 && auditFiltered.every(e => e.organizationId === b.id));
+});
+
+test('correo: fetch que lanza no tumba el envío ni la creación/reenvío; el enlace vuelve', async () => {
+ const savedKey = process.env.RESEND_API_KEY;
+ const savedFrom = process.env.RESEND_FROM;
+ process.env.RESEND_API_KEY = 're_test_placeholder';
+ delete process.env.RESEND_FROM;
+ try {
+  // Remitente por defecto: dominio verificado; RESEND_FROM lo sobreescribe.
+  assert.equal(DEFAULT_RESEND_FROM, 'Hubie <invitaciones@tapmarketing.site>');
+  assert.equal(resendFrom(), DEFAULT_RESEND_FROM);
+  let seen = null;
+  const throwingFetch = async (url, options) => { seen = {url, options}; throw new Error('network down'); };
+  const failed = await sendInvitationEmail({to: 'a@b.mx', inviteUrl: 'https://x/invitacion?token=t', tenantName: 'Demo', role: 'member', fetchFn: throwingFetch});
+  assert.deepEqual(failed, {sent: false, reason: 'email-send-failed'});
+  assert.ok(seen.options.signal instanceof AbortSignal, 'fetch con timeout (AbortSignal)');
+  assert.equal(JSON.parse(seen.options.body).from, DEFAULT_RESEND_FROM);
+  process.env.RESEND_FROM = 'Hubie <hola@ejemplo.mx>';
+  assert.equal(resendFrom(), 'Hubie <hola@ejemplo.mx>');
+  let seenFrom = null;
+  await sendInvitationEmail({to: 'a@b.mx', inviteUrl: 'https://x/invitacion?token=t', tenantName: 'Demo', role: 'member',
+   fetchFn: async (url, options) => { seenFrom = JSON.parse(options.body).from; return {ok: true, status: 200}; }});
+  assert.equal(seenFrom, 'Hubie <hola@ejemplo.mx>');
+  delete process.env.RESEND_FROM;
+  // Crear con el fetch real cayendo: invitación guardada y enlace devuelto.
+  const fake = seed();
+  const deps = {executeSql: fake.executeSql, executeBatch: fake.executeBatch,
+   sendEmail: args => sendInvitationEmail({...args, fetchFn: throwingFetch})};
+  const created = await createInvitation(
+   {organizationId: ORG, email: 'caida@demo.mx', role: 'member', createdBy: ADMIN, origin: 'https://hubie.test'}, deps);
+  assert.equal(created.emailSent, false);
+  assert.equal(created.emailReason, 'email-send-failed');
+  assert.ok(created.inviteUrl.includes(created.token));
+  assert.equal(fake.tables.invitations.length, 1);
+  // Reenviar igual: token rotado y enlace nuevo devuelto pese a la caída.
+  const resent = await resendInvitation(
+   {organizationId: ORG, invitationId: created.invitation.id, actorId: ADMIN, origin: 'https://hubie.test'}, deps);
+  assert.equal(resent.emailSent, false);
+  assert.equal(resent.emailReason, 'email-send-failed');
+  assert.notEqual(resent.token, created.token);
+  assert.ok(resent.inviteUrl.includes(resent.token));
+  // Y si el remitente inyectado lanza directamente, tampoco tumba la creación.
+  const fake2 = seed();
+  const created2 = await createInvitation(
+   {organizationId: ORG, email: 'otra@demo.mx', role: 'viewer', createdBy: ADMIN, origin: 'https://hubie.test'},
+   {executeSql: fake2.executeSql, executeBatch: fake2.executeBatch,
+    sendEmail: async () => { throw new Error('boom'); }});
+  assert.equal(created2.emailSent, false);
+  assert.equal(created2.emailReason, 'email-send-failed');
+  assert.ok(created2.inviteUrl.includes(created2.token));
+ } finally {
+  if (savedKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = savedKey;
+  if (savedFrom === undefined) delete process.env.RESEND_FROM; else process.env.RESEND_FROM = savedFrom;
+ }
+});
+
+test('UI: el aviso sigue a emailReason y nunca finge el envío', () => {
+ const base = {invitation: {email: 'a@b.mx'}, inviteUrl: 'https://x/invitacion?token=t'};
+ const sent = inviteEmailNotice({...base, emailSent: true, emailReason: null});
+ assert.match(sent.title, /Invitación enviada a a@b\.mx/);
+ const notConfigured = inviteEmailNotice({...base, emailSent: false, emailReason: 'email-not-configured'});
+ assert.equal(notConfigured.title, 'Enlace listo para compartir (correo no configurado)');
+ assert.match(notConfigured.detail, /no está configurado/);
+ assert.match(notConfigured.detail, /Comparte este enlace/);
+ const failed = inviteEmailNotice({...base, emailSent: false, emailReason: 'email-send-failed'});
+ assert.equal(failed.title, 'Enlace listo para compartir (no se pudo enviar el correo)');
+ assert.match(failed.detail, /no se pudo enviar/);
+ assert.match(failed.detail, /Comparte este enlace/);
+ assert.doesNotMatch(failed.title + failed.detail + failed.message, /no configurado|enviada a/);
+ assert.match(inviteEmailNotice({...base, emailSent: false, emailReason: 'email-send-failed'}, {resent: true}).message,
+  /Enlace nuevo listo para compartir \(no se pudo enviar el correo\)\./);
+ assert.equal(inviteEmailNotice(null), null);
 });

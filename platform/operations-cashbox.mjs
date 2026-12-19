@@ -4,7 +4,6 @@ import {authorizeTool} from './records.mjs';
 import {normalizeCashboxOpen,normalizeCashboxMovement,normalizeCashboxCount,cashboxBalance,cashboxDifference} from './tools-p1b-domain.mjs';
 
 const rows=r=>r?.rows?.map(row=>row.map(cell=>cell?.value??null))??[];
-const changed=r=>Number(r?.rowsAffected??r?.affected_row_count??0)>0;
 const audit=(org,user,action,id,type='cashbox')=>({sql:'INSERT INTO audit_events(id,organization_id,actor_user_id,action,target_type,target_id) VALUES(?,?,?,?,?,?)',args:[randomUUID(),org,user,action,type,id]});
 const toBox=r=>({id:r[0],responsible:r[1],shift:r[2],openingCents:Number(r[3]),status:r[4],notes:r[5],
  openedAt:r[6],closedAt:r[7]||null,countedCents:r[8]===null?null:Number(r[8]),differenceCents:r[9]===null?null:Number(r[9])});

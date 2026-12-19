@@ -9,8 +9,6 @@ import {paymentMethods,paymentMethodLabels} from './commerce-domain.mjs';
 export const VAT_RATE=16;
 export const POS_MODES=new Set(['para_llevar','en_local','a_domicilio']);
 export const POS_MODE_LABELS=Object.freeze({para_llevar:'Para llevar',en_local:'En local',a_domicilio:'A domicilio'});
-export const SALE_STATUSES=new Set(['completada','cancelada']);
-export {paymentMethods as posPaymentMethods,paymentMethodLabels as posPaymentMethodLabels};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function strictKeys(input,allowed,label){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!allowed.includes(k)))throw Error(label);
