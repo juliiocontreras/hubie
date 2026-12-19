@@ -41,3 +41,6 @@
 .hx-form button{background:linear-gradient(135deg,#7c5cfc,#a855f7 45%,#ec4899);font-family:'Nunito',sans-serif;border-radius:999px}
 .hx-note{color:#5b5872}
 .hx-footer{color:#8a87a3}
+
+/* Palabra clave del H1 sobre hero oscuro: gradiente claro legible */
+.hx-hero h1 .h1-accent{background:linear-gradient(135deg,#c4b5fd 0%,#f0abfc 55%,#f9a8d4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}

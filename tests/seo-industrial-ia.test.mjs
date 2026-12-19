@@ -22,7 +22,8 @@ for (const [file, h1] of PAGES) {
   assert.ok(existsSync(new URL(file, root)), `${file} no existe`);
   const html = read(file);
   assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}/${file}">`), 'canonical al staging');
-  assert.ok(html.includes(`<h1 class="h-hero">${h1}</h1>`), 'H1 con la keyword primaria');
+  const h1Text=(html.match(/<h1 class="h-hero">(.*?)<\/h1>/s)?.[1]||'').replace(/<[^>]+>/g,'');
+  assert.equal(h1Text,h1,'H1 con la keyword primaria (palabra clave coloreada aparte)');
  });
  test(`${file} tiene JSON-LD SoftwareApplication y FAQPage válidos`, () => {
   const docs = jsonLd(read(file));

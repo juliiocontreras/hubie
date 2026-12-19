@@ -23,7 +23,7 @@ async function api(path,options={}){
 const write=(path,method,body)=>api(path,{method,headers:{'content-type':'application/json'},body:JSON.stringify(body)});
 function notice(s,error=false){$('feedback').textContent=s;$('feedback').classList.toggle('error',error);}
 const roles={owner:'Propietario',admin:'Administrador',member:'Colaborador',viewer:'Solo lectura'};
-function head(title,desc){$('page-heading').textContent=title;$('page-description').textContent=desc;}
+function head(title,desc){const el=$('page-heading');const words=String(title).trim().split(/\s+/);el.textContent='';if(words.length>1){el.append(words.slice(0,-1).join(' ')+' ');const s=document.createElement('span');s.className='h1-accent';s.textContent=words.at(-1);el.append(s);}else el.textContent=title;el.setAttribute('aria-label',title);$('page-description').textContent=desc;}
 // Un solo ítem activo en el sidebar: cada vista limpia antes de marcar.
 // La campana de la topline también se limpia aquí; solo la vista de
 // notificaciones la vuelve a marcar.

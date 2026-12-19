@@ -478,3 +478,6 @@ p{text-wrap:pretty}
  .hero__cta{display:grid;grid-template-columns:1fr;justify-items:stretch}
  .hero__cta .btn{width:100%;justify-content:center}
 }
+
+/* Palabra clave del H1 en gradiente de marca (Julio 2026-12-19) */
+h1 .h1-accent{background:var(--grad-brand,linear-gradient(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
