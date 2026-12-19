@@ -464,3 +464,17 @@ section[style*="--bg-soft"]{background:#f6f7fb}
 .cta-banner{box-shadow:0 18px 40px rgba(124,92,252,.24)}
 .btn{min-height:48px}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Alineación tipográfica (2026-12-19): títulos sin huérfanos,
+   párrafos largos parejos y justificados sin pegarse a los bordes,
+   botones del hero parejos en móvil, cifras tabulares. */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.lead,.section p,.impl-grid p,.feature-split p{text-align:justify;hyphens:auto}
+.hero .lead{text-align:left}
+.btn{line-height:1.25;font-variant-numeric:tabular-nums}
+.price,.amount,td,th{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .hero__cta{display:grid;grid-template-columns:1fr;justify-items:stretch}
+ .hero__cta .btn{width:100%;justify-content:center}
+}

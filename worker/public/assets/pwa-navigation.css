@@ -662,3 +662,56 @@ input[type=file]::file-selector-button:hover{border-color:var(--brand-1)}
 .tool-addon-price small{font-size:11.5px;color:#5b5872}
 .tool-addon-buy{min-height:44px;white-space:nowrap}
 .tool-addon-active{background:#e9f9f1;color:#0e7a5f;font-weight:800;justify-self:end}
+
+/* ============================================================
+   PASE DE ALINEACIÓN TIPOGRÁFICA (2026-12-19, Julio:
+   «ajusta y alinea correctamente los textos»). Una retícula,
+   una línea base por fila, números tabulares donde se comparan.
+   ============================================================ */
+/* Títulos sin huérfanos, párrafos parejos sin pegarse a los bordes. */
+h1,h2,h3,.card-title h2,.cover h2{text-wrap:balance}
+p,.subline,.help,.onb-step-desc,.empty{text-wrap:pretty}
+.page-head .subline,.login-page .subline{line-height:1.55}
+/* Jerarquía pareja entre secciones equivalentes. */
+.section>h2,.section .card-title h2{font-size:20px;line-height:1.3}
+.cover h2{font-size:clamp(23px,2vw,28px);line-height:1.2}
+/* Sidebar: una línea por destino, ritmo de fila constante. */
+.nav-group-summary span,.sidebar .nav-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar .nav-item{align-items:center}
+.sidebar .nav-item svg{flex:none}
+/* KPIs: etiqueta de altura fija (2 líneas) para que el número
+   caiga en la misma línea base en todas las tarjetas. */
+.stat{display:flex;flex-direction:column}
+.stat-label{align-items:flex-start;min-height:32px;line-height:1.45;letter-spacing:.08em}
+.stat-label::before{margin-top:6px}
+.stat-number{font-variant-numeric:tabular-nums;margin-top:6px}
+.stat .help{font-variant-numeric:tabular-nums}
+/* Tarjetas de módulo: título arriba, categoría siempre abajo. */
+.module-card{align-items:stretch;text-align:left}
+.module-card>span:last-child{display:flex;flex-direction:column;min-width:0}
+.module-card strong{line-height:1.3}
+.module-card small{margin-top:auto;padding-top:5px;line-height:1.35}
+.module-card .company-icon{align-self:center}
+/* Filas de registro/empresa: texto e icono en una línea base,
+   valores a la derecha tabulares y sin salto. */
+.record,.company{align-items:center}
+.record strong,.company strong{line-height:1.35}
+.record small,.company small{line-height:1.45;font-variant-numeric:tabular-nums}
+.line{align-items:center;font-variant-numeric:tabular-nums}
+.line>*:last-child{white-space:nowrap;text-align:right}
+.status,.pill{white-space:nowrap;line-height:1.3}
+/* Tablas: encabezado y celdas en la misma retícula, cifras tabulares. */
+th,td{font-variant-numeric:tabular-nums;line-height:1.45;vertical-align:middle}
+th{text-align:left}
+/* Filtros del dashboard: botón alineado con los campos. */
+#home-dashboard .toolbar{align-items:flex-end}
+#home-dashboard-period{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Botones y pills: texto centrado en su caja, sin descuelgue. */
+.btn,.onb-btn,.status{align-items:center;line-height:1.25}
+/* Primeros pasos: icono alineado con el bloque de texto. */
+.section .onb-step-icon{margin-top:1px}
+.section .onb-step-title{line-height:1.35}
+@media(max-width:760px){
+ .stat-label{min-height:32px}
+ .page-head .subline{max-width:none}
+}
