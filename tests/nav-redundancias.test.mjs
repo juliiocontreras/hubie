@@ -17,7 +17,7 @@ const madreSidebar=madreHtml.slice(madreHtml.indexOf('<aside'),madreHtml.indexOf
 test('cliente: C010 solo en la campana y C009 fuera del nav para owner/admin',()=>{
  // El filtro de navegación excluye C010 siempre y C009 solo a owner/admin
  // (member/viewer lo conservan si lo tienen autorizado).
- assert.match(appConsole,/const navTools=\(\)=>config\.tools\.filter\(t=>t\.id!=='C010'&&!\(t\.id==='C009'&&\['owner','admin'\]\.includes\(config\.tenant\.role\)\)\)/);
+ assert.match(appConsole,/const navTools=\(\)=>config\.tools\.filter\(t=>t\.id!=='C010'&&t\.id!=='C008'&&!\(t\.id==='C009'&&\['owner','admin'\]\.includes\(config\.tenant\.role\)\)\)/);
  // Sidebar (destacados y grupos) y tarjetas «Mis herramientas» usan el filtro.
  assert.equal(appConsole.split('navTools()').length-1,3,'tarjetas + destacados + grupos');
  assert.doesNotMatch(appConsole,/for\(const tool of config\.tools\)/);
@@ -35,7 +35,7 @@ test('cliente: C010 solo en la campana y C009 fuera del nav para owner/admin',()
 test('cliente: sin Acciones rápidas; quedan insights y Mis herramientas',()=>{
  assert.doesNotMatch(appHtml,/Acciones rápidas|home-quick-actions/);
  assert.doesNotMatch(appConsole,/home-quick-actions/);
- assert.match(appHtml,/id="home-kpis"/);
+ assert.match(appHtml,/id="home-dashboard"/);
  assert.match(appHtml,/id="module-cards"/);
  assert.match(appHtml,/Mis herramientas/);
 });

@@ -17,7 +17,7 @@ test('Madre renders actual premium dashboard sections, not the old marketing-sty
 });
 test('client dashboard gives CRM data visualization and own actual KPI cards without generic old hero',()=>{
  assert.match(suite,/id="home-pipeline-chart"/);
- assert.match(suite,/id="home-kpis"/);
+ assert.match(suite,/id="home-dashboard"/);
  // «Acciones rápidas» se retiró: prometía crear y solo abría el módulo,
  // duplicando sidebar, insights y «Mis herramientas».
  assert.doesNotMatch(suite,/id="home-quick-actions"/);

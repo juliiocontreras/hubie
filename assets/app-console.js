@@ -7,6 +7,7 @@ import {renderInvitations,inviteEmailNotice} from './invitations-ui.js';
 import {renderAudit} from './audit-ui.js';
 import {createGlobalSearch,bindSearchShortcut} from './search.js';
 import {createTenantNotificationCenter,bellIcon} from './notifications.js';
+import {renderDashboard} from './operational-dashboard.js';
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const demoApi=async(path,options)=>(await import('./demo-backend.js')).demoRequest(path,options);
 const $=id=>document.getElementById(id);
@@ -29,10 +30,13 @@ function head(title,desc){$('page-heading').textContent=title;$('page-descriptio
 function clearNav(){document.querySelectorAll('.sidebar [aria-current]').forEach(n=>n.removeAttribute('aria-current'));$('notifications-bell')?.removeAttribute('aria-current');}
 // Herramientas que se ofrecen en la navegación (sidebar y tarjetas «Mis
 // herramientas»): C010 Notificaciones vive solo en la campana de la topline,
-// y C009 Usuarios se oculta a owner/admin porque ya gestionan el equipo en
-// Mi cuenta → Equipo (member/viewer lo conservan si lo tienen autorizado).
-// Ninguna sale del catálogo ni de los permisos: solo de la navegación.
-const navTools=()=>config.tools.filter(t=>t.id!=='C010'&&!(t.id==='C009'&&['owner','admin'].includes(config.tenant.role)));
+// C009 Usuarios se oculta a owner/admin porque ya gestionan el equipo en
+// Mi cuenta → Equipo (member/viewer lo conservan si lo tienen autorizado) y
+// C008 Dashboard se fusionó con Vista general (Julio 2026-12-19): su
+// contenido vive en el inicio. Ninguna sale del catálogo ni de los
+// permisos: solo de la navegación.
+const navTools=()=>config.tools.filter(t=>t.id!=='C010'&&t.id!=='C008'&&!(t.id==='C009'&&['owner','admin'].includes(config.tenant.role)));
+let homeDashboardController=null;
 function home(){
  clearNav();
  closeMobileNav();
@@ -57,6 +61,20 @@ function home(){
   b.addEventListener('click',()=>showTool(tool.id));host.append(b);
  }
  void loadHomeInsights(config);
+ // Dashboard fusionado: KPIs, filtros, meta, gráfica y Tienda en línea en
+ // la misma Vista general. C008 es Core incluido; si Madre lo desactivó
+ // para esta empresa, el bloque no se muestra (no se regala ni se cobra).
+ const dashSection=$('home-dashboard-section'),dashHost=$('home-dashboard');
+ if(dashSection&&dashHost){
+  homeDashboardController?.abort();
+  if(config.tools.some(t=>t.id==='C008')){
+   dashSection.hidden=false;
+   homeDashboardController=new AbortController();
+   const current=config;
+   void renderDashboard({config:current,api,write,notice,host:dashHost,periodHost:$('home-dashboard-period'),signal:homeDashboardController.signal})
+    .catch(e=>{if(!homeDashboardController.signal.aborted&&current===config)notice('Error al consultar el dashboard: '+e.message,true);});
+  }else{dashSection.hidden=true;dashHost.replaceChildren();}
+ }
 }
 async function showTool(id,options={}){
  closeMobileNav();
@@ -65,6 +83,8 @@ async function showTool(id,options={}){
  // C010 ya no es un formulario genérico: su vista ES el centro de
  // notificaciones del tenant (assets/notifications.js).
  if(id==='C010')return showNotifications();
+ // Enlaces viejos a C008 aterrizan en la Vista general fusionada.
+ if(id==='C008')return home();
  applyAppearance(config.appearance,document.documentElement,config.backgrounds);
  activeTool=tool;$('home').hidden=true;$('module').hidden=false;$('appearance').hidden=true;$('billing').hidden=true;$('migration').hidden=true;$('team').hidden=true;$('history').hidden=true;$('notifications-view').hidden=true;
  document.querySelector('[data-home]').removeAttribute('aria-current');
@@ -350,6 +370,8 @@ async function openOrganization(slug){
   const u=new URL(location.href);u.searchParams.set('tenant',slug);history.replaceState({},'',u);
   nav();home();notice('');
   const params=new URLSearchParams(location.search);
+  const deepTool=params.get('tool');
+  if(params.get('view')!=='billing'&&deepTool&&config.tools.some(t=>t.id===deepTool))void showTool(deepTool);
   if(params.get('view')==='billing'){
    void showBilling().then(()=>{
     if(params.get('tool')==='ok')notice('Pago recibido. Tu herramienta se activa en cuanto Stripe lo confirme; recarga si aún no aparece.');
@@ -394,35 +416,25 @@ async function loadHomeInsights(current){
   {id:'C005',route:'inventory',key:'items',name:'Stock crítico',icon:'◇'}
  ];
  const enabled=new Set(current.tools.map(t=>t.id));
- const kpi=$('home-kpis');kpi.replaceChildren();
- const cards=new Map();
- for(const item of info){
-  if(!enabled.has(item.id))continue;
-  const card=elt('article',undefined,'stat');
-  const value=elt('div','…','stat-number');
-  card.append(elt('span',item.name,'stat-label'),value,elt('span','Datos de tu empresa','help'));kpi.append(card);
-  cards.set(item.id,value);
- }
+ // Los KPI numéricos los aporta el dashboard fusionado; aquí quedan las
+ // listas de insights, sin duplicar tarjetas de conteo.
  const targets={C001:$('home-clients-insight'),C002:$('home-crm-insight'),C004:$('home-agenda-insight'),C005:$('home-stock-insight')};
  for(const item of info){
   targets[item.id].replaceChildren(elt('p',enabled.has(item.id)?'Consultando información…':'Módulo desactivado para esta Suite.','help'));
   const btn=$({'C001':'insight-open-clients','C002':'insight-open-crm','C004':'insight-open-agenda','C005':'insight-open-stock'}[item.id]);
   btn.hidden=!enabled.has(item.id);
  }
- if(!kpi.children.length)kpi.append(elt('p','No hay módulos operativos activados.','help'));
  const available=info.filter(item=>enabled.has(item.id));
  const results=await Promise.allSettled(available.map(item=>api('/api/app/'+slug+'/workflows/'+item.route)));
  if(current!==config||$('home').hidden)return;
  for(let i=0;i<results.length;i++){
-  const item=available[i],outcome=results[i],value=cards.get(item.id);
+  const item=available[i],outcome=results[i];
   if(outcome.status==='rejected'){
-   value.textContent='—';
    targets[item.id].replaceChildren(elt('p','No fue posible consultar el módulo.','help'));continue;
   }
   const data=outcome.value,list=data[item.key]||[];
   const upcoming=item.id==='C004'?list.filter(x=>x.status==='scheduled'&&Date.parse(x.endsAt)>=Date.now()).sort((a,b)=>a.startsAt.localeCompare(b.startsAt)):[];
   const low=item.id==='C005'?list.filter(x=>x.isLow):[];
-  value.textContent=String(item.id==='C004'?upcoming.length:item.id==='C005'?low.length:list.length);
   if(item.id==='C001')fillRows(targets[item.id],list.slice(0,4).map(x=>({icon:'♧',title:x.name,detail:x.company||x.email||'Contacto registrado'})),'Todavía no hay clientes.');
   if(item.id==='C002')fillRows(targets[item.id],list.slice(0,4).map(x=>({icon:'◈',title:x.title,detail:x.stage+' · '+currency(x.amountCents)})),'Todavía no hay oportunidades.');
   if(item.id==='C002'){

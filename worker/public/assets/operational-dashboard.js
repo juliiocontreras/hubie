@@ -2,7 +2,9 @@
 // mensuales de cobros y serie de 12 semanas con gráfica SVG del servidor.
 import {field,line,money,button,container} from './app-workflows.js';
 export async function renderDashboard(ctx){
- const host=document.getElementById('record-list');
+ // Fusión Vista general + C008 (Julio 2026-12-19): el dashboard vive en el
+ // inicio (ctx.host); sin host conserva el comportamiento de módulo.
+ const host=ctx.host||document.getElementById('record-list');
  const path='/api/app/'+encodeURIComponent(ctx.config.tenant.slug)+'/workflows/dashboard';
  const canWrite=ctx.config.tenant.role!=='viewer';
  const stats=container('cards'),filters=container('toolbar'),goalCard=container('card-soft'),
@@ -70,7 +72,8 @@ export async function renderDashboard(ctx){
   for(const [name,value] of entries){
    const s=container('stat');s.append(line(name,'stat-label'),line(String(value),'stat-number'));stats.append(s);
   }
-  document.getElementById('record-count').textContent='Periodo '+data.from+' → '+data.to;
+  const period=ctx.periodHost||document.getElementById('record-count');
+  if(period)period.textContent='Periodo '+data.from+' → '+data.to;
   const goal=data.goal;
   const goalInfo=goalCard.querySelector('.stack');
   if(goalInfo){
@@ -105,7 +108,8 @@ export async function renderDashboard(ctx){
   }catch(ex){ctx.notice('No se guardó el objetivo: '+ex.message,true);}
   finally{goalSave.disabled=false;}
  },{signal:ctx.signal});
- ctx.search.addEventListener('input',draw,{signal:ctx.signal});
- document.getElementById('module-message').textContent='Métricas reales de operación con filtros por fecha y módulo.';
+ ctx.search?.addEventListener('input',draw,{signal:ctx.signal});
+ const moduleMessage=ctx.host?null:document.getElementById('module-message');
+ if(moduleMessage)moduleMessage.textContent='Métricas reales de operación con filtros por fecha y módulo.';
  try{await reload();await loadCommerce();}catch(e){ctx.notice('Error al consultar el dashboard: '+e.message,true);}
 }
