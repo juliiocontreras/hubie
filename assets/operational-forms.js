@@ -7,29 +7,30 @@ export async function renderForms(ctx){
  const host=document.getElementById('record-list');
  const path='/api/app/'+encodeURIComponent(ctx.config.tenant.slug)+'/workflows/forms';
  const canWrite=ctx.config.tenant.role!=='viewer';
- const stats=container('cards'),builder=container('card-soft'),list=container('stack');
+ const stats=container('cards forms-stats'),builder=container('card-soft forms-builder'),list=container('stack forms-list');
  const titleF=field('form-title','Nombre del formulario');
  const descF=field('form-desc','Descripción','textarea');
  titleF.input.required=true;
  const fieldRows=container('stack');
  function fieldRow(){
-  const row=container('toolbar');
+  const row=container('toolbar forms-field-row');
   const label=document.createElement('input');label.className='search';label.placeholder='Etiqueta del campo';label.required=true;label.maxLength=120;
   const type=document.createElement('select');type.className='search';
   for(const [value,text] of Object.entries(typeLabels))type.add(new Option(text,value));
   const options=document.createElement('input');options.className='search';options.placeholder='Opciones (coma, solo selección)';options.hidden=true;
   type.addEventListener('change',()=>{options.hidden=type.value!=='select';},{signal:ctx.signal});
   const req=document.createElement('input');req.type='checkbox';
-  const reqLabel=document.createElement('label');reqLabel.textContent='Obligatorio';
+  const reqLabel=document.createElement('label');reqLabel.className='forms-req';
+  reqLabel.append(req,document.createTextNode('Obligatorio'));
   const del=button('Quitar');
   del.addEventListener('click',()=>row.remove(),{signal:ctx.signal});
-  row.append(label,type,options,req,reqLabel,del);
+  row.append(label,type,options,reqLabel,del);
   return row;
  }
  fieldRows.append(fieldRow());
- const addField=button('Agregar campo');
+ const addField=button('Agregar campo','btn forms-add-field');
  addField.addEventListener('click',()=>fieldRows.append(fieldRow()),{signal:ctx.signal});
- const save=button('Crear formulario','btn btn-primary');save.type='submit';
+ const save=button('Crear formulario','btn btn-primary forms-save');save.type='submit';
  const form=document.createElement('form');form.className='stack';
  const grid=container('field-grid');grid.append(titleF.holder,descF.holder);
  form.append(grid,line('Campos del formulario','group-label'),fieldRows,addField,save);
@@ -49,13 +50,13 @@ export async function renderForms(ctx){
   }
   const q=ctx.search.value.trim().toLowerCase();
   const visible=forms.filter(f=>f.title.toLowerCase().includes(q));
-  document.getElementById('record-count').textContent=visible.length+' formularios';
+  document.getElementById('record-count').textContent=visible.length+(visible.length===1?' formulario':' formularios');
   if(!visible.length){list.append(line('No hay formularios. Crea el primero con el constructor.','empty'));return;}
   for(const f of visible){
    const card=container('record'),info=container('stack');
    const strong=document.createElement('strong');strong.textContent=f.title;info.append(strong);
    info.append(line((f.description||'Sin descripción')+' · '+f.fields.length+' campos · '+f.submissions+' respuestas','help'));
-   const answer=document.createElement('form');answer.className='stack';
+   const answer=document.createElement('form');answer.className='stack forms-answer';
    const inputs={};
    for(const fld of f.fields){
     const holder=document.createElement('div');holder.className='field';
@@ -69,7 +70,7 @@ export async function renderForms(ctx){
     input.id='ans-'+f.id+'-'+fld.key;tag.htmlFor=input.id;
     inputs[fld.key]=input;holder.append(tag,input);answer.append(holder);
    }
-   const send=button('Enviar respuesta','btn btn-primary');send.type='submit';
+   const send=button('Enviar respuesta','btn btn-primary forms-send');send.type='submit';
    answer.append(send);
    answer.addEventListener('submit',async e=>{
     e.preventDefault();send.disabled=true;
@@ -87,12 +88,12 @@ export async function renderForms(ctx){
     finally{send.disabled=false;}
    },{signal:ctx.signal});
    info.append(answer);
-   const tools=container('toolbar');
-   const csv=document.createElement('a');csv.className='btn';csv.textContent='Exportar respuestas (CSV)';
+   const tools=container('toolbar forms-tools');
+   const csv=document.createElement('a');csv.className='btn';csv.textContent='Exportar CSV';
    csv.href=path+'/'+f.id+'/submissions/export';
    tools.append(csv);
    if(canWrite){
-    const arch=button('Archivar formulario','btn btn-danger');
+    const arch=button('Archivar','btn btn-danger');
     arch.addEventListener('click',async()=>{
      if(!confirm('¿Archivar este formulario y sus respuestas?'))return;
      try{await ctx.write(path+'/'+f.id,'DELETE');ctx.notice('Formulario archivado.');await reload();}

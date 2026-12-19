@@ -851,3 +851,79 @@ th{text-align:left}
  .module-card strong{font-size:13px;line-height:1.25}
  .module-card small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ============================================================
+   FORMULARIOS PERSONALIZADOS T007 (2026-12-19, Julio: «Ajusta
+   formularios personalizados»). Mismo equilibrio que la Vista
+   general: KPI al tamaño de su contenido, fila de campo en una
+   sola línea alineada, botones sin estirar a todo ancho y
+   apoyos ligeros. Antes: KPI de 121px vacíos, la fila del
+   constructor se desarmaba (etiqueta y tipo a todo ancho,
+   «Obligatorio» flotando al centro) y Agregar/Crear/Enviar
+   eran rectángulos a todo ancho.
+   ============================================================ */
+#module-message{font-weight:400;color:#625e7a;line-height:1.55}
+.forms-stats{grid-template-columns:repeat(auto-fit,minmax(150px,210px));justify-content:start;gap:11px}
+.forms-stats .stat{padding:13px 16px}
+.forms-stats .stat-label{margin:0;min-height:0}
+.forms-stats .stat-number{margin:4px 0 0}
+.forms-builder{padding:17px 19px}
+.forms-builder .group-label{margin:0 0 12px}
+.forms-builder form{gap:14px}
+.forms-builder .field-grid{gap:12px 16px}
+.forms-builder textarea{min-height:64px}
+.forms-field-row{display:grid;grid-template-columns:minmax(0,1.4fr) 170px minmax(0,1fr) auto auto;
+ align-items:center;gap:10px}
+.forms-field-row .search{width:100%}
+.forms-req{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+ color:#45416b;white-space:nowrap;cursor:pointer}
+.forms-req input{width:17px;height:17px;margin:0;accent-color:var(--brand-1)}
+.forms-add-field,.forms-save,.forms-send{justify-self:start;min-height:42px;padding:9px 20px}
+.forms-list{gap:12px}
+.forms-list .record{padding:17px 19px;align-items:flex-start}
+.forms-list .record strong{font-size:15px;line-height:1.3}
+.forms-list .record .help{margin:3px 0 0;font-size:12.5px;line-height:1.5}
+.forms-answer{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}
+.forms-answer .field label{margin-bottom:6px}
+.forms-answer .field:has(input[type=checkbox]){display:flex;align-items:center;gap:9px}
+.forms-answer .field:has(input[type=checkbox]) label{margin:0;order:2}
+.forms-answer input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--brand-1)}
+.forms-send{grid-column:1/-1;justify-self:start}
+.forms-tools{justify-content:flex-start;gap:9px;margin-top:14px}
+.forms-tools .btn{min-height:40px;padding:8px 16px;font-size:12.5px}
+.forms-tools .btn-danger{margin-left:auto}
+@media(max-width:760px){
+ #module-message{font-weight:400;color:#625e7a;line-height:1.55}
+.forms-stats{grid-template-columns:1fr 1fr;gap:10px}
+ .forms-stats .stat{padding:12px 14px}
+ .forms-builder{padding:15px 16px}
+ .forms-field-row{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .forms-field-row>input:first-child{grid-column:1/-1}
+ .forms-field-row select{grid-column:1}
+ .forms-field-row .forms-req{grid-column:2;justify-self:end}
+ .forms-field-row>input[placeholder^="Opciones"]{grid-column:1/-1}
+ .forms-field-row .btn{grid-column:1/-1;justify-self:start;min-height:40px}
+ .forms-add-field,.forms-save{width:100%}
+ .forms-list .record{padding:15px 16px}
+ .forms-answer{grid-template-columns:1fr;gap:11px}
+ .forms-send{width:100%}
+ .forms-tools .btn{flex:1}
+ .forms-tools .btn-danger{margin-left:0}
+}
+
+/* ============================================================
+   ARRANQUE DE TEXTO (2026-12-19, Julio: «me causa conflicto
+   que el texto esta alineado con el borde exterior de las
+   celdas»). El texto de página (breadcrumb, eyebrow, H1,
+   subtítulo, títulos de sección fuera de tarjeta y mensaje
+   del módulo) arranca en la misma línea vertical que el
+   texto interior de las tarjetas, no pegado a su borde.
+   ============================================================ */
+:root{--page-text-inset:18px}
+.topline .breadcrumb{padding-left:var(--page-text-inset)}
+.page-head{padding-left:var(--page-text-inset)}
+.section>.card-title,.client-dashboard-section>.card-title{padding-left:var(--page-text-inset)}
+#module-message{padding-left:var(--page-text-inset)}
+@media(max-width:760px){
+ :root{--page-text-inset:16px}
+}
