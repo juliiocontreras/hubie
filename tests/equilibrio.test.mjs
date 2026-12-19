@@ -28,3 +28,16 @@ test('equilibrio: dashboard repartido en dos columnas',async()=>{
  assert.match(pass,/#home-dashboard>\.cards \.stat:last-child\{grid-column:1\/-1\}/,
   'en móvil el séptimo KPI cierra la rejilla sin hueco');
 });
+
+test('equilibrio móvil: tarjetas al tamaño de su texto, solo bajo 760px',async()=>{
+ const css=await read('assets/pwa-navigation.css');
+ const pass=css.slice(css.indexOf('EQUILIBRIO MÓVIL'));
+ assert.ok(pass.length>0,'existe la sección de equilibrio móvil');
+ assert.match(pass,/@media\(max-width:760px\)/,'solo móvil, escritorio intacto');
+ assert.match(pass,/#home-dashboard \.stat-label\{margin:0/,
+  'KPI sin márgenes de párrafo que inflen la tarjeta');
+ assert.match(pass,/\.module-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
+  'módulos en dos columnas en móvil');
+ assert.match(pass,/#home-dashboard>\.stack \.line\+\.line\{border-top/,
+  'serie semanal como filas con divisor, no píldoras');
+});

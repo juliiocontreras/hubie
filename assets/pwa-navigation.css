@@ -783,3 +783,71 @@ th{text-align:left}
  .home-insights .card{padding:16px 17px}
 }
 #home-dashboard>.toolbar select{font-size:13.5px}
+
+/* ============================================================
+   EQUILIBRIO MÓVIL (2026-12-19, Julio: «la segunda necesita
+   ajustar» — la captura 390). Solo móvil: el escritorio ya
+   aceptado no se toca. En móvil todo pesaba igual y las
+   tarjetas eran más altas que su texto: KPI de 116px para
+   etiqueta+número (márgenes de <p> sin resetear), pasos con
+   la descripción apretada junto al icono, insights y módulos
+   con aire muerto y la serie semanal como muro de píldoras.
+   ============================================================ */
+@media(max-width:760px){
+ /* Encabezado: título que no aplasta, apoyos que respiran. */
+ .topline{gap:8px;padding-bottom:10px}
+ .page-head{margin:2px 0 14px}
+ .page-head h1{font-size:25px;line-height:1.16}
+ .page-head .subline{font-size:13px;line-height:1.5}
+ .section{gap:12px;margin-top:16px}
+ .section .card-title h2{font-size:18px}
+ .card{padding:16px}
+ /* Primeros pasos: icono menor, texto con ancho útil y
+    botones parejos que no compiten con el título. */
+ .section .onb-head p{font-size:13px;line-height:1.5;margin:4px 0 0}
+ .section .onb-step{gap:11px;padding:12px 0}
+ .section .onb-step-icon{width:34px;height:34px;border-radius:11px}
+ .section .onb-step-title{font-size:14px}
+ .section .onb-step-desc{font-size:12.5px;line-height:1.5}
+ .section .onb-step-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+ .section .onb-step-actions .onb-btn{min-height:42px;padding:8px 10px;font-size:12.5px;line-height:1.25}
+ .section .onb-step-actions .onb-btn:only-child{grid-column:1/-1}
+ /* KPI al tamaño de su texto: sin márgenes de párrafo,
+    etiqueta de dos líneas fijas y número en la misma base.
+    El séptimo cierra a todo ancho sin hueco muerto. */
+ #home-dashboard{gap:12px}
+ #home-dashboard>.cards{gap:10px}
+ #home-dashboard>.cards .stat{padding:12px 14px}
+ #home-dashboard .stat-label{margin:0;min-height:27px;font-size:10px;line-height:1.35;gap:6px;letter-spacing:.05em}
+ #home-dashboard .stat-label::before{width:12px}
+ #home-dashboard .stat-number{margin:5px 0 0;font-size:23px;line-height:1.15}
+ /* Filtros y tarjetas del dashboard: campos parejos,
+    etiquetas discretas, nada estirado de borde a borde. */
+ #home-dashboard>.toolbar{gap:9px}
+ #home-dashboard .card-soft{padding:15px 16px}
+ #home-dashboard .card-soft .help{margin:6px 0 0}
+ /* Serie semanal: filas compactas con divisor, no píldoras
+    enormes repetidas; fecha y dato en una línea cada uno. */
+ #home-dashboard>.stack{gap:0;background:#fff;border:1px solid #e8e2f7;
+  border-radius:20px;padding:6px 16px;box-shadow:0 8px 24px rgba(22,18,58,.05)}
+ #home-dashboard>.stack .line{border:0;border-radius:0;background:transparent;
+  padding:10px 0;box-shadow:none;display:grid;gap:2px}
+ #home-dashboard>.stack .line+.line{border-top:1px solid #efeaf9}
+ #home-dashboard>.stack .line>*:last-child{text-align:left;white-space:normal}
+ #home-dashboard>.stack .line{font-size:12.5px}
+ #home-dashboard>.stack .line .help{font-weight:400;margin:0}
+ /* Insights y módulos: tarjeta abrazando su texto, botón
+    que no compite con el título, módulos en dos columnas. */
+ .home-insights{gap:12px}
+ .home-insights .card{padding:15px 16px}
+ .home-insights .card-title h2{font-size:16px}
+ .home-insights .card-title .btn{min-height:38px;padding:7px 14px;font-size:12.5px}
+ .home-insights .help{margin:8px 0 0}
+ .aurora-row{padding:11px 13px}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .module-card{min-height:0;padding:12px 13px;gap:10px}
+ .module-card .company-icon{width:38px;height:38px;border-radius:12px}
+ .module-card .company-icon .hubie-icon{width:19px;height:19px}
+ .module-card strong{font-size:13px;line-height:1.25}
+ .module-card small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
