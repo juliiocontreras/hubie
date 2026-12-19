@@ -58,8 +58,9 @@ test('cliente y Madre: el logo navega sin recargar',()=>{
 
 test('cliente: el buscador local se etiqueta como filtro de la lista',()=>{
  assert.match(appHtml,/id="record-search" class="search" aria-label="Filtrar en esta lista" placeholder="Filtrar en esta lista"/);
- // El global sigue siendo el de buscar en la empresa.
- assert.match(appHtml,/id="global-search-input"[^>]*placeholder="Buscar en mi empresa/);
+ // El global sigue siendo el de buscar en la empresa (aria-label);
+ // el placeholder se acortó para no truncarse en móvil (equilibrio).
+ assert.match(appHtml,/id="global-search-input"[^>]*placeholder="Buscar…" aria-label="Buscar en mi empresa"/);
 });
 
 test('Madre: crear empresa sin entrada en el sidebar ni botón en el Resumen',()=>{

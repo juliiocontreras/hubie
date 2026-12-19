@@ -715,3 +715,71 @@ th{text-align:left}
  .stat-label{min-height:32px}
  .page-head .subline{max-width:none}
 }
+
+/* ============================================================
+   EQUILIBRIO VISUAL DEL TEXTO (2026-12-19, Julio: «no hay un
+   balance o equilibrio visual del texto»). Escala corta y
+   diferenciada: título 34 / sección 19 / cuerpo 13.5 / apoyo
+   12.5; solo el título y el número pesan en negrita, el texto
+   de apoyo baja a peso 600 y gris tinta. Tarjetas al tamaño
+   de su contenido, sin zonas muertas.
+   ============================================================ */
+.page-head h1{font-size:clamp(27px,2.4vw,34px);line-height:1.12}
+.page-head .subline{font-size:13.5px;font-weight:400;color:#625e7a;line-height:1.55}
+.section .card-title h2{font-size:19px}
+.help,.subline{font-weight:400}
+.stat .help{font-size:12px;color:#625e7a}
+/* KPIs compactos: la tarjeta abraza etiqueta + número. */
+.stat{min-height:0;padding:15px 17px}
+.stat-label{font-size:10.5px;min-height:28px;letter-spacing:.07em}
+.stat-number{font-size:27px;margin-top:3px}
+.client-dashboard-kpis .stat{min-height:0}
+.client-dashboard-kpis .stat-number{font-size:26px}
+/* Primeros pasos: descripción ligera, botones sin competir. */
+.section .onb-head p{font-size:13.5px;font-weight:400;color:#625e7a}
+.section .onb-step{padding:13px 2px}
+.section .onb-step-desc{font-size:13px;font-weight:400;color:#625e7a;max-width:58ch}
+.section .onb-count{font-weight:600}
+.section .onb-btn{min-height:40px;padding:8px 16px;font-size:13px}
+/* Dashboard fusionado: reparto en dos columnas, nada a todo
+   ancho con dos líneas de texto. */
+#home-dashboard{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+#home-dashboard>.cards{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:11px}
+#home-dashboard>.toolbar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.25fr auto;align-items:end;gap:10px}
+#home-dashboard .card-soft{padding:17px 19px}
+#home-dashboard .card-soft .group-label{font-size:11px}
+#home-dashboard .card-soft .help{font-size:12.5px;line-height:1.55}
+#home-dashboard .card-soft form.toolbar{display:grid;grid-template-columns:148px minmax(0,1fr);gap:9px;margin-top:11px}
+#home-dashboard .card-soft form.toolbar .help{grid-column:1/-1;margin:0}
+#home-dashboard .card-soft form.toolbar .btn{grid-column:1/-1;justify-self:start}
+#home-dashboard>.cards{order:1}#home-dashboard>.toolbar{order:2}
+#home-dashboard>.card-soft:nth-of-type(3){order:3}
+#home-dashboard>.card-soft:nth-of-type(5){order:4}
+#home-dashboard>.card-soft:nth-of-type(4){order:5;grid-column:1/-1}
+#home-dashboard>.stack{order:6}
+#home-dashboard>.stack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#home-dashboard>.stack .line{padding:10px 15px;box-shadow:none}
+#home-dashboard>.stack .help{font-size:12px}
+#home-dashboard svg{max-width:100%;height:auto}
+/* Insights y módulos: apoyo ligero, título manda. */
+.home-insights .card{padding:18px 20px}
+.home-insights .card-title h2{font-size:17px}
+.aurora-row small,.module-card small{font-weight:600;color:#625e7a}
+.module-card strong{font-size:13.5px}
+@media(max-width:760px){
+ .page-head h1{font-size:27px}
+ .page-head .subline{font-size:13px}
+ .stat{padding:13px 15px}
+ .stat-number{font-size:24px}
+ #home-dashboard{grid-template-columns:1fr}
+ #home-dashboard>.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home-dashboard>.cards .stat:last-child{grid-column:1/-1}
+ #home-dashboard>.toolbar{grid-template-columns:1fr 1fr}
+ #home-dashboard>.toolbar .btn{width:100%}
+ #home-dashboard>.stack{grid-template-columns:1fr}
+ #home-dashboard .card-soft form.toolbar{grid-template-columns:1fr 1fr}
+ #home-dashboard .card-soft form.toolbar .btn{width:100%}
+ .section .onb-step-actions .onb-btn{flex:1;font-size:12.5px;padding:8px 10px}
+ .home-insights .card{padding:16px 17px}
+}
+#home-dashboard>.toolbar select{font-size:13.5px}
