@@ -966,3 +966,22 @@ th{text-align:left}
 #home-dashboard .card-soft{padding-inline:22px}
 .premium-stat .help{font-size:11.5px;line-height:1.4}
 @media(max-width:760px){#home-dashboard .card-soft{padding-inline:16px}}
+
+/* ============================================================
+   H2 COMPACTO (2026-12-19, Julio: «el h2 de la pantalla es
+   muy extenso y esta muy separado»). En app/Madre el H2 de
+   sección baja un paso (19/18 -> 18/17px), el genérico deja
+   de extenderse a todo ancho con interlineado enorme
+   («Mis herramientas» 24.5px/35px -> 20/25) y las secciones
+   se acercan a su contenido (margen 19/16 -> 14/12px).
+   ============================================================ */
+h2{font-size:clamp(18px,1.4vw,20px);line-height:1.25;margin-bottom:10px}
+.section{margin-top:14px;gap:10px}
+.section>h2,.section .card-title h2{font-size:18px;line-height:1.25}
+.cover h2{font-size:clamp(21px,1.9vw,25px);line-height:1.22;max-width:30ch}
+@media(max-width:760px){
+ .section{margin-top:12px;gap:10px}
+ .section .card-title h2{font-size:17px}
+}
+.home-insights .card-title h2{font-size:17px}
+@media(max-width:760px){.home-insights .card-title h2{font-size:16px}}
