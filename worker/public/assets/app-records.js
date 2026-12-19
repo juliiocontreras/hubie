@@ -119,7 +119,10 @@ export async function openRecords(context){
  closeOperationalModule();
  ctx={...context,attachmentsPanel:context.tool.id==='T021'?null:setupAttachments(context)};
  if($('record-dialog').open)$('record-dialog').close();
- if(['C001','C002','C003','C004','C005','C006','C007','C008','T001','T002','T003','T004','T005','T006','T007','T008','T009','T010','T011','T012','T013','T014','T015','T016','T017','T018','T019','T020','T021','T022','T023','T024','T025','T026','T027','T028','T029','T030','T031'].includes(ctx.tool.id))return openOperationalModule(ctx);
+ if(['C001','C002','C003','C004','C005','C006','C007','C008','T001','T002','T003','T004','T005','T006','T007','T008','T009','T010','T011','T012','T013','T014','T015','T016','T017','T018','T019','T020','T021','T022','T023','T024','T025','T026','T027','T028','T029','T030','T031'].includes(ctx.tool.id)){
+ $('module-message').textContent=hintFor(ctx.tool.id);
+ return openOperationalModule(ctx);
+}
  wire();editing=null;records=[];
  $('record-search').value='';
  $('add-record').textContent=newLabelFor(ctx.tool.id);

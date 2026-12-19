@@ -57,8 +57,13 @@ const integrations={
  T014:'Cobro manual registrado fuera de Hubie. No se cobra dinero a través de Hubie ni usa Stripe.',
  T015:'Factura administrativa sin CFDI (pendiente PAC). No timbra ante el SAT.',
  T019:'Comisiones reales por reglas del tenant, calculadas solo sobre cobros confirmados; sin cobro confirmado no hay comisión.',
- T020:'Resumen mensual y exportación CSV real de clientes, cotizaciones, cobros y gastos.'
-};
+ T020:'Resumen mensual y exportación CSV real de clientes, cotizaciones, cobros y gastos.',
+  T026:'Expediente y datos laborales de cada persona de tu equipo: documentos y acceso.',
+  T027:'Asistencia, retardos y vacaciones de tu personal, con solicitudes y aprobación.',
+  T029:'Campañas para tus clientes, preparadas y medidas desde tu Suite.',
+  T030:'Cobra en mostrador y descuenta el inventario al momento.',
+  T031:'Cálculo básico de nómina; sin timbrado CFDI ni IMSS/ISR.'
+ };
 export function fieldsFor(toolId){
  const raw=blueprints[toolId]||'detalle|Detalle|textarea';
  const list=raw.split(';').map(field=>{const [key,label,type]=field.split('|');return {key,label,type};});
