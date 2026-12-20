@@ -38,13 +38,6 @@ async function requireCase(tenantId,caseId){
 // ser owner/admin, el expediente es visible pero sus documentos 'restricted'
 // quedan ocultos (el expediente en sí es del equipo; el documento es el
 // restringido). Las concesiones de expediente solo endurecen la escritura.
-export async function caseWriteAllowed(orgId,userId,role,caseId){
- if(['owner','admin'].includes(role))return true;
- const grant=rows(await executeSql(
-  'SELECT access FROM tenant_case_access WHERE organization_id=? AND case_id=? AND user_id=?',
-  [orgId,caseId,userId]))[0];
- return grant?.[0]==='write';
-}
 export async function documentVisible(orgId,userId,role,documentId){
  const doc=rows(await executeSql(
   `SELECT COALESCE(s.visibility,'team') FROM tenant_case_documents d

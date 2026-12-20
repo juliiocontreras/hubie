@@ -75,26 +75,6 @@ export async function listMemberToolPermissions(token,slug){
   ['C001','C002','C003','C004','C005','C006','C007','T013','T014','T015','T020'].map(toolId=>
    [toolId,map.get(m.id+':'+toolId)||defaultToolAccess(m.role,toolId)]))}))};
 }
-export async function setMemberToolPermission(token,slug,userId,toolId,access){
- const {tenant,session}=await requireMemberManager(token,slug);
- if(!getTool(toolId)||!toolAccessLevels.includes(access))throw Error('Invalid tenant data');
- if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId))throw Error('Not found');
- const member=rows(await executeSql(
-  'SELECT role FROM memberships WHERE organization_id=? AND user_id=?',[tenant.id,userId]))[0];
- if(!member)throw Error('Not found');
- // El permiso por defecto del rol se restaura borrando la excepción.
- if(access===defaultToolAccess(member[0],toolId)){
-  await executeSql('DELETE FROM tenant_member_tools WHERE organization_id=? AND user_id=? AND tool_id=?',
-   [tenant.id,userId,toolId]);
- }else{
-  await executeSql(`INSERT INTO tenant_member_tools(organization_id,user_id,tool_id,access,updated_by)
-   VALUES(?,?,?,?,?) ON CONFLICT(organization_id,user_id,tool_id) DO UPDATE SET access=excluded.access,updated_by=excluded.updated_by,updated_at=CURRENT_TIMESTAMP`,
-   [tenant.id,userId,toolId,access,session.userId]);
- }
- await executeSql('INSERT INTO audit_events(id,organization_id,actor_user_id,action,target_type,target_id) VALUES(?,?,?,?,?,?)',
-  [randomUUID(),tenant.id,session.userId,'members.tool_access','membership',userId]);
- return {ok:true,toolId,access};
-}
 export async function setMemberToolPermissionsBulk(token,slug,userId,permissions){
  // Sustituye TODAS las excepciones del miembro por el mapa dado (solo claves válidas).
  const {tenant,session}=await requireMemberManager(token,slug);

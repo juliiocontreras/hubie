@@ -112,9 +112,6 @@ export async function activateTenantFromCheckout({organizationId, order, session
  await db(deps).batch(statements);
  return {organizationId, subscriptionId, customerId, status: subscription?.status ?? 'active'};
 }
-export async function markCheckoutOrderPaid(orderId, stripeCustomerId, deps = {}) {
- await db(deps).sql("UPDATE billing_checkout_orders SET status='paid',stripe_customer_id=?,paid_at=CURRENT_TIMESTAMP WHERE id=?", [stripeCustomerId ?? null, orderId]);
-}
 export async function applySubscriptionUpdate({organizationId, stripeSubscriptionId, status, currentPeriodEnd}, deps = {}) {
  const periodEnd = currentPeriodEnd ? new Date(Number(currentPeriodEnd) * 1000).toISOString() : null;
  const pastDueSince = status === 'past_due' ? new Date().toISOString() : null;

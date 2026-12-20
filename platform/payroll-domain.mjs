@@ -4,10 +4,8 @@
 // configurables de monto fijo o porcentaje del salario base del periodo.
 // Un periodo quincenal usa la mitad del salario mensual (T026).
 export const PERIOD_TYPES=new Set(['quincenal','mensual']);
-export const PERIOD_STATUSES=new Set(['borrador','calculado','pagado']);
 export const CONCEPT_TYPES=new Set(['percepcion','deduccion']);
 export const CONCEPT_MODES=new Set(['fijo','porcentaje']);
-const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const dateOnly=/^\d{4}-\d{2}-\d{2}$/;
 function strictKeys(input,allowed,label){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!allowed.includes(k)))throw Error(label);
@@ -51,10 +49,6 @@ export function normalizeConcept(input){
  return {nombre:reqStr(input.nombre,2,120),tipo:input.tipo,modo:input.modo,montoCents,porcentaje,
   activo:input.activo===undefined?true:input.activo===true};
 }
-export function normalizePeriodStatus(input){
- if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length!==1||!PERIOD_STATUSES.has(input.estado))throw Error('Invalid period');
- return {estado:input.estado};
-}
 // Salario base del periodo: mensual completo, quincenal la mitad.
 export function periodBaseCents(salarioMensualCents,tipo){
  if(!Number.isInteger(salarioMensualCents)||salarioMensualCents<0)throw Error('Invalid payroll');
@@ -77,7 +71,4 @@ export function computeReceipt(baseCents,concepts){
  }
  const netoCents=Math.max(0,baseCents+percepcionesCents-deduccionesCents);
  return {baseCents,items,percepcionesCents,deduccionesCents,netoCents};
-}
-export function validPeriodId(id){
- if(typeof id!=='string'||!uuid.test(id))throw Error('Invalid period');
-}
+ }

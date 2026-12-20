@@ -42,11 +42,6 @@ export function workdayMinutes(entrada,salida){
  const diff=timeToMinutes(salida)-timeToMinutes(entrada);
  return diff>0?diff:null;
 }
-export function formatHours(minutes){
- if(minutes===null||minutes===undefined)return '—';
- const h=Math.floor(minutes/60),m=minutes%60;
- return h+' h '+(m<10?'0':'')+m+' min';
-}
 export function normalizeWorkday(input){
  strictKeys(input,['employeeId','fecha','entrada','salida','notas'],'Invalid workday');
  if(typeof input.employeeId!=='string'||!uuid.test(input.employeeId))throw Error('Invalid workday');
