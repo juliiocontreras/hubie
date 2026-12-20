@@ -100,7 +100,7 @@ function screen(view){
  if(view==='billing')void renderBilling();
  if(view==='audit')void loadAudit(state.auditFilters||{});
  if(view==='notifications')void renderAdminNotifications();
- window.scrollTo({top:0,behavior:'instant'});
+ window.scrollTo({top:0,behavior:'auto'});
 }
 const toolList=()=>state.catalog.tools;
 const suiteList=()=>state.catalog.suites;
