@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-16</title>
+<style>
+  :root{
+    --bg:#0F172A;
+    --bg-2:#111C36;
+    --card:#16213E;
+    --card-2:#1B2949;
+    --line:#243457;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+    --red:#E40613;
+    --red-soft:rgba(228,6,19,.14);
+    --green:#22C55E;
+    --green-soft:rgba(34,197,94,.12);
+    --amber:#F59E0B;
+    --amber-soft:rgba(245,158,11,.12);
+    --violet:#7C5CFC;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 0% 0%, rgba(124,92,252,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:28px 20px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header.top{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(228,6,19,.10),transparent 55%),var(--card);
+    border-radius:22px;
+    padding:26px 26px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.top:before{
+    content:"";
+    position:absolute;inset:0 auto 0 0;width:6px;
+    background:linear-gradient(180deg,var(--red),#7C5CFC);
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:#FF8A95;
+  }
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:#FF6B78}
+  .sub{color:var(--muted);max-width:820px;margin:0}
+  .meta{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px;
+  }
+  .meta div{background:rgba(15,23,42,.55);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .meta b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .meta span{font-size:13px;font-weight:700}
+  section{margin-top:34px}
+  h2{
+    font-size:21px;margin:0 0 4px;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2 .ico{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:var(--red-soft);border:1px solid rgba(228,6,19,.35);font-size:17px;
+  }
+  h2 .subline{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 14px;display:block}
+  .card{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;
+  }
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:800;letter-spacing:.04em;
+    padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(15,23,42,.5);color:var(--muted);white-space:nowrap;
+  }
+  .pill.red{color:#FF9AA4;border-color:rgba(228,6,19,.45);background:var(--red-soft)}
+  .pill.green{color:#86EFAC;border-color:rgba(34,197,94,.4);background:var(--green-soft)}
+  .pill.amber{color:#FCD34D;border-color:rgba(245,158,11,.4);background:var(--amber-soft)}
+  .pill.violet{color:#C4B5FD;border-color:rgba(124,92,252,.45);background:rgba(124,92,252,.12)}
+  .issue{
+    border:1px solid var(--line);border-left:5px solid var(--red);
+    border-radius:14px;padding:14px 15px;background:rgba(15,23,42,.35);
+  }
+  .issue.warn{border-left-color:var(--amber)}
+  .issue.info{border-left-color:#60A5FA}
+  .issue.ok{border-left-color:var(--green)}
+  .issue .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
+  .issue .id{font-size:11px;font-weight:900;letter-spacing:.1em;color:#FF9AA4}
+  .issue.warn .id{color:#FCD34D}
+  .issue.info .id{color:#93C5FD}
+  .issue.ok .id{color:#86EFAC}
+  .issue h3{font-size:15px;margin:0 0 4px}
+  .issue p{margin:0;color:var(--muted);font-size:13px}
+  .issue code{font-size:12px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:12.5px;background:rgba(15,23,42,.7);border:1px solid var(--line);
+    padding:1px 6px;border-radius:7px;color:#D7BEF7;
+  }
+  pre{
+    margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:12px;line-height:1.5;color:#CBD5E1;
+  }
+  pre code{background:none;border:0;padding:0;color:inherit}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+  .cmp .before{border:1px solid rgba(228,6,19,.35);background:rgba(228,6,19,.07);border-radius:14px;padding:12px 13px}
+  .cmp .after{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.07);border-radius:14px;padding:12px 13px}
+  .cmp .cap{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .cmp .before .cap{color:#FF9AA4}
+  .cmp .after .cap{color:#86EFAC}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .metric{border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:rgba(15,23,42,.4)}
+  .metric .label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.04em}
+  .metric .value{font-size:24px;font-weight:900;margin:6px 0 2px;letter-spacing:-.02em}
+  .metric .value small{font-size:13px;color:var(--muted);font-weight:700}
+  .bar{height:9px;border-radius:99px;background:rgba(15,23,42,.8);overflow:hidden;border:1px solid var(--line);margin-top:10px}
+  .bar > span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),#FF6B78)}
+  .bar.green > span{background:linear-gradient(90deg,#16A34A,#4ADE80)}
+  .bar.violet > span{background:linear-gradient(90deg,#6D28D9,#A78BFA)}
+  .bar.amber > span{background:linear-gradient(90deg,#B45309,#FCD34D)}
+  .checklist{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#CBD5E1}
+  .checklist .tick{
+    flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green-soft);border:1px solid rgba(34,197,94,.5);color:#86EFAC;font-size:13px;font-weight:900;
+  }
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(15,23,42,.4);display:flex;flex-direction:column;gap:8px}
+  .opt.rec{border-color:rgba(228,6,19,.65);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(15,23,42,.35))}
+  .opt .letter{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+  .opt.rec .letter{color:#FF9AA4}
+  .opt h3{font-size:15px;margin:0}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt .tag{margin-top:auto;font-size:11px;font-weight:800;color:#93C5FD}
+  .opt.rec .tag{color:#FF9AA4}
+  .ask{
+    margin-top:34px;border:1px solid rgba(228,6,19,.5);border-radius:20px;
+    background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(15,23,42,.4));
+    padding:20px 22px;
+  }
+  .ask h2{margin:0 0 6px;font-size:19px}
+  .ask p{margin:0;color:#CBD5E1;font-size:14px}
+  .ask .big{font-weight:900;color:#fff}
+  footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .nowrap{white-space:nowrap}
+  .small{font-size:12px;color:var(--muted)}
+  .redtext{color:#FF9AA4}
+  .greentext{color:#86EFAC}
+  @media print{
+    body{background:#fff;color:#111;padding:0}
+    .card,.meta div,.issue,.metric,.opt,.cmp > div{background:#fff!important;border-color:#bbb!important}
+    *{box-shadow:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker"><span class="dot"></span> PPA v2.0 · barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Madre</span></h1>
+    <p class="sub">Panel administrativo multiltenant de Hubie SaaS. Auditoría de rendimiento, accesibilidad, código y datos, con cambios aplicados en el árbol de trabajo y verificación ejecutada.</p>
+    <div class="meta">
+      <div><b>Fecha y hora</b><span>16/12/2026 · 23:50 CST</span></div>
+      <div><b>Proyecto</b><span>Hubie Madre — madre/app.html</span></div>
+      <div><b>Rama / base</b><span>feature/PPA-2026-12-16 · c8f97e9</span></div>
+      <div><b>Resultado</b><span><span class="pill green">549/549 tests</span></span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados <span class="subline">7 hallazgos: 5 corregidos, 1 de riesgo operativo, 1 de alcance</span></h2>
+    <div class="grid-2">
+
+      <div class="issue">
+        <div class="top"><span class="id">P1 · ALTA</span><span class="pill red">Corregido</span></div>
+        <h3>Texto corrupto en la lista de miembros</h3>
+        <p><code>renderMembers()</code> mostraba: «Invita por correo o autoriza el alta directa de abajo. <strong>el acceso;</strong> el miembro entra con Google.» Frase truncada por un copy-paste antiguo (commit <code>549a924</code>).</p>
+      </div>
+
+      <div class="issue">
+        <div class="top"><span class="id">P2 · MEDIA</span><span class="pill amber">Corregido</span></div>
+        <h3>Variable local que oculta el estado global</h3>
+        <p>El toggle del sidebar usaba <code>const state=...</code> dentro del callback, shadoweando el <code>state</code> global. Funcionaba, pero es una bomba de mantenimiento: cualquier uso posterior del objeto global fallaría.</p>
+      </div>
+
+      <div class="issue">
+        <div class="top"><span class="id">P3 · MEDIA</span><span class="pill amber">Corregido</span></div>
+        <h3><code>aria-current="false"</code> en cada botón no activo</h3>
+        <p><code>screen()</code> ponía <code>aria-current="false"</code> en todos los <code>[data-view]</code>, incluidos botones que no son navegación. Un atributo redundante en decenas de nodos y ruido para lectores de pantalla.</p>
+      </div>
+
+      <div class="issue">
+        <div class="top"><span class="id">P4 · ALTA</span><span class="pill red">Corregido</span></div>
+        <h3>Logo PNG de 207,689 B para una imagen de 105–155 px</h3>
+        <p><code>hubie-logo-official.png</code> es 1220×320 RGBA (207 KB) y se muestra a 105–155 px. Peso desproporcionado en la carga inicial del panel.</p>
+      </div>
+
+      <div class="issue warn">
+        <div class="top"><span class="id">P5 · MEDIA</span><span class="pill amber">Corregido</span></div>
+        <h3>Sin dimensiones ni <code>decoding</code> en las imágenes</h3>
+        <p>Ambos <code>&lt;img&gt;</code> del logo carecían de <code>width/height</code> y de <code>decoding="async"</code>: el navegador no reservaba espacio (CLS) y descodificaba en la carga principal.</p>
+      </div>
+
+      <div class="issue warn">
+        <div class="top"><span class="id">P6 · MEDIA</span><span class="pill amber">Riesgo operativo</span></div>
+        <h3><code>data/</code> no está versionado y no hay JSON vivos</h3>
+        <p>Los 7 JSON legados fueron eliminados el 2026-11-13 como código muerto. Hoy <code>data/</code> solo contiene <code>backup/</code> (2 catálogos + 7 legados) y <strong>no está trackeado por git</strong>: los respaldos viven solo en el working directory.</p>
+      </div>
+
+      <div class="issue info">
+        <div class="top"><span class="id">P7 · ALCANCE</span><span class="pill">Información</span></div>
+        <h3>El alcance descrito no coincide con el repo</h3>
+        <p><code>template/index.html</code> y <code>panel/index.html</code> no existen (<code>template/</code> tiene <code>export/</code>, <code>marketplace/</code> y <code>tools/</code> vacíos; <code>panel/</code> no existe). No es un fallo de código: es un ajuste de alcance para esta barrida.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">VERIF.</span><span class="pill green">OK</span></div>
+        <h3>Sin errores de sintaxis ni de consola</h3>
+        <p><code>node --check</code> OK en <code>admin-console.js</code>; 0 errores JS en el navegador; 0 errores de consola; overflow horizontal 0 px. Los 549 tests pasan después de los cambios.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas <span class="subline">8 ajustes y verificaciones aplicados en el working tree</span></h2>
+    <div class="grid-2">
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O1</span><span class="pill green">Hecho</span></div>
+        <h3>Texto corregido</h3>
+        <p>«...de abajo. <strong>El miembro</strong> entra con Google.» Sin fragmentos sueltos ni minúsculas iniciales.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O2</span><span class="pill green">Hecho</span></div>
+        <h3>Variable renombrada a <code>open</code></h3>
+        <p>El callback del toggle ahora usa <code>const open</code> y no pisa el estado global. Misma lógica, cero ambigüedad.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O3</span><span class="pill green">Hecho</span></div>
+        <h3>ARIA correcto por vista</h3>
+        <p>Solo el botón activo recibe <code>aria-current="page"</code>; el resto elimina el atributo. 1 elemento con <code>page</code> verificado en el DOM.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O4</span><span class="pill green">Hecho</span></div>
+        <h3>WebP con fallback PNG</h3>
+        <p>Nuevo <code>assets/hubie-logo-official.webp</code> (26,570 B) dentro de <code>&lt;picture&gt;</code>; el PNG queda como fallback para clientes sin WebP.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O5</span><span class="pill green">Hecho</span></div>
+        <h3>Dimensiones y decodificación asíncrona</h3>
+        <p>Login: 155×41. Sidebar: 108×28. Ambas con <code>decoding="async"</code>. El navegador reserva espacio y evita CLS.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O6</span><span class="pill green">Hecho</span></div>
+        <h3>JSDoc en los handlers públicos</h3>
+        <p><code>api</code>, <code>write</code>, <code>screen</code>, <code>openDetail</code>, <code>createCompany</code>, <code>saveDetail</code> y <code>addMember</code> documentados (parámetros y errores).</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O7</span><span class="pill green">Hecho</span></div>
+        <h3>Build del Worker sincronizado</h3>
+        <p><code>node scripts/build-worker-assets.mjs</code> reconstruyó <code>worker/public</code>: 109 archivos, incluido el WebP y las dos copias de <code>madre/app.html</code>.</p>
+      </div>
+
+      <div class="issue ok">
+        <div class="top"><span class="id">O8</span><span class="pill green">Verificado</span></div>
+        <h3>Suite completa en verde</h3>
+        <p>549 tests / 549 pass / 0 fail antes y después de los cambios. Sin regresiones en accesibilidad, catálogo ni UI de Madre.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Comparación de código <span class="subline">Antes / después de los cambios aplicados</span></h2>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="cmp">
+        <div class="before">
+          <div class="cap">Antes · renderMembers (P1)</div>
+<pre><code>host.append(node('p','Invita por correo o autoriza el
+alta directa de abajo. el acceso; el miembro entra
+con Google.','help'));</code></pre>
+        </div>
+        <div class="after">
+          <div class="cap">Después · texto corregido</div>
+<pre><code>host.append(node('p','Invita por correo o autoriza
+el alta directa de abajo. El miembro entra con
+Google.','help'));</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="cmp">
+        <div class="before">
+          <div class="cap">Antes · toggle (P2)</div>
+<pre><code>toggle?.addEventListener('click',()=>{
+  const state=document.documentElement
+    .classList.toggle('mobile-nav-open');
+  toggle.setAttribute('aria-expanded',String(state));
+  setToggleLabel(toggle,state);
+});</code></pre>
+        </div>
+        <div class="after">
+          <div class="cap">Después · sin shadowing</div>
+<pre><code>toggle?.addEventListener('click',()=>{
+  const open=document.documentElement
+    .classList.toggle('mobile-nav-open');
+  toggle.setAttribute('aria-expanded',String(open));
+  setToggleLabel(toggle,open);
+});</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="cmp">
+        <div class="before">
+          <div class="cap">Antes · aria-current (P3)</div>
+<pre><code>for(const b of document.querySelectorAll('[data-view]'))
+  b.setAttribute('aria-current',
+    b.dataset.view===view?'page':'false');</code></pre>
+        </div>
+        <div class="after">
+          <div class="cap">Después · solo el activo</div>
+<pre><code>for(const b of document.querySelectorAll('[data-view]')){
+  if(b.dataset.view===view)b.setAttribute('aria-current','page');
+  else b.removeAttribute('aria-current');
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cmp">
+        <div class="before">
+          <div class="cap">Antes · logo (P4/P5)</div>
+<pre><code>&lt;img class="logo-official"
+  src="/assets/hubie-logo-official.png"
+  alt="Hubie"&gt;</code></pre>
+        </div>
+        <div class="after">
+          <div class="cap">Después · WebP + fallback</div>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="/assets/hubie-logo-official.webp"
+    type="image/webp"&gt;
+  &lt;img class="logo-official"
+    src="/assets/hubie-logo-official.png"
+    width="108" height="28"
+    decoding="async" alt="Hubie"&gt;
+&lt;/picture&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Métricas de mejora <span class="subline">Tamaño, rendimiento, accesibilidad y calidad</span></h2>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="label">Peso del logo (transferencia)</div>
+        <div class="value">26,870 <small>B WebP</small></div>
+        <div class="bar green"><span style="width:13%"></span></div>
+        <div class="small" style="margin-top:8px">207,689 B PNG → 26,570 B WebP · <b class="greentext">−87.2%</b></div>
+      </div>
+
+      <div class="metric">
+        <div class="label">admin-console.js</div>
+        <div class="value">37,418 <small>B</small></div>
+        <div class="bar violet"><span style="width:82%"></span></div>
+        <div class="small" style="margin-top:8px">35,893 → 37,418 B · +1,525 B de JSDoc (41 líneas)</div>
+      </div>
+
+      <div class="metric">
+        <div class="label">madre/app.html</div>
+        <div class="value">21,972 <small>B</small></div>
+        <div class="bar amber"><span style="width:74%"></span></div>
+        <div class="small" style="margin-top:8px">21,728 → 21,972 B · +244 B por <code>&lt;picture&gt;</code> y atributos</div>
+      </div>
+
+      <div class="metric">
+        <div class="label">Tests automatizados</div>
+        <div class="value">549 <small>/ 549</small></div>
+        <div class="bar green"><span style="width:100%"></span></div>
+        <div class="small" style="margin-top:8px"><b class="greentext">100% pass</b> · 0 fail · 0 skipped</div>
+      </div>
+
+      <div class="metric">
+        <div class="label">Archivos en el build del Worker</div>
+        <div class="value">109 <small>archivos</small></div>
+        <div class="bar"><span style="width:66%"></span></div>
+        <div class="small" style="margin-top:8px">108 → 109 (WebP nuevo) · build reproducible</div>
+      </div>
+
+      <div class="metric">
+        <div class="label">Errores en navegador</div>
+        <div class="value">0 <small>JS / consola</small></div>
+        <div class="bar green"><span style="width:0%"></span></div>
+        <div class="small" style="margin-top:8px">0 errores de sintaxis, 0 excepciones, overflow 0 px</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">✅</span> Verificación ejecutada <span class="subline">No es una afirmación: salidas reales de las herramientas</span></h2>
+    <div class="card">
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span><code>node --check assets/admin-console.js</code> → <b>SYNTAX OK</b></span></li>
+        <li><span class="tick">✓</span><span><code>npm test</code> → <b>549 pass / 0 fail</b> (18.6 s) después del build y los cambios</span></li>
+        <li><span class="tick">✓</span><span><code>node scripts/build-worker-assets.mjs</code> → <b>worker/public: 109 archivos</b>, assets: 82</span></li>
+        <li><span class="tick">✓</span><span>Navegador en modo demo: ambos logos cargan <code>hubie-logo-official.webp</code> (1220×320), transferencia 26,870 B, 49 ms</span></li>
+        <li><span class="tick">✓</span><span>Navegador: 0 mensajes de consola, 0 errores JS, <code>overflow-x = 0</code></span></li>
+        <li><span class="tick">✓</span><span>Navegador: texto corregido presente, texto antiguo ausente, 1 solo <code>aria-current="page"</code></span></li>
+        <li><span class="tick">✓</span><span>Vistas principales renderizadas: Resumen, Empresas, Notificaciones, Cobros, Crear, Catálogo, Auditoría, Apariencia y Detalle</span></li>
+        <li><span class="tick">✓</span><span>JSON validados: <code>assets/catalog.json</code> y los 2 respaldos 2026-12-16/17 → OK; 7 legados archivados y validados</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue <span class="subline">Los cambios ya están aplicados localmente; elige cómo conservarlos</span></h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letter">OPCIÓN A · RECOMENDADA</div>
+        <h3>Crear rama secundaria y commitear</h3>
+        <p><code>feature/PPA-2026-12-17</code> desde la rama actual, commit con mensaje <code>fix(ppa): Madre — copy, ARIA, WebP y JSDoc</code>, y PR/merge tras revisión. Aísla el cambio y es reversible.</p>
+        <span class="tag">Impacto bajo · CI verde · rollback trivial</span>
+      </div>
+      <div class="opt">
+        <div class="letter">OPCIÓN B</div>
+        <h3>Sobrescribir directamente</h3>
+        <p>Commit directo en <code>main</code> sin rama ni revisión. Rápido, pero sin aislamiento ni rollback limpio.</p>
+        <span class="tag">Impacto medio · no recomendado</span>
+      </div>
+      <div class="opt">
+        <div class="letter">OPCIÓN C</div>
+        <h3>Solo reporte (no ejecutar)</h3>
+        <p>Los cambios quedan sin commitear y este informe se remite para revisión manual. Útil si prefieres aprobar tú cada diff antes de persistirlo.</p>
+        <span class="tag">Sin riesgo de deploy · sin persistencia automática</span>
+      </div>
+      <div class="opt">
+        <div class="letter">OPCIÓN D</div>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Commitear solo O1–O3 (texto, variable y ARIA) y dejar O4–O8 (WebP, dimensiones, JSDoc, build) como trabajo pendiente. Reduce el commit, pero difiere el despliegue.</p>
+        <span class="tag">Diff menor · mejora parcial</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ask">
+    <h2>❓ Pregunta de aprobación</h2>
+    <p>¿Aplicas la <span class="big">Opción A</span> (rama <code>feature/PPA-2026-12-17</code> + commit + PR)? Responde <span class="big">“Listo”</span> y procedo con el commit y la sincronización de despliegue. Si prefieres otra opción, dime cuál (B, C o D) y la ejecuto.</p>
+  </div>
+
+  <footer>
+    <span>PPA v2.0 · Project Performance Auditor · Hubie SaaS</span>
+    <span>Generado 16/12/2026 23:50 CST · Rama feature/PPA-2026-12-16 · Base c8f97e9</span>
+  </footer>
+
+</div>
+</body>
+</html>

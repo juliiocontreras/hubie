@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-18</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --border:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E;
+    --amber:#F59E0B; --blue:#60A5FA; --violet:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.55;
+    font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:24px 20px 64px;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 92% 8%, rgba(96,165,250,.10), transparent 60%),
+      radial-gradient(600px 500px at 50% 110%, rgba(167,139,250,.08), transparent 60%);
+    animation: fondo 22s ease-in-out infinite alternate;
+  }
+  @keyframes fondo{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(1.5%,1%,0)}}
+  @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+  .wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto}
+  header.hero{
+    background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(30,41,59,.6) 45%,rgba(96,165,250,.08));
+    border:1px solid var(--border); border-radius:20px; padding:30px 28px 26px;
+    box-shadow:0 24px 60px rgba(2,6,23,.45);
+  }
+  .kicker{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--muted); font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+  .pill{border:1px solid var(--border); background:rgba(15,23,42,.6); border-radius:999px; padding:4px 10px; color:var(--text)}
+  .pill.red{border-color:rgba(228,6,19,.6); color:#ffb3b8}
+  h1{font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:18px 0 8px; letter-spacing:-.02em}
+  h1 span{color:#ff8a90}
+  .sub{color:var(--muted); max-width:860px; margin:0}
+  .metagrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:22px}
+  .meta{background:rgba(15,23,42,.55); border:1px solid rgba(51,65,85,.9); border-radius:14px; padding:12px 14px}
+  .meta .k{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em}
+  .meta .v{font-weight:700; margin-top:2px}
+  section{margin-top:34px}
+  h2{font-size:22px; margin:0 0 12px; display:flex; gap:10px; align-items:center}
+  h2 .emoji{font-size:22px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--border); border-radius:18px; padding:22px; box-shadow:0 12px 30px rgba(2,6,23,.25)}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+  .metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px}
+  .metric{background:rgba(15,23,42,.55); border:1px solid rgba(51,65,85,.9); border-radius:16px; padding:16px}
+  .metric .num{font-size:26px; font-weight:800; letter-spacing:-.02em}
+  .metric .lbl{color:var(--muted); font-size:13px; margin-top:2px}
+  .metric.good .num{color:var(--green)}
+  .metric.warn .num{color:var(--amber)}
+  .metric.red .num{color:#ff8a90}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid rgba(51,65,85,.75); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(228,6,19,.05)}
+  .sev{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; padding:2px 8px; border-radius:999px; border:1px solid; white-space:nowrap}
+  .sev.info{color:#bfdbfe; border-color:rgba(96,165,250,.5); background:rgba(96,165,250,.10)}
+  .sev.ok{color:#bbf7d0; border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.10)}
+  .sev.warn{color:#fde68a; border-color:rgba(245,158,11,.5); background:rgba(245,158,11,.10)}
+  .sev.crit{color:#fecaca; border-color:rgba(228,6,19,.6); background:rgba(228,6,19,.12)}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .muted{color:var(--muted)} .red{color:#ff8a90}
+  ul{margin:8px 0 0; padding-left:20px} li{margin:7px 0}
+  code{background:rgba(15,23,42,.8); border:1px solid rgba(51,65,85,.9); border-radius:6px; padding:1px 6px; font-size:13px}
+  .bars{display:grid; gap:12px}
+  .bar{display:grid; grid-template-columns:220px 1fr 90px; gap:12px; align-items:center; font-size:14px}
+  .track{height:12px; background:rgba(15,23,42,.8); border:1px solid rgba(51,65,85,.9); border-radius:999px; overflow:hidden}
+  .fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#E40613,#f97316); transition:width 1s ease}
+  .fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .fill.blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+  .bar .val{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .opt{border:1px solid var(--border); border-radius:16px; padding:16px; background:rgba(15,23,42,.5)}
+  .opt .letra{font-weight:900; color:var(--red); font-size:18px}
+  .opt h3{margin:6px 0 4px; font-size:16px}
+  .opt p{margin:0; color:var(--muted); font-size:13px}
+  .opt.rec{border-color:rgba(228,6,19,.65); box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  .ask{margin-top:22px; border:1px solid rgba(228,6,19,.55); background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(30,41,59,.6)); border-radius:16px; padding:18px 20px}
+  .ask strong{color:#fff}
+  .foot{margin-top:30px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); padding-top:16px}
+  @media (max-width:640px){
+    body{padding:16px 14px 48px}
+    .bar{grid-template-columns:1fr 64px; gap:6px 10px}
+    .bar .track{grid-column:1/-1; grid-row:2}
+    .bar .val{grid-row:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">
+      <span>PPA v2.0 · barrida automática 24/7</span>
+      <span><span class="pill red">● EN VIGÁN</span> <span class="pill">18/12/2026 · 23:55 CST</span></span>
+    </div>
+    <h1>PPA Audit Report <span>— Madre</span></h1>
+    <p class="sub">Segunda barrida de la sesión. Se verificó el estado posterior al parche de las 17:41, se eliminaron 20 variables CSS sin uso y se reejecutó la verificación completa (build, QA y 549 pruebas). Resultado: 0 críticos, 0 altos y 0 medios abiertos.</p>
+    <div class="metagrid">
+      <div class="meta"><div class="k">Proyecto auditado</div><div class="v">madre/app.html + assets/admin-console.js + madre/sw.js + assets/catalog.json</div></div>
+      <div class="meta"><div class="k">Versión / build</div><div class="v">SW premium-v5 · 17 en precache · worker/public 109 archivos</div></div>
+      <div class="meta"><div class="k">Fecha y hora</div><div class="v">18/12/2026 · 23:55 CST (MEX)</div></div>
+      <div class="meta"><div class="k">Método</div><div class="v">Verificación estática + build + 549 pruebas automáticas</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="emoji">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th style="width:24%">Ruta esperada por el proceso</th><th style="width:20%">Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+        <tbody>
+          <tr><td><code>madre/index.html</code></td><td class="warn">No existe</td><td><code>madre/app.html</code> (22,697 B · 79 líneas) · ruta de activación <code>/madre/app.html</code></td></tr>
+          <tr><td><code>template/index.html</code></td><td class="warn">No existe</td><td><code>template/</code> no tiene archivos (los directorios vacíos se eliminaron en la pasada anterior)</td></tr>
+          <tr><td><code>panel/index.html</code></td><td class="warn">No existe</td><td>Lógica de panel en <code>assets/admin-console.js</code> (37,630 B · 609 líneas)</td></tr>
+          <tr><td><code>data/*.json</code> vivos</td><td class="warn">Solo backup/</td><td>Capa viva: <code>assets/catalog.json</code> (11,491 B) + copia en <code>worker/public/assets/</code> y backups 16-18, idénticas byte a byte (md5 <code>874d296a…</code>)</td></tr>
+          <tr><td><code>scripts/</code></td><td class="ok">3 archivos</td><td><code>build-worker-assets.mjs</code> (95 L), <code>migrate.mjs</code> (18 L) y <code>migrate-test-db.mjs</code> (109 L), sintaxis OK</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13px">Detalle de <code>data/backup/legados/</code>: 14 suites, 30 tools, 10 servicios, 6 extras y 15 insumos, con IDs únicos; <code>reglas-cobro.json</code> es un objeto de configuración (0 entidades es correcto). Son copias legacy: la capa viva es <code>assets/catalog.json</code> con 10 suites, 41 tools y 6 extras.</p>
+    <p class="muted" style="font-size:13px">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código. No es un fallo: es un ajuste de alcance documentado también en <code>presentaciones/2026-12-16_1455_madre.html</code>.</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span> Inventario y métricas base</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="metrics">
+          <div class="metric good"><div class="num">549/549</div><div class="lbl">pruebas automáticas pass · 0 fail</div></div>
+          <div class="metric good"><div class="num">344/344</div><div class="lbl">JS con <code>node --check</code> OK</div></div>
+          <div class="metric good"><div class="num">0</div><div class="lbl">hallazgos de accesibilidad reales</div></div>
+          <div class="metric good"><div class="num">14/14</div><div class="lbl">JSON válidos · 0 inválidos</div></div>
+          <div class="metric good"><div class="num">17/17</div><div class="lbl">archivos del precache SW v5 presentes</div></div>
+          <div class="metric good"><div class="num">5/5</div><div class="lbl">copias de catálogo idénticas (md5)</div></div>
+          <div class="metric good"><div class="num">0/0</div><div class="lbl">fallos y avisos del QA estático</div></div>
+          <div class="metric good"><div class="num">20/20</div><div class="lbl">variables CSS muertas eliminadas</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Componente</th><th>Tamaño</th><th>Líneas</th></tr></thead>
+          <tbody>
+            <tr><td><code>madre/app.html</code></td><td>22,697 B</td><td>79</td></tr>
+            <tr><td><code>assets/admin-console.js</code></td><td>37,630 B</td><td>609</td></tr>
+            <tr><td><code>madre/sw.js</code> (v5)</td><td>1,413 B</td><td>18</td></tr>
+            <tr><td>CSS de Madre (4 hojas, tras limpieza)</td><td>83,839 B</td><td>—</td></tr>
+            <tr><td><code>assets/catalog.json</code></td><td>11,491 B</td><td>—</td></tr>
+            <tr><td><code>assets/hubie-logo-official.webp</code></td><td>26,570 B</td><td>—</td></tr>
+            <tr><td><code>assets/hubie-logo-official.png</code> (fallback)</td><td>207,689 B</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:13px; margin-bottom:0">Payload inicial aproximado de Madre: 83,8 KB CSS + 37,6 KB JS principal + 26,6 KB WebP ≈ <strong>148 KB</strong> antes de fuentes web y módulos perezosos. El PNG de 207,7 KB es fallback y se usa en <code>/app</code> y páginas públicas.</p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px">Working tree: 595 archivos (incluye backups, presentaciones y copias de despliegue). Esta pasada modificó 8 CSS (fuente + despliegue) y agregó 1 presentación; no agregó ni eliminó código funcional.</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📈</span> Métricas de mejora</h2>
+    <div class="card">
+      <div class="bars">
+        <div class="bar"><span>Pruebas automatizadas</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">549/549</div></div>
+        <div class="bar"><span>Sintaxis JS (node --check)</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">344/344</div></div>
+        <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">14/14</div></div>
+        <div class="bar"><span>Precache SW v5 presente</span><div class="track"><div class="fill blue" style="width:100%"></div></div><div class="val">17/17</div></div>
+        <div class="bar"><span>Copias de catálogo idénticas</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">5/5</div></div>
+        <div class="bar"><span>Variables CSS muertas eliminadas</span><div class="track"><div class="fill blue" style="width:100%"></div></div><div class="val">20/20</div></div>
+        <div class="bar"><span>Hallazgos críticos/altos/medios abiertos</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">0</div></div>
+      </div>
+      <p class="muted" style="font-size:13px; margin-bottom:0">Sin regresión: 0 errores de sintaxis, 0 referencias rotas reales, 0 IDs duplicados, 0 JSON inválidos, 0 fallos de QA y 0 pruebas fallidas después de la limpieza.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔍</span> Problemas encontrados</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th style="width:5%">#</th><th style="width:12%">Severidad</th><th style="width:32%">Hallazgo</th><th style="width:14%">Estado</th><th>Detalle / acción</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="sev info">INFO</span></td><td>20 variables CSS sin uso (14 en <code>styles.css</code>, 2 en <code>experience.css</code>, 2 en <code>navigation.css</code>, 2 en <code>pwa-refined.css</code>)</td><td><span class="sev ok">CERRADO</span></td><td>0 referencias en 500+ archivos. Se eliminaron las declaraciones y se re-sincronizaron las 8 copias (4 fuentes + 4 de despliegue). Ahorro: 934 B por copia (1,868 B en total). Build regenerado y QA 0/0.</td></tr>
+          <tr><td>2</td><td><span class="sev info">INFO</span></td><td><code>hubie-logo-official.png</code> pesa 207,689 B (1220×320 RGBA) frente a 26,570 B del WebP (8× más)</td><td><span class="sev warn">RESTRICCIÓN</span></td><td><code>docs/PWA-UX-AUDIT.md</code> y <code>docs/PWA-MADRE-MULTITENANT.md</code> dicen «nunca alterar el logo oficial». No se modificó. Acción: generar una versión derivada optimizada solo con aprobación del negocio, manteniendo el PNG como fallback.</td></tr>
+          <tr><td>3</td><td><span class="sev warn">WARN</span></td><td>Duplicación de helpers: <code>platform/*-store.mjs</code> (11 archivos: <code>validId</code>, <code>dashboard</code>, <code>strictKeys</code>, <code>str</code>, <code>reqStr</code>, <code>validDate</code>) y <code>fmtDay</code> en 9 módulos <code>operational-*</code>; <code>statusPill</code>/<code>priorityPill</code> en helpdesk/proyectos</td><td><span class="sev warn">SIGUIENTE PASADA</span></td><td>Duplicación real de dominio, cross-cutting. No se tocó para no romper el build. Acción: extraer <code>platform/shared/utils.mjs</code> con pruebas de dominio como red.</td></tr>
+          <tr><td>4</td><td><span class="sev warn">WARN</span></td><td><code>data/backup/</code> (13 archivos · ~77 KB) y helpers QA en la raíz no están versionados en git</td><td><span class="sev warn">RECOMENDACIÓN</span></td><td>Los backups viven fuera de git. Acción: versionarlos con retención o mover QA a <code>tools/qa/</code>. No se aprobó commit en esta pasada.</td></tr>
+          <tr><td>5</td><td><span class="sev info">INFO</span></td><td><code>document.write</code> en <code>assets/operational-commerce.js</code> (solo impresión)</td><td><span class="sev warn">LEGACY</span></td><td>El título y todas las filas van escapados con <code>esc()</code>; riesgo de XSS bajo. Migración a DOM solo si se toca el flujo de impresión.</td></tr>
+          <tr><td>6</td><td><span class="sev info">INFO</span></td><td>381 selectores CSS sin referencia estática</td><td><span class="sev ok">ACEPTADO</span></td><td>Falsos positivos del escáner: clases inyectadas dinámicamente y variantes de nombre (<code>btn--ghost</code> vs <code>btn-ghost</code>). No seguro borrar en bloque; sin acción. Revalidar si se refactoriza el design system.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13px">Resumen: 0 críticos · 0 altos · 0 medios · 6 informativos (1 cerrado, 1 restricción, 1 siguiente pasada, 1 recomendación, 1 legacy, 1 aceptado). No se inventaron hallazgos para llenar el reporte.</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔧</span> Optimizaciones realizadas</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Aplicada esta pasada</h3>
+        <ul>
+          <li><strong>1. Eliminación de 20 variables CSS muertas</strong> en 4 hojas de diseño y sus 4 copias de despliegue. Sin cambios de valores usados, sin efecto de render esperado; ahorro medido de 934 B por copia.</li>
+          <li><strong>2. Build y sincronización regenerados</strong> — <code>node scripts/build-worker-assets.mjs</code> dejó <code>worker/public</code> en 109 archivos y alineó las 4 hojas CSS con las fuentes.</li>
+          <li><strong>3. Verificación completa post-cambio</strong> — QA 0 fallos/0 avisos, 549/549 pruebas, 5/5 copias de catálogo con el mismo md5.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Verificadas sin cambios de código</h3>
+        <ul>
+          <li><strong>4. Higiene de seguridad</strong> — 0 <code>eval</code>, 0 <code>new Function</code>, 0 <code>insertAdjacentHTML</code>, 0 handlers <code>on*</code> en HTML. Los 6 <code>innerHTML</code> son literales confiables o usan <code>escape()</code>/<code>esc()</code>; no se concatenan datos de usuario.</li>
+          <li><strong>5. Accesibilidad</strong> — 0 hallazgos reales. El escáner marca 2 falsos positivos en <code>marca.html</code>: el enlace contiene <code>&lt;img alt="Hubie"&gt;</code>, que sí nombre el enlace.</li>
+          <li><strong>6. Integridad de datos y build</strong> — 5/5 copias de catálogo idénticas (md5 <code>874d296a…</code>); 10 suites, 41 tools y 6 extras sin IDs duplicados; 17/17 rutas del precache presentes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>No aplicada (decisión de alcance o riesgo)</h3>
+      <ul>
+        <li><strong>Refactor de helpers duplicados</strong> (<code>platform/*-store.mjs</code> y módulos operational): cambio cross-cutting de dominio. Queda como recomendación para la siguiente pasada, con pruebas de dominio como red.</li>
+        <li><strong>Migración de <code>document.write</code></strong> en impresión: contenido escapado y flujo funcional; no se arriesga sin un caso de uso concreto.</li>
+        <li><strong>Optimización del logo PNG:</strong> está congelado por documentación como «oficial». Se reporta, no se toca sin aprobación.</li>
+        <li><strong>Versionar <code>data/backup/</code> y helpers QA:</strong> requiere decisión de alcance y aprobación de commit; no se hizo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span> Comparación de código (antes / después)</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th>Indicador</th><th>Antes</th><th>Después</th><th style="width:14%">Δ</th></tr></thead>
+        <tbody>
+          <tr><td>Variables CSS definidas sin uso</td><td>20</td><td>0</td><td class="ok">−20</td></tr>
+          <tr><td>Peso CSS público (4 hojas, fuente + <code>worker/public</code>)</td><td>202,126 B</td><td>200,258 B</td><td class="ok">−1,868 B</td></tr>
+          <tr><td>Pruebas automatizadas fallidas</td><td>0</td><td>0</td><td class="muted">=</td></tr>
+          <tr><td>Fallos y avisos del QA estático</td><td>0 / 0</td><td>0 / 0</td><td class="muted">=</td></tr>
+          <tr><td>Copias de catálogo idénticas</td><td>5/5</td><td>5/5</td><td class="muted">=</td></tr>
+          <tr><td>Bundle <code>admin-console.js</code></td><td>37,630 B</td><td>37,630 B</td><td class="muted">=</td></tr>
+          <tr><td>Referencias rotas reales en <code>app.html</code></td><td>0</td><td>0</td><td class="muted">=</td></tr>
+          <tr><td>Archivos modificados de código</td><td>0</td><td>8 CSS + 1 presentación</td><td class="warn">+9</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:13px; margin-bottom:0">La única modificación de código es la remoción de declaraciones CSS no referenciadas; los bundles, datos y rutas quedaron byte a byte iguales. La presentación es un archivo nuevo de reporte, no código de producto.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letra">A</div>
+        <h3>Crear rama secundaria</h3>
+        <p><code>feature/ppa-2026-12-18</code> + commit de los 8 CSS y la presentación. Riesgo bajo; no se despliega. Permite revisar el diff y revertir fácil. Requiere aprobación.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">B</div>
+        <h3>Sobrescribir directamente</h3>
+        <p>Commit en <code>main</code> sin rama. Riesgo bajo-medio; historial simple. No incluye deploy.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">C</div>
+        <h3>Solo reporte (no ejecutar)</h3>
+        <p>Revertir el árbol de trabajo CSS y dejar solo esta presentación. Riesgo cero, pero se pierde la limpieza de 932 B por copia.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">D</div>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Commit solo de la limpieza CSS (sin presentación) o solo de la presentación (sin CSS). Riesgo bajo; útil para separar reparación de reporte.</p>
+      </div>
+    </div>
+    <div class="ask">
+      <strong>¿Cuál aplico?</strong> Recomiendo <strong>A</strong>: la limpieza es de declaraciones no referenciadas, las 549 pruebas pasan y la rama permite revisar y revertir. Responde <strong>A</strong>, <strong>B</strong>, <strong>C</strong> o <strong>D</strong> y ejecuto solo esa opción. No se ejecutó commit ni deploy.
+    </div>
+  </section>
+
+  <section class="foot">
+    <p><strong>Verificación real:</strong> <code>node scripts/build-worker-assets.mjs</code> → 109 archivos; <code>python3 _qa_repo.py</code> → 50 HTML · 344 JS · 14 JSON, 0 fallos / 0 avisos; <code>npm test</code> → 549 pass / 0 fail (~16 s); <code>md5sum</code> → 5/5 copias de catálogo idénticas; <code>node --check</code> vía QA para los 344 JS; <code>git diff --stat</code> → 8 archivos, +12 / −50 líneas.</p>
+    <p><strong>Límites:</strong> no se ejecutó navegador ni se midieron Core Web Vitals en caliente; la verificación es estática + build + pruebas automáticas. El cambio CSS elimina declaraciones sin referencias, por lo que no se espera cambio de render. No se ejecutó commit ni deploy. Generado por PPA v2.0 · 18/12/2026 · 23:55 CST.</p>
+  </section>
+
+</div>
+</body>
+</html>

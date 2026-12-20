@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-18</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --border:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E;
+    --amber:#F59E0B; --blue:#60A5FA; --violet:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.55;
+    font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:24px 20px 64px;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 92% 8%, rgba(96,165,250,.10), transparent 60%),
+      radial-gradient(600px 500px at 50% 110%, rgba(167,139,250,.08), transparent 60%);
+    animation: fondo 22s ease-in-out infinite alternate;
+  }
+  @keyframes fondo{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(1.5%,1%,0)}}
+  @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+  .wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto}
+  header.hero{
+    background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(30,41,59,.6) 45%,rgba(96,165,250,.08));
+    border:1px solid var(--border); border-radius:20px; padding:30px 28px 26px;
+    box-shadow:0 24px 60px rgba(2,6,23,.45);
+  }
+  .kicker{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--muted); font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+  .pill{border:1px solid var(--border); background:rgba(15,23,42,.6); border-radius:999px; padding:4px 10px; color:var(--text)}
+  .pill.red{border-color:rgba(228,6,19,.6); color:#ffb3b8}
+  h1{font-size:clamp(28px,4.2vw,44px); line-height:1.12; margin:18px 0 8px; letter-spacing:-.02em}
+  h1 span{color:#ff8a90}
+  .sub{color:var(--muted); max-width:820px; margin:0}
+  .metagrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:22px}
+  .meta{background:rgba(15,23,42,.55); border:1px solid rgba(51,65,85,.9); border-radius:14px; padding:12px 14px}
+  .meta .k{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em}
+  .meta .v{font-weight:700; margin-top:2px}
+  section{margin-top:34px}
+  h2{font-size:22px; margin:0 0 12px; display:flex; gap:10px; align-items:center}
+  h2 .emoji{font-size:22px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--border); border-radius:18px; padding:22px; box-shadow:0 12px 30px rgba(2,6,23,.25)}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+  .metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px}
+  .metric{background:rgba(15,23,42,.55); border:1px solid rgba(51,65,85,.9); border-radius:16px; padding:16px}
+  .metric .num{font-size:28px; font-weight:800; letter-spacing:-.02em}
+  .metric .lbl{color:var(--muted); font-size:13px; margin-top:2px}
+  .metric.good .num{color:var(--green)}
+  .metric.warn .num{color:var(--amber)}
+  .metric.red .num{color:#ff8a90}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid rgba(51,65,85,.75); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(228,6,19,.05)}
+  .sev{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; padding:2px 8px; border-radius:999px; border:1px solid}
+  .sev.info{color:#bfdbfe; border-color:rgba(96,165,250,.5); background:rgba(96,165,250,.10)}
+  .sev.ok{color:#bbf7d0; border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.10)}
+  .sev.warn{color:#fde68a; border-color:rgba(245,158,11,.5); background:rgba(245,158,11,.10)}
+  .sev.crit{color:#fecaca; border-color:rgba(228,6,19,.6); background:rgba(228,6,19,.12)}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .muted{color:var(--muted)} .red{color:#ff8a90}
+  ul{margin:8px 0 0; padding-left:20px} li{margin:7px 0}
+  code{background:rgba(15,23,42,.8); border:1px solid rgba(51,65,85,.9); border-radius:6px; padding:1px 6px; font-size:13px}
+  .bars{display:grid; gap:12px}
+  .bar{display:grid; grid-template-columns:190px 1fr 74px; gap:12px; align-items:center; font-size:14px}
+  .track{height:12px; background:rgba(15,23,42,.8); border:1px solid rgba(51,65,85,.9); border-radius:999px; overflow:hidden}
+  .fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#E40613,#f97316); transition:width 1s ease}
+  .fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .fill.blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+  .bar .val{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .opt{border:1px solid var(--border); border-radius:16px; padding:16px; background:rgba(15,23,42,.5)}
+  .opt .letra{font-weight:900; color:var(--red); font-size:18px}
+  .opt h3{margin:6px 0 4px; font-size:16px}
+  .opt p{margin:0; color:var(--muted); font-size:13px}
+  .opt.rec{border-color:rgba(228,6,19,.65); box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  .ask{margin-top:22px; border:1px solid rgba(228,6,19,.55); background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(30,41,59,.6)); border-radius:16px; padding:18px 20px}
+  .ask strong{color:#fff}
+  .foot{margin-top:30px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); padding-top:16px}
+  @media (max-width:640px){
+    body{padding:16px 14px 48px}
+    .bar{grid-template-columns:1fr 58px; gap:6px 10px}
+    .bar .track{grid-column:1/-1; grid-row:2}
+    .bar .val{grid-row:1}
+    .metagrid .meta{padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">
+      <span>PPA v2.0 · barrida automática 24/7</span>
+      <span><span class="pill red">● EN VIGÁN</span> <span class="pill">18/12/2026 · 19:50 CST</span></span>
+    </div>
+    <h1>PPA Audit Report <span>— Madre</span></h1>
+    <p class="sub">Auditoría de la WebApp Madre (panel admin multitenant), su bundle de despliegue y la capa de datos. Resultado: 0 críticos, 0 altos y 0 medios abiertos; 1 hallazgo informativo cerrado con una limpieza de directorios vacíos.</p>
+    <div class="metagrid">
+      <div class="meta"><div class="k">Proyecto auditado</div><div class="v">madre/app.html + assets/admin-console.js + madre/sw.js + assets/catalog.json</div></div>
+      <div class="meta"><div class="k">Versión / build</div><div class="v">SW premium-v5 · 17 en precache · worker/public 109 archivos</div></div>
+      <div class="meta"><div class="k">Fecha y hora</div><div class="v">18/12/2026 · 19:50 CST (MEX)</div></div>
+      <div class="meta"><div class="k">Método</div><div class="v">Verificación estática + 549 pruebas automáticas</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="emoji">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th style="width:24%">Ruta esperada por el proceso</th><th style="width:20%">Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+        <tbody>
+          <tr><td><code>madre/index.html</code></td><td class="warn">No existe</td><td><code>madre/app.html</code> (22,697 B · 79 líneas) · ruta de activación <code>/madre/app.html</code></td></tr>
+          <tr><td><code>template/index.html</code></td><td class="warn">No existe</td><td><code>template/</code> no tiene archivos (solo había directorios vacíos, eliminados esta pasada)</td></tr>
+          <tr><td><code>panel/index.html</code></td><td class="warn">No existe</td><td>Lógica de panel en <code>assets/admin-console.js</code> (37,630 B · 609 líneas)</td></tr>
+          <tr><td><code>data/*.json</code> vivos</td><td class="warn">Solo backup/</td><td>Capa viva: <code>assets/catalog.json</code> (11,491 B) + copia en <code>worker/public/assets/</code> y backup 18-12, idénticas byte a byte</td></tr>
+          <tr><td><code>scripts/</code></td><td class="ok">3 archivos</td><td><code>build-worker-assets.mjs</code> (95 L), <code>migrate.mjs</code> (18 L) y <code>migrate-test-db.mjs</code> (109 L), sintaxis OK</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13px">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código. No es un fallo: es un ajuste de alcance documentado también en <code>presentaciones/2026-12-16_1455_madre.html</code>.</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span> Inventario y métricas base</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="metrics">
+          <div class="metric good"><div class="num">549/549</div><div class="lbl">pruebas automáticas pass · 0 fail</div></div>
+          <div class="metric good"><div class="num">11/11</div><div class="lbl">JS de Madre con <code>node --check</code> OK</div></div>
+          <div class="metric good"><div class="num">0</div><div class="lbl">hallazgos de accesibilidad en 48 HTML</div></div>
+          <div class="metric good"><div class="num">14/14</div><div class="lbl">JSON válidos · 0 inválidos</div></div>
+          <div class="metric good"><div class="num">17/17</div><div class="lbl">archivos del precache SW v5 presentes</div></div>
+          <div class="metric good"><div class="num">3/3</div><div class="lbl">copias de catálogo idénticas (md5)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Componente</th><th>Tamaño</th><th>Líneas</th></tr></thead>
+          <tbody>
+            <tr><td><code>madre/app.html</code></td><td>22,697 B</td><td>79</td></tr>
+            <tr><td><code>assets/admin-console.js</code></td><td>37,630 B</td><td>609</td></tr>
+            <tr><td><code>madre/sw.js</code> (v5)</td><td>1,413 B</td><td>18</td></tr>
+            <tr><td>CSS de Madre (4 hojas)</td><td>82,594 B</td><td>—</td></tr>
+            <tr><td><code>assets/catalog.json</code></td><td>11,491 B</td><td>—</td></tr>
+            <tr><td><code>assets/hubie-logo-official.webp</code></td><td>26,570 B</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:13px; margin-bottom:0">Payload inicial aproximado: 82.6 KB CSS + 37.6 KB JS principal + 26.6 KB logo ≈ <strong>147 KB</strong> antes de fuentes web y módulos perezosos.</p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px">Repo completo: 561 archivos analizables · 5.23 MB · 77,972 líneas (incluye tests, docs y copias de despliegue).</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📈</span> Métricas de mejora</h2>
+    <div class="card">
+      <div class="bars">
+        <div class="bar"><span>Pruebas automatizadas</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">549/549</div></div>
+        <div class="bar"><span>Sintaxis JS (node --check)</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">11/11</div></div>
+        <div class="bar"><span>Accesibilidad HTML estática</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">0 hallazgos</div></div>
+        <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">14/14</div></div>
+        <div class="bar"><span>Precache SW v5 presente</span><div class="track"><div class="fill blue" style="width:100%"></div></div><div class="val">17/17</div></div>
+        <div class="bar"><span>IDs JS → HTML</span><div class="track"><div class="fill blue" style="width:100%"></div></div><div class="val">51/51</div></div>
+        <div class="bar"><span>Copias de catálogo idénticas</span><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">3/3</div></div>
+      </div>
+      <p class="muted" style="font-size:13px; margin-bottom:0">Sin regresión: 0 errores de sintaxis, 0 referencias rotas reales, 0 IDs duplicados, 0 JSON inválidos y 0 pruebas fallidas tras la limpieza.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔍</span> Problemas encontrados</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th style="width:5%">#</th><th style="width:12%">Severidad</th><th style="width:34%">Hallazgo</th><th style="width:14%">Estado</th><th>Detalle / acción</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="sev info">INFO</span></td><td><code>template/</code> tenía 3 directorios vacíos (<code>export/</code>, <code>marketplace/</code>, <code>tools/</code>)</td><td><span class="sev ok">CERRADO</span></td><td>0 bytes y 0 referencias; <code>docs/DEADCODE-REPORT.md</code> los considera eliminados. Se eliminaron los 3 directorios con <code>rmdir</code>.</td></tr>
+          <tr><td>2</td><td><span class="sev info">INFO</span></td><td><code>data/backup/</code> no está versionado en git (13 archivos · ~77 KB, incluye <code>legados/</code>)</td><td><span class="sev warn">RECOMENDACIÓN</span></td><td>Los backups viven fuera de git. Acción: versionarlos o respaldarlos a una ruta externa con retención. No se aprobó commit en esta pasada.</td></tr>
+          <tr><td>3</td><td><span class="sev info">INFO</span></td><td>Helpers QA sin trackear en la raíz: <code>_qa_repo.py</code>, <code>_backup_catalog.py</code>, <code>_backup_validate_2026-12-18.py</code>, <code>_check_data_json.py</code>, <code>_validate.py</code>, <code>_backup_summary.py</code>, <code>_serve.js</code></td><td><span class="sev warn">RECOMENDACIÓN</span></td><td>No son código de producción; conviene moverlos a <code>tools/qa/</code> o documentarlos. Se dejaron intactos.</td></tr>
+          <tr><td>4</td><td><span class="sev info">INFO</span></td><td>Duplicación de helpers en <code>platform/*-store.mjs</code> (11 archivos): <code>validId</code>, <code>dashboard</code>, <code>strictKeys</code>, <code>str</code>, <code>reqStr</code>, <code>validDate</code></td><td><span class="sev warn">SIGUIENTE PASADA</span></td><td>Duplicación real de dominio, fuera del alcance Madre. Acción: extraer <code>platform/shared/utils.mjs</code> en una pasada con pruebas de dominio. No se tocó para no romper el build.</td></tr>
+          <tr><td>5</td><td><span class="sev info">INFO</span></td><td><code>document.write</code> en <code>assets/operational-commerce.js</code> (solo impresión)</td><td><span class="sev warn">LEGACY</span></td><td>El título y todas las filas van escapados con <code>esc()</code>; riesgo de XSS bajo. Migración a DOM solo si se toca el flujo de impresión.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13px">Resumen: 0 críticos · 0 altos · 0 medios · 5 informativos (1 cerrado, 4 recomendaciones o legacy). No se inventaron hallazgos para llenar el reporte.</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔧</span> Optimizaciones realizadas</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Aplicada esta pasada</h3>
+        <ul>
+          <li><strong>1. Limpieza de directorios vacíos</strong> — <code>template/export/</code>, <code>template/marketplace/</code> y <code>template/tools/</code> eliminados con <code>rmdir</code>. Impacto: 0 bytes de código, 0 rutas afectadas; el disco queda alineado con <code>docs/DEADCODE-REPORT.md</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Verificadas sin cambios de código</h3>
+        <ul>
+          <li><strong>2. SW v5 sincronizado</strong> — 17 entidades en precache, 0 faltantes; <code>activate</code> purga cachés antiguas y la navegación cae a <code>/madre/app.html</code>. <code>diff -q</code> confirma <code>madre/sw.js</code> = <code>worker/public/madre/sw.js</code> y <code>app/sw.js</code> = <code>worker/public/app/sw.js</code>.</li>
+          <li><strong>3. <code>init()</code> tolerante</strong> — las 4 importaciones dinámicas están dentro de <code>try/catch</code> con fallback al login y mensaje accionable (commit <code>7bad6bc</code>, 17:41). Se verificó sintaxis y que los 7 módulos dinámicos existen y están en el precache.</li>
+          <li><strong>4. Capa de datos consistente</strong> — 3 copias de catálogo con el mismo md5 (<code>874d296a…</code>); IDs únicos en las 5 colecciones legadas; <code>reglas-cobro.json</code> es un objeto de configuración (no una lista), por lo que 0 entidades es correcto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>No aplicada (decisión de alcance)</h3>
+      <ul>
+        <li><strong>Refactor de <code>platform/*-store.mjs</code></strong> para eliminar helpers duplicados: es un cambio cross-cutting de dominio. Se deja como recomendación para la siguiente pasada, con pruebas de dominio como red.</li>
+        <li><strong>Migración de <code>document.write</code></strong> en impresión: el contenido está escapado y el flujo funciona; no se arriesga sin un caso de uso concreto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span> Comparación de código (antes / después)</h2>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <thead><tr><th>Indicador</th><th>Antes</th><th>Después</th><th style="width:14%">Δ</th></tr></thead>
+        <tbody>
+          <tr><td>Directorios vacíos en <code>template/</code></td><td>3</td><td>0</td><td class="ok">−3</td></tr>
+          <tr><td>Hallazgos abiertos en Madre</td><td>1 informativo</td><td>0</td><td class="ok">−1</td></tr>
+          <tr><td>Pruebas automatizadas fallidas</td><td>0</td><td>0</td><td class="muted">=</td></tr>
+          <tr><td>Bundle <code>admin-console.js</code></td><td>37,630 B</td><td>37,630 B</td><td class="muted">=</td></tr>
+          <tr><td>Referencias rotas reales en <code>app.html</code></td><td>0</td><td>0</td><td class="muted">=</td></tr>
+          <tr><td>Copias de catálogo idénticas</td><td>3/3</td><td>3/3</td><td class="muted">=</td></tr>
+          <tr><td>Archivos del repo</td><td>561</td><td>561</td><td class="muted">=</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:13px; margin-bottom:0">La única modificación de contenido es la limpieza de directorios vacíos (no versionables en git porque no contienen archivos). El bundle y la capa de datos quedaron byte a byte iguales.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letra">A</div>
+        <h3>Crear rama secundaria</h3>
+        <p><code>feature/ppa-2026-12-18</code> + commit de la presentación (y nota de la limpieza). Riesgo bajo; no se despliega. Requiere aprobación.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">B</div>
+        <h3>Sobrescribir directamente</h3>
+        <p>Commit en <code>main</code> sin rama. Riesgo medio-bajo; útil si se quiere historial simple. No incluye deploy.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">C</div>
+        <h3>Solo reporte (no ejecutar)</h3>
+        <p>No se commitea ni se despliega. La limpieza local de <code>template/</code> queda como cambio de filesystem no trackeado. Riesgo cero.</p>
+      </div>
+      <div class="opt">
+        <div class="letra">D</div>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Commit solo de la presentación y dejar la limpieza local. Riesgo bajo; útil para versionar el reporte sin mezclar el cambio de disco.</p>
+      </div>
+    </div>
+    <div class="ask">
+      <strong>¿Cuál aplico?</strong> Recomiendo <strong>C</strong> hoy (no hay cambios de código que aproveche) y, si quieres el reporte versionado, <strong>A</strong>. Responde <strong>A</strong>, <strong>B</strong>, <strong>C</strong> o <strong>D</strong> y ejecuto solo esa opción.
+    </div>
+  </section>
+
+  <section class="foot">
+    <p><strong>Verificación real:</strong> <code>node --test tests/*.test.mjs</code> → 549 pass / 0 fail (17.7 s); <code>node --check</code> en 11 archivos de JS de Madre; <code>JSON.parse</code> en 14 archivos; <code>md5sum</code> en las 3 copias de catálogo; parseo estático HTML en 49 archivos (incluida esta presentación); <code>diff -q</code> entre fuentes y copias de despliegue.</p>
+    <p><strong>Límites:</strong> no hay navegador en este entorno, así que no se miden Core Web Vitals en caliente ni se prueba el flujo completo en navegador; la verificación es estática + pruebas automáticas. No se ejecutó commit ni deploy. Generado por PPA v2.0 · 18/12/2026 · 19:50 CST.</p>
+  </section>
+
+</div>
+</body>
+</html>

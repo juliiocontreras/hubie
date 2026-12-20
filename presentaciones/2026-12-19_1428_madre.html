@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre y App (PWA) · 2026-12-19</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --code:#0B1220; --border:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E; --amber:#F59E0B;
+    --blue:#60A5FA; --violet:#A78BFA; --danger:#ff8a90; --ok:#86efac;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+    font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:24px 20px 64px;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 520px at 8% -12%, rgba(228,6,19,.20), transparent 62%),
+      radial-gradient(760px 480px at 94% 4%, rgba(96,165,250,.14), transparent 60%),
+      radial-gradient(700px 520px at 50% 112%, rgba(167,139,250,.14), transparent 62%);
+    animation:fondo 26s ease-in-out infinite alternate;
+  }
+  @keyframes fondo{from{transform:translate3d(-1.2%,0,0)}to{transform:translate3d(1.4%,1%,0)}}
+  @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+  .wrap{position:relative; z-index:1; max-width:1140px; margin:0 auto}
+  header.hero{
+    background:linear-gradient(135deg,rgba(228,6,19,.16),rgba(30,41,59,.55) 46%,rgba(96,165,250,.12));
+    border:1px solid var(--border); border-radius:22px; padding:32px 28px 26px;
+    box-shadow:0 26px 70px rgba(2,6,23,.5);
+  }
+  .kicker{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--muted); font-size:12.5px; letter-spacing:.07em; text-transform:uppercase}
+  .pill{border:1px solid var(--border); background:rgba(15,23,42,.65); border-radius:999px; padding:4px 11px; color:var(--text); font-size:12px; letter-spacing:0; text-transform:none}
+  .pill.red{border-color:rgba(228,6,19,.65); color:#ffb3b8; background:rgba(228,6,19,.10)}
+  .pill.green{border-color:rgba(34,197,94,.55); color:#bbf7d0; background:rgba(34,197,94,.10)}
+  h1{font-size:clamp(30px,4.4vw,46px); line-height:1.1; margin:18px 0 10px; letter-spacing:-.025em}
+  h1 span{color:#ff8a90}
+  .sub{color:var(--muted); max-width:900px; margin:0; font-size:16.5px}
+  .metagrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin-top:24px}
+  .meta{background:rgba(15,23,42,.6); border:1px solid rgba(51,65,85,.95); border-radius:14px; padding:12px 14px}
+  .meta .k{color:var(--muted); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em}
+  .meta .v{font-weight:700; margin-top:3px; font-size:14px}
+  section{margin-top:36px}
+  h2{font-size:23px; margin:0 0 14px; display:flex; gap:10px; align-items:center; letter-spacing:-.01em}
+  h2 .emoji{font-size:23px}
+  h3{font-size:16.5px; margin:0 0 8px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--border); border-radius:18px; padding:22px; box-shadow:0 14px 34px rgba(2,6,23,.28)}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .muted{color:var(--muted)}
+  small{font-size:12.5px}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:11px 12px; border-bottom:1px solid rgba(51,65,85,.8); vertical-align:top}
+  th{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; font-weight:700}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(15,23,42,.35)}
+  .sev{display:inline-block; border-radius:999px; padding:2px 9px; font-size:11.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap}
+  .sev.low{color:#fde68a; background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.45)}
+  .sev.info{color:#bfdbfe; background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.4)}
+  .sev.ok{color:#bbf7d0; background:rgba(34,197,94,.13); border:1px solid rgba(34,197,94,.45)}
+  .code{background:var(--code); border:1px solid #1e293b; border-radius:14px; padding:16px 18px; overflow:auto; font:12.8px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .code .lbl{display:block; color:var(--muted); font-size:11px; letter-spacing:.09em; text-transform:uppercase; margin-bottom:10px}
+  .code del{color:var(--danger); background:rgba(228,6,19,.13); border-radius:3px; padding:0 2px}
+  .code ins{color:var(--ok); background:rgba(34,197,94,.13); border-radius:3px; padding:0 2px}
+  .code .cm{color:#7c8ba1}
+  .diffs{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px}
+  .metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin-top:6px}
+  .metric{background:rgba(15,23,42,.55); border:1px solid rgba(51,65,85,.9); border-radius:16px; padding:16px 16px 14px}
+  .metric .num{font-size:29px; font-weight:900; letter-spacing:-.03em; line-height:1.1}
+  .metric .lbl{color:var(--muted); font-size:12.5px; margin-top:4px}
+  .metric .delta{font-size:12px; margin-top:6px; font-weight:700}
+  .up{color:var(--ok)} .down{color:#fca5a5} .flat{color:var(--muted)}
+  .bars{margin-top:14px; display:grid; gap:12px}
+  .bar-row{display:grid; grid-template-columns:150px 1fr 92px; gap:12px; align-items:center; font-size:13px}
+  .bar-track{background:#0B1220; border:1px solid #1e293b; border-radius:999px; height:14px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,#E40613,#f97316);}
+  .bar-fill.blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+  .bar-fill.violet{background:linear-gradient(90deg,#6d28d9,#a78bfa)}
+  .bar-fill.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+  .bar-val{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:14px}
+  .opt{border:1px solid var(--border); border-radius:16px; padding:16px 16px 14px; background:rgba(15,23,42,.5)}
+  .opt.rec{border-color:rgba(228,6,19,.75); background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(15,23,42,.55))}
+  .opt .tag{font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .opt.rec .tag{color:#ffb3b8}
+  .opt h4{margin:6px 0 6px; font-size:16px}
+  .opt p{margin:0; font-size:13px; color:var(--muted)}
+  .foot{margin-top:40px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); padding-top:18px}
+  .okline{display:flex; gap:10px; align-items:flex-start; background:rgba(34,197,94,.10); border:1px solid rgba(34,197,94,.4); border-radius:14px; padding:14px 16px; font-size:14px}
+  .warnline{display:flex; gap:10px; align-items:flex-start; background:rgba(245,158,11,.10); border:1px solid rgba(245,158,11,.4); border-radius:14px; padding:14px 16px; font-size:14px}
+  ul.tight{margin:8px 0 0; padding-left:20px}
+  ul.tight li{margin:5px 0}
+  code{background:rgba(15,23,42,.8); border:1px solid #334155; border-radius:6px; padding:1px 6px; font-size:12.8px}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">
+      <span>PPA · Project Performance Auditor v2.0</span>
+      <span>2026-12-19 · 14:28 (México)</span>
+    </div>
+    <h1>PPA Audit Report — <span>Madre y App</span> (PWA)</h1>
+    <p class="sub">Barrida automática de rendimiento, accesibilidad, datos y seguridad sobre el panel administrativo multitenant y la PWA de cliente. Cierre de los dos hallazgos bajos abiertos en la pasada de 04:15, con build regenerado, 553 pruebas y verificación E2E en Chromium.</p>
+    <div class="metagrid">
+      <div class="meta"><div class="k">Proyecto auditado</div><div class="v">Hubie SaaS · Madre (Control de Suites) + App (Mi empresa)</div></div>
+      <div class="meta"><div class="k">Versión / build</div><div class="v">Service Worker Madre v7 · App v6 · commit 03831ab</div></div>
+      <div class="meta"><div class="k">Rama</div><div class="v">feature/PPA-2026-12-16</div></div>
+      <div class="meta"><div class="k">Método</div><div class="v">Estático + build + 553 tests + E2E Chromium (demo)</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="emoji">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Ruta esperada por el proceso</th><th>Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+        <tbody>
+          <tr><td><code>madre/index.html</code></td><td>No existe</td><td><code>madre/app.html</code> — 22,697 B · 79 líneas (ruta de activación)</td></tr>
+          <tr><td><code>template/index.html</code></td><td>No existe</td><td>Sin archivos; los directorios vacíos se eliminaron en pasadas previas</td></tr>
+          <tr><td><code>panel/index.html</code></td><td>No existe</td><td>Lógica de panel en <code>assets/admin-console.js</code> — 38,019 B · 619 líneas</td></tr>
+          <tr><td><code>data/*.json</code> vivos</td><td>Solo <code>data/backup/</code></td><td>Capa viva: <code>assets/catalog.json</code> — 11,491 B · 10 suites, 41 tools, 6 extras, 3 reglas; copia en <code>worker/public</code> idéntica</td></tr>
+          <tr><td><code>scripts/</code></td><td>3 archivos</td><td><code>build-worker-assets.mjs</code> (95 L), <code>migrate.mjs</code> (18 L), <code>migrate-test-db.mjs</code> (109 L) — sintaxis OK</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:14px 0 0">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código. No es un fallo: es un ajuste de alcance documentado también en <code>presentaciones/2026-12-16_1455_madre.html</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔍</span> Problemas encontrados</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th style="width:34px">#</th><th style="width:92px">Severidad</th><th>Hallazgo</th><th style="width:110px">Estado</th><th>Detalle / acción</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td><td><span class="sev low">BAJO</span></td>
+            <td>Manifiestos de Madre y App solo declaraban el SVG favicon (<code>sizes="any"</code>); faltaban íconos 192/512 para instalación PWA.</td>
+            <td><span class="sev ok">CERRADO</span></td>
+            <td>Se generaron <code>assets/icon-192.png</code> (2,270 B) y <code>assets/icon-512.png</code> (5,287 B) a partir de <code>favicon.svg</code>; el logo oficial (1220×320) no se modificó. Ambos manifiestos declaran los dos PNG con <code>purpose="any"</code>.</td>
+          </tr>
+          <tr>
+            <td>2</td><td><span class="sev low">BAJO</span></td>
+            <td>El precache del Service Worker cargaba el PNG de 207,689 B y no los íconos: arrastraba 181,119 B innecesarios a la caché offline.</td>
+            <td><span class="sev ok">CERRADO</span></td>
+            <td>Precache ahora con <code>hubie-logo-official.webp</code> (26,570 B) + iconos PNG; bump de versión (Madre v7, App v6) para limpiar cachés viejas. Neto: −173,562 B por PWA.</td>
+          </tr>
+          <tr>
+            <td>3</td><td><span class="sev info">INFO</span></td>
+            <td>48 nombres de función repetidos entre 287 archivos JS fuente (<code>reload</code> 18, <code>executeSql</code> 16, <code>draw</code> 16, <code>executeBatch</code> 14, <code>validId</code> 11…).</td>
+            <td><span class="sev info">ACEPTADO</span></td>
+            <td>Helpers genéricos en módulos aislados (IIFE por módulo, <code>platform/*</code> por dominio). No es duplicación acoplada: refactorizarlo es cross-cutting y rompería páginas sin caso de uso.</td>
+          </tr>
+          <tr>
+            <td>4</td><td><span class="sev info">INFO</span></td>
+            <td><code>data/backup/</code> y los helpers QA viven fuera de git.</td>
+            <td><span class="sev info">RECOMENDACIÓN</span></td>
+            <td>Respaldos históricos legados (14/30/46…) y scripts de QA. Requiere decisión de retención/commit; no se tocó para no mezclar fuentes de precio.</td>
+          </tr>
+          <tr>
+            <td>5</td><td><span class="sev info">INFO</span></td>
+            <td>132 <code>!important</code> en CSS legado de páginas públicas.</td>
+            <td><span class="sev info">ACEPTADO</span></td>
+            <td>Respetan overrides y accesibilidad; no se refactoriza sin cambiar el diseño aprobado.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin:14px 0 0"><strong>Resumen:</strong> 0 críticos · 0 altos · 0 medios nuevos · 2 bajos cerrados · 3 informativos/aceptados. La pasada de 04:15 cerró 2 medios (guards de estado en <code>saveDetail</code>/<code>addMember</code> y SW v6); esta barrida no los reabre.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔧</span> Optimizaciones realizadas</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Íconos PWA 192/512 y manifiestos completos</h3>
+        <ul class="tight">
+          <li>Generados desde <code>favicon.svg</code> (cuadro #0f172a + chevron de gradiente), sin tocar el logo oficial.</li>
+          <li><code>madre/manifest.webmanifest</code> y <code>app/manifest.webmanifest</code>: 3 íconos cada uno (SVG + 192 + 512).</li>
+          <li>Verificados con cabecera IHDR: 192×192 y 512×512 exactos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Precache WebP + íconos y bump de caché</h3>
+        <ul class="tight">
+          <li><code>madre/sw.js</code> → v7; <code>app/sw.js</code> → v6.</li>
+          <li>Se elimina el PNG de 207,689 B del precache y se añaden los dos íconos (7,557 B).</li>
+          <li>Activate sigue borrando cachés <code>hubie-madre-*</code> / <code>hubie-client-*</code> anteriores.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. <code>&lt;picture&gt;</code> WebP con fallback PNG en la App</h3>
+        <ul class="tight">
+          <li>Login y marca lateral: <code>&lt;source srcset="…webp" type="image/webp"&gt;</code> + <code>img src="…png"</code>.</li>
+          <li>Sin cambios de markup más allá del envoltorio; el JS solo ajusta <code>alt</code> y no toma el <code>src</code>.</li>
+          <li>E2E confirma <code>currentSrc</code> = WebP en ambas páginas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. Regresión automatizada nueva</h3>
+        <ul class="tight">
+          <li><code>tests/pwa-icons.test.mjs</code> — 4 tests: manifiestos, dimensiones reales de PNG, contenido del precache y los dos <code>&lt;picture&gt;</code>.</li>
+          <li>Suite total: <strong>553/553 pass</strong> (antes 549).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5. Build y sincronización</h3>
+        <ul class="tight">
+          <li><code>node scripts/build-worker-assets.mjs</code> → <code>worker/public</code> con 111 archivos (antes 109).</li>
+          <li>Diff OK entre fuentes y despliegue para los 7 archivos tocados; manifiestos JSON válidos; SW con <code>node --check</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6. Verificación E2E en vivo</h3>
+        <ul class="tight">
+          <li><code>/app/?demo=1</code> y <code>/madre/app.html?demo=1</code>: HTTP 200.</li>
+          <li>Logos WebP 1220×320; manifiesto con 3 íconos; 0 errores de consola y 0 pageerrors.</li>
+          <li>Demo con datos ficticios, sin Turso ni datos reales.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span> Comparación de código (antes / después)</h2>
+    <div class="diffs">
+      <div class="card">
+        <div class="code">
+          <span class="lbl">madre/sw.js — precache antes (v6)</span>
+          <del>const CACHE='hubie-madre-pwa-premium-v6';</del>
+          <ins>const CACHE='hubie-madre-pwa-premium-v7';</ins>
+          <span class="cm">'/assets/hubie-logo-official.png'  <span class="cm">// 207,689 B</span></span>
+          <ins>'/assets/hubie-logo-official.webp' <span class="cm">// 26,570 B</span></ins>
+          <ins>'/assets/icon-192.png','/assets/icon-512.png' <span class="cm">// 7,557 B</span></ins>
+        </div>
+      </div>
+      <div class="card">
+        <div class="code">
+          <span class="lbl">app/index.html — logos antes / después</span>
+          <span class="cm">antes:</span> &lt;img src="/assets/hubie-logo-official.png" width="145"&gt;<br>
+          <span class="cm">después:</span><br>
+          &lt;picture&gt;<br>
+          &nbsp;&nbsp;&lt;source srcset="/assets/hubie-logo-official.webp" type="image/webp"&gt;<br>
+          &nbsp;&nbsp;&lt;img src="/assets/hubie-logo-official.png" width="145" alt="Hubie"&gt;<br>
+          &lt;/picture&gt;
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Deltal real de los archivos tocados</h3>
+      <table>
+        <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Delta</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td>app/index.html</td><td>14,240 B</td><td>14,445 B</td><td class="up">+205 B</td><td>2× &lt;picture&gt; WebP + fallback</td></tr>
+          <tr><td>madre/sw.js</td><td>1,395 B</td><td>1,460 B</td><td class="flat">+65 B</td><td>v7 + WebP + íconos</td></tr>
+          <tr><td>app/sw.js</td><td>1,622 B</td><td>1,689 B</td><td class="flat">+67 B</td><td>v6 + WebP + íconos</td></tr>
+          <tr><td>madre/manifest.webmanifest</td><td>469 B</td><td>751 B</td><td class="flat">+282 B</td><td>2 íconos PNG</td></tr>
+          <tr><td>app/manifest.webmanifest</td><td>421 B</td><td>703 B</td><td class="flat">+282 B</td><td>2 íconos PNG</td></tr>
+          <tr><td>assets/icon-192.png + icon-512.png</td><td>—</td><td>7,557 B</td><td class="flat">+7,557 B</td><td>nuevos, derivados de favicon.svg</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:12px 0 0">Costo de ficheros: +8,396 B. Ahorro en precache offline: <strong>−173,562 B por PWA</strong> (los dos comparten el logo y los íconos), porque el PNG de 207,689 B deja de descargarse para caché. Neto por PWA: <strong>−166,005 B</strong>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📈</span> Métricas de mejora</h2>
+    <div class="metrics">
+      <div class="metric"><div class="num">553<span style="font-size:16px">/553</span></div><div class="lbl">tests automáticos pass · 0 fail</div><div class="delta up">+4 nuevos (regresión PWA)</div></div>
+      <div class="metric"><div class="num">344<span style="font-size:16px">/344</span></div><div class="lbl">JS/MJS con <code>node --check</code> OK</div><div class="delta flat">0 errores de sintaxis</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">JSON inválidos / IDs duplicados / img sin alt</div><div class="delta flat">en HTML y datos de producción</div></div>
+      <div class="metric"><div class="num">−173,562<span style="font-size:16px"> B</span></div><div class="lbl">precache por PWA (Madre y App)</div><div class="delta down">−24,8% / −22,4% del payload</div></div>
+      <div class="metric"><div class="num">111</div><div class="lbl">archivos en worker/public tras build</div><div class="delta flat">antes 109 (+2 íconos)</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">errores de consola / pageerrors en E2E</div><div class="delta up">2/2 páginas verificadas</div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Gráficos de mejora</h3>
+      <div class="bars">
+        <div class="bar-row"><div>Pruebas automáticas</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">553/553 · 100%</div></div>
+        <div class="bar-row"><div>Precache Madre</div><div class="bar-track"><div class="bar-fill" style="width:75.2%"></div></div><div class="bar-val">524,859 / 698,421 B</div></div>
+        <div class="bar-row"><div>Precache App</div><div class="bar-track"><div class="bar-fill blue" style="width:77.6%"></div></div><div class="bar-val">599,789 / 773,351 B</div></div>
+        <div class="bar-row"><div>Íconos PWA declarados</div><div class="bar-track"><div class="bar-fill violet" style="width:100%"></div></div><div class="bar-val">3 / 3 por manifiesto</div></div>
+        <div class="bar-row"><div>Verificación E2E</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">2/2 páginas · 0 errores</div></div>
+      </div>
+      <p class="muted" style="margin:12px 0 0">Los porcentajes de precache se calculan sobre el total de bytes del array <code>FILES</code> antes y después (suma real de archivos, no estimación).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">✅</span> Verificación ejecutada</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Verificación</th><th>Resultado</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Suite <code>node --test tests/*.test.mjs</code></td><td><strong>553 pass · 0 fail</strong> (≈16,3 s)</td><td>Incluye los 4 tests nuevos de <code>pwa-icons.test.mjs</code></td></tr>
+          <tr><td>Sintaxis JS (344 archivos)</td><td>344/344 OK</td><td><code>node --check</code> sobre .js/.mjs del repo</td></tr>
+          <tr><td>Build de despliegue</td><td>111 archivos en <code>worker/public</code></td><td><code>build-worker-assets.mjs</code>; diff OK en 7 archivos</td></tr>
+          <tr><td>Manifiestos JSON</td><td>Válidos</td><td><code>python3 -m json.tool</code> en ambos</td></tr>
+          <tr><td>Service Workers</td><td>Sintaxis OK</td><td><code>node --check</code> en madre/app</td></tr>
+          <tr><td>E2E Chromium (demo)</td><td>2/2 HTTP 200 · 0 errores</td><td>Logos WebP 1220×320; manifiesto con 3 íconos</td></tr>
+          <tr><td>Integridad de datos</td><td>10 suites · 41 tools · 6 extras · 3 reglas</td><td><code>assets/catalog.json</code> y copia en <code>worker/public</code> idénticas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <span class="tag">Recomendada · A</span>
+        <h4>Rama secundaria + PR</h4>
+        <p><code>feature/PPA-2026-12-16</code> ya tiene el commit 03831ab (14 archivos). Abrir PR, CI con 553 tests y merge a <code>main</code>; despliegue con <code>wrangler deploy</code> fuera de esta ejecución. Revertible por commit.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">B</span>
+        <h4>Sobrescribir main directamente</h4>
+        <p>Merge del commit en <code>main</code> sin PR. Más rápido, pero pierde revisión y un revert arrastra todo el commit (íconos, SW y manifiestos).</p>
+      </div>
+      <div class="opt">
+        <span class="tag">C</span>
+        <h4>Solo reporte (no ejecutar)</h4>
+        <p>Dejar el commit y el build como están y no desplegar. Seguro, pero los clientes siguen con la caché v6/v5 y los íconos sin declarar hasta el próximo despliegue.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">D</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p>Ejemplo: solo manifiestos/íconos sin bump de SW, o solo SW sin íconos. No recomendado: sin bump, los clientes pueden seguir sirviendo la caché vieja; y sin íconos, queda el hallazgo 1 abierto.</p>
+      </div>
+    </div>
+    <div class="okline" style="margin-top:16px">
+      <span>✅</span>
+      <span><strong>Estado:</strong> cambios aplicados y verificados en rama <code>feature/PPA-2026-12-16</code>, commit <code>03831ab</code>, build regenerado. Pendiente de decisión: merge/despliegue.</span>
+    </div>
+  </section>
+
+  <div class="foot">
+    <strong>PPA · Project Performance Auditor v2.0</strong> · 2026-12-19 14:28 (México) · Hubie SaaS · commit 03831ab · 553/553 tests · E2E 2/2 sin errores.<br>
+    Los datos son ficticios en la verificación E2E (<code>?demo=1</code>); no se consultó Turso ni Stripe. Presentación generada a partir de evidencia de ejecución real: tamaño, diff, build, tests y navegador.
+  </div>
+
+</div>
+</body>
+</html>

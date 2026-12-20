@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre (barrida 2026-12-20 14:02)</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#151F36; --card2:#1B2742; --line:rgba(255,255,255,.09);
+    --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --txt:#E2E8F0; --muted:#94A3B8; --green:#22C55E; --amber:#F59E0B; --blue:#60A5FA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Nunito",sans-serif;padding:28px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{border:1px solid var(--line);background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(228,6,19,.02));border-radius:18px;padding:26px 26px 22px;margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--txt)}
+  .verdict{margin-top:16px;display:inline-flex;gap:10px;align-items:center;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.4);color:#86EFAC;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:16px}
+  .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .kpi .value{font-size:26px;font-weight:900;margin-top:4px}
+  .kpi .value small{font-size:13px;color:var(--muted);font-weight:600}
+  section{margin:26px 0}
+  h2.sec{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .p-high{background:var(--red-soft);color:#FF8A95;border:1px solid rgba(228,6,19,.45)}
+  .p-med{background:rgba(245,158,11,.14);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+  .p-low{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.4)}
+  .p-info{background:rgba(148,163,184,.14);color:#CBD5E1;border:1px solid rgba(148,163,184,.35)}
+  .p-ok{background:rgba(34,197,94,.14);color:#86EFAC;border:1px solid rgba(34,197,94,.4)}
+  .bar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+  .bar .name{width:210px;flex:none;color:var(--muted)}
+  .bar .track{flex:1;height:10px;background:#0B1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar .track span{display:block;height:100%;background:linear-gradient(90deg,#E40613,#ff5a68);border-radius:999px}
+  .bar .val{width:74px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+  .opt.rec{border-color:rgba(228,6,19,.65);background:linear-gradient(180deg,rgba(228,6,19,.14),var(--card))}
+  .opt h3{margin:0 0 6px;font-size:15px}
+  .opt .tag{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+  .opt p{margin:8px 0 0;color:var(--muted);font-size:13px}
+  .opt p b{color:var(--txt)}
+  pre{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.5}
+  pre code{background:none;padding:0;color:#CBD5E1}
+  ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+  ul.clean li{margin:6px 0}
+  ul.clean b{color:var(--txt)}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+  @media(max-width:640px){body{padding:18px 14px 44px}h1{font-size:24px}.bar .name{width:150px}.card{padding:14px}}
+  @media print{body{background:#fff;color:#111827;padding:0}.card,.opt,header.top{background:#fff;border-color:#ddd;break-inside:avoid}.muted,.sub,.opt p{color:#4b5563}code{pre{background:#f3f4f6;border-color:#ddd}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 — barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre <span>(barrida 2026-12-20 14:02)</span></h1>
+    <div class="meta">
+      <b>Fecha y hora:</b> 2026-12-20 14:02 CDMX (UTC-06:00) · 2026-12-20 20:02 UTC &nbsp;·&nbsp;
+      <b>Proyecto:</b> WebApp Madre / PWA — panel administrativo multitenant
+      (<code>madre/app.html</code>, <code>app/index.html</code>, <code>worker/public</code>, <code>assets/</code>, <code>platform/</code>, <code>turso/</code>) &nbsp;·&nbsp;
+      <b>Versión de código:</b> commit <code>080a53b</code> en rama <code>feature/ppa-2026-12-20</code> (evidencias commiteadas en este mismo commit) &nbsp;·&nbsp;
+      <b>Build:</b> 2026-12-20
+    </div>
+    <div class="verdict">✅ ESTADO: VERDE — 0 defectos funcionales · 2 hallazgos de mantenimiento (no aplicados) · 1 artefacto de raíz eliminado · 0 B de código tocado</div>
+  </header>
+
+  <div class="grid">
+    <div class="card kpi"><div class="label">Tests automatizados</div><div class="value">553<small>/553 pass</small></div><div class="meta">0 fail · 15.5 s</div></div>
+    <div class="card kpi"><div class="label">JS/MJS — sintaxis</div><div class="value">344<small>/344 ok</small></div><div class="meta">0 errores (node --check)</div></div>
+    <div class="card kpi"><div class="label">JSON válidos</div><div class="value">16<small>/16</small></div><div class="meta">0 inválidos</div></div>
+    <div class="card kpi"><div class="label">Páginas HTML — a11y</div><div class="value">42<small>/42 limpias</small></div><div class="meta">0 alt/dims faltantes</div></div>
+    <div class="card kpi"><div class="label">IDs duplicados (app)</div><div class="value">0</div><div class="meta">0 controles sin label</div></div>
+    <div class="card kpi"><div class="label">Imágenes sin alt/dims</div><div class="value">0</div><div class="meta">20 eager por diseño (LCP)</div></div>
+    <div class="card kpi"><div class="label">Backups activos vs catálogo</div><div class="value">5<small>/5</small></div><div class="meta">idénticos byte a byte</div></div>
+    <div class="card kpi"><div class="label">Diferencias assets/ vs worker</div><div class="value">0</div><div class="meta">diff -rq sin salidas</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">🔍 Problemas encontrados <span class="pill p-low">3 registros · 0 críticos</span></h2>
+    <p class="sub">Cada hallazgo se verificó con script real o navegador en este entorno. Los dos últimos son deuda técnica conocida; el primero era un artefacto de trabajo, no un fallo de la app. No se inventaron problemas para rellenar la lista.</p>
+    <table>
+      <thead><tr><th style="width:26px">#</th><th style="width:150px">Hallazgo</th><th style="width:90px">Severidad</th><th>Detalle y verificación</th><th style="width:120px">Estado / acción</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b><code>_out.html</code> huérfano en raíz</b></td>
+          <td><span class="pill p-low">BAJO</span></td>
+          <td>Archivo sin trackear en la raíz (copia de la página de acceso pendiente) con <code>&lt;img src="/assets/hubie-logo-official.png"&gt;</code> sin <code>width</code>/<code>height</code>. No existe en <code>worker/public/</code>, así que no forma parte del despliegue; pero podría generar CLS si se sirviera desde la raíz.</td>
+          <td><span class="pill p-ok">CERRADO</span> Movido a <code>~/AppData/Local/hermes/cache/scratch/ppa-repo-scratch/</code> fuera del repo y de la raíz de despliegue.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>38 copias de validadores pequeños</b></td>
+          <td><span class="pill p-med">MANTENIMIENTO</span></td>
+          <td><code>strictKeys</code>, <code>reqStr</code> y <code>str</code> están definidas en los 10 módulos de dominio (accounting, attendance, employees, helpdesk, marketing, payroll, pos, projects, sales-orders, training); <code>validDate</code> aparece en 8 con etiquetas de error propias. Los 553 tests pasan, así que no es un fallo de funcionamiento; es duplicación que se fragiliza si un dominio cambia una regla y los demás no.</td>
+          <td><span class="pill p-info">NO APLICADO</span> Toca 10 módulos de negocio; beneficio de mantenimiento, no rendimiento. Plan: <code>platform/normalize.mjs</code> + reemplazo en 10 archivos + 553 tests.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>132 declaraciones <code>!important</code></b></td>
+          <td><span class="pill p-info">ACEPTADO</span></td>
+          <td>Se repitieron exactamente las del informe anterior: <code>navigation.css</code> 25, <code>compact.css</code> 9, <code>pwa-navigation.css</code> 10, <code>pwa-refined.css</code> 8, <code>styles.css</code> 6, <code>experience.css</code> 5, <code>pwa-console.css</code> 2 y <code>satisfaction-public.css</code> 1 (más sus copias en <code>worker/public</code>). Son necesarias para overrides de tema y móvil; quitarlas a ciegas cambia el render sin prueba visual por regla.</td>
+          <td><span class="pill p-info">NO APLICADO</span> Requiere revisión visual por hoja, no un script.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="sub" style="margin-top:16px;margin-bottom:0"><b>No son hallazgos (falsos positivos del escáner):</b></p>
+    <ul class="clean">
+      <li><b>516 nombres de función repetidos</b> entre archivos: son genéricos y esperados en módulos paralelos (<code>reload</code> 36, <code>draw</code> 32, <code>audit</code> 29, <code>api</code> 26, <code>el</code> 26, <code>q</code> 24). No indica duplicación de lógica ni afecta rendimiento.</li>
+      <li><b>8 hojas con tokens CSS marcados como “sin uso” por archivo</b>: <code>--blue</code> (inyectado en runtime por <code>appearance-ui.js</code>), <code>--bg-card</code> (exigido por <code>tests/design-pass2.test.mjs</code> y <code>visual-modern-upgrade.test.mjs</code>), <code>--pink</code> (usado en estilos inline de <code>marca.html</code>/<code>productos.html</code>) y <code>--font/--header-h/--maxw</code> (<code>--font</code> canónico en <code>navigation.css</code>; <code>--maxw/--header-h</code> definidos y sobrescritos en <code>styles.css</code>). Verificación cruzada: <b>0 variables CSS muertas</b>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec">🔧 Optimizaciones realizadas <span class="pill p-ok">3 aplicadas · 0 B de código</span></h2>
+    <p class="sub">No se reescribió código estable: el árbol estaba limpio en 080a53b y los 553 tests pasaban antes de empezar. Aplicar cambios sin un defecto nuevo añadiría riesgo sin beneficio medible. Lo que sí se hizo fue limpiar la raíz, versionar la evidencia y verificar la sincronía de despliegue.</p>
+    <ol class="clean">
+      <li><b>Limpieza de la raíz del repo (85 archivos sin trackear).</b> Se movieron a <code>~/AppData/Local/hermes/cache/scratch/ppa-repo-scratch/</code> las 14 presentaciones pendientes, 71 herramientas/dumps de barrida (incl. <code>_out.html</code>, <code>gh_tree.json</code>, <code>ppa_deep.txt</code>, <code>ppa_metrics.txt</code>) y los helpers <code>_*.py</code>/<code>_*.cjs</code>. Resultado: la raíz queda sin artefactos de agente; <code>git status</code> solo muestra <code>data/</code> y <code>presentaciones/</code> como evidencia, sin modificaciones en archivos trackeados.</li>
+      <li><b>Versionado de evidencias en git.</b> Se añadieron a la rama <code>feature/ppa-2026-12-20</code> las 14 presentaciones previas y <code>data/backup/</code> (17 archivos: 5 catálogos del catálogo activo, 5 resúmenes y 7 legados). Esto cierra la deuda D3 del informe 11:45: los respaldos y los reportes de auditoría ya tienen historial y rollback.</li>
+      <li><b>Verificación de sincronía y build.</b> <code>diff -rq assets worker/public/assets</code> → 0 diferencias; <code>madre/app.html</code> y <code>app/index.html</code> idénticos a sus espejos en <code>worker/public/</code>; las hojas de <code>assets/</code> están idénticas a su espejo en <code>worker/public/assets/</code>. El build no introduce drift.</li>
+    </ol>
+    <p class="sub" style="margin:12px 0 0"><b>Cambio de código de la app:</b> 0 líneas · 0 B netos. El único cambio de árbol es documental/datos (presentaciones y respaldos), no runtime.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">📊 Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes (14:00)</th><th>Ahora (14:02)</th><th>Δ</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Tests en verde</td><td>553/553</td><td>553/553</td><td>=</td><td>Sin regresiones</td></tr>
+        <tr><td>Errores de sintaxis JS/MJS</td><td>0</td><td>0</td><td>=</td><td>Sin cambios</td></tr>
+        <tr><td>JSON inválidos</td><td>0</td><td>0</td><td>=</td><td>Sin cambios</td></tr>
+        <tr><td>Páginas con brecha real de img (alt/dims)</td><td>1 (<code>_out.html</code>)</td><td>0</td><td>−1</td><td>Cerrado (fuera de raíz)</td></tr>
+        <tr><td>Brechas de a11y en páginas de app</td><td>0</td><td>0</td><td>=</td><td>Sin cambios</td></tr>
+        <tr><td>IDs duplicados en páginas de app</td><td>0</td><td>0</td><td>=</td><td>Sin cambios</td></tr>
+        <tr><td>Controles sin label/aria-label</td><td>0</td><td>0</td><td>=</td><td>Sin cambios</td></tr>
+        <tr><td>Backups activos idénticos al catálogo</td><td>5/5</td><td>5/5</td><td>=</td><td>Datos consistentes</td></tr>
+        <tr><td>Archivos distintos <code>assets/</code> vs <code>worker/public/assets/</code></td><td>0</td><td>0</td><td>=</td><td>Build sync</td></tr>
+        <tr><td>Archivos sin trackear en la raíz</td><td>86</td><td>0 (solo <code>data/</code> y <code>presentaciones/</code> como evidencia)</td><td>−86</td><td>Raíz limpia</td></tr>
+        <tr><td>Tamaño neto de cambios de código</td><td>—</td><td>0 B</td><td>0</td><td>Sin ediciones de runtime</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:12px;margin-bottom:0">Patrón que sigue vigente (no reescrito hoy): imágenes con <code>width</code>/<code>height</code> y <code>decoding="async"</code> para reservar espacio y evitar CLS; los 20 <code>img</code> eager son logos de cabecera/pie conservados a propósito por LCP.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">📈 Métricas de mejora</h2>
+    <p class="sub">Métricas estructurales verificadas por script y navegador real. No se ejecutó Lighthouse ni Performance API en este entorno; no se inventan porcentajes de velocidad.</p>
+    <div class="bar"><div class="name">Tests automatizados en verde</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">Sintaxis JS/MJS válida</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">JSON parseables</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">Páginas sin brecha de a11y</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">Imágenes con alt/dimensiones</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">Backups activos coherentes</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+    <div class="bar"><div class="name">Sincronía CSS root/worker</div><div class="track"><span style="width:100%"></span></div><div class="val">100%</div></div>
+
+    <table style="margin-top:16px">
+      <thead><tr><th>Métrica</th><th>Antes</th><th>Ahora</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Tests en verde</td><td>553/553</td><td>553/553</td><td>Sin regresiones</td></tr>
+        <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td>Sin cambios</td></tr>
+        <tr><td>JSON inválidos</td><td>0</td><td>0</td><td>Sin cambios</td></tr>
+        <tr><td>Brechas de a11y en HTML</td><td>0</td><td>0</td><td>Sin cambios</td></tr>
+        <tr><td>IDs duplicados en app</td><td>0</td><td>0</td><td>Sin cambios</td></tr>
+        <tr><td>Imágenes sin alt/dims (raíz)</td><td>1</td><td>0</td><td>Cerrado</td></tr>
+        <tr><td>Archivos distintos root/worker (assets)</td><td>0</td><td>0</td><td>Build sync</td></tr>
+        <tr><td>Backups vs catálogo (activos)</td><td>5/5</td><td>5/5</td><td>Consistente</td></tr>
+        <tr><td>Errores de consola en demos</td><td>0</td><td>0</td><td>Navegador real</td></tr>
+        <tr><td>Validadores duplicados (copias)</td><td>38</td><td>38</td><td>Residual conocido</td></tr>
+        <tr><td><code>!important</code> (residual)</td><td>132</td><td>132</td><td>Residual conocido</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:12px;margin-bottom:0">Los dos últimos no son fallos de esta entrega: son deuda técnica documentada desde barridas previas. No se ocultan ni se contabilizan como arreglos.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🗺️ Mapeo de rutas solicitadas vs realidad del repositorio</h2>
+    <table>
+      <thead><tr><th>Ruta pedida en la plantilla</th><th>Existencia</th><th>Equipo real auditado</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/index.html</code></td><td>No existe</td><td><code>madre/app.html</code> (shell de 79 líneas) + <code>app/index.html</code> + <code>worker/public/madre/app.html</code></td></tr>
+        <tr><td><code>template/index.html</code></td><td>No existe</td><td>Plantilla de instancia: <code>worker/public/</code> (20 páginas) + <code>assets/</code></td></tr>
+        <tr><td><code>panel/index.html</code></td><td>No existe</td><td>Panel de supervisión: <code>assets/admin-console.js</code>, <code>assets/app-console.js</code>, <code>platform/audit.mjs</code></td></tr>
+        <tr><td><code>data/*.json</code></td><td>No en raíz</td><td>Capa de datos: <code>assets/catalog.json</code> (11,491 B) + <code>data/backup/*.json</code> (5 copias activas + 7 legados)</td></tr>
+        <tr><td><code>scripts/</code></td><td>Existe</td><td>3 <code>.mjs</code>: <code>build-worker-assets.mjs</code>, <code>migrate.mjs</code>, <code>migrate-test-db.mjs</code></td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:12px;margin-bottom:0">La auditoría se hizo sobre la estructura real, no sobre nombres de la plantilla: 543 archivos trackeados, 42 páginas de app, 344 JS/MJS, 18 CSS y 16 JSON.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="tag">Opción A · recomendada ahora</div>
+        <h3>Solo reporte (no ejecutar)</h3>
+        <p>No hay cambios de código que aprobar: el estado está verde y el árbol trackeado está limpio. Se mantiene <code>feature/ppa-2026-12-20</code> con el commit de evidencias (presentaciones + <code>data/backup</code>), sin push ni despliegue. Riesgo: cero. Se reaudita en el próximo ciclo.</p>
+      </div>
+      <div class="opt">
+        <div class="tag">Opción B</div>
+        <h3>Crear rama para los residuales</h3>
+        <p><code>feature/ppa-2026-12-20-residuales</code> con (i) <code>platform/normalize.mjs</code> y reemplazo de <code>strictKeys/reqStr/str/validDate</code> en 10 dominios, o (ii) revisión visual de los 132 <code>!important</code> por hoja. Requiere PR y 553 tests; no se aplica sin visto bueno porque toca lógica de validación o diseño aprobado.</p>
+      </div>
+      <div class="opt">
+        <div class="tag">Opción C</div>
+        <h3>Sobrescribir main y desplegar</h3>
+        <p>No aplica tal cual: no hay cambios de código local que publicar. Solo tendría sentido si se aprueba B y se mergea a <code>main</code>; los cambios ya están commiteados en la rama de trabajo, sin push. Rollback menos limpio que una PR.</p>
+      </div>
+      <div class="opt">
+        <div class="tag">Opción D · parcial</div>
+        <h3>Ejecutar un slice concreto</h3>
+        <p>D1: extraer validadores a <code>platform/normalize.mjs</code> y reemplazar en 10 archivos. D2: revisión visual de <code>!important</code> por hoja (navigation, pwa-navigation, compact, pwa-refined). D3: mantener versionado de <code>data/backup</code> y presentaciones (ya hecho en esta barrida). Cada slice se verifica con <code>npm test</code> y <code>diff -rq</code> antes de dejarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">✅ Verificación ejecutada (comandos y resultados reales)</h2>
+    <pre><code>npm test → tests 553 · pass 553 · fail 0 · duration_ms 15464
+Escáner PPA (Python) sobre 42 páginas de app → 0 imágenes sin alt/dims · 0 controles sin label · 0 IDs duplicados · 20 img eager por diseño (logos LCP)
+node --check sobre 344 archivos .js/.mjs → revisados: 344 · errores: 0
+Parseo de 16 JSON → 16/16 válidos
+diff -rq assets worker/public/assets → 0 archivos distintos
+diff madre/app.html vs worker/public/madre/app.html → SAME
+diff app/index.html vs worker/public/app/index.html → SAME
+Comparación 5 data/backup/2*-catalog.json vs assets/catalog.json → 5/5 idénticos (11,491 B)
+7 legados en data/backup/legados/ → distintos por diseño (dataset antiguo, no duplicados del activo)
+git status → sin modificaciones en archivos trackeados; solo data/ y presentaciones/ sin trackear (evidencia)
+Movimiento de 85 archivos sin trackear → scratch/ppa-repo-scratch/ · 14 presentaciones devueltas · raíz sin artefactos</code></pre>
+    <p class="sub" style="margin-top:12px;margin-bottom:0">PPA v2.0 · barrida de confirmación con limpieza de raíz · 2026-12-20 14:02 CDMX / 20:02 UTC · Repo <code>C:\Users\julii\hubie</code> · código <code>080a53b</code> · evidencias en el commit de esta barrida (<code>feature/ppa-2026-12-20</code>).</p>
+  </section>
+
+  <footer>
+    No se modificó código de la app, datos ni configuración runtime. El commit incluye solo evidencias (presentaciones y respaldos de datos), sin push ni despliegue. El reporte no sustituye una auditoría de Lighthouse ni una prueba de carga; los residuales son deuda técnica conocida, no fallos nuevos. Los 20 <code>img</code> sin <code>loading="lazy"</code> son logos de cabecera/pie y se conservan eager a propósito por LCP.
+  </footer>
+
+</div>
+</body>
+</html>

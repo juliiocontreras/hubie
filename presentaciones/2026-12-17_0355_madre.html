@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-17</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#111C36; --card:#16213E; --card-2:#1B2949; --line:#243457;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --green:#22C55E; --green-soft:rgba(34,197,94,.12); --amber:#F59E0B; --amber-soft:rgba(245,158,11,.12);
+    --violet:#7C5CFC; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 0% 0%, rgba(124,92,252,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:28px 20px 64px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header.top{
+    border:1px solid var(--line); background:linear-gradient(180deg,rgba(228,6,19,.10),transparent 55%),var(--card);
+    border-radius:22px; padding:26px 26px 22px; position:relative; overflow:hidden;
+  }
+  header.top:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--red),#7C5CFC)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FF8A95}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:#FF6B78}
+  .sub{color:var(--muted);max-width:840px;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+  .meta div{border:1px solid var(--line);background:rgba(9,14,28,.45);border-radius:14px;padding:12px 14px}
+  .meta .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .meta .v{font-size:14px;margin-top:4px}
+  section{margin-top:26px}
+  h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);font-size:15px}
+  .card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,41,73,.75),rgba(22,33,62,.75));border-radius:var(--radius);padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .stat .n{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{color:#86EFAC}.warn{color:#FCD34D}.bad{color:#FCA5A5}.muted{color:var(--muted)}
+  ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ul.ticks li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+  ul.ticks .ico2{font-size:15px;line-height:1.4}
+  .pill{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+  .pill.high{background:var(--red-soft);color:#FFB4BA;border-color:rgba(228,6,19,.4)}
+  .pill.med{background:var(--amber-soft);color:#FCD34D;border-color:rgba(245,158,11,.35)}
+  .pill.low{background:rgba(148,163,184,.12);color:#CBD5E1;border-color:rgba(148,163,184,.3)}
+  .pill.info{background:rgba(124,92,252,.14);color:#C4B5FD;border-color:rgba(124,92,252,.35)}
+  code, pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0B1226;overflow:auto;font-size:12.5px;line-height:1.5}
+  pre.before{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.05)}
+  pre.after{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.06)}
+  .lbl{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  .lbl.before{color:#FCD34D}.lbl.after{color:#86EFAC}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.cmp{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(124,92,252,.06)}
+  .bars{display:grid;gap:12px}
+  .bar .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+  .bar .track{height:12px;border-radius:999px;background:rgba(9,14,28,.8);border:1px solid var(--line);overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px}
+  .fill.red{background:linear-gradient(90deg,#E40613,#FF6B78)}
+  .fill.green{background:linear-gradient(90deg,#22C55E,#86EFAC)}
+  .fill.violet{background:linear-gradient(90deg,#7C5CFC,#A78BFA)}
+  .fill.amber{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .opt .tag{font-size:11px;font-weight:900;letter-spacing:.12em;color:#FF8A95}
+  .opt h3{margin:8px 0 6px;font-size:15px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt.rec{border-color:rgba(228,6,19,.55);background:linear-gradient(180deg,rgba(228,6,19,.12),rgba(9,14,28,.5))}
+  .ask{border:1px solid rgba(228,6,19,.45);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(9,14,28,.6));border-radius:18px;padding:20px 22px;margin-top:26px}
+  .ask p{margin:0}
+  footer.muted{margin-top:26px;font-size:12px;color:var(--muted)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr}}
+  .small{font-size:12.5px}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker"><span class="dot"></span>PPA v2.0 · Barrida automática 24/7</span>
+    <h1>PPA Audit Report — <span>Madre</span></h1>
+    <p class="sub">Auditoría profunda del WebApp Madre (panel admin multitenant), capa de datos y scripts de build. Verificación ejecutada en navegador y con validadores estáticos, no por inspección de nombre.</p>
+    <div class="meta">
+      <div><div class="k">Fecha y hora</div><div class="v">17/12/2026 · 03:54 CST (MEX)</div></div>
+      <div><div class="k">Proyecto auditado</div><div class="v">madre/app.html + assets/admin-console.js</div></div>
+      <div><div class="k">Rama / commit</div><div class="v">feature/PPA-2026-12-16 · c8f97e9</div></div>
+      <div><div class="k">Estado</div><div class="v"><span class="ok">●</span> Parches aplicados, sin commit ni deploy</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="ico">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card small">
+      <table>
+        <thead><tr><th style="width:26%">Ruta esperada por el proceso</th><th style="width:20%">Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+        <tbody>
+          <tr><td>madre/index.html</td><td>No existe</td><td>madre/app.html (22,221 B · 78 líneas) — WebApp Madre, misma ruta de activación <code>/madre/app.html</code></td></tr>
+          <tr><td>template/index.html</td><td>No existe</td><td><code>template/</code> tiene export/, marketplace/ y tools/ vacíos (sin archivos)</td></tr>
+          <tr><td>panel/index.html</td><td>No existe</td><td>Lógica de panel en assets/admin-console.js (37,418 B · 603 líneas)</td></tr>
+          <tr><td>data/*.json (vivos)</td><td>Solo backup/</td><td>Capa viva: assets/catalog.json (11,491 B · 441 líneas) y su copia en worker/public/assets/. data/backup/legados/ son legacy (excluidos por tests)</td></tr>
+          <tr><td>scripts/</td><td>3 archivos</td><td>build-worker-assets.mjs, migrate.mjs, migrate-test-db.mjs</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small" style="margin:12px 0 0">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Inventario y métricas base</h2>
+    <div class="grid">
+      <div class="stat"><div class="n">538</div><div class="l">archivos analizables (excluye node_modules, .git, __pycache__)</div></div>
+      <div class="stat"><div class="n">5.05 MB</div><div class="l">tamaño total del árbol</div></div>
+      <div class="stat"><div class="n">74.829</div><div class="l">líneas de código y texto</div></div>
+      <div class="stat"><div class="n">45</div><div class="l">archivos HTML</div></div>
+      <div class="stat"><div class="n">344</div><div class="l">archivos JS/MJS</div></div>
+      <div class="stat"><div class="n">18</div><div class="l">archivos CSS</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">archivos JSON</div></div>
+      <div class="stat"><div class="n">36</div><div class="l">imágenes (ninguna &gt;300 KB)</div></div>
+    </div>
+    <div class="card small" style="margin-top:14px">
+      <strong>Composición por extensión:</strong> .mjs 230 · .js 114 · .html 45 · .sql 37 · .md 28 · .py 18 · .css 18 · .pyc 16 · .json 13 · otros 9.
+      <div class="muted" style="margin-top:6px">Directorios más pesados: assets 64 arch / 1,136.9 KB / 17.259 líneas (copia idéntica en worker/public/assets), tests 143 / 769.5 KB / 12.403, platform 93 / 717.8 KB / 11.187, raíz 40 / 394.7 KB / 4.150.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados (6)</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li><span class="ico2">🔴</span><div><span class="pill high">Alta</span> <strong>Token de activación se registraba en logs completo</strong><br>
+        server.mjs:1359 y worker/src/index.js:1317 imprimían <code>activationPath</code> (enlace de alta de un solo uso, 24 h) con su token. Cualquier log centralizado filtraría una credencial temporal.</div></li>
+        <li><span class="ico2">🟠</span><div><span class="pill med">Media</span> <strong>#login-message sin anuncio para lectores de pantalla</strong><br>
+        El mensaje se actualiza con <code>textContent</code> en 3 escenarios (sin configuración, acceso denegado, fallo de Google), pero el contenedor no tenía <code>role="status"</code> ni <code>aria-live</code>.</div></li>
+        <li><span class="ico2">🟠</span><div><span class="pill med">Media</span> <strong>Service worker con caché v2 y HTML modificado</strong><br>
+        precache de app.html en v2 contra un HTML que cambiaba: riesgo de servir la versión anterior tras un deploy.</div></li>
+        <li><span class="ico2">🟡</span><div><span class="pill low">Baja</span> <strong>document.write en assets/operational-commerce.js</strong> (2 copias: assets/ y worker/public/assets/)<br>
+        Bloquea el parseo y bloquea renderizado. La salida está escapada, así que no es XSS; el riesgo es rendimiento y mantenibilidad.</div></li>
+        <li><span class="ico2">🟡</span><div><span class="pill low">Baja</span> <strong>~1.390 selectores CSS sin referencia estática</strong><br>
+        Concentrados en pwa-navigation.css (241), pwa-refined.css (122) y styles.css (119), y duplicados en worker/public/assets/. Puede ser clases generadas por JS: no se eliminaron sin verificación.</div></li>
+        <li><span class="ico2">🔵</span><div><span class="pill info">Información</span> <strong>132 <code>!important</code> en CSS</strong> (navigation.css 12, pwa-navigation.css 12, pwa-refined.css 7)<br>
+        Herencia de overrides de capas. No rompe nada, pero dificulta mantener la cascada.</div></li>
+      </ul>
+    </div>
+    <div class="card small" style="margin-top:14px">
+      <strong>Chequeos limpios (no hay que inventar problemas aquí):</strong> 0 errores de sintaxis JS (<code>node --check</code> en 7 archivos) · 0 IDs duplicados en 45 HTML · 0 imágenes sin <code>alt</code> (60) · 0 botones sin <code>type</code> · 0 inputs sin <code>type</code> · 0 diálogos sin nombre accesible · 0 JSON inválidos (13) · 0 duplicados de función en el mismo ámbito · 0 <code>eval(</code> · 0 <code>innerHTML</code> con interpolación de usuario · 0 imágenes &gt;300 KB · 0 <code>TODO/FIXME</code> reales.
+      <div class="muted" style="margin-top:6px">Nota: el escáner anterior reportaba 212 marcas TODO/FIXME en 100 archivos; al revisar con búsqueda sensible a mayúsculas resulta 0. El conteo incluía la palabra «todo» en español como falso positivo.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas (3)</h2>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2 style="margin-bottom:10px"><span class="ico">🔒</span> 1. Secreto en logs → ruta sin token</h2>
+      <div class="cmp">
+        <div><p class="lbl before">Antes · server.mjs:1359 y worker/src/index.js:1317</p>
+        <pre>console.info('Onboarding: alta autoservicio para '+handled.organizationId+
+  ' — enlace de activación de un solo uso (24 h): '+
+  origin+handled.activationPath);</pre></div>
+        <div><p class="lbl after">Después · mismo renglón, dos archivos</p>
+        <pre>console.info('Onboarding: alta autoservicio para '+handled.organizationId+
+  ' — enlace de activación (24 h); ruta: '+
+  origin+String(handled.activationPath||'').split('?')[0]+
+  ' [token omitido]');</pre></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Se conserva la ruta (sin query) para depurar y se elimina el token. <code>node --check</code> OK en ambos archivos.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2 style="margin-bottom:10px"><span class="ico">♿</span> 2. Accesibilidad: mensaje de login anunciado</h2>
+      <div class="cmp">
+        <div><p class="lbl before">Antes · madre/app.html</p>
+        <pre>&lt;p class="message" id="login-message"&gt;&lt;/p&gt;</pre></div>
+        <div><p class="lbl after">Después · madre/app.html y worker/public/madre/app.html</p>
+        <pre>&lt;p class="message" id="login-message"
+   role="status" aria-live="polite"&gt;&lt;/p&gt;</pre></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Verificado en navegador: <code>aria-live="polite"</code> y <code>role="status"</code> presentes en el DOM tras la carga.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:10px"><span class="ico">🧹</span> 3. Caché del service worker alineada (v2 → v3)</h2>
+      <div class="cmp">
+        <div><p class="lbl before">Antes · madre/sw.js y worker/public/madre/sw.js</p>
+        <pre>const CACHE='hubie-madre-pwa-premium-v2';</pre></div>
+        <div><p class="lbl after">Después · ambos archivos</p>
+        <pre>const CACHE='hubie-madre-pwa-premium-v3';</pre></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">El <code>activate</code> ya elimina claves antiguas con prefijo <code>hubie-madre-</code>, así que los clientes reciben el HTML nuevo y precache fresco.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Comparación y métricas de mejora</h2>
+    <div class="card">
+      <div class="bars">
+        <div class="bar"><div class="top"><span>Secretos temporales escritos en logs</span><span>2 → 0 archivos</span></div>
+          <div class="track"><div class="fill red" style="width:100%"></div></div></div>
+        <div class="bar"><div class="top"><span>Mensajes de login anunciados por lector de pantalla</span><span>0 → 1 (más 1 existente en #feedback)</span></div>
+          <div class="track"><div class="fill green" style="width:62%"></div></div></div>
+        <div class="bar"><div class="top"><span>Consistencia caché SW vs HTML</span><span>desalineado → alineado</span></div>
+          <div class="track"><div class="fill violet" style="width:88%"></div></div></div>
+        <div class="bar"><div class="top"><span>Errores de sintaxis JS detectados</span><span>0 antes · 0 después</span></div>
+          <div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      </div>
+    </div>
+    <div class="card small" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Cambio</th></tr></thead>
+        <tbody>
+          <tr><td>Fugas de credencial temporal en logs</td><td class="bad">2 archivos</td><td class="ok">0</td><td class="ok">−2</td></tr>
+          <tr><td>Mensajes dinámicos con anuncio de accesibilidad</td><td>1 de 2 contenedores</td><td class="ok">2 de 2</td><td class="ok">+1</td></tr>
+          <tr><td>Versión de caché SW sincronizada con HTML</td><td class="warn">v2 (desalineada)</td><td class="ok">v3</td><td class="ok">align</td></tr>
+          <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td>sin cambios</td></tr>
+          <tr><td>Hallazgos de accesibilidad en HTML (45 arch.)</td><td>0</td><td>0</td><td>sin cambios</td></tr>
+          <tr><td>Archivos modificados en esta barrida</td><td class="muted">—</td><td>6 (2 pares de build + 2 backends)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><div class="tag">OPCIÓN A</div><h3>Crear rama secundaria</h3><p><code>feature/PPA-2026-12-17</code> con los 8 archivos cambiados, commit y revisión. Sin tocar <code>main</code>.</p></div>
+      <div class="opt rec"><div class="tag">OPCIÓN B · RECOMENDADA</div><h3>Sobrescribir y validar</h3><p>Los parches ya están en el working tree de <code>feature/PPA-2026-12-16</code>. Se commitea y se despliega solo tras tu OK.</p></div>
+      <div class="opt"><div class="tag">OPCIÓN C</div><h3>Solo reporte</h3><p>No se ejecuta nada más. Los cambios quedan en el working tree para revisión manual.</p></div>
+      <div class="opt"><div class="tag">OPCIÓN D</div><h3>Ejecutar parcialmente</h3><p>Aplicar solo el parche de accesibilidad y de caché; revertir el cambio de logs si se prefiere no tocar el servidor.</p></div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">Ningún parche fue commiteado ni desplegado. <code>assets/admin-console.js</code> y <code>worker/public/assets/admin-console.js</code> ya tenían cambios previos sin commit (51 líneas) que quedan intactos.</p>
+  </section>
+
+  <div class="ask">
+    <p><strong>❓ Pregunta de aprobación:</strong> ¿desplegamos los 3 parches tal cual (opción B), los dejamos en la rama para revisión (A) o revertimos alguno (D)?</p>
+  </div>
+
+  <footer class="muted">
+    PPA v2.0 · Hubie SaaS · Barrida 2026-12-17 03:54 CST · Verificación: <code>node --check</code> OK, HTTP 200, demo renderiza sin errores de consola, <code>aria-live</code> confirmado en DOM. Reporte generado a partir de archivos reales, sin datos estimados.
+  </footer>
+
+</div>
+</body>
+</html>

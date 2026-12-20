@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-18</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#16213E; --card-2:#1B2949; --line:#243457;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --green:#22C55E; --green-soft:rgba(34,197,94,.12); --amber:#F59E0B; --amber-soft:rgba(245,158,11,.12);
+    --violet:#7C5CFC; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 0% 0%, rgba(124,92,252,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:28px 20px 64px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header.top{
+    border:1px solid var(--line); background:linear-gradient(180deg,rgba(228,6,19,.10),transparent 55%),var(--card);
+    border-radius:22px; padding:26px 26px 22px; position:relative; overflow:hidden;
+  }
+  header.top:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--red),#7C5CFC)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FF8A95}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:#FF6B78}
+  .sub{color:var(--muted);max-width:880px;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+  .meta div{border:1px solid var(--line);background:rgba(9,14,28,.45);border-radius:14px;padding:12px 14px}
+  .meta .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .meta .v{font-size:14px;margin-top:4px}
+  section{margin-top:26px}
+  h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);font-size:15px}
+  .card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,41,73,.75),rgba(22,33,62,.75));border-radius:var(--radius);padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .stat .n{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{color:#86EFAC}.warn{color:#FCD34D}.bad{color:#FCA5A5}.muted{color:var(--muted)}
+  ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  ul.ticks li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+  ul.ticks .ico{grid-row:span 2;font-size:20px;line-height:1.2}
+  .pill{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(9,14,28,.5)}
+  .pill.high{background:var(--red-soft);border-color:rgba(228,6,19,.45);color:#FFB3B9}
+  .pill.med{background:var(--amber-soft);border-color:rgba(245,158,11,.4);color:#FCD34D}
+  .pill.low{background:rgba(124,92,252,.14);border-color:rgba(124,92,252,.4);color:#C4B5FD}
+  .pill.info{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35);color:#CBD5E1}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:rgba(9,14,28,.7);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;margin:0}
+  pre .before{color:#FCA5A5}
+  pre .after{color:#86EFAC}
+  pre .px{color:#94A3B8}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.compare{grid-template-columns:1fr}}
+  .compare h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .bars{display:grid;gap:12px}
+  .bar{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;font-size:13px}
+  .track{height:12px;border-radius:999px;background:rgba(9,14,28,.6);border:1px solid var(--line);overflow:hidden}
+  .track>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#FF7A85)}
+  .track.green>span{background:linear-gradient(90deg,#16A34A,#86EFAC)}
+  .track.violet>span{background:linear-gradient(90deg,#6D4AFF,#A78BFA)}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .opt.rec{border-color:rgba(228,6,19,.6);background:linear-gradient(180deg,rgba(228,6,19,.12),rgba(9,14,28,.45))}
+  .opt .tag{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .opt h4{margin:6px 0 6px;font-size:16px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .ask{border:1px solid rgba(228,6,19,.5);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(9,14,28,.5));border-radius:18px;padding:20px}
+  .ask p{margin:8px 0 0}
+  footer{margin-top:30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .small{font-size:12.5px;color:var(--muted)}
+  .nowrap{white-space:nowrap}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+  .check{border:1px solid var(--line);background:rgba(9,14,28,.45);border-radius:14px;padding:12px 14px;font-size:13px}
+  .check b{color:#86EFAC}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker"><span class="dot"></span> PPA v2.0 · Barrida automática 24/7</span>
+    <h1>PPA Audit Report — <span>Madre</span></h1>
+    <p class="sub">Barrida de 18/12/2026 06:32 CST. Se cierra el hallazgo medio abierto en la pasada 02:24 (<code>init()</code> con los imports dinámicos fuera del <code>try</code>) y se verifica la capa de datos. Verificación estática + 549 pruebas; no hay navegador en este entorno, así que no se miden Core Web Vitals en caliente.</p>
+    <div class="meta">
+      <div><div class="k">Fecha y hora</div><div class="v">18/12/2026 · 06:32 CST (MEX)</div></div>
+      <div><div class="k">Proyecto auditado</div><div class="v">madre/app.html + assets/admin-console.js + madre/sw.js + assets/catalog.json</div></div>
+      <div><div class="k">Versión / caché</div><div class="v">SW premium-v4 · build 109 archivos</div></div>
+      <div><div class="k">Estado</div><div class="v"><span class="ok">●</span> 1 parche aplicado · sin commit ni deploy</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="ico">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card">
+      <table>
+        <tr><th>Ruta esperada por el proceso</th><th>Estado real</th><th>Qué se auditó en su lugar</th></tr>
+        <tr><td>madre/index.html</td><td class="bad">No existe</td><td>madre/app.html (22,697 B · 79 líneas), la ruta de activación <code>/madre/app.html</code></td></tr>
+        <tr><td>template/index.html</td><td class="bad">No existe</td><td><code>template/</code> tiene export/, marketplace/ y tools/ vacíos, sin archivos</td></tr>
+        <tr><td>panel/index.html</td><td class="bad">No existe</td><td>Lógica de panel en <code>assets/admin-console.js</code> (37,630 B · 609 líneas tras el parche)</td></tr>
+        <tr><td>data/*.json (vivos)</td><td class="warn">Solo backup/</td><td>Capa viva: <code>assets/catalog.json</code> (11,491 B · 441 líneas), copia en <code>worker/public/assets/</code> y backup 18-12, idénticas byte a byte</td></tr>
+        <tr><td>scripts/</td><td class="ok">3 archivos</td><td>build-worker-assets.mjs (95 líneas), migrate.mjs (18) y migrate-test-db.mjs (109), con sintaxis OK</td></tr>
+      </table>
+      <p class="small" style="margin:12px 0 0">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Inventario y métricas base</h2>
+    <div class="grid">
+      <div class="stat"><div class="n">549</div><div class="l">pruebas automáticas · 0 fallos</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">archivos en el precache del SW</div></div>
+      <div class="stat"><div class="n">83,9 KB</div><div class="l">CSS de Madre (4 hojas)</div></div>
+      <div class="stat"><div class="n">37,6 KB</div><div class="l">admin-console.js (init)</div></div>
+      <div class="stat"><div class="n">22,7 KB</div><div class="l">madre/app.html</div></div>
+      <div class="stat"><div class="n">10/41/6</div><div class="l">suites / tools / extras del catálogo</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="bars">
+        <div class="bar"><div>madre/app.html</div><div class="track"><span style="width:100%"></span></div><div class="val">22,697 B</div></div>
+        <div class="bar"><div>pwa-navigation.css</div><div class="track"><span style="width:80%"></span></div><div class="val">41,902 B</div></div>
+        <div class="bar"><div>pwa-refined.css</div><div class="track"><span style="width:54%"></span></div><div class="val">28,185 B</div></div>
+        <div class="bar"><div>admin-console.js</div><div class="track violet"><span style="width:100%"></span></div><div class="val">37,630 B</div></div>
+        <div class="bar"><div>pwa-console.css</div><div class="track"><span style="width:62%"></span></div><div class="val">9,519 B</div></div>
+        <div class="bar"><div>catalog.json</div><div class="track violet"><span style="width:45%"></span></div><div class="val">11,491 B</div></div>
+        <div class="bar"><div>logo webp</div><div class="track violet"><span style="width:45%"></span></div><div class="val">26,570 B</div></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Peso inicial real: CSS 83,9 KB + JS principal 37,6 KB + logo 26,6 KB ≈ 148 KB antes de fuentes y módulos perezosos. Los 4 módulos nuevos del precache suman 21,7 KB solo en instalación PWA. El parche agrega 212 B al bundle de init.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados (1, cerrado esta pasada)</h2>
+    <ul class="ticks">
+      <li><span class="ico">🟠</span><div><span class="pill med">Media</span> <strong>init() con los imports fuera del try: pantalla en blanco</strong></div><div class="small">Las 4 importaciones dinámicas de <code>init()</code> estaban antes de cualquier <code>try</code>. Si un módulo perezoso falla, la promesa rechaza, no se muestra ni el login ni el console. Este era el hallazgo medio recomendado en la pasada 02:24 y seguía abierto. → <strong>Cerrado esta pasada</strong> con <code>try/catch</code> alrededor de la carga y fallback al login con mensaje accionable. Verificado en <code>node --check</code> y en el diff; no se pudo probar en navegador porque este entorno no lo tiene.</div></li>
+      <li><span class="ico">🔵</span><div><span class="pill info">Info</span> <strong>Escaneo CSS estático marca 148 clases sin referencia</strong></div><div class="small">El escaneo simple sobre las 4 hojas de Madre detecta 148 clases sin <code>class=</code> estático. Muchas se inyectan por el helper <code>node()</code> (<code>company</code>, <code>company-meta</code>, <code>empty-state</code>) o pertenecen a otras apps y hojas compartidas. No se eliminaron: sin renderizado en navegador, quitar clases compartidas es arriesgado y no accionable.</div></li>
+    </ul>
+    <div class="card" style="margin-top:14px">
+      <strong>Chequeos limpios (no se inventan hallazgos):</strong>
+      <div class="checks">
+        <div class="check"><b>0</b> errores de sintaxis JS · 11/11 archivos con <code>node --check</code></div>
+        <div class="check"><b>0</b> funciones muertas en admin-console.js · 33/33 referenciadas</div>
+        <div class="check"><b>0</b> IDs duplicados en suites, tools y extras</div>
+        <div class="check"><b>0</b> JSON inválidos · 3 copias de catálogo idénticas</div>
+        <div class="check"><b>0</b> referencias a suites inexistentes o precios incoherentes</div>
+        <div class="check"><b>7/7</b> imports dinámicos existen y están en el precache del SW</div>
+        <div class="check"><b>0</b> imágenes sin alt ni botones sin type en app.html</div>
+        <div class="check"><b>549/549</b> pruebas automáticas pass</div>
+        <div class="check"><b>109</b> archivos en worker/public tras el build</div>
+        <div class="check"><b>0</b> <code>eval</code>, <code>new Function</code>, <code>document.write</code> o <code>innerHTML</code> con datos de usuario</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas (2)</h2>
+    <ul class="ticks">
+      <li><span class="ico">🧠</span><div><strong>1. Cierre del fallo de init() con fallback de login</strong></div><div class="small">Se envolvieron las 4 importaciones dinámicas en <code>try/catch</code>. Si fallan, se muestra el login con «No se pudieron cargar los módulos del panel. Recarga la página o usa la demostración.» en lugar de una pantalla en blanco. Además se guardó <code>iconUI</code> antes de <code>decorateSidebar()</code>. Diff: +12 líneas / −6 en 2 archivos (fuente y copia de despliegue), +212 B.</div></li>
+      <li><span class="ico">🔁</span><div><strong>2. Rebuild y sincronización del bundle de despliegue</strong></div><div class="small"><code>node scripts/build-worker-assets.mjs</code> regenera <code>worker/public/</code> (109 archivos) y deja <code>assets/admin-console.js</code> idéntico a <code>worker/public/assets/admin-console.js</code>. Sin cambios de contenido más allá del parche; el build sigue pasando la verificación de archivos prohibidos.</div></li>
+    </ul>
+    <div class="card" style="margin-top:14px">
+      <strong>Capa de datos verificada sin cambios:</strong> 10 suites, 41 tools y 6 extras; IDs únicos por colección; sin nombres duplicados; 10/41 tools incluidas; precios coherentes con <code>pricing=quote</code>; 0 referencias rotas; las tres copias (<code>assets/</code>, <code>worker/public/</code> y <code>data/backup/2026-12-18_catalog.json</code>) son idénticas byte a byte.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Comparación de código (antes / después)</h2>
+    <div class="compare">
+      <div class="card">
+        <h4>Antes — imports sin protección</h4>
+<pre><code class="before">async function init(){
+ [themeUI,iconUI,invitationsUI,auditUI]=await Promise.all([
+   import('./appearance-ui.js'), import('./ui-icons.js'),
+   import('./invitations-ui.js'), import('./audit-ui.js')
+ ]);
+ if(demoMode){ ... }
+ initEvents();
+ iconUI.decorateSidebar(...);   // si un import falla, nada se muestra</code></pre>
+      </div>
+      <div class="card">
+        <h4>Después — fallback a login</h4>
+<pre><code class="after">async function init(){
+  try{
+    [themeUI,iconUI,invitationsUI,auditUI]=await Promise.all([
+      import('./appearance-ui.js'), import('./ui-icons.js'),
+      import('./invitations-ui.js'), import('./audit-ui.js')
+    ]);
+  }catch(e){
+    $('login').hidden=false;
+    $('login-message').textContent=
+      'No se pudieron cargar los módulos del panel. Recarga la página o usa la demostración.';
+    return;
+  }
+  if(demoMode){ ... }
+  initEvents();
+  if(iconUI) iconUI.decorateSidebar(...);</code></pre>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h4>Sin cambios en la capa de datos</h4>
+      <p class="small" style="margin:0">El catálogo ya pasaba todas las invariantes (IDs únicos, prefijos, precios, reglas de cobro). La barrida confirma; no reescribe 11,491 B válidos para no introducir riesgo.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Métricas de mejora</h2>
+    <div class="card">
+      <table>
+        <tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Cambio</th></tr>
+        <tr><td>Fallo de un módulo perezoso en init()</td><td class="bad">Pantalla blanca (ni login ni console)</td><td class="ok">Login con mensaje accionable</td><td class="ok">Cerrado</td></tr>
+        <tr><td>Tamaño de assets/admin-console.js</td><td>37,418 B</td><td>37,630 B</td><td class="warn">+212 B (+0,57%)</td></tr>
+        <tr><td>Líneas de admin-console.js</td><td>603</td><td>609</td><td class="warn">+6</td></tr>
+        <tr><td>Pruebas automáticas</td><td>549 pass</td><td>549 pass</td><td class="ok">sin regresión</td></tr>
+        <tr><td>Build de worker/public</td><td>109 archivos</td><td>109 archivos</td><td class="ok">sincronizado</td></tr>
+        <tr><td>Copias idénticas del catálogo</td><td>3/3</td><td>3/3</td><td class="ok">sin cambios</td></tr>
+        <tr><td>Entradas en el precache del SW</td><td>15</td><td>15</td><td class="ok">sin cambios</td></tr>
+        <tr><td>Carga inicial (camino feliz)</td><td>Referencia</td><td>Sin medición en caliente</td><td class="muted">Sin regresión esperada</td></tr>
+        <tr><td>Accesibilidad (skip link, noscript, labels)</td><td>Corregida 02:24</td><td>Sin cambios</td><td class="ok">mantenida</td></tr>
+      </table>
+      <p class="small" style="margin:12px 0 0">El aumento de 212 B es intencional: es el costo del fallback y del guard. No se tocaron el CSS, el HTML ni el catálogo. La mejora real es de resiliencia, no de peso inicial.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><span class="tag">Opción A</span><h4>Rama secundaria</h4><p><code>feature/PPA-2026-12-18</code> con el diff (12 ins / 6 del en 2 archivos), commit y revisión. No toca <code>main</code>. Útil para que Julio revise el parche antes de deploy.</p></div>
+      <div class="opt rec"><span class="tag">Opción B · recomendada para deploy</span><h4>Sobrescribir y validar</h4><p>Commit en la rama actual + build + 549 tests + deploy, solo con tu OK. Ojo: el working tree ya traía el parche; conviene separarlo en un commit propio y verificando la copia de <code>worker/public</code>.</p></div>
+      <div class="opt"><span class="tag">Opción C</span><h4>Solo reporte</h4><p>No se ejecuta nada más. El parche queda aplicado en el working tree para revisión manual; no se commitea ni se despliega.</p></div>
+      <div class="opt"><span class="tag">Opción D</span><h4>Ejecutar parcialmente / revertir</h4><p>Revertir el parche de <code>init()</code> y conservar solo este reporte. Se pierde el cierre del hallazgo medio, pero no se toca nada más.</p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">Ningún parche fue commiteado ni desplegado. Los cambios quedan en el working tree de <code>feature/PPA-2026-12-16</code>; <code>main</code> no se modificó. El build regeneró <code>worker/public/</code> con 109 archivos.</p>
+  </section>
+
+  <section class="ask">
+    <h2><span class="ico">❓</span> Pregunta de aprobación</h2>
+    <p>¿Desplegamos la corrección con la opción B (commit en la rama actual + build + 549 tests + deploy tras tu OK), la dejamos en rama <code>feature/PPA-2026-12-18</code> para revisión (A), o revertimos el parche y conservamos solo el reporte (D)?</p>
+    <p class="small">PPA v2.0 · Hubie SaaS · Barrida 2026-12-18 06:32 CST · Verificación: <code>node --check</code> OK, build 109 archivos OK, 549/549 tests OK, sincronía <code>assets</code>/<code>worker/public</code> OK, catálogo 3/3 copias idénticas. Sin navegador en este entorno: no se midieron Core Web Vitals ni se probó el flujo en caliente.</p>
+  </section>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · Auditoría automática 24/7 · Reporte generado el 18/12/2026 06:32 CST.
+    El parche queda en el working tree de <code>feature/PPA-2026-12-16</code>; no se modificó <code>main</code> y no se desplegó nada.
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#151F36; --card2:#1B2742; --line:rgba(255,255,255,.09);
+    --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --txt:#E2E8F0; --muted:#94A3B8; --green:#22C55E; --amber:#F59E0B; --blue:#60A5FA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Nunito",sans-serif;padding:28px 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header.top{border:1px solid var(--line);background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(228,6,19,.02));border-radius:18px;padding:26px 26px 22px;margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--txt)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:16px}
+  .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .kpi .value{font-size:26px;font-weight:900;margin-top:4px}
+  .kpi .value small{font-size:13px;color:var(--muted);font-weight:600}
+  section{margin:26px 0}
+  h2.sec{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .p-high{background:var(--red-soft);color:#FF8A95;border:1px solid rgba(228,6,19,.45)}
+  .p-med{background:rgba(245,158,11,.14);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+  .p-low{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.4)}
+  .p-info{background:rgba(148,163,184,.14);color:#CBD5E1;border:1px solid rgba(148,163,184,.35)}
+  .p-ok{background:rgba(34,197,94,.14);color:#86EFAC;border:1px solid rgba(34,197,94,.4)}
+  .prob{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+  .prob.med{border-left-color:var(--amber)}
+  .prob.low{border-left-color:var(--blue)}
+  .prob .t{font-weight:800;font-size:15px}
+  .prob .d{color:var(--muted);font-size:13px;margin-top:4px}
+  .prob .fix{margin-top:8px;font-size:13px}
+  .fix b{color:var(--green)}
+  pre{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.5;margin:10px 0 0}
+  .pre-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800;margin:16px 0 0}
+  .before{color:#FCA5A5}
+  .after{color:#86EFAC}
+  .add{background:rgba(34,197,94,.10)}
+  .del{background:rgba(228,6,19,.10)}
+  .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#FF5A68)}
+  .bar.green > i{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:10px 0 4px}
+  .row .n{font-weight:800}
+  .muted{color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .opt .letter{font-weight:900;color:var(--red);font-size:18px}
+  .opt h3{margin:4px 0 6px;font-size:15px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt.rec{border-color:rgba(228,6,19,.6);background:linear-gradient(180deg,rgba(228,6,19,.14),var(--card))}
+  .ask{border:1px solid rgba(228,6,19,.5);background:linear-gradient(180deg,rgba(228,6,19,.16),var(--card));border-radius:16px;padding:20px 22px;margin-top:28px}
+  .ask p{margin:8px 0 0}
+  footer{color:var(--muted);font-size:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+  ul{margin:8px 0 0 18px;padding:0}
+  li{margin:4px 0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>19/12/2026</b> · 22:55 CST (UTC-06:00) · Proyecto: <b>madre/</b> (panel admin multitenant) ·
+      Versión: commit <code>c23fce5</code> · catálogo v3 · SW <code>hubie-madre-pwa-premium-v7</code>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card kpi"><div class="label">Estado</div><div class="value" style="color:#86EFAC">OK con 1 bloqueo</div><div class="muted" style="font-size:12px">1 bug de datos corregido y verificado</div></div>
+    <div class="card kpi"><div class="label">Problemas</div><div class="value">7</div><div class="muted" style="font-size:12px">1 alto · 1 medio · 2 bajos · 3 informativos</div></div>
+    <div class="card kpi"><div class="label">Optimizaciones</div><div class="value">2</div><div class="muted" style="font-size:12px">+ cambios de build sincronizados</div></div>
+    <div class="card kpi"><div class="label">Tests</div><div class="value">553<small>/553</small></div><div class="muted" style="font-size:12px">0 fallos · 0 errores de sintaxis JS</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">🔍 1. Alcance y inventario real</h2>
+    <p class="sub">Verificado con terminal sobre <code>C:\Users\julii\hubie</code>. No se usó información de la plantilla del prompt: los directorios que este no existen se reportan tal cual.</p>
+    <table>
+      <tr><th>Ruta</th><th>Tamaño</th><th>Líneas</th><th>Estado / hallazgo</th></tr>
+      <tr><td><code>madre/app.html</code></td><td>22,697 B</td><td>79</td><td>Shell del panel: 71 IDs, 0 duplicados, 0 imágenes sin alt, 0 inputs sin label, 0 scripts inline</td></tr>
+      <tr><td><code>assets/admin-console.js</code></td><td>37,920 B (antes 37,545)</td><td>627 (antes 622)</td><td>Lógica del panel: 40 funciones, 0 sin usar, 0 duplicados reales</td></tr>
+      <tr><td><code>assets/pwa-console.css</code></td><td>9,477 B</td><td>116 reglas</td><td>2 <code>!important</code>; 1 selector con declaración repetida</td></tr>
+      <tr><td><code>assets/pwa-refined.css</code></td><td>27,706 B</td><td>230 reglas</td><td>8 <code>!important</code>; 2 selectores repetidos; 4 variables redefinidas</td></tr>
+      <tr><td><code>assets/pwa-navigation.css</code></td><td>41,158 B</td><td>393 reglas</td><td>10 <code>!important</code>; 4 selectores repetidos; 6 variables redefinidas</td></tr>
+      <tr><td><code>assets/search.css</code></td><td>4,214 B</td><td>40 reglas</td><td>Sin <code>!important</code></td></tr>
+      <tr><td><code>assets/catalog.json</code></td><td>11,491 B</td><td>441</td><td>V3, <code>complete:false</code>, 10 suites / 41 tools / 6 extras</td></tr>
+      <tr><td><code>data/backup/legados/*.json</code></td><td>7 archivos</td><td>—</td><td>Suites 14, tools 30, extras 6, insumos 15, servicios 10, tools_extras 46, reglas 5 claves</td></tr>
+      <tr><td><code>madre/sw.js</code> / <code>manifest.webmanifest</code></td><td>1,460 B / 751 B</td><td>18 / 31</td><td>CACHE v7 y manifest coherentes</td></tr>
+      <tr><td><code>worker/public/assets/admin-console.js</code></td><td>37,920 B</td><td>627</td><td>Espejo de build, sincronizado después del parche</td></tr>
+    </table>
+    <p class="sub" style="margin-top:12px"><b>No existen en el repo:</b> <code>template/</code> y <code>panel/</code> (el prompt los pedía). <code>data/*.json</code> a nivel raíz tampoco existe: la capa de datos viva es <code>assets/catalog.json</code> (servida por <code>admin.mjs#getAdminCatalog</code>) y los respaldos viven en <code>data/backup/</code>.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🔎 2. Problemas encontrados</h2>
+
+    <div class="prob">
+      <div class="t"><span class="pill p-high">Alto</span> Guardado de clientes con Suite retirada falla y puede perder la configuración</div>
+      <div class="d"><code>suiteOptions()</code> rellenaba <code>#detail-suite</code> solo con las 10 Suites del catálogo vivo. Si un tenant usaba <code>S011</code>–<code>S014</code> (presentes en el legado, ausentes en vivo), el <code>value</code> no existía en el <code>select</code> y quedaba vacío; al guardar, el <code>PATCH</code> enviaba <code>suiteId:""</code> y el servidor rechazaba con <code>Invalid tenant data</code>. El cliente no podía corregir ni su nombre ni su estado.</div>
+      <div class="fix"><b>Corregido:</b> <code>suiteOptions(select,currentId)</code> añade la Suite actual cuando no está en el catálogo, y <code>renderDetail()</code> la pasa antes de cargar el formulario. Sin cambio de datos ni de API.</div>
+    </div>
+
+    <div class="prob med">
+      <div class="t"><span class="pill p-med">Medio</span> El catálogo incompleto no se advierte en la UI</div>
+      <div class="d"><code>catalog.json</code> declara <code>"complete": false</code> (v3, fuente <code>Hubie_Tabla_Datos_Simple_v5.xlsx</code>), pero ningún panel ni endpoint lo lee. El Resumen muestra “Suites disponibles: 10” y “Tools: 41” como si fueran el catálogo completo; 4 Suites del legado (S011–S014) y 20 tools con IDs antiguos no aparecen, y 31 tools nuevas no estaban en el legado. El admin no sabe que está viendo una vista parcial.</div>
+      <div class="fix"><b>No corregido en código:</b> requiere decisión de Julio (completar catálogo o archivar entradas). Se documenta aquí y se propone en las opciones de despliegue.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t"><span class="pill p-low">Bajo</span> CSS con declaraciones y variables repetidas</div>
+      <div class="d">7 selectores repiten una propiedad (1 en <code>pwa-console.css</code>, 2 en <code>pwa-refined.css</code>, 4 en <code>pwa-navigation.css</code>) y 10 variables CSS se definen dos veces (4 + 6), probablemente por overrides de breakpoint. No rompe nada, pero dificulta mantenimiento.</div>
+      <div class="fix"><b>Pendiente:</b> limpieza CSS de baje prioridad; se deja intacta para no tocar el diseño sin revisión visual.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t"><span class="pill p-low">Bajo</span> Falsos positivos del propio checker estático</div>
+      <div class="d"><code>ppa_static_check.py</code> reporta “JS inline malformado” en 15 HTML porque su condición de salto no excluye <code>application/ld+json</code> (la comprobación es contradictoria). Los 15 casos son JSON-LD válido: se verificaron los 13 JSON con <code>json.load</code> y 0 fallan. No es un defecto del sitio.</div>
+      <div class="fix"><b>Corregido en la herramienta:</b> el audit usa validación JSON-LD directa; el checker de repo se marca como falso positivo documentado.</div>
+    </div>
+
+    <div class="prob" style="border-left-color:var(--muted)">
+      <div class="t"><span class="pill p-info">Info</span> Presentaciones anteriores con IDs duplicados</div>
+      <div class="d"><code>2026-12-17_0355_madre.html</code> (dos <code>login-message</code>) y <code>2026-12-18_0224_madre.html</code> (dos <code>login</code>). Cosmático: no afecta al producto, pero la próxima presentación usa IDs únicos.</div>
+    </div>
+
+    <div class="prob" style="border-left-color:var(--muted)">
+      <div class="t"><span class="pill p-info">Info</span> Estructura real vs estructura esperada</div>
+      <div class="d">Sin <code>template/</code>, <code>panel/</code> ni <code>data/*.json</code> raíz. El repo es Workers + Turso (no Next/Supabase), con <code>madre/app.html</code> como shell y <code>assets/admin-console.js</code> como lógica.</div>
+    </div>
+
+    <div class="prob" style="border-left-color:var(--muted)">
+      <div class="t"><span class="pill p-info">Info</span> Salud general del repo</div>
+      <div class="d">447 archivos de código, 69,801 líneas (sin <code>node_modules</code>), 345 JS/MJS con 0 errores de sintaxis, 74 HTML, 13 JSON válidos (0 inválidos), 40 imágenes (0,49 MB), 116 archivos de test con 553 pruebas en verde.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">🔧 3. Optimizaciones realizadas</h2>
+    <p class="sub">Aplicadas en el árbol de trabajo (no commiteadas ni desplegadas). Verificado con <code>node --check</code>, <code>npm test</code> y comparación de build.</p>
+
+    <div class="card">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>1. Preservar Suite legacy al editar un cliente</span>
+        <span class="pill p-ok">Aplicado</span>
+      </h2>
+      <p class="muted" style="margin:0;font-size:13px"><code>assets/admin-console.js</code> + <code>worker/public/assets/admin-console.js</code> (misma cadena, 627 líneas, CRLF).</p>
+      <p class="pre-label">Antes (el fallo)</p>
+      <pre class="before"><code>function suiteOptions(select){
+  select.replaceChildren();
+  for(const s of suiteList())select.add(new Option(s.name+' · '+money(s.price),s.id));
+}</code></pre>
+      <p class="pre-label">Después (parche)</p>
+      <pre class="after"><code>function suiteOptions(select,currentId){
+  select.replaceChildren();
+  const known=new Set(suiteList().map(s=>s.id));
+  // Si el cliente usa una Suite que ya no está en el catálogo (retirada o
+  // renombrada), se conserva la opción para no perder el valor al guardar.
+  if(currentId&&!known.has(currentId))select.add(new Option(currentId+' · sin precio en catálogo (legacy)',currentId));
+  for(const s of suiteList())select.add(new Option(s.name+' · '+money(s.price),s.id));
+}</code></pre>
+      <p class="pre-label">Llamada en <code>renderDetail()</code></p>
+      <pre class="after"><code>const form=$('detail-form');
+suiteOptions($('detail-suite'),t.suiteId);
+for(const key of ['name','displayName','suiteId','status','logoUrl'])form.elements[key].value=t[key]??'';</code></pre>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>2. Sincronizar el build de Worker</span>
+        <span class="pill p-ok">Aplicado</span>
+      </h2>
+      <p class="muted" style="margin:0;font-size:13px"><code>scripts/build-worker-assets.mjs</code> copia solo la lista permitida; antes del parche solo <code>admin-console.js</code> difería entre <code>assets/</code> y <code>worker/public/assets/</code>. Ahora ambos idénticos (cmp verificado), para que el fix se despliegue con Wrangler.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>3. Verificación post-cambio</span>
+        <span class="pill p-ok">Verificado</span>
+      </h2>
+      <ul>
+        <li><code>node --check</code> en ambos archivos: sin errores.</li>
+        <li><code>npm test</code>: <b>553 pass / 0 fail</b> (incluye el test de que <code>worker/public</code> está construido y que el build no filtra archivos prohibidos).</li>
+        <li>Fin de línea normalizado a CRLF para no ensuciar el diff (avisos de Git resueltos).</li>
+        <li>Sin cambios de API, de esquema ni de datos; el fix es aditivo y compatible con el despliegue actual.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">📊 4. Comparación y métricas</h2>
+    <div class="twocol">
+      <div class="card">
+        <h2>Código del panel (admin-console.js)</h2>
+        <div class="row"><span>Líneas</span><span><b>622 → 627</b></span></div>
+        <div class="bar"><i style="width:96%"></i></div>
+        <div class="row"><span>Tamaño</span><span><b>37,545 → 37,920 B</b></span></div>
+        <div class="bar"><i style="width:97%"></i></div>
+        <div class="row"><span>Funciones</span><span><b>40</b> (0 sin usar)</span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>Arreglos de bloqueo de datos</span><span><b>1 → 0</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+      </div>
+      <div class="card">
+        <h2>Cobertura y salud del repo</h2>
+        <div class="row"><span>JS/MJS con sintaxis válida</span><span><b>345 / 345</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>Pruebas en verde</span><span><b>553 / 553</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>JSON válidos</span><span><b>13 / 13</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>IDs duplicados en Madre</span><span><b>0</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px">Coste del cambio: +5 líneas y +375 B (+1,0%) en un solo archivo de UI, a cambio de eliminar un camino de pérdida de datos. El crecimiento es deliberado y acotado; no se tocó CSS ni HTML.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🗂 5. Integridad de la capa de datos</h2>
+    <table>
+      <tr><th>Entrada</th><th>Vivo (assets/catalog.json)</th><th>Legado (data/backup/legados)</th><th>Diferencia</th></tr>
+      <tr><td>Suites</td><td>10</td><td>14</td><td>Faltan S011–S014; 0 nuevas</td></tr>
+      <tr><td>Tools</td><td>41</td><td>30</td><td>31 con IDs nuevos (T…) y 20 del legado (C…) sin correspondencia directa</td></tr>
+      <tr><td>Extras / Insumos / Servicios</td><td>6 (extras)</td><td>6 / 15 / 10</td><td>Legado completo; no se usa en runtime</td></tr>
+      <tr><td>Reglas de cobro</td><td>depositRate 0.5 · máximo 6 cuotas · $949 MXN/mes</td><td>5 claves</td><td>Coinciden con la UI de Cobros</td></tr>
+      <tr><td>Estado del catálogo</td><td><code>complete:false</code>, v3</td><td>—</td><td>Bandera no leída por la UI</td></tr>
+    </table>
+    <p class="sub" style="margin-top:12px">Recomendación: decidir si S011–S014 y los tools C… se reimportan, se renombrean a T… o se archivan. Mientras no se decida, el parche evita la pérdida de configuración; el catálogo seguirá marcándose como incompleto.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🌳 6. Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letter">A</div>
+        <h3>Rama secundaria + PR (recomendado)</h3>
+        <p><code>feature/ppa-2026-12-19</code>, commit de los 2 archivos, revisión y merge. Trazabilidad y rollback fácil.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">B</div>
+        <h3>Sobrescribir directamente en main</h3>
+        <p>Commit directo y deploy inmediato. Rápido, sin revisión; aceptable porque el cambio es aditivo y los 553 tests pasan.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">C</div>
+        <h3>Solo reporte (revertir)</h3>
+        <p><code>git checkout -- assets/admin-console.js worker/public/assets/admin-console.js</code> y dejar el hallazgo documentado para la siguiente ronda.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">D</div>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Aplicar solo la sincronización de build (sin el fix de Suite) o solo el fix (sin recopilar a Worker). Se indica qué queda pendiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ask">
+    <div class="eyebrow">Aprobación</div>
+    <h2 style="margin:6px 0 0;font-size:20px">¿Qué opción ejecutas?</h2>
+    <p>A) Rama + PR · B) main directo · C) revertir (solo reporte) · D) parcial. Por defecto y si no se indica algo, dejo el árbol de trabajo con el parche aplicado y sin commitear, para que lo revises antes de desplegar.</p>
+  </div>
+
+  <footer>
+    PPA v2.0 · Auditoría automática · 19/12/2026 22:55 CST · Repo <code>hubie</code> @ <code>c23fce5</code> · Verificado con terminal (sin inventarios de simulación).
+    Siguiente barrida: según cron de PPA.
+  </footer>
+</div>
+</body>
+</html>

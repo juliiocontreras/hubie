@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre · 2026-12-18</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#111C36; --card:#16213E; --card-2:#1B2949; --line:#243457;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --green:#22C55E; --green-soft:rgba(34,197,94,.12); --amber:#F59E0B; --amber-soft:rgba(245,158,11,.12);
+    --violet:#7C5CFC; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 0% 0%, rgba(124,92,252,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:28px 20px 64px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header.top{
+    border:1px solid var(--line); background:linear-gradient(180deg,rgba(228,6,19,.10),transparent 55%),var(--card);
+    border-radius:22px; padding:26px 26px 22px; position:relative; overflow:hidden;
+  }
+  header.top:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--red),#7C5CFC)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FF8A95}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:#FF6B78}
+  .sub{color:var(--muted);max-width:860px;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+  .meta div{border:1px solid var(--line);background:rgba(9,14,28,.45);border-radius:14px;padding:12px 14px}
+  .meta .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .meta .v{font-size:14px;margin-top:4px}
+  section{margin-top:26px}
+  h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line);font-size:15px}
+  .card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(27,41,73,.75),rgba(22,33,62,.75));border-radius:var(--radius);padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .stat .n{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .ok{color:#86EFAC}.warn{color:#FCD34D}.bad{color:#FCA5A5}.muted{color:var(--muted)}
+  ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ul.ticks li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+  ul.ticks .ico{grid-row:span 2}
+  .pill{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(9,14,28,.5)}
+  .pill.high{background:var(--red-soft);border-color:rgba(228,6,19,.45);color:#FFB3B9}
+  .pill.med{background:var(--amber-soft);border-color:rgba(245,158,11,.4);color:#FCD34D}
+  .pill.low{background:rgba(124,92,252,.14);border-color:rgba(124,92,252,.4);color:#C4B5FD}
+  .pill.info{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35);color:#CBD5E1}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:rgba(9,14,28,.7);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;margin:0}
+  pre .before{color:#FCA5A5}
+  pre .after{color:#86EFAC}
+  pre .px{color:#94A3B8}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.compare{grid-template-columns:1fr}}
+  .compare h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .bars{display:grid;gap:12px}
+  .bar{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:13px}
+  .track{height:12px;border-radius:999px;background:rgba(9,14,28,.6);border:1px solid var(--line);overflow:hidden}
+  .track>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#FF7A85)}
+  .track.green>span{background:linear-gradient(90deg,#16A34A,#86EFAC)}
+  .track.violet>span{background:linear-gradient(90deg,#6D4AFF,#A78BFA)}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,14,28,.45)}
+  .opt.rec{border-color:rgba(228,6,19,.6);background:linear-gradient(180deg,rgba(228,6,19,.12),rgba(9,14,28,.45))}
+  .opt .tag{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .opt h4{margin:6px 0 6px;font-size:16px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .ask{border:1px solid rgba(228,6,19,.5);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(9,14,28,.5));border-radius:18px;padding:20px}
+  .ask p{margin:8px 0 0}
+  footer{margin-top:30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .small{font-size:12.5px;color:var(--muted)}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker"><span class="dot"></span> PPA v2.0 · Barrida automática 24/7</span>
+    <h1>PPA Audit Report — <span>Madre</span></h1>
+    <p class="sub">Auditoría profunda del WebApp Madre (panel admin multitenant), su capa de datos y los scripts de build. Verificación estática + 549 pruebas automáticas; no hay navegador en este entorno, así que no se miden Core Web Vitals en caliente.</p>
+    <div class="meta">
+      <div><div class="k">Fecha y hora</div><div class="v">18/12/2026 · 02:24 CST (MEX)</div></div>
+      <div><div class="k">Proyecto auditado</div><div class="v">madre/app.html + assets/admin-console.js + madre/sw.js</div></div>
+      <div><div class="k">Versión / caché</div><div class="v">SW cache premium-v4 · build 109 archivos</div></div>
+      <div><div class="k">Estado</div><div class="v"><span class="ok">●</span> Parches aplicados, sin commit ni deploy</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="ico">🗺️</span> Alcance real vs. rutas del proceso</h2>
+    <div class="card">
+      <table>
+        <tr><th>Ruta esperada por el proceso</th><th>Estado real</th><th>Qué se auditó en su lugar</th></tr>
+        <tr><td>madre/index.html</td><td class="bad">No existe</td><td>madre/app.html (22,697 B) — misma ruta de activación <code>/madre/app.html</code></td></tr>
+        <tr><td>template/index.html</td><td class="bad">No existe</td><td><code>template/</code> tiene export/, marketplace/ y tools/ vacíos, sin archivos</td></tr>
+        <tr><td>panel/index.html</td><td class="bad">No existe</td><td>Lógica de panel en <code>assets/admin-console.js</code> (37,418 B · 603 líneas)</td></tr>
+        <tr><td>data/*.json (vivos)</td><td class="warn">Solo backup/</td><td>Capa viva: <code>assets/catalog.json</code> (11,491 B · 441 líneas) y su copia en worker/public. <code>data/backup/legados/</code> son legacy, excluidos por tests</td></tr>
+        <tr><td>scripts/</td><td class="ok">3 archivos</td><td>build-worker-assets.mjs, migrate.mjs, migrate-test-db.mjs</td></tr>
+      </table>
+      <p class="small" style="margin:12px 0 0">El proceso asumía una estructura anterior. Se auditó lo que existe y está en producción, no rutas que ya no alojan código.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Inventario y métricas base</h2>
+    <div class="grid">
+      <div class="stat"><div class="n">549</div><div class="l">pruebas automáticas · 0 fallos</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">archivos en el precache del SW</div></div>
+      <div class="stat"><div class="n">83,9 KB</div><div class="l">bundle CSS de Madre (4 hojas)</div></div>
+      <div class="stat"><div class="n">37,4 KB</div><div class="l">admin-console.js (init)</div></div>
+      <div class="stat"><div class="n">22,7 KB</div><div class="l">madre/app.html</div></div>
+      <div class="stat"><div class="n">26,6 KB</div><div class="l">logo webp (fallback PNG 207 KB no se descarga)</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="bars">
+        <div class="bar"><div>madre/app.html</div><div class="track"><span style="width:100%"></span></div><div class="val">22,697 B</div></div>
+        <div class="bar"><div>pwa-console.css</div><div class="track"><span style="width:62%"></span></div><div class="val">9,519 B</div></div>
+        <div class="bar"><div>pwa-navigation.css</div><div class="track"><span style="width:80%"></span></div><div class="val">41,902 B</div></div>
+        <div class="bar"><div>pwa-refined.css</div><div class="track"><span style="width:54%"></span></div><div class="val">28,185 B</div></div>
+        <div class="bar"><div>admin-console.js</div><div class="track violet"><span style="width:100%"></span></div><div class="val">37,418 B</div></div>
+        <div class="bar"><div>logo webp</div><div class="track violet"><span style="width:45%"></span></div><div class="val">26,570 B</div></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Peso inicial real: CSS 83,9 KB + JS principal 37,4 KB + logo 26,6 KB ≈ 148 KB antes de fuentes y módulos perezosos. Los 4 módulos nuevos del precache suman 21,7 KB solo en instalación PWA.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados (6)</h2>
+    <ul class="ticks">
+      <li><span class="ico">🔴</span><div><span class="pill high">Alta</span> <strong>Token de activación en logs — cerrado</strong></div><div class="small">server.mjs:1359 y worker/src/index.js:1317 imprimían <code>activationPath</code> completo con el token de alta de un solo uso. Ya quedó como ruta sin query + <code>[token omitido]</code>. Verificado en el diff y en <code>node --check</code>. No hay que inventar problemas: este está cerrado desde la pasada.</div></li>
+      <li><span class="ico">🟠</span><div><span class="pill med">Media</span> <strong>Precache incompleto de módulos dinámicos</strong></div><div class="small">El SW precacheaba 11 rutas, pero admin-console.js carga por <code>import()</code> también import-ui.js, notifications.js, invitations-ui.js y audit-ui.js (21,739 B). Sin red, esas vistas fallaban. → Corregido en premium-v4.</div></li>
+      <li><span class="ico">🟠</span><div><span class="pill med">Media</span> <strong>init() con imports fuera del try: pantalla en blanco</strong></div><div class="small">Las 4 importaciones dinámicas de init() están antes del <code>try</code>. Si un módulo falla, ni login ni console se muestran. No aplicado: requiere reestructurar init y probarlo en navegador, y aquí no hay navegador. Recomendado como siguiente parche.</div></li>
+      <li><span class="ico">🟡</span><div><span class="pill low">Baja</span> <strong>Clase CSS muerta .premium-overview</strong></div><div class="small">Usada en el <code>section</code> de overview, definida en ninguna hoja CSS y sin referencia en JS. → Eliminada.</div></li>
+      <li><span class="ico">🟡</span><div><span class="pill low">Baja</span> <strong>Sin fallback sin JS, sin enlace de salto ni metadata</strong></div><div class="small">Si JS está off o falla, login y console quedan ocultos y la página es blanca. Tampoco había <code>noscript</code>, skip link, <code>description</code> ni <code>icon</code> explícito. → Añadidos.</div></li>
+      <li><span class="ico">🔵</span><div><span class="pill info">Info</span> <strong>!important y selectores sin referencia estática</strong></div><div class="small">20 <code>!important</code> en el bundle Madre (override de temas/responsive) y ~1,390 selectores sin referencia estática, muchos generados por JS. No se tocaron sin verificación; romperían el diseño.</div></li>
+    </ul>
+    <div class="card" style="margin-top:14px">
+      <strong>Chequeos limpios (no se inventan hallazgos):</strong> 0 errores de sintaxis JS (node --check) · 0 IDs duplicados · 0 imágenes sin alt · 0 botones sin type · 0 inputs sin type · 0 JSON inválidos · 0 funciones muertas en admin-console.js (40 símbolos, todos referenciados) · 0 eval/new Function/document.write · 0 innerHTML con datos de usuario (solo una constante interna) · 0 console.log · build de worker/public correcto (109 archivos) · 549/549 tests.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas (5)</h2>
+    <ul class="ticks">
+      <li><span class="ico">🧠</span><div><strong>1. Precache de los 4 módulos perezosos</strong></div><div class="small">Se agregaron import-ui.js, notifications.js, invitations-ui.js y audit-ui.js al FILES del SW: 11 → 15 entradas, +21,739 B de instalación. Ahora Auditoría, Invitaciones, Importación y Notificaciones funcionan offline.</div></li>
+      <li><span class="ico">♿</span><div><strong>2. Accesibilidad: skip link y región principal</strong></div><div class="small"><code>&lt;a class="skip-link" href="#main-content"&gt;</code> + <code>id="main-content" tabindex="-1"</code> en main. El enlace aparece al enfocarse con Tabulador y salta de la sidebar al contenido.</div></li>
+      <li><span class="ico">🛡️</span><div><strong>3. Fallo sin JavaScript</strong></div><div class="small">Banner <code>noscript</code> fijo en la base: explica que hace falta activar JavaScript y recargar. Sin esto, la página quedaba en blanco sin explicación.</div></li>
+      <li><span class="ico">🏷️</span><div><strong>4. Metadata y favicon explícitos</strong></div><div class="small"><code>meta description</code> del panel y <code>link rel="icon" href="/assets/favicon.svg"</code>. El manifest ya lo declaraba; ahora el HTML lo referencia.</div></li>
+      <li><span class="ico">🧹</span><div><strong>5. Clase muerta eliminada + caché alineada</strong></div><div class="small">Se quitó <code>premium-overview</code> (sin definición ni uso) y se subió la caché a premium-v4 con los 15 archivos. El test de regresión visual se actualizó a v[234] para no frenar el siguiente bump.</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Comparación de código (antes / después)</h2>
+    <div class="compare">
+      <div class="card">
+        <h4>Antes — precache de 11 rutas</h4>
+<pre><code>const FILES=['/madre/app.html','/assets/pwa-console.css',
+ '/assets/pwa-refined.css','/assets/pwa-navigation.css',
+ '/assets/appearance-ui.js','/assets/media-ui.js',
+ '/assets/ui-icons.js','/assets/admin-console.js',
+ '/assets/demo-backend.js','/assets/catalog.json',
+ '/assets/favicon.svg'];</code></pre>
+      </div>
+      <div class="card">
+        <h4>Después — 15 rutas (21,7 KB más)</h4>
+<pre><code class="after">const FILES=['/madre/app.html','/assets/pwa-console.css',
+ '/assets/pwa-refined.css','/assets/pwa-navigation.css',
+ '/assets/appearance-ui.js','/assets/media-ui.js',
+ '/assets/ui-icons.js','/assets/admin-console.js',
+ '/assets/demo-backend.js',
+ '/assets/import-ui.js','/assets/notifications.js',
+ '/assets/invitations-ui.js','/assets/audit-ui.js',
+ '/assets/catalog.json','/assets/favicon.svg'];</code></pre>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h4>Antes — body sin fallback</h4>
+<pre><code class="before">&lt;body&gt;
+&lt;section id="login" class="login-page" hidden&gt;...</code></pre>
+      <h4 style="margin-top:12px">Después — salto de teclado + noscript + main accesible</h4>
+<pre class="after"><code>&lt;body&gt;
+&lt;a class="skip-link" href="#main-content"&gt;Saltar al contenido principal&lt;/a&gt;
+&lt;noscript&gt;&lt;div class="noscript"&gt;Hubie Madre necesita JavaScript activado...&lt;/div&gt;&lt;/noscript&gt;
+&lt;section id="login" class="login-page" hidden&gt;...
+&lt;main class="workspace" id="main-content" tabindex="-1"&gt;...</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Métricas de mejora</h2>
+    <div class="card">
+      <table>
+        <tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Cambio</th></tr>
+        <tr><td>Entradas en el precache del SW</td><td>11</td><td>15</td><td class="ok">+4 (+21,7 KB)</td></tr>
+        <tr><td>vistas offline de admin (Auditoría, Invitaciones, Importación, Notificaciones)</td><td>0 garantizadas</td><td>4</td><td class="ok">+4</td></tr>
+        <tr><td>Skip link para navegación por teclado</td><td>0</td><td>1</td><td class="ok">+1</td></tr>
+        <tr><td>Aviso sin JavaScript</td><td>0</td><td>1</td><td class="ok">+1</td></tr>
+        <tr><td>Clases CSS sin definición ni uso</td><td>1 (.premium-overview)</td><td>0</td><td class="ok">−1</td></tr>
+        <tr><td>Tamaño de madre/app.html</td><td>22,254 B</td><td>22,697 B</td><td class="warn">+443 B (+2,0%)</td></tr>
+        <tr><td>Tamaño de pwa-console.css</td><td>8,951 B</td><td>9,519 B</td><td class="warn">+568 B (+6,3%)</td></tr>
+        <tr><td>Versión de caché SW vs HTML</td><td>v3 (parche previo)</td><td>v4 (con precache completo)</td><td class="ok">alinee</td></tr>
+        <tr><td>Pruebas automáticas</td><td>549 pass</td><td>549 pass</td><td class="ok">sin regresión</td></tr>
+        <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td class="ok">sin cambios</td></tr>
+      </table>
+      <p class="small" style="margin:12px 0 0">El aumento de bytes es intencional: 4 módulos ya descargaban bajo demanda y ahora viajan en la instalación PWA para funcionar offline. El HTML crece solo por metadata, skip link y noscript (~443 B).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><span class="tag">Opción A</span><h4>Rama secundaria</h4><p><code>feature/PPA-2026-12-18</code> con los 11 archivos modificados, commit y revisión. No toca <code>main</code>. Útil para que Julio revise el diff antes de deploy.</p></div>
+      <div class="opt rec"><span class="tag">Opción B · recomendada</span><h4>Sobrescribir y validar</h4><p>Commit + build + 549 tests + deploy, solo con tu OK. Ojo: el working tree ya traía 6 parches previos sin commit (token, JSDoc, aria-live, v3). Conviene separar en 2 commits: pasada 17-12 y barrida 18-12.</p></div>
+      <div class="opt"><span class="tag">Opción C</span><h4>Solo reporte</h4><p>No se ejecuta nada más. El working tree queda tal cual para revisión manual; los parches ya están aplicados en disco.</p></div>
+      <div class="opt"><span class="tag">Opción D</span><h4>Ejecutar parcialmente</h4><p>Aplicar solo precache + a11y y revertir el cambio de versión/test si se prefiere no tocar la caché. Perdería las 4 vistas offline.</p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">Ningún parche fue commiteado ni desplegado. <code>worker/public</code> se reconstruyó con <code>build-worker-assets.mjs</code> y queda sincronizado (madre/app.html, madre/sw.js, assets/pwa-console.css).</p>
+  </section>
+
+  <section class="ask">
+    <h2><span class="ico">❓</span> Pregunta de aprobación</h2>
+    <p>¿Desplegamos la barrida 18-12 con la opción B (commit en dos partes + deploy tras tu OK), la dejamos en rama <code>feature/PPA-2026-12-18</code> para revisión (A), o aplicamos solo lo estrictamente necesario (D)?</p>
+    <p class="small">PPA v2.0 · Hubie SaaS · Barrida 2026-12-18 02:24 CST · Verificación: <code>node --check</code> OK, build 109 archivos OK, 549/549 tests OK, sincronía worker/public OK. Sin navegador en este entorno: no se midieron Core Web Vitals ni se probó el flujo en caliente.</p>
+  </section>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · Auditoría automática 24/7 · Reporte generado el 18/12/2026 02:24 CST.
+    Los parches quedan en el working tree de <code>feature/PPA-2026-12-16</code>; no se modificó <code>main</code> y no se desplegó nada.
+  </footer>
+
+</div>
+</body>
+</html>

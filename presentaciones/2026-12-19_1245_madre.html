@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre (Panel Administrativo)</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#18243D; --card2:#1E2B47;
+    --line:#2A3A5C; --text:#E6EBF5; --muted:#93A1BD; --red:#E40613;
+    --violet:#7C5CFC; --green:#22C55E; --yellow:#F59E0B; --blue:#3B82F6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 20px 60px}
+  .hero{background:linear-gradient(160deg,#18243D 0%,#111C33 60%,#0F172A 100%);border:1px solid var(--line);border-radius:18px;padding:28px 26px 24px;margin-bottom:22px}
+  .kicker{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .kicker span{border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .sub{color:#B9C4D8;margin:0 0 18px;max-width:880px}
+  .metagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .meta{background:rgba(15,23,42,.55);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .meta .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .meta .v{font-size:13.5px;margin-top:2px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin:18px 0}
+  h2{font-size:19px;margin:0 0 14px;letter-spacing:-.01em}
+  h3{font-size:15.5px;margin:18px 0 8px}
+  h3:first-child{margin-top:0}
+  p{margin:8px 0}
+  .muted,.help{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13.2px;margin:10px 0 4px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#C7D1E4;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.6px}
+  code{background:rgba(15,23,42,.6);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#D8E0F0}
+  .code{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.5;color:#C9D3E6}
+  .code .cm{color:#7C8BA8}
+  .code.before{border-left:4px solid var(--red)}
+  .code.after{border-left:4px solid var(--green)}
+  .code del{color:#FF8A8A}
+  .code ins{color:#7BE0A3}
+  .sev{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .crit{background:#3B0D12;color:#FFB4B4;border:1px solid #7A1E26}
+  .high{background:#3A240B;color:#FFD08A;border:1px solid #7A4A12}
+  .med{background:#3A2E0B;color:#FFE08A;border:1px solid #7A5A12}
+  .low{background:#0B2A3A;color:#9AD9F5;border:1px solid #124A63}
+  .info{background:#202A3D;color:#B9C4D8;border:1px solid #33415C}
+  .ok{background:#0B2E1A;color:#8EF0AC;border:1px solid #14532D}
+  .open{background:#3A0D14;color:#FFB4B4;border:1px solid #7A1E26}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin-top:0}
+  ul.tight{margin:8px 0 0;padding-left:18px}
+  ul.tight li{margin:5px 0}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .metric{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .metric .num{font-size:24px;font-weight:900;letter-spacing:-.02em}
+  .metric .num small{font-size:14px;font-weight:700;color:var(--muted)}
+  .metric .lbl{font-size:12.5px;color:#B9C4D8;margin-top:2px}
+  .delta{font-size:11.5px;font-weight:700;margin-top:6px}
+  .up{color:#8EF0AC} .down{color:#9AD9F5} .flat{color:#B9C4D8}
+  .bars{margin-top:14px}
+  .bar-row{display:grid;grid-template-columns:190px 1fr 150px;gap:12px;align-items:center;margin:9px 0;font-size:13px}
+  .bar-track{height:12px;background:#0B1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#FF5A66)}
+  .bar-fill.green{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .bar-fill.blue{background:linear-gradient(90deg,#1D4ED8,#3B82F6)}
+  .bar-fill.violet{background:linear-gradient(90deg,#6D28D9,#7C5CFC)}
+  .bar-val{text-align:right;color:var(--muted);font-size:12.5px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .opt{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .opt.rec{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+  .opt .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+  .opt h4{margin:2px 0 8px;font-size:15.5px}
+  .opt p{margin:0;font-size:13px;color:#B9C4D8}
+  .okline{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:#0B2E1A;border:1px solid #14532D;border-radius:12px;padding:12px 14px;font-size:13.5px}
+  .foot{margin-top:24px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+  .pill{display:inline-block;font-size:11.5px;color:#B9C4D8;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  @media (max-width:640px){.bar-row{grid-template-columns:1fr;gap:4px}.bar-val{text-align:left}}
+  @media print{body{background:#fff;color:#111}.hero,.section,.card,.metric,.opt{background:#fff;border-color:#999}.muted,.help,.sub{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span>PPA · Project Performance Auditor v2.0</span>
+      <span>2026-12-19 · 12:45 (México)</span>
+    </div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span> (panel administrativo)</h1>
+    <p class="sub">Barrida automática de rendimiento, accesibilidad, datos y seguridad sobre el panel multitenant y su PWA. Se verificó el estado real del repositorio, se corrigió un hallazgo de UX (mensaje de éxito al crear una empresa) y se reejecutó la suite completa.</p>
+    <div class="metagrid">
+      <div class="meta"><div class="k">Proyecto auditado</div><div class="v">Hubie SaaS · Madre (Control de Suites) + App (Mi empresa)</div></div>
+      <div class="meta"><div class="k">Versión / build</div><div class="v">SW Madre v7 · App v6 · commit c23fce5</div></div>
+      <div class="meta"><div class="k">Rama</div><div class="v">feature/PPA-2026-12-16</div></div>
+      <div class="meta"><div class="k">Método</div><div class="v">Estático + build + 553 tests + E2E Chromium (demo)</div></div>
+    </div>
+      </div>
+
+      <section>
+        <h2><span aria-hidden="true">🗺️</span> Alcance real vs. rutas del proceso</h2>
+        <div class="card">
+      <table>
+        <thead><tr><th style="width:190px">Ruta esperada por el proceso</th><th style="width:150px">Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+        <tbody>
+          <tr><td><code>madre/index.html</code></td><td><span class="sev info">NO EXISTE</span></td><td><code>madre/app.html</code> — 22,697 B · 78 líneas (ruta de activación)</td></tr>
+          <tr><td><code>template/index.html</code></td><td><span class="sev info">NO EXISTE</span></td><td>Sin archivos; los directorios vacíos se eliminaron en pasadas previas</td></tr>
+          <tr><td><code>panel/index.html</code></td><td><span class="sev info">NO EXISTE</span></td><td>Lógica de panel en <code>assets/admin-console.js</code> — 37,545 B · 622 líneas</td></tr>
+          <tr><td><code>data/*.json</code> vivos</td><td><span class="sev info">SOLO BACKUP</span></td><td>Capa viva: <code>assets/catalog.json</code> — 11,491 B · 441 líneas (10 suites, 41 tools, 6 extras, 3 reglas); copia idéntica en <code>worker/public</code></td></tr>
+          <tr><td><code>scripts/</code></td><td>3 archivos</td><td><code>build-worker-assets.mjs</code> (95 L), <code>migrate.mjs</code> (18 L), <code>migrate-test-db.mjs</code> (109 L) — sintaxis OK</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:12px 0 0">El proceso asumía una estructura anterior. Se auditó lo que existe y está en despliegue, no rutas que ya no alojan código. No es un fallo: es un ajuste de alcance documentado también en <code>presentaciones/2026-12-19_1428_madre.html</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">🔍</span> Problemas encontrados</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th style="width:34px">#</th><th style="width:100px">Severidad</th><th>Hallazgo</th><th style="width:110px">Estado</th><th>Detalle / acción</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td><td><span class="sev med">MEDIO</span></td>
+            <td><strong>El mensaje de éxito al crear una empresa no se mostraba.</strong> <code>createCompany()</code> llamaba a <code>notice()</code> antes de <code>openDetail()</code>; <code>screen('detail')</code> ejecuta <code>notice('')</code> al cambiar de vista y borraba el mensaje.</td>
+            <td><span class="sev ok">CERRADO</span></td>
+            <td>Commit <code>c23fce5</code>: el <code>notice()</code> se movió después de <code>await openDetail()</code>. E2E: se creó <code>test-empresa-02</code> en demo y el detalle mostró «Empresa creada. Ahora puedes configurar su marca, Tools y usuarios.»</td>
+          </tr>
+          <tr>
+            <td>2</td><td><span class="sev info">INFO</span></td>
+            <td>59 nombres de función genéricos repetidos entre 346 archivos JS (<code>reload</code> 58, <code>draw</code> 50, <code>audit</code> 29, <code>q</code> 27, <code>api</code> 26…).</td>
+            <td><span class="sev info">ACEPTADO</span></td>
+            <td>Helpers aislados por módulo/dominio (IIFE por archivo, <code>platform/*</code> por dominio). No es duplicación acoplada: refactorizarlo es cross-cutting y rompería páginas sin caso de uso.</td>
+          </tr>
+          <tr>
+            <td>3</td><td><span class="sev info">INFO</span></td>
+            <td><code>data/backup/</code> y los helpers QA viven fuera de git (respaldos legados 14/16/17/18/19).</td>
+            <td><span class="sev info">RECOMENDACIÓN</span></td>
+            <td>Requiere decisión de retención/commit; no se tocó para no mezclar fuentes de precio.</td>
+          </tr>
+          <tr>
+            <td>4</td><td><span class="sev info">INFO</span></td>
+            <td>38 <code>!important</code> en CSS actual (la pasada anterior contaba 132 en páginas legadas).</td>
+            <td><span class="sev info">ACEPTADO</span></td>
+            <td>Respetan overrides y accesibilidad; no se refactoriza sin cambiar el diseño aprobado.</td>
+          </tr>
+          <tr>
+            <td>5</td><td><span class="sev info">INFO</span></td>
+            <td>Falso positivo de variables CSS: el escáner reportó <code>--pink</code>, <code>--ghost</code> y <code>--primary</code> como sin usar.</td>
+            <td><span class="sev info">CERRADO (verif.)</span></td>
+            <td><code>--pink</code> sí se usa en estilos inline de <code>marca.html</code>/<code>productos.html</code> y en un test; <code>--ghost/--primary</code> no son propiedades definidas. No se eliminó nada.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin:12px 0 0"><strong>Resumen:</strong> 0 críticos · 0 altos · 1 medio (cerrado) · 4 informativos/aceptados. No se reabren hallazgos de pasadas previas: los 2 bajos de la pasada de 04:15 y los 2 medios de guards siguen verificados en la suite.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">🔧</span> Optimizaciones realizadas</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Orden del mensaje de éxito (corrección de UX)</h3>
+        <ul class="tight">
+          <li><code>assets/admin-console.js</code> y su copia compilada en <code>worker/public/assets/admin-console.js</code>.</li>
+          <li>Antes: <code>notice()</code> → <code>openDetail()</code> (mensaje borrado por <code>screen()</code>).</li>
+          <li>Ahora: <code>await openDetail()</code> → <code>notice()</code> (mensaje visible en el detalle).</li>
+          <li>Commit <code>c23fce5</code>; build regenerado; 0 otros archivos tocados.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Build reproducible y verificado</h3>
+        <ul class="tight">
+          <li><code>node scripts/build-worker-assets.mjs</code> → <code>worker/public</code> con 111 archivos.</li>
+          <li>Segundo build: 0 archivos modificados (idempotente).</li>
+          <li><code>diff</code> entre fuentes y despliegue OK para los 2 archivos tocados.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Suite completa reejecutada</h3>
+        <ul class="tight">
+          <li><code>npm test</code> → <strong>553 pass · 0 fail</strong> (≈18,3 s) con el cambio aplicado.</li>
+          <li>Sintaxis: <strong>351/351</strong> archivos JS/MJS con <code>node --check</code>.</li>
+          <li>Incluye las regresiones PWA (íconos 192/512, precache WebP).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. E2E del flujo corregido</h3>
+        <ul class="tight">
+          <li><code>/madre/app.html?demo=1</code>: crear empresa válida → vista «Configurar cliente» + mensaje visible.</li>
+          <li>Catálogo, empresas y formulario: 10 suites, 41 tools, 0 errores de consola/pageerror.</li>
+          <li>Accesibilidad: 146 elementos interactivos, 2 sin nombre (inputs <code>type=color</code> disabled, exempt).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5. Verificaciones sin cambios (no se toca lo que funciona)</h3>
+        <ul class="tight">
+          <li>Catálogo: 10/41/6/3, 0 IDs duplicados, 0 precios inválidos, 0 referencias huérfanas.</li>
+          <li>Enlaces locales: 0 assets rotos (6 <code>/api/auth/google/start</code> son rutas, no archivos).</li>
+          <li>CSS: 18 archivos, 38 <code>!important</code>, 0 variables muertas tras verificar <code>--pink</code> inline.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6. Seguridad revisada</h3>
+        <ul class="tight">
+          <li>Sin <code>eval</code>/<code>new Function</code> en cliente o plataforma.</li>
+          <li>Cookie <code>__Host-hubie_session</code> con <code>Secure; HttpOnly; SameSite=Lax</code>.</li>
+          <li><code>nosniff</code>, CSP sandbox en descargas y límites de origen/cuerpo en la API.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">📊</span> Comparación de código (antes / después)</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="code before">
+          <span class="lbl">createCompany() — antes (c23fce5^)</span><br>
+          await write('/api/admin/tenants','POST',payload);<br>
+          await loadTenants();<span class="cm">// mensaje aquí</span><br>
+          <b>notice</b>('Empresa creada…');<br>
+          await openDetail(tenant.id);<br>
+          <span class="cm">// screen('detail') → notice('') borra el mensaje</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="code after">
+          <span class="lbl">createCompany() — después (c23fce5)</span><br>
+          await write('/api/admin/tenants','POST',payload);<br>
+          await loadTenants();<br>
+          await openDetail(tenant.id);<br>
+          <b>notice</b>('Empresa creada…');<br>
+          <span class="cm">// ahora sí: el detalle ya está pintado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Deltal real de los archivos tocados</h3>
+      <table>
+        <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Delta</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td><code>assets/admin-console.js</code></td><td>619 L · 37,400 B</td><td>622 L · 37,545 B</td><td class="up">+3 L · +145 B</td><td>Reordenación + 2 líneas de comentario</td></tr>
+          <tr><td><code>worker/public/assets/admin-console.js</code></td><td>619 L · 37,400 B</td><td>622 L · 37,545 B</td><td class="up">+3 L · +145 B</td><td>Copia generada por el build</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:10px 0 0">Costo: +290 B en total (dos copias). Beneficio: el mensaje de éxito deja de perderse en el flujo de creación de clientes.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">📈</span> Métricas de mejora</h2>
+    <div class="metrics">
+      <div class="metric"><div class="num">553<span style="font-size:16px">/553</span></div><div class="lbl">tests automáticos pass · 0 fail</div><div class="delta up">Suite completa con el cambio</div></div>
+      <div class="metric"><div class="num">351<span style="font-size:16px">/351</span></div><div class="lbl">JS/MJS con <code>node --check</code> OK</div><div class="delta flat">0 errores de sintaxis</div></div>
+      <div class="metric"><div class="num">111</div><div class="lbl">archivos en <code>worker/public</code></div><div class="delta flat">Build idempotente · diff 0</div></div>
+      <div class="metric"><div class="num">524,385<span style="font-size:16px"> B</span></div><div class="lbl">precache Madre (19 entradas)</div><div class="delta flat">0 archivos faltantes</div></div>
+      <div class="metric"><div class="num">600,252<span style="font-size:16px"> B</span></div><div class="lbl">precache App (26 entradas)</div><div class="delta flat">0 archivos faltantes</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">IDs duplicados · precios inválidos · refs huérfanas</div><div class="delta up">Catálogo 10/41/6/3</div></div>
+      <div class="metric"><div class="num">2<span style="font-size:16px">/2</span></div><div class="lbl">PWAs en E2E · 0 errores de consola</div><div class="delta up">Madre 215 ms · App 197 ms</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">assets locales rotos / variables CSS muertas</div><div class="delta flat">Tras verificar <code>--pink</code> inline</div></div>
+      <div class="metric"><div class="num">146</div><div class="lbl">controles interactivos verificados (2 exentos disabled)</div><div class="delta up">Accesibilidad: 0 sin nombre válidos</div></div>
+      <div class="metric"><div class="num">+290<span style="font-size:16px"> B</span></div><div class="lbl">costo total del cambio (2 copias)</div><div class="delta flat">Tamaño: +3 líneas</div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Gráficos de verificación</h3>
+      <div class="bars">
+        <div class="bar-row"><div>Pruebas automáticas</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">553/553 · 100%</div></div>
+        <div class="bar-row"><div>Sintaxis JS/MJS</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">351/351 · 100%</div></div>
+        <div class="bar-row"><div>Build reproducible</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">111 archivos · diff 0</div></div>
+        <div class="bar-row"><div>Integridad del catálogo</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">0 incidencias</div></div>
+        <div class="bar-row"><div>Verificación E2E</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">2/2 · 0 errores</div></div>
+        <div class="bar-row"><div>Enlaces locales</div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><div class="bar-val">0 rotos</div></div>
+      </div>
+      <p class="muted" style="margin:12px 0 0">Los porcentajes son pasados sobre el total verificado, no estimaciones. El precache se calculó sumando los bytes reales de las rutas declaradas en <code>madre/sw.js</code> y <code>app/sw.js</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">✅</span> Verificación ejecutada</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Verificación</th><th>Resultado</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Suite <code>node --test tests/*.test.mjs</code></td><td><strong>553 pass · 0 fail</strong> (≈18,3 s)</td><td>Incluye regresiones PWA y de datos</td></tr>
+          <tr><td>Sintaxis JS/MJS (351 archivos)</td><td>351/351 OK</td><td><code>node --check</code> sobre todo el repo</td></tr>
+          <tr><td>Build de despliegue</td><td>111 archivos · 0 diff tras rebuild</td><td><code>scripts/build-worker-assets.mjs</code></td></tr>
+          <tr><td>Manifiestos / service workers</td><td>JSON válidos · 0 rutas de precache faltantes</td><td><code>madre/sw.js</code> v7 (19) · <code>app/sw.js</code> v6 (26)</td></tr>
+          <tr><td>E2E Chromium (demo)</td><td>2/2 HTTP 200 · 0 console/pageerrors</td><td>Madre 215 ms · App 197 ms · 146 controles interactivos</td></tr>
+          <tr><td>Flujo de creación (regresión)</td><td>Mensaje visible en el detalle</td><td>Creación de <code>test-empresa-02</code> en demo</td></tr>
+          <tr><td>Integridad de datos</td><td>10 suites · 41 tools · 6 extras · 3 reglas</td><td>0 duplicados, 0 precios inválidos, 0 huérfanos</td></tr>
+          <tr><td>Enlaces locales</td><td>0 assets rotos</td><td>6 rutas <code>/api/*</code> excluidas (endpoints, no archivos)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span aria-hidden="true">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <span class="tag">Recomendada · A</span>
+        <h4>Rama secundaria + PR</h4>
+        <p><code>c23fce5</code> está en <code>feature/PPA-2026-12-16</code>. Abrir PR, CI con 553 tests y merge a <code>main</code>; desplegar con <code>wrangler deploy</code> fuera de esta ejecución. Revertible por commit.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">B</span>
+        <h4>Sobrescribir main directamente</h4>
+        <p>Merge del commit sin PR. Más rápido, pero pierde revisión y un revert arrastra todo el commit (solo 2 archivos y +290 B).</p>
+      </div>
+      <div class="opt">
+        <span class="tag">C</span>
+        <h4>Solo reporte (no ejecutar)</h4>
+        <p>Dejar el commit como está y no desplegar. Seguro, pero el mensaje de éxito sigue perdido en producción hasta el próximo despliegue.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">D</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p>Ejemplo: solo la fuente sin build (deja <code>worker/public</code> desincronizado) o solo el build sin commit. No recomendado: el servicio sirve <code>worker/public</code>.</p>
+      </div>
+    </div>
+    <div class="okline">
+      <span>✅</span>
+      <span><strong>Estado:</strong> cambio aplicado, build regenerado y verificado en rama <code>feature/PPA-2026-12-16</code>, commit <code>c23fce5</code>, 553/553 tests y E2E del flujo. Pendiente de decisión: merge/despliegue.</span>
+    </div>
+  </section>
+
+  <div class="foot">
+    <strong>PPA · Project Performance Auditor v2.0</strong> · 2026-12-19 12:45 (México) · Hubie SaaS · commit c23fce5 · 553/553 tests · E2E 2/2 sin errores.<br>
+    Los datos de demostración son ficticios; no se consultó Turso ni Stripe. Presentación generada a partir de evidencia de ejecución real: tamaño, diff, build, tests y navegador.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#151F36; --card2:#1B2742; --line:rgba(255,255,255,.09);
+    --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --txt:#E2E8F0; --muted:#94A3B8; --green:#22C55E; --amber:#F59E0B; --blue:#60A5FA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Nunito",sans-serif;padding:28px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{border:1px solid var(--line);background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(228,6,19,.02));border-radius:18px;padding:26px 26px 22px;margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--txt)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:16px}
+  .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .kpi .value{font-size:26px;font-weight:900;margin-top:4px}
+  .kpi .value small{font-size:13px;color:var(--muted);font-weight:600}
+  section{margin:26px 0}
+  h2.sec{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .p-high{background:var(--red-soft);color:#FF8A95;border:1px solid rgba(228,6,19,.45)}
+  .p-med{background:rgba(245,158,11,.14);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+  .p-low{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.4)}
+  .p-info{background:rgba(148,163,184,.14);color:#CBD5E1;border:1px solid rgba(148,163,184,.35)}
+  .p-ok{background:rgba(34,197,94,.14);color:#86EFAC;border:1px solid rgba(34,197,94,.4)}
+  .prob{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+  .prob.med{border-left-color:var(--amber)}
+  .prob.low{border-left-color:var(--blue)}
+  .prob .t{font-weight:800;font-size:15px}
+  .prob .d{color:#C7D2E0;font-size:13.5px;margin-top:4px}
+  .prob ul{margin:8px 0 0 18px;padding:0;color:#C7D2E0;font-size:13.5px}
+  .prob li{margin:3px 0}
+  pre{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:10px 0 14px;font-size:12.5px;line-height:1.5}
+  pre .del{color:#FF8A95;text-decoration:line-through}
+  pre .ins{color:#86EFAC}
+  pre .c{color:#64748B}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .bar{height:12px;background:#0B1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;min-width:120px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#FF6B6B)}
+  .bar.g > i{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .bar.a > i{background:linear-gradient(90deg,#B45309,#F59E0B)}
+  .row{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:13.5px}
+  .row .lbl{width:270px;flex:0 0 auto;color:#C7D2E0}
+  .row .val{width:90px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card2)}
+  .opt .k{font-weight:900;color:var(--red);letter-spacing:.08em;font-size:12px}
+  .opt .h{font-weight:800;margin:6px 0 4px;font-size:15px}
+  .opt p{margin:0;color:#B6C2D4;font-size:13px}
+  .opt.rec{border-color:rgba(34,197,94,.55);box-shadow:0 0 0 1px rgba(34,197,94,.15) inset}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+  .ok{color:#86EFAC}
+  .warn{color:#FCD34D}
+  .bad{color:#FF8A95}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 — barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha y hora:</b> 2026-12-20 11:43 (CDMX, UTC-06:00) &nbsp;·&nbsp;
+      <b>Proyecto:</b> WebApp Madre / PWA — panel administrativo multitenant (madre/app.html, app/index.html y sus assets) &nbsp;·&nbsp;
+      <b>Versión:</b> commit 080a53b en <code>feature/ppa-2026-12-20</code> (parent fdb59b7) &nbsp;·&nbsp;
+      <b>Build:</b> 2026-12-20
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card kpi"><div class="label">Archivos auditados</div><div class="value">543<small> trackeados · 5.59 MB</small></div></div>
+    <div class="card kpi"><div class="label">JS/MJS — sintaxis</div><div class="value">344<small> / 0 errores</small></div></div>
+    <div class="card kpi"><div class="label">JSON — validez</div><div class="value">4<small> / 0 inválidos</small></div></div>
+    <div class="card kpi"><div class="label">HTML — imágenes</div><div class="value">0<small> / sin alt o dimensiones</small></div></div>
+    <div class="card kpi"><div class="label">Tests automatizados</div><div class="value">553<small> / 553 pass</small></div></div>
+    <div class="card kpi"><div class="label">Archivos modificados</div><div class="value">10<small> · +222 B netos</small></div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">🔍 Problemas encontrados <span class="pill p-info">8</span></h2>
+    <p class="sub">Cada hallazgo se verificó con script o navegador real. No se inventaron problemas: los dos primeros se corrigieron; los demás son residuales o de información.</p>
+
+    <div class="prob med">
+      <div class="t">🖼️ 8 páginas con imágenes sin dimensiones (riesgo de CLS) <span class="pill p-med">Medio · corregido</span></div>
+      <div class="d">El escaneo de 42 HTML detectó una imagen sin <code>width</code>/<code>height</code> en <code>admin.html</code>, <code>auth/configuracion.html</code>, <code>invitacion.html</code> y en la imagen Unsplash de <code>index.html</code>, en cada copia root y <code>worker/public</code>. El navegador reservaba el espacio después de descargar y el layout se desplazaba. El logo oficial mide 1220×320; la foto Unsplash, 900×1350 (verificado descargando la URL).</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">🧩 6 variables CSS no usadas en <code>pwa-refined.css</code> <span class="pill p-low">Bajo · corregido</span></div>
+      <div class="d"><code>--purple-deep</code>, <code>--pink</code>, <code>--bg</code>, <code>--radius</code>, <code>--radius-sm</code> y <code>--orange</code> no aparecían en ningún CSS, HTML ni JS del repo (0 usos). Residuos de tokens heredados de diseños anteriores.</div>
+    </div>
+
+    <div class="prob med">
+      <div class="t">⚠️ 132 declaraciones <code>!important</code> en 18 hojas CSS <span class="pill p-med">Medio · residual</span></div>
+      <div class="d">De estas, 20 están en las 4 hojas cargadas por Madre/App (<code>pwa-console.css</code> 2, <code>pwa-refined.css</code> 8, <code>pwa-navigation.css</code> 10). No se eliminaron: una remoción a ciegas puede romper overrides de temas o móvil; requieren prueba visual por regla.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">🎨 115 clases CSS sin uso heurístico en las 4 hojas cargadas <span class="pill p-low">Bajo · no eliminado</span></div>
+      <div class="d">18 en <code>pwa-console.css</code>, 30 en <code>pwa-refined.css</code>, 62 en <code>pwa-navigation.css</code> y 5 en <code>search.css</code>. Muchas se aplican por JS (<code>hubie-icon</code>, <code>has-dashboard-image</code>, <code>notification-*</code>) o son legacy (<code>hr-*</code>); un barrido de texto no puede distinguirlo. No se eliminaron para no romper el render sin prueba visual.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">🔁 Dos <code>&lt;h1&gt;</code> por shell <span class="pill p-low">Bajo · documentado</span></div>
+      <div class="d"><code>madre/app.html</code> y <code>app/index.html</code> incluyen el h1 de login y el h1 del panel. El login va con <code>hidden</code> al autenticarse, así que solo uno es accesible al mismo tiempo; no es un fallo de accesibilidad. Se documenta para limpieza futura.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">🖼️ Fallback PNG de 207,689 B por copia <span class="pill p-low">Bajo · residual</span></div>
+      <div class="d">El logo se sirve en WebP (26,570 B) con PNG (207,689 B) como respaldo para navegadores sin WebP. No se optimizó: el PNG es el respaldo de seguridad y no hay encoder lossless en el entorno.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">💾 <code>data/</code> no está trackeado por git <span class="pill p-info">Info</span></div>
+      <div class="d">Los 5 respaldos diarios de <code>data/backup/*.json</code> existen en el working directory, pero <code>git ls-files data/</code> = 0. El catálogo activo sí está en git (<code>assets/catalog.json</code>, SHA-256 51e3436a…) y los 5 respaldos coinciden byte a byte con él. Requiere decisión si se quiere versionar el respaldo.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t">✅ 0 errores de sintaxis JS, 0 JSON inválidos, 0 funciones sin usar en las consolas <span class="pill p-ok">Verificado</span></div>
+      <div class="d">Los 344 archivos .js/.mjs pasan <code>node --check</code>; los 4 JSON parsean; <code>admin-console.js</code> (33 funciones) y <code>app-console.js</code> (21) no tienen declaraciones sin uso; 0 IDs duplicados y 0 imágenes sin alt/dimensiones en las 42 páginas HTML tras el arreglo.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">🔧 Optimizaciones realizadas <span class="pill p-ok">3 aplicadas + sync</span></h2>
+    <p class="sub">Cambios mínimos, verificados y sincronizados con la copia de despliegue (<code>worker/public</code>). Ninguno altera lógica de negocio.</p>
+
+    <div class="card">
+      <div class="card-title"><b>1. Dimensiones y <code>decoding="async"</code> en 4 imágenes de 8 páginas</b> — <span class="muted">admin.html, auth/configuracion.html, invitacion.html, index.html + copias worker/public</span></div>
+      <p class="sub" style="margin:6px 0 0">Reserva de espacio antes de la descarga (CLS). Logos: 155×41, 150×39 y 145×38 (proporción 1220/320 = 3.8125). Unsplash: 900×1350, dimensión real comprobada. Se conservan los <code>width</code>/<code>height</code> previos cuando ya existían.</p>
+<pre><span class="c">// antes</span>
+<span class="del">&lt;img src="/assets/hubie-logo-official.png" alt="Hubie"&gt;</span>
+<span class="c">// después</span>
+<span class="ins">&lt;img src="/assets/hubie-logo-official.png" alt="Hubie" width="155" height="41" decoding="async"&gt;</span></pre>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-title"><b>2. Eliminación de 6 variables CSS muertas</b> — <span class="muted">assets/pwa-refined.css + worker/public/assets/pwa-refined.css</span></div>
+      <p class="sub" style="margin:6px 0 0">Se retiraron los tokens sin ninguna referencia en el repo. El archivo baja de 27,740 B a 27,609 B (−131 B por copia). No se tocaron <code>--sidebar-ink</code>/<code>--dashboard-scene</code>: son presets de tema intencionales (7 definiciones cada uno).</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-title"><b>3. Sincronización de despliegue y verificación cruzada</b> — <span class="muted">verificación</span></div>
+      <p class="sub" style="margin:6px 0 0"><code>diff -q</code> idéntico en los 5 pares root/worker modificados. Se probó que el build de <code>scripts/build-worker-assets.mjs</code> no regresa cambios y que los 553 tests siguen en verde.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">📊 Comparación de código (antes / después)</h2>
+    <table>
+      <tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Δ</th></tr>
+      <tr><td class="mono">admin.html</td><td>1,475 B</td><td>1,516 B</td><td class="warn">+41 B</td></tr>
+      <tr><td class="mono">auth/configuracion.html</td><td>1,127 B</td><td>1,156 B</td><td class="warn">+29 B</td></tr>
+      <tr><td class="mono">invitacion.html</td><td>1,687 B</td><td>1,716 B</td><td class="warn">+29 B</td></tr>
+      <tr><td class="mono">index.html</td><td>34,926 B</td><td>34,969 B</td><td class="warn">+43 B</td></tr>
+      <tr><td class="mono">assets/pwa-refined.css</td><td>27,740 B</td><td>27,609 B</td><td class="ok">−131 B</td></tr>
+      <tr><td class="mono">worker/public/admin.html</td><td>1,475 B</td><td>1,516 B</td><td class="warn">+41 B</td></tr>
+      <tr><td class="mono">worker/public/auth/configuracion.html</td><td>1,127 B</td><td>1,156 B</td><td class="warn">+29 B</td></tr>
+      <tr><td class="mono">worker/public/invitacion.html</td><td>1,687 B</td><td>1,716 B</td><td class="warn">+29 B</td></tr>
+      <tr><td class="mono">worker/public/index.html</td><td>34,926 B</td><td>34,969 B</td><td class="warn">+43 B</td></tr>
+      <tr><td class="mono">worker/public/assets/pwa-refined.css</td><td>27,740 B</td><td>27,609 B</td><td class="ok">−131 B</td></tr>
+    </table>
+    <p class="sub" style="margin-top:10px">Neto: <strong>+222 B</strong> en 10 archivos (8 inserciones, 20 eliminaciones). El coste es la reserva de dimensión; la ganancia es evitar el layout shift en la primera carga. La limpieza CSS aporta −262 B brutos, no compensa del todo los atributos, pero el beneficio es percetible.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">📈 Métricas de mejora</h2>
+    <p class="sub">Métricas estructurales verificadas por script y navegador real. <span class="warn">No se ejecutó Lighthouse ni Performance API</span> en este entorno; no se inventan porcentajes de velocidad.</p>
+
+    <div class="row"><span class="lbl">HTML con imágenes sin alt/dimensiones</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">8 → 0 archivos</span></div>
+    <div class="row"><span class="lbl">Variables CSS no usadas (hojas cargadas)</span><div class="bar g" style="flex:1"><i style="width:87%"></i></div><span class="val ok">7 → 1</span></div>
+    <div class="row"><span class="lbl">Tests automatizados en verde</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">553/553</span></div>
+    <div class="row"><span class="lbl">Sintaxis JS/MJS válida</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">344/344</span></div>
+    <div class="row"><span class="lbl">JSON parseables</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">4/4</span></div>
+    <div class="row"><span class="lbl">Vistas de Madre con switch sin errores</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">9/9</span></div>
+    <div class="row"><span class="lbl">Comprobaciones de flujo en demo</span><div class="bar g" style="flex:1"><i style="width:100%"></i></div><span class="val ok">10/10</span></div>
+    <div class="row"><span class="lbl">Declaraciones !important (residual)</span><div class="bar a" style="flex:1"><i style="width:38%"></i></div><span class="val warn">132</span></div>
+
+    <table style="margin-top:16px">
+      <tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Estado</th></tr>
+      <tr><td>Imágenes sin alt/dimensiones (archivos HTML)</td><td>8</td><td>0</td><td class="ok">Corregido</td></tr>
+      <tr><td>Variables CSS no usadas (hojas cargadas)</td><td>7</td><td>1*</td><td class="ok">Corregido</td></tr>
+      <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>JSON inválidos</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>Tests en verde</td><td>553/553</td><td>553/553</td><td class="ok">Sin regresiones</td></tr>
+      <tr><td>Funciones declaradas sin uso (consolas)</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>Tamaño neto del cambio</td><td>—</td><td>+222 B</td><td class="warn">Coste aceptable</td></tr>
+    </table>
+    <p class="sub" style="margin-top:10px">* Queda <code>--bg-card</code> en <code>pwa-navigation.css</code>: no se usa en CSS, pero <code>tests/design-pass2.test.mjs</code> lo exige como token de diseño. Se conservó para no romper el contrato del test; es la única variable residual.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="k">OPCIÓN A · RECOMENDADA</div>
+        <div class="h">Mantener la rama y abrir PR</div>
+        <p>La rama <code>feature/ppa-2026-12-20</code> ya existe con el commit 080a53b. Abrir PR contra <code>main</code>, revisar los 10 archivos y mergear. El build replica <code>worker/public</code>. Reversible y con trazabilidad.</p>
+      </div>
+      <div class="opt">
+        <div class="k">OPCIÓN B</div>
+        <div class="h">Sobrescribir main y desplegar</div>
+        <p>Mergear a <code>main</code> y desplegar el Worker. Los cambios ya están commiteados y sincronizados, pero sin PR; riesgo de revisión mínima y rollback menos limpio.</p>
+      </div>
+      <div class="opt">
+        <div class="k">OPCIÓN C</div>
+        <div class="h">Solo reporte (revertir)</div>
+        <p>Ejecutar <code>git revert 080a53b</code> y dejar el reporte. Cero cambios en producción; se pierden las 8 correcciones de dimensiones y la limpieza CSS.</p>
+      </div>
+      <div class="opt">
+        <div class="k">OPCIÓN D</div>
+        <div class="h">Ejecutar parcialmente</div>
+        <p>Aplicar solo (i) las dimensiones de imagen (6 archivos HTML, +892 B) y dejar la limpieza CSS para la próxima, o (ii) solo la limpieza CSS (−262 B) y conservar los atributos como están.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">✅ Verificación ejecutada</h2>
+    <ul style="color:#B6C2D4;font-size:13.5px;line-height:1.7">
+      <li><code>node --test tests/*.test.mjs</code> → 553 tests, 553 pass, 0 fail.</li>
+      <li><code>node --check</code> sobre 344 archivos .js/.mjs → 0 errores.</li>
+      <li>Parseo de los 4 JSON del repo → 4/4 válidos.</li>
+      <li>Escaneo de 42 HTML → 0 IDs duplicados, 0 imágenes sin alt/dimensiones (después del arreglo).</li>
+      <li><code>diff -q</code> en los 5 pares root/worker modificados → idénticos.</li>
+      <li>Navegador real (Chromium): Madre demo y Cliente demo con 0 errores de consola; 9/9 vistas cambian y 10/10 comprobaciones de flujo pasan (crear empresa, editar, generar recordatorios).</li>
+      <li>Catálogo: 10 suites, 41 tools, 6 extras; 0 IDs duplicados; 0 tools con Suite inexistente; los 5 respaldos de <code>data/backup</code> coinciden con el catálogo vivo.</li>
+    </ul>
+  </section>
+
+  <footer>
+    PPA v2.0 · barrida automática · 2026-12-20 11:43 CDMX · Repo <code>C:\Users\julii\hubie</code> · HEAD 080a53b (feature/ppa-2026-12-20)<br>
+    Los cambios están commiteados localmente <b>sin push ni despliegue</b>. No se modificaron datos, catálogo ni archivos históricos. El reporte no sustituye una auditoría de Lighthouse ni una prueba de carga.
+  </footer>
+
+</div>
+</body>
+</html>

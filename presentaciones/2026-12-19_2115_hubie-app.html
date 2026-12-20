@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie App</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#151F36; --card2:#1B2742; --line:rgba(255,255,255,.09);
+    --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --txt:#E2E8F0; --muted:#94A3B8; --green:#22C55E; --amber:#F59E0B; --blue:#60A5FA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Nunito",sans-serif;padding:28px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{border:1px solid var(--line);background:linear-gradient(180deg,rgba(228,6,19,.16),rgba(228,6,19,.02));border-radius:18px;padding:26px 26px 22px;margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:13px}
+  .meta b{color:var(--txt)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:16px}
+  .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .kpi .value{font-size:26px;font-weight:900;margin-top:4px}
+  .kpi .value small{font-size:13px;color:var(--muted);font-weight:600}
+  section{margin:26px 0}
+  h2.sec{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .p-high{background:var(--red-soft);color:#FF8A95;border:1px solid rgba(228,6,19,.45)}
+  .p-med{background:rgba(245,158,11,.14);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+  .p-low{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.4)}
+  .p-info{background:rgba(148,163,184,.14);color:#CBD5E1;border:1px solid rgba(148,163,184,.35)}
+  .p-ok{background:rgba(34,197,94,.14);color:#86EFAC;border:1px solid rgba(34,197,94,.4)}
+  .prob{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+  .prob.med{border-left-color:var(--amber)}
+  .prob.low{border-left-color:var(--blue)}
+  .prob .t{font-weight:800;font-size:15px}
+  .prob .d{color:var(--muted);font-size:13px;margin-top:4px}
+  .prob .fix{margin-top:8px;font-size:13px}
+  .fix b{color:var(--green)}
+  pre{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.5;margin:10px 0 0}
+  .pre-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800;margin:16px 0 0}
+  .before{color:#FCA5A5}
+  .after{color:#86EFAC}
+  .add{background:rgba(34,197,94,.10)}
+  .del{background:rgba(228,6,19,.10)}
+  .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#FF5A68)}
+  .bar.green > i{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:10px 0 4px}
+  .row .n{font-weight:800}
+  .muted{color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .opt .letter{font-weight:900;color:var(--red);font-size:18px}
+  .opt h3{margin:4px 0 6px;font-size:15px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt.rec{border-color:rgba(228,6,19,.6);background:linear-gradient(180deg,rgba(228,6,19,.14),var(--card))}
+  .ask{border:1px solid rgba(228,6,19,.5);background:linear-gradient(180deg,rgba(228,6,19,.16),var(--card));border-radius:16px;padding:20px 22px;margin-top:28px}
+  .ask p{margin:8px 0 0}
+  footer{color:var(--muted);font-size:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+  ul{margin:8px 0 0 18px;padding:0}
+  li{margin:4px 0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie App</span></h1>
+    <div class="meta">
+      <b>19/12/2026</b> · 21:19 CST (UTC-06:00) · Proyecto: <b>app/</b> (PWA cliente) + barrida repo-wide ·
+      Versión: commit <code>a99e2fd</code> en rama <code>feature/PPA-2026-12-16</code> · catálogo v3 ·
+      SW <code>hubie-client-pwa-surveys-v7</code> / <code>hubie-madre-pwa-premium-v8</code>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card kpi"><div class="label">Estado</div><div class="value" style="color:#86EFAC">OK con 3 bloqueos</div><div class="muted" style="font-size:12px">0 fallos de QA · 553/553 tests</div></div>
+    <div class="card kpi"><div class="label">Problemas</div><div class="value">7</div><div class="muted" style="font-size:12px">1 alto · 2 medios · 2 bajos · 2 informativos</div></div>
+    <div class="card kpi"><div class="label">Optimizaciones</div><div class="value">3</div><div class="muted" style="font-size:12px">1 aplicada · 2 verificadas</div></div>
+    <div class="card kpi"><div class="label">Salud del repo</div><div class="value">553<small>/553</small></div><div class="muted" style="font-size:12px">0 fallos · 17/17 JSON · build sincronizado</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">🔍 1. Alcance e inventario real</h2>
+    <p class="sub">Verificado con terminal sobre <code>C:\Users\julii\hubie</code>. La estructura del prompt (<code>madre/index.html</code>, <code>template/</code>, <code>panel/</code>, <code>data/*.json</code> raíz) no existe en el repo; se auditó la real y se reporta la diferencia.</p>
+    <table>
+      <tr><th>Ruta</th><th>Tamaño / líneas</th><th>Hallazgo</th></tr>
+      <tr><td><code>app/index.html</code></td><td>14,445 B · 32 ln</td><td>Shell PWA cliente: 77 IDs, 0 duplicados, 2 imgs con alt, 16 botones y 5 controles sin etiqueta: 0. 1 módulo JS. Sin <code>meta description</code> (app <code>noindex</code>).</td></tr>
+      <tr><td><code>assets/app-console.js</code></td><td>31,400 B · 488 ln</td><td>Lógica cliente. Commit <code>eb57799</code>: <code>suiteOptions</code> con Suite legacy y ocultación de migración/equipo/historial. Build sincronizado.</td></tr>
+      <tr><td><code>app/sw.js</code></td><td>1,689 B · 21 ln</td><td>Precache 26 rutas / 600,326 B (0.57 MB), v7. 0 rutas faltantes.</td></tr>
+      <tr><td><code>madre/app.html</code></td><td>22,697 B · 79 ln</td><td>Shell admin: 71 IDs, 0 duplicados, 2 imgs con alt, 23 botones y 14 controles sin etiqueta: 0. 1 módulo JS.</td></tr>
+      <tr><td><code>assets/admin-console.js</code></td><td>38,547 B · 628 ln</td><td>Lógica admin. Mismo <code>suiteOptions</code> legacy que app. Build sincronizado.</td></tr>
+      <tr><td><code>madre/sw.js</code></td><td>1,460 B · 19 ln</td><td>Precache 19 rutas / 525,387 B (0.50 MB), v8. 0 rutas faltantes. 1 aviso: no precachea el PNG fallback (el WebP sí).</td></tr>
+      <tr><td><code>assets/catalog.json</code></td><td>11,491 B · 442 ln</td><td>10 Suites · 41 Tools · 6 Extras. <code>complete:false</code> (v3). 0 IDs duplicados.</td></tr>
+      <tr><td><code>platform/*.mjs</code> (5 archivos)</td><td>−45 líneas (neto −44)</td><td>Eliminados 7 exports y 1 constante sin consumidores (commit <code>a99e2fd</code>). <code>node --check</code> OK.</td></tr>
+      <tr><td><code>data/backup/legados/*.json</code></td><td>7 archivos</td><td>Suites 14 · tools 30 · extras 6 · insumos 15 · servicios 10 · tools_extras 46 · reglas 5 claves. 0 IDs duplicados.</td></tr>
+      <tr><td><code>scripts/build-worker-assets.mjs</code></td><td>4,002 B · 96 ln</td><td>Build de Worker; QA confirma espejos <code>worker/public</code> idénticos.</td></tr>
+      <tr><td><code>worker/public/</code></td><td>build</td><td>Espejo generado; QA 0 desalineaciones con <code>assets/</code>.</td></tr>
+    </table>
+    <p class="sub" style="margin-top:12px"><b>No existen:</b> <code>template/</code>, <code>panel/</code> y <code>data/*.json</code> a nivel raíz. La capa de datos viva es <code>assets/catalog.json</code>; los respaldos viven en <code>data/backup/</code>. El repo es Workers + Turso (no Next/Supabase).</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🔎 2. Problemas encontrados</h2>
+
+    <div class="prob">
+      <div class="t"><span class="pill p-high">Alto</span> Los arreglos PPA viven solo en rama local: main está en b713495 y no hay remoto con HEAD</div>
+      <div class="d"><code>feature/PPA-2026-12-16</code> está 13 commits por delante de <code>main</code> (51 archivos, +1,089/−235). Incluye <code>eb57799</code> (fix de Suite legacy en ambos consoles + SW v7/v8) y <code>a99e2fd</code> (dead code de hoy). Ningún branch remoto contiene HEAD: no se ha hecho push. Si el despliegue usa <code>main</code>, el fix de Suite y los SW nuevos no están en producción; si usa la rama, sí.</div>
+      <div class="fix"><b>Decisión requerida:</b> merge a main + push (opción A), deploy directo de rama (B), o revertir el dead code (C). No se ha modificado la rama de despliegue sin aprobación.</div>
+    </div>
+
+    <div class="prob med">
+      <div class="t"><span class="pill p-med">Medio</span> El catálogo vivo es incompleto y la UI no lo advierte</div>
+      <div class="d"><code>catalog.json</code> declara <code>complete:false</code>, pero ningún panel lo lee. Vive con 10/14 Suites (faltan S011–S014) y 41/30 tools del legado (31 T… nuevas y 20 C… sin correspondencia directa). El Resumen muestra “Suites: 10 / Tools: 41” como si fueran el catálogo completo. Requiere decisión de Julio: completar, reimportar o archivar.</div>
+      <div class="fix"><b>No corregido en código:</b> es una decisión de datos, no un bug de UI. Se documenta y se propone en las opciones.</div>
+    </div>
+
+    <div class="prob med">
+      <div class="t"><span class="pill p-med">Medio</span> Duplicación estructural en 20+ módulos (no refactorizada)</div>
+      <div class="d">1,725 funciones analizadas, 1,118 cuerpos &gt;120 caracteres, 390 grupos duplicados y 449 copias extra (mayoría helpers de 1 línea). Los bloques sustanciales: <code>tabButton</code>/<code>drawTabs</code>/<code>loadDashboard</code>/<code>showTab</code> en los módulos operacionales (accounting, attendance, employees, helpdesk, marketing, projects, sales-orders, stock, surveys, tasks, training) y <code>strictKeys</code>/<code>str</code> en 10 dominios de plataforma; <code>validDate</code> en 7 y <code>saveBlob</code> en 8.</div>
+      <div class="fix"><b>No refactorizado:</b> extraer un helper compartido toca 20+ archivos y puede cambiar comportamiento por módulo. Los 553 tests lo detectarían, pero el coste/beneficio no justifica una barrida automática. Se recomienda un plan de deduplicación por dominio, no un commit suelto.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t"><span class="pill p-low">Bajo</span> CSS de mantenimiento: 66 <code>!important</code> y 7 reglas con propiedad repetida</div>
+      <div class="d">En CSS fuente: 66 <code>!important</code> (132 contando el espejo de build), 7 reglas con declaración repetida (1 en <code>pwa-console.css</code>, 4 en <code>pwa-navigation.css</code>, 2 en <code>pwa-refined.css</code>) y 10 variables redefinidas en esos tres archivos. No rompe el render; dificulta mantenimiento y sobrescribe cascadas.</div>
+      <div class="fix"><b>Pendiente:</b> limpieza de baja prioridad, sin tocar diseño sin revisión visual.</div>
+    </div>
+
+    <div class="prob low">
+      <div class="t"><span class="pill p-low">Bajo</span> Precache dominado por <code>demo-backend.js</code> (289 KB de 600/525 KB)</div>
+      <div class="d">App precachea 26 rutas / 600,326 B; Madre 19 / 525,387 B. <code>demo-backend.js</code> (289,438 B) es 48% del precache de App y 55% del de Madre. Es código solo de demo, pero se precachea para que la demo funcione offline. Trade-off: tamaño de instalación vs. demo offline.</div>
+      <div class="fix"><b>No cambiado:</b> quitarlo del precache aumenta el tamaño de instalación pero pierde demo offline; requiere decisión de producto.</div>
+    </div>
+
+    <div class="prob" style="border-left-color:var(--muted)">
+      <div class="t"><span class="pill p-info">Info</span> Accesibilidad y seguridad limpias en las dos shells</div>
+      <div class="d">App y Madre: 0 IDs duplicados, 0 imágenes sin alt, 0 botones sin nombre accesible, 0 controles sin label/aria. JS: 0 <code>eval</code>/<code>new Function</code>; 42 asignaciones <code>innerHTML</code> en el repo (incl. espejo de build) todas con <code>escape()</code>; 2 <code>document.write</code> solo en la ventana de impresión, con título y datos escapados; 0 <code>localStorage.setItem</code>; 4 <code>sessionStorage.setItem</code> solo en el portal (por pestaña). No hay <code>target="_blank"</code> sin <code>rel</code>.</div>
+      <div class="fix"><b>Verificado:</b> sin hallazgos críticos. El aviso de QA de Madre (PNG fallback no precacheado) es cosmético: el WebP sí está en precache.</div>
+    </div>
+
+    <div class="prob" style="border-left-color:var(--muted)">
+      <div class="t"><span class="pill p-info">Info</span> Imágenes y detalles menores</div>
+      <div class="d">40 archivos de imagen / 516,600 B (incl. espejo de build); 20 duplicados por md5 son espejos <code>assets/</code> ↔ <code>worker/public/</code>, no desperdicio. El logo PNG (207,689 B, 1220×320) se sirve como fallback con WebP 26,570 B vía <code>&lt;picture&gt;</code>. Los <code>&lt;img&gt;</code> sin <code>loading="lazy"</code> son logos de encabezado (arriba del pliegue), no contenido diferido. <code>app/index.html</code> no tiene <code>meta description</code> (app <code>noindex</code>).</div>
+      <div class="fix"><b>Sin acción obligatoria:</b> lazy loading no aplica a logos above fold; la description es cosmética.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">🔧 3. Optimizaciones realizadas</h2>
+    <p class="sub">Aplicadas y verificadas en el árbol de trabajo (rama <code>feature/PPA-2026-12-16</code>). No commiteadas a <code>main</code> ni desplegadas.</p>
+
+    <div class="card">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>1. Eliminar código muerto: 7 exports y 1 constante sin consumidores</span>
+        <span class="pill p-ok">Aplicado · a99e2fd</span>
+      </h2>
+      <p class="muted" style="margin:0;font-size:13px">Removidos <code>setMemberToolPermission</code>, <code>markCheckoutOrderPaid</code>, <code>normalizePeriodStatus</code>, <code>caseWriteAllowed</code>, <code>validPeriodId</code>, <code>formatHours</code> y <code>PERIOD_STATUSES</code>, más la constante local <code>uuid</code> de <code>payroll-domain.mjs</code>. Todos con 0 referencias en el repo (server, tests y build incluidos). 45 líneas eliminadas (1 ajuste de formato; neto −44).</p>
+      <pre class="before"><code>// platform/member-tools-p0.mjs
+-export async function setMemberToolPermission(token,slug,userId,toolId,access){ ... }
+-export async function setMemberToolPermissionsBulk(token,slug,userId,permissions){ ... }
+
+// platform/payroll-domain.mjs
+-export function normalizePeriodStatus(input){ ... }
+-export function validPeriodId(id){ ... }
+-export const PERIOD_STATUSES=new Set([...]);</code></pre>
+      <pre class="after"><code>// Quedan las variantes bulk y las funciones usadas por el servidor:
+export async function setMemberToolPermissionsBulk(token,slug,userId,permissions){ ... }
+export function periodBaseCents(salarioMensualCents,tipo){ ... }
+export function computeReceipt(baseCents,concepts){ ... }</code></pre>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>2. Verificar el commit eb57799 (Suite legacy + SW v7/v8)</span>
+        <span class="pill p-ok">Verificado</span>
+      </h2>
+      <ul class="muted" style="font-size:13px">
+        <li><code>suiteOptions(select,currentId)</code> preserva la Suite actual cuando no está en el catálogo, en <code>admin-console.js</code> y <code>app-console.js</code>.</li>
+        <li>SW App v7 / Madre v8 con precache ampliado; 0 rutas precacheadas inexistentes.</li>
+        <li>Build <code>worker/public</code> sincronizado con <code>assets/</code> (QA 0 desalineaciones).</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        <span>3. Verificación post-cambio</span>
+        <span class="pill p-ok">Verificado</span>
+      </h2>
+      <ul>
+        <li><code>node --check</code> en los 5 archivos modificados: sin errores.</li>
+        <li><code>npm test</code>: <b>553 pass / 0 fail</b> (~18 s).</li>
+        <li><code>_qa_repo.py</code>: 0 fallos · 1 aviso pre-existing (PNG fallback de Madre no precacheado).</li>
+        <li>17/17 JSON válidos · HTML 54 con 0 errores de balance/IDs · build sincronizado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">📊 4. Comparación y métricas</h2>
+    <div class="twocol">
+      <div class="card">
+        <h2>Código muerto y calidad</h2>
+        <div class="row"><span>Exports/constantes sin consumidores</span><span><b>8 → 0</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>Líneas eliminadas / neto</span><span><b>−45 / −44</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>Tests</span><span><b>553 / 553</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="row"><span>Fallos de QA</span><span><b>0</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+      </div>
+      <div class="card">
+        <h2>Salud del repo (sin cambios)</h2>
+        <div class="row"><span>Funciones analizadas</span><span><b>1,725</b></span></div>
+        <div class="bar"><i style="width:78%"></i></div>
+        <div class="row"><span>Grupos de funciones duplicadas</span><span><b>390</b></span></div>
+        <div class="bar"><i style="width:62%"></i></div>
+        <div class="row"><span><code>!important</code> en CSS fuente</span><span><b>66</b></span></div>
+        <div class="bar"><i style="width:55%"></i></div>
+        <div class="row"><span>JSON válidos</span><span><b>17 / 17</b></span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px">Coste del cambio: 45 líneas eliminadas (neto −44) en 5 archivos de plataforma, sin cambios de API HTTP, de esquema ni de datos. El crecimiento de duplicados/CSS/precache es preexistente y no se tocó para no mezclar responsabilidades.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🗂 5. Integridad de la capa de datos</h2>
+    <table>
+      <tr><th>Entrada</th><th>Vivo (<code>assets/catalog.json</code>)</th><th>Legado (<code>data/backup/legados</code>)</th><th>Diferencia</th></tr>
+      <tr><td>Suites</td><td>10</td><td>14</td><td>Faltan S011–S014; 0 nuevas</td></tr>
+      <tr><td>Tools</td><td>41</td><td>30</td><td>31 T… nuevas y 20 C… sin correspondencia directa</td></tr>
+      <tr><td>Extras / Insumos / Servicios</td><td>6 (extras)</td><td>6 / 15 / 10</td><td>Legado completo; no se usa en runtime</td></tr>
+      <tr><td>Tools extras / Reglas de cobro</td><td>—</td><td>46 / 5 claves</td><td><code>depositRate 0.5</code> · máximo 6 cuotas · $949 MXN/mes</td></tr>
+      <tr><td>Estado del catálogo</td><td><code>complete:false</code>, v3</td><td>—</td><td>Bandera no leída por la UI</td></tr>
+    </table>
+    <p class="sub" style="margin-top:12px">Recomendación: decidir si S011–S014 y los tools C… se reimportan, se renombrean a T… o se archivan. Mientras no se decida, el catálogo sigue marcándose como incompleto; no se modificó datos.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">🌳 6. Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letter">A</div>
+        <h3>Merge a main + push (recomendado)</h3>
+        <p><code>feature/PPA-2026-12-16</code> → <code>main</code>, push y CI. Lleva los 13 commits: fix de Suite, SW v7/v8 y el dead code de hoy. Trazabilidad y rollback fácil.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">B</div>
+        <h3>Deploy directo de rama</h3>
+        <p>Si el despliegue construye desde la rama, publicar/push <code>feature/PPA-2026-12-16</code> sin merge. Rápido, pero main queda atrás.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">C</div>
+        <h3>Solo reporte / revertir dead code</h3>
+        <p>Revertir <code>a99e2fd</code> y dejar <code>eb57799</code>. Útil si prefieres no tocar exports hasta confirmar que ningún cliente externo los usa.</p>
+      </div>
+      <div class="opt">
+        <div class="letter">D</div>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Merge solo <code>eb57799</code> (Suite/SW) y mantener el dead code local; o deploy solo App/Madre según el canal. Se indica qué queda pendiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ask">
+    <div class="eyebrow">Aprobación</div>
+    <h2 style="margin:6px 0 0;font-size:20px">¿Qué opción ejecutas?</h2>
+    <p>A) Merge a main + push · B) Deploy directo de rama · C) Revertir el dead code (solo reporte) · D) Parcial. Por defecto y si no se indica algo, dejo la rama con el commit <code>a99e2fd</code> aplicado y sin push/merge, para que lo revises antes de desplegar.</p>
+  </div>
+
+  <footer>
+    PPA v2.0 · Auditoría automática · 19/12/2026 21:19 CST · Repo <code>hubie</code> @ <code>a99e2fd</code> (rama <code>feature/PPA-2026-12-16</code>) · Verificado con terminal (sin inventarios de simulación). Siguiente barrida: según cron de PPA.
+  </footer>
+</div>
+</body>
+</html>
