@@ -104,8 +104,12 @@ function screen(view){
 }
 const toolList=()=>state.catalog.tools;
 const suiteList=()=>state.catalog.suites;
-function suiteOptions(select){
+function suiteOptions(select,currentId){
  select.replaceChildren();
+ const known=new Set(suiteList().map(s=>s.id));
+ // Si el cliente usa una Suite que ya no está en el catálogo (retirada o
+ // renombrada), se conserva la opción para no perder el valor al guardar.
+ if(currentId&&!known.has(currentId))select.add(new Option(currentId+' · sin precio en catálogo (legacy)',currentId));
  for(const s of suiteList())select.add(new Option(s.name+' · '+money(s.price),s.id));
 }
 function toolRow(tool,checked,onChange,editable=true){
@@ -413,6 +417,7 @@ function renderDetail(t){
   }
  });
  const form=$('detail-form');
+ suiteOptions($('detail-suite'),t.suiteId);
  for(const key of ['name','displayName','suiteId','status','logoUrl'])form.elements[key].value=t[key]??'';
  const host=$('detail-tools');host.replaceChildren();
  const grouped=new Map();let count=t.tools.filter(x=>x.enabled).length;

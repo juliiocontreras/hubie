@@ -84,7 +84,7 @@ async function showNotifications(){
  closeMobileNav();
  closeOperationalModule();
  activeTool=config.tools.find(t=>t.id==='C010')||null;
- $('home').hidden=true;$('module').hidden=true;$('appearance').hidden=true;$('billing').hidden=true;$('add-record').hidden=true;$('notifications-view').hidden=false;
+ $('home').hidden=true;$('module').hidden=true;$('appearance').hidden=true;$('billing').hidden=true;$('migration').hidden=true;$('team').hidden=true;$('history').hidden=true;$('add-record').hidden=true;$('notifications-view').hidden=false;
  document.querySelectorAll('[data-tool]').forEach(n=>n.removeAttribute('aria-current'));
  document.querySelector('[data-home]').removeAttribute('aria-current');
  $('appearance-nav').removeAttribute('aria-current');
