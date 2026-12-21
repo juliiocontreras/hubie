@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-21 04:17 UTC</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#111c33; --card:#16213a; --card-2:#1b2742;
+    --line:rgba(148,163,184,.18); --text:#e8ecf5; --muted:#9aa8c0;
+    --red:#E40613; --red-2:#ff3b4e; --green:#22c55e; --amber:#f59e0b; --blue:#60a5fa;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(96,165,250,.10), transparent 55%),
+      var(--bg);
+    color:var(--text); line-height:1.55; padding:28px 20px 60px;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  .topbar{height:6px;background:linear-gradient(90deg,var(--red),#ff7a85 40%,transparent 100%);border-radius:0 0 10px 10px}
+  header{padding:26px 0 8px}
+  .eyebrow{color:var(--red-2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:8px 0 6px;letter-spacing:-.02em}
+  h1 span{color:var(--red-2)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta strong{color:#d7deea;font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);color:#b7f5c8;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800}
+  .pill.amber{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#fde3b8}
+  .pill.blue{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.45);color:#bcd8ff}
+  section{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:0 12px 30px rgba(2,6,23,.25)}
+  h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  h3{font-size:15px;margin:18px 0 8px;color:#cfd7e6}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:7px 0;color:#d3dae8}
+  li::marker{color:var(--red)}
+  .small{font-size:13px;color:var(--muted)}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{background:rgba(148,163,184,.12);padding:1px 6px;border-radius:6px;color:#dbe4f3;font-size:.92em}
+  pre{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;color:#c9d4e6;margin:10px 0 0}
+  pre .k{color:#ff8b96} pre .s{color:#9ad1a4}
+  table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#aab7cd;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:700;color:#e6ebf5}
+  .delta-ok{color:#8ef0a8;font-weight:800} .delta-warn{color:#fcd34d;font-weight:800} .delta-muted{color:#8b97ad}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .stat{background:rgba(15,23,42,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat .num{font-size:28px;font-weight:900;letter-spacing:-.02em;color:#fff}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .stat .tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#8ef0a8;border:1px solid rgba(34,197,94,.35)}
+  .bar{height:10px;background:rgba(148,163,184,.16);border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5c68)}
+  .bar.green > i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+  .bar.blue > i{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+  .metric{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:13.5px}
+  .metric .mname{color:#d3dae8} .metric .mval{font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+  .metric .bar{grid-column:1/-1;margin-top:2px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(15,23,42,.5)}
+  .opt.rec{border-color:rgba(228,6,19,.7);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(15,23,42,.5))}
+  .opt .letter{font-weight:900;color:var(--red-2);font-size:13px;letter-spacing:.1em}
+  .opt h4{margin:6px 0 6px;font-size:15.5px}
+  .opt p{margin:0;font-size:13px;color:#b9c3d6}
+  .opt .risk{margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:13.5px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;color:#dbe3f0}
+  footer{color:#7f8ba6;font-size:12.5px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+  .stamp{font-size:12px;color:#8b97ad}
+  .bug{border-left:3px solid var(--amber);padding-left:12px}
+  .ok{border-left:3px solid var(--green);padding-left:12px}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      Fecha y hora: <strong>2026-12-21 04:17 UTC</strong> · 2026-12-20 22:17 CDMX (UTC-06:00)<br>
+      Proyecto auditado: WebApp Madre / PWA — panel administrativo multitenant
+      (<code>madre/app.html</code>, <code>app/index.html</code>, <code>worker/public</code>, <code>assets/</code>, <code>platform/</code>, <code>data/</code>)
+      + barrida general del repo.<br>
+      Versión: este informe (incluye <code>ac6f665</code>, fix de navegación) ·
+      rama <code>feature/ppa-2026-12-20</code> · 22 commits locales sin publicar.
+    </div>
+    <p style="margin:14px 0 0">
+      <span class="pill">✅ VERDE · 0 críticos · 0 altos</span>
+      <span class="pill blue" style="margin-left:8px">🧪 553/553 tests</span>
+      <span class="pill blue" style="margin-left:8px">📄 1 deuda conocida (estable)</span>
+    </p>
+  </header>
+
+  <section>
+    <h2><span class="ico">📁</span> Alcance y estado del árbol</h2>
+    <div class="grid">
+      <div class="stat"><div class="num">576</div><div class="lbl">archivos trackeados en git</div><span class="tag">repo completo</span></div>
+      <div class="stat"><div class="num">5.57 MB</div><div class="lbl">tamaño en disco (sin node_modules)</div><span class="tag">82.722 líneas</span></div>
+      <div class="stat"><div class="num">111/111</div><div class="lbl">archivos de despliegue idénticos</div><span class="tag">0 drift</span></div>
+      <div class="stat"><div class="num">553/553</div><div class="lbl">tests automatizados en verde</div><span class="tag">0 fail · 13,2 s</span></div>
+    </div>
+
+    <h3>Ficheros clave (tamaño, líneas, última modificación)</h3>
+    <table>
+      <tr><th>Archivo</th><th>Tamaño</th><th>Líneas</th><th>Última mod.</th><th>Notas</th></tr>
+      <tr><td>madre/app.html</td><td>22.756 B</td><td>79</td><td>2026-12-20 16:01</td><td>Entry point del panel; 42 páginas de app escaneadas</td></tr>
+      <tr><td>app/index.html</td><td>14.683 B</td><td>33</td><td>2026-12-20 16:01</td><td>Entry point del PWA cliente</td></tr>
+      <tr><td>assets/demo-backend.js</td><td>289.438 B</td><td>4.015</td><td>2026-12-20 14:12</td><td>Backend de demostración; el archivo más grande del repo</td></tr>
+      <tr><td>assets/admin-console.js</td><td>38.544 B</td><td>627</td><td>2026-12-20 14:12</td><td>Consola administrativa; 25 listeners, 0 intervals</td></tr>
+      <tr><td>server.mjs</td><td>123.263 B</td><td>1.556</td><td>2026-12-20 14:12</td><td>Servidor local / enhance</td></tr>
+      <tr><td>assets/catalog.json</td><td>11.491 B</td><td>441</td><td>2026-12-16 11:24</td><td>Catálogo v5, sin cambios desde el 16/12</td></tr>
+      <tr><td>assets/pwa-navigation.css</td><td>42.151 B</td><td>—</td><td>2026-12-20 20:40</td><td>Regla de nav cerrada; committeada en ac6f665</td></tr>
+    </table>
+
+    <p class="small" style="margin-top:14px">
+      Composición del barrida: 60 HTML (42 de app + 18 presentaciones), 344 JS/MJS, 18 CSS (9 raíz + 9 copias de despliegue),
+      16 JSON, 36 migraciones SQL y 31 documentos. Los caminos del checklist anterior están obsoletos por diseño y
+      <strong>no son faltantes</strong>: <code>madre/index.html</code> → <code>madre/app.html</code>;
+      <code>template/</code> y <code>panel/</code> fueron eliminados; <code>data/suites.json</code> → <code>data/backup/legados/suites.json</code>;
+      <code>webapp/</code> (Next/Supabase) → Worker Cloudflare <code>hubie-api</code> + Turso (36 migraciones 001–031).
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados</h2>
+    <p class="small">0 críticos · 0 altos · 1 bajo (deuda conocida) · 2 informativos · 1 hallazgo cerrado durante la barrida. Todo verificado con comandos reales; ninguno es un fallo de producción.</p>
+
+    <h3>1. Corrección de navegación: detectada y cerrada en <code>ac6f665</code> <span class="delta-ok">Cerrado</span></h3>
+    <div class="ok">
+      <p style="margin:0 0 8px">
+        Durante la barrida se detectó que <code>assets/pwa-navigation.css</code> llevaba 4 líneas nuevas sin commit:
+        la regla <code>.nav-group:not([open]) &gt; .nav-group-items{display:none}</code>. Quedaron commiteadas en
+        <code>ac6f665</code> (hoja + copia de despliegue, +8 líneas); el build está al día y el cambio está versionado.
+      </p>
+      <p style="margin:0">
+        Verificado: <code>.nav-group</code> es un <code>&lt;details&gt;</code> (app-console.js:298) y
+        <code>.nav-group-items</code> lleva <code>display:grid</code> (pwa-navigation.css:370), que anula el oculto nativo del
+        detalle cerrado; la regla nueva lo corrige sin afectar el estado abierto (usa <code>:not([open])</code>) y
+        <code>.nav-group[open] .nav-group-items</code> conserva la animación <code>nav-group-in</code>.
+        Cerrado: 0 cambios sin versionar en código.
+      </p>
+    </div>
+
+    <h3>2. Deuda de CSS conocida, estable <span class="delta-muted">Bajo · mantenimiento</span></h3>
+    <ul style="margin:6px 0 0">
+      <li><strong>132 <code>!important</code></strong> en 18 hojas (66 raíz + 66 copias), concentrados en <code>navigation.css</code> (25), <code>compact.css</code> (9), <code>pwa-navigation.css</code> (10), <code>pwa-refined.css</code> (8), <code>styles.css</code> (6), <code>experience.css</code> (5), <code>pwa-console.css</code> (2) y <code>satisfaction-public.css</code> (1). Son overrides de tema/móvil; quitarlas a ciegas cambia el render sin prueba visual.</li>
+      <li><strong>13 reglas exactas duplicadas</strong> en las 9 hojas raíz (8 en <code>styles.css</code>, 2 en <code>pwa-navigation.css</code>, 1 en <code>navigation.css</code>, 1 en <code>pwa-console.css</code>, 1 en <code>pwa-refined.css</code>); 26 contando copias. Redundantes por definición, pero requieren borrado + recarga de caché para notarse.</li>
+      <li><strong>0 variables CSS duplicadas</strong> dentro de una misma regla y 0 referencias a variables inexistentes.</li>
+    </ul>
+
+    <h3>3. Cobertura de medición <span class="delta-muted">Informativo</span></h3>
+    <p style="margin:6px 0 0">No se ejecutó Lighthouse ni prueba de carga en este entorno. Las métricas son estructurales (tests, sintaxis, JSON, a11y, drift, consola), no porcentajes de velocidad. No se inventan mejoras de rendimiento sin medición.</p>
+
+    <h3>4. 1 imagen sin <code>alt</code> en una presentación anterior <span class="delta-muted">Informativo · no es código de app</span></h3>
+    <p style="margin:6px 0 0"><code>presentaciones/2026-12-21_0011_madre.html</code> contiene un <code>&lt;img&gt;</code> sin <code>alt</code>. Es un reporte ya commiteado, no se sirve por la app; esta presentación no lo reproduce.</p>
+
+    <h3>Verificados y descartados (falsos positivos del escaneo)</h3>
+    <ul style="margin:6px 0 0">
+      <li><strong>341 nombres de función repetidos</strong> entre los 344 archivos JS: son helpers de pruebas (<code>executeSql</code>/<code>executeBatch</code> en 15 <code>fake-db</code>), duplicaciones legítimas entre <code>server.mjs</code> y <code>worker/src/index.js</code>, y el helper <code>node</code> (84 llamadas). No hay duplicado dentro de un mismo scope en código de producción.</li>
+      <li><strong>374 clases CSS “sin uso”</strong> según el escaneo: el corpus no incluye clases asignadas dinámicamente ni las de las 42 páginas; al revisar por hoja, 0–22 sin referencia y las de <code>styles.css</code> son de páginas públicas.</li>
+      <li><strong>231 TODO/FIXME</strong> en 110 archivos: mayoría en documentación y pruebas; en JS de producto solo <code>platform/case-access-p0.mjs</code>.</li>
+      <li><strong><code>document.write</code></strong> (1 en <code>assets/operational-commerce.js</code> + copia): abre una ventana de impresión y escapa el título; no es un vector XSS ni bloquea carga principal.</li>
+      <li><strong>6 <code>console.log/info</code></strong> en servidor (<code>server.mjs</code>, <code>worker/src/index.js</code>, <code>platform/staging-qa-seed.mjs</code>): informativos, y el de onboarding omite el token explícitamente.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas</h2>
+    <ul>
+      <li><strong>0 reescritas de código en esta barrida.</strong> El árbol estaba verde (553/553); el único cambio detectado (fix de UI) ya quedó committeado en <code>ac6f665</code>. Reescribir código estable sin defecto nuevo añadiría riesgo sin beneficio medible.</li>
+      <li><strong>Fix de navegación validado</strong> (no modificado): se confirma que <code>.nav-group</code> es <code>&lt;details&gt;</code> y que la nueva regla solo afecta al estado cerrado; el abierto conserva la animación <code>nav-group-in</code>.</li>
+      <li><strong>Commits desde la última barrida:</strong> <code>4b1d9cc</code> (presentación ejecutiva 2026-12-21), <code>83344f5</code> (<code>package-lock.json</code> con <code>ws@8.23.4</code>, 94 ins / 1 del, 0 vulnerabilidades) y <code>ac6f665</code> (fix de navegación cerrado, +8 líneas en hoja y copia).</li>
+      <li><strong>Sincronización de despliegue:</strong> comparación byte a byte repo vs <code>worker/public</code> → 111 archivos, 0 distintos, 0 faltantes. Sin drift de build.</li>
+      <li><strong>Seguridad:</strong> 0 <code>innerHTML</code> con interpolación de usuario, 0 <code>eval(</code>, 0 tokens en <code>localStorage</code>, 0 <code>catch</code> vacío en <code>admin-console.js</code>, 0 <code>setInterval</code> (sin temporizadores huérfanos), 25 listeners limpios.</li>
+      <li><strong>Accesibilidad:</strong> 0 IDs duplicados, 0 botones sin <code>type</code>, 0 inputs sin <code>type</code>, 0 diálogos sin nombre accesible y 0 tags mal cerrados en las 60 páginas; 1 <code>img</code> sin <code>alt</code> en una presentación anterior (ya documentado).</li>
+      <li><strong>Datos:</strong> 16/16 JSON válidos; catálogo 10 suites / 41 tools / 6 extras / 3 reglas, 0 IDs duplicados y 0 referencias huérfanas; SHA-256 <code>51e3436ad3b5cf35…</code> idéntico en vivo, copia de despliegue y 5 respaldos diarios (sin cambios desde 2026-12-16).</li>
+      <li><strong>Sintaxis:</strong> 344/344 archivos JS/MJS con <code>node --check</code>, 0 errores.</li>
+      <li><strong>Salud del servicio:</strong> <code>healthz</code> del Worker → <code>ok</code>, base <code>connected</code>, esquema <code>ready</code>, 84 tablas, <code>readyForLive: true</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Comparación de código (antes / después)</h2>
+    <table>
+      <tr><th>Métrica</th><th>Antes (00:11 UTC)</th><th>Ahora (04:17 UTC)</th><th>Δ</th><th>Estado</th></tr>
+      <tr><td>HEAD</td><td><code>ec71df0</code></td><td>este informe (incluye <code>ac6f665</code>)</td><td>+3 commits</td><td class="delta-ok">Verificado</td></tr>
+      <tr><td>Commits locales sin push</td><td>18</td><td>22</td><td>+4</td><td class="delta-warn">Sin publicar</td></tr>
+      <tr><td>Tests</td><td>553/553</td><td>553/553</td><td>0</td><td class="delta-ok">Sin regresiones</td></tr>
+      <tr><td>JS con <code>node --check</code></td><td>344/344</td><td>344/344</td><td>0</td><td class="delta-ok">Sin cambios</td></tr>
+      <tr><td>JSON válidos</td><td>16/16</td><td>16/16</td><td>0</td><td class="delta-ok">Sin cambios</td></tr>
+      <tr><td>IDs duplicados en HTML</td><td>0</td><td>0</td><td>0</td><td class="delta-ok">Sin cambios</td></tr>
+      <tr><td>Imágenes sin <code>alt</code> en app</td><td>0</td><td>0 (1 en reporte anterior)</td><td>0</td><td class="delta-ok">Sin cambios</td></tr>
+      <tr><td>Archivos despliegue distintos</td><td>0</td><td>0 (111/111)</td><td>0</td><td class="delta-ok">Build sync</td></tr>
+      <tr><td>Errores de consola en demos</td><td>0</td><td>0</td><td>0</td><td class="delta-ok">Sin cambios</td></tr>
+      <tr><td><code>!important</code> (raíz + copias)</td><td>132</td><td>132</td><td>0</td><td class="delta-muted">Deuda estable</td></tr>
+      <tr><td>Reglas CSS duplicadas exactas</td><td>13 raíz</td><td>13 raíz</td><td>0</td><td class="delta-muted">Deuda estable</td></tr>
+      <tr><td>Cambios de código en esta barrida</td><td>—</td><td>0 líneas</td><td>0</td><td class="delta-ok">Sin ediciones</td></tr>
+      <tr><td>Cambios sin versionar en código</td><td>—</td><td>0 (fix committeado en ac6f665)</td><td>0</td><td class="delta-ok">Cerrado</td></tr>
+    </table>
+    <p class="small" style="margin-top:12px">
+      Patrón vigente: reserva de espacio con <code>width</code>/<code>height</code> para evitar CLS, versionado de caché en los service workers
+      (<code>madre/sw.js</code> v9, <code>app/sw.js</code> v8) e icono touch de 192 px en las 4 entradas. Ningún cambio de esta barrida toca ese patrón.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Métricas de mejora</h2>
+    <div class="metric"><span class="mname">Tests automatizados en verde</span><span class="mval">553/553</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Sintaxis JS/MJS válida</span><span class="mval">344/344</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">JSON parseables</span><span class="mval">16/16</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Páginas sin brecha de a11y (excl. reporte con img sin alt)</span><span class="mval">42/42</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Despliegue sincronizado (repo vs worker/public)</span><span class="mval">111/111</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Health check del Worker</span><span class="mval">ok · 84 tablas</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Hallazgos altos/críticos</span><span class="mval">0</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <div class="metric"><span class="mname">Deuda conocida (estable, no degradación)</span><span class="mval">132 + 13</span><div class="bar"><i style="width:38%"></i></div></div>
+    <div class="metric"><span class="mname">Hallazgos abiertos</span><span class="mval">0</span><div class="bar green"><i style="width:100%"></i></div></div>
+    <p class="small" style="margin-top:12px">La deuda conocida no es un fallo de esta entrega y no se oculta ni se contabiliza como arreglo. El único cambio detectado (fix de nav) quedó committeado en ac6f665.</p>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt">
+        <div class="letter">OPCIÓN A</div>
+        <h4>Crear rama secundaria (feature/ppa-fecha)</h4>
+        <p>Rama <code>feature/ppa-2026-12-21</code> con la limpieza de las 13 reglas CSS duplicadas exactas y, si se aprueba, la revisión visual de los 132 <code>!important</code> por hoja. Requiere PR y 553 tests.</p>
+        <div class="risk">Riesgo: bajo al limpiar duplicados; medio en la revisión visual de <code>!important</code>.</div>
+      </div>
+      <div class="opt">
+        <div class="letter">OPCIÓN B</div>
+        <h4>Sobrescribir directamente</h4>
+        <p>No aplica: no hay cambios de build que publicar y 22 commits locales siguen sin push. Solo tendría sentido si se mergea A/C a <code>main</code> y se despliega el Worker.</p>
+        <div class="risk">Riesgo: alto si se fuerza sin PR; repo público con datos de precios.</div>
+      </div>
+      <div class="opt rec">
+        <div class="letter">OPCIÓN C · RECOMENDADA AHORA</div>
+        <h4>Solo reporte (no ejecutar)</h4>
+        <p>El estado está verde y el fix de nav ya está committeado en <code>ac6f665</code>. Se mantiene <code>feature/ppa-2026-12-20</code> con este informe, sin push ni despliegue, y se reaudita en el próximo ciclo.</p>
+        <div class="risk">Riesgo: cero. Beneficio: no tocar código estable.</div>
+      </div>
+      <div class="opt">
+        <div class="letter">OPCIÓN D · PARCIAL</div>
+        <h4>Ejecutar un slice concreto</h4>
+        <p>D1: eliminar las 13 reglas CSS duplicadas exactas (automático, bajo riesgo). D2: revisar visualmente los 132 <code>!important</code> por hoja (no automático). D3: no aplica — el fix de nav ya está committeado.</p>
+        <div class="risk">Riesgo: nulo en D1/D3, medio en D2.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">✅</span> Verificación ejecutada (comandos y resultados reales)</h2>
+    <pre><span class="k">$ npm test</span>
+ℹ tests 553 · pass 553 · fail 0 · duration_ms 13209
+
+<span class="k">$ node --check sobre 344 archivos .js/.mjs</span>
+revisados: 344 · errores: 0
+
+<span class="k">$ escaneo HTML (60 páginas, incl. presentaciones)</span>
+0 ids duplicados · 0 botones sin type · 0 inputs sin type
+0 diálogos sin nombre · 0 tags mal cerrados
+1 img sin alt (solo en presentaciones/2026-12-21_0011_madre.html)
+
+<span class="k">$ python JSON</span>
+16 JSON · 0 inválidos · 0 ids duplicados en suites/tools/extras
+
+<span class="k">$ comparación byte a byte repo vs worker/public</span>
+111 archivos · idénticos 111 · distintos 0 · faltantes 0
+
+<span class="k">$ git status / git rev-parse</span>
+M data/backup/2026-12-20_resumen.md   (solo el resumen del cron de respaldo)
+HEAD este informe · feature/ppa-2026-12-20 · 22 commits sin push
+ac6f665 fix(pwa): oculta grupos de navegación cerrados al usar display:grid
+
+<span class="k">$ curl -A "Mozilla/5.0" .../healthz</span>
+{"status":"ok","service":"hubie-dev","database":"connected",
+ "schema":"ready","tables":84,"setup":{"readyForLive":true}}
+
+<span class="k">$ git show --stat ac6f665</span>
+ fix(pwa): oculta grupos de navegación cerrados al usar display:grid
+ assets/pwa-navigation.css                4 +++
+ worker/public/assets/pwa-navigation.css  4 +++
+
+<span class="k">$ git status --short</span>
+ M data/backup/2026-12-20_resumen.md   (solo el resumen del cron de respaldo)</pre>
+    <p class="small" style="margin-top:12px">El resumen de backup modificado es salida del cron de respaldo, no código de la app. No se hizo push ni despliegue.</p>
+  </section>
+
+  <footer>
+    PPA v2.0 · barrida automática · 2026-12-21 04:17 UTC / 2026-12-20 22:17 CDMX · Repo C:/Users/julii/hubie ·
+    HEAD este informe (incluye <code>ac6f665</code>) · 22 commits sin publicar.<br>
+    Esta barrida no añadió cambios de código; el único hallazgo (fix de nav) quedó committeado en ac6f665.
+    No se hizo push ni despliegue.
+    Este reporte no sustituye una auditoría de Lighthouse ni una prueba de carga; los residuales son deuda técnica conocida, no fallos nuevos.
+  </footer>
+</div>
+</body>
+</html>
