@@ -19,7 +19,7 @@
 
 ## Fuente de verdad
 
-El catálogo operativo y comercial es `assets/catalog.json` (Hubie Tabla Datos Simple v5): **10 suites, 30 tools**. Mantener importes, reglas y nombres sin inventar datos. `data/suites.json` responde a un catálogo histórico incompatible, por lo que no se usa para habilitar herramientas ni determinar precios. El campo `complete: false` del catálogo advierte que la fuente todavía puede requerir validación final.
+El catálogo operativo y comercial es `assets/catalog.json` (Hubie Tabla Datos Simple v5): **10 suites, 41 tools** (adenda 2026-11-24: el programa P0 llevó el catálogo de 32 a 41 tools). Mantener importes, reglas y nombres sin inventar datos. `data/suites.json` responde a un catálogo histórico incompatible, por lo que no se usa para habilitar herramientas ni determinar precios. El campo `complete: false` del catálogo advierte que la fuente todavía puede requerir validación final.
 
 ## Relación multitenant
 
