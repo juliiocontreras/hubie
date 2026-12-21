@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --line:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E;
+    --amber:#F59E0B; --blue:#38BDF8; --purple:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{background:linear-gradient(135deg,#172033 0%,#1E293B 55%,#2A1220 100%);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:18px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+  h2{margin:30px 0 10px;font-size:21px}
+  h3{margin:18px 0 6px;font-size:16px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:#0F172A;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:#CBD5E1}
+  .pill.red{border-color:#7F1D1D;color:#FCA5A5}
+  .pill.green{border-color:#14532D;color:#86EFAC}
+  .pill.amber{border-color:#78350F;color:#FDE68A}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin-top:0}
+  .kpi{font-size:26px;font-weight:900;line-height:1.1}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tiny{font-size:12px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#CBD5E1;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  code{background:#0F172A;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  .ok{color:#86EFAC} .warn{color:#FDE68A} .bad{color:#FCA5A5} .muted{color:var(--muted)}
+  .bar{height:10px;background:#0F172A;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#4ADE80);border-radius:999px}
+  .bar.amber>i{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+  .bar.red>i{background:linear-gradient(90deg,#E40613,#F87171)}
+  .metric{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #263449}
+  .metric:last-child{border-bottom:0}
+  .mname{color:#CBD5E1} .mval{font-weight:900;white-space:nowrap}
+  .diff{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px}
+  .diff div{white-space:pre}
+  .del{color:#FCA5A5} .add{color:#86EFAC} .same{color:#94A3B8}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
+  .opt.rec{border-color:#7F1D1D;background:#241119}
+  .opt b{display:block;margin-bottom:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line)}
+  .tag.rec{border-color:#7F1D1D;color:#FCA5A5}
+  .foot{margin:26px 0 10px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+  ul{margin:6px 0 6px 18px;padding:0} li{margin:4px 0}
+  @media print{body{background:#fff;color:#111;padding:0}.card,.opt,.diff,.hero{background:#fff!important;border-color:#ccc!important;color:#111!important}.muted,.sub{color:#444!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Auditoría profunda del panel administrativo multitenant, catálogo de datos y scripts de utilidad.</p>
+    <div class="meta">
+      <span class="pill red">🕐 21 dic 2026 · 12:30 UTC · 06:30 CDMX</span>
+      <span class="pill">📦 commit <code>c42670c</code></span>
+      <span class="pill">🧩 PWA Madre · <code>/madre/app.html</code></span>
+      <span class="pill green">🟢 BARRIDA VERDE</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="eyebrow">Tests</div><div class="kpi ok">553/553</div><div class="small muted">pass · 0 fail · 18,8 s</div></div>
+    <div class="card"><div class="eyebrow">Hallazgos bloqueantes</div><div class="kpi ok">0</div><div class="small muted">0 críticos · 0 altos · 0 medios</div></div>
+    <div class="card"><div class="eyebrow">Archivos auditados</div><div class="kpi">421</div><div class="small muted">42 HTML · 344 JS/MJS · 18 CSS · 17 JSON</div></div>
+    <div class="card"><div class="eyebrow">Cambios de código</div><div class="kpi">0</div><div class="small muted">repo sano · sin modificaciones</div></div>
+    <div class="card"><div class="eyebrow">Peso de imágenes</div><div class="kpi">0,49 MB</div><div class="small muted">40 archivos · ninguno &gt; 500 KB</div></div>
+  </div>
+
+  <h2>🎯 Alcance real: mapa de rutas del brief</h2>
+  <p>El brief apunta a <code>madre/index.html</code>, <code>template/index.html</code>, <code>panel/index.html</code> y <code>data/*.json</code>. Al revisar el disco, esas rutas exactas no existen (o están vacías), así que se auditó el equivalente funcional real del repo:</p>
+  <table>
+    <tr><th>Ruta del brief</th><th>¿Existe?</th><th>Qué se auditó de verdad</th></tr>
+    <tr><td><code>madre/index.html</code></td><td>No</td><td><code>madre/app.html</code> — PWA admin (22.756 B, 79 líneas minificadas) + <code>madre/sw.js</code> + manifest</td></tr>
+    <tr><td><code>template/index.html</code></td><td>No · <code>madres/template/</code> vacío</td><td><code>app/index.html</code> — PWA cliente demo (14.683 B, 33 líneas)</td></tr>
+    <tr><td><code>panel/index.html</code></td><td>No</td><td>El panel de supervisión es <code>madre/app.html</code> (vista “Auditoría”)</td></tr>
+    <tr><td><code>data/*.json</code></td><td>Parcial</td><td><code>data/backup/legados/*.json</code> (7 archivos) y <code>assets/catalog.json</code> (canónico)</td></tr>
+    <tr><td><code>scripts/</code></td><td>Sí</td><td><code>build-worker-assets.mjs</code>, <code>migrate.mjs</code>, <code>migrate-test-db.mjs</code> + <code>validate.py</code></td></tr>
+  </table>
+  <p class="small muted">Nota: <code>scripts/validate.py</code> está sin trackear en git (previo, no creado por esta barrida). No se modificó ni se comiteó.</p>
+
+  <h2>🔍 Problemas encontrados</h2>
+  <p><strong>0 bloqueantes.</strong> Tres observaciones informativas ya aceptadas en barridas previas y una recomendación no aplicada. No se inventaron hallazgos para “llenar” el reporte.</p>
+  <table>
+    <tr><th style="width:28px">#</th><th>Hallazgo</th><th style="width:90px">Severidad</th><th style="width:110px">Estado</th><th>Detalle y decisión</th></tr>
+    <tr><td>1</td><td><code>document.write</code> en <code>assets/operational-commerce.js</code> (y espejo en <code>worker/public/assets/</code>)</td><td><span class="warn">Baja</span></td><td><span class="pill">ACEPTADO</span></td><td>Solo se usa en la ventana de impresión. Título y filas pasan por <code>esc()</code>; riesgo XSS bajo. Migración a DOM solo con caso de uso concreto.</td></tr>
+    <tr><td>2</td><td>132 uso de <code>!important</code> en 18 hojas CSS</td><td><span class="pill">Info</span></td><td><span class="pill">ACEPTADO</span></td><td>Concentrado en utilidades/override del design system. Sin impacto medido ni conflicto real en las páginas auditadas.</td></tr>
+    <tr><td>3</td><td>341 nombres de función duplicados entre archivos</td><td><span class="pill">Info</span></td><td><span class="pill">ACEPTADO</span></td><td>Mayoría son espejos de build (<code>assets/</code> ↔ <code>worker/public/assets/</code>) mantenidos por <code>build-worker-assets.mjs</code>, más nombres genéricos (<code>api</code>, <code>notice</code>). No es código muerto.</td></tr>
+    <tr><td>4</td><td>Logo PNG de 203 KB duplicado en <code>assets/</code> y <code>worker/public/assets/</code>; existe WebP de 26 KB</td><td><span class="pill">Info</span></td><td><span class="pill amber">RECOMENDADO</span></td><td>Sustituir por <code>&lt;picture&gt;</code> con WebP en 5 HTML + espejo ahorraría ~177 KB por página que hoy usa el PNG. No se aplicó: toca build y 10 archivos; se propone como tarea aparte.</td></tr>
+  </table>
+  <p class="small">Verificación directa: 0 imágenes sin <code>alt</code> · 0 sin dimensiones · 0 botones sin <code>type</code> · 0 IDs duplicados · 0 controles sin nombre accesible (todos con <code>&lt;label for&gt;</code> o <code>aria-label</code>) · 0 <code>eval</code>/<code>new Function</code> · 0 <code>document.write</code> en el núcleo de la app (solo el flujo de impresión escapado).</p>
+
+  <h2>🔧 Optimizaciones realizadas</h2>
+  <div class="card">
+    <p style="margin-top:0"><strong>0 archivos modificados.</strong> La barrida encontró el repo en estado verde: no había cambios aplicables que no costaran riesgo. Se prefirió no tocar código sano.</p>
+    <ul class="small">
+      <li>✅ <code>node --check</code> sobre 344 archivos JS/MJS: 0 errores de sintaxis.</li>
+      <li>✅ 17 JSON válidos (0 corruptos), incluidos los 7 legacy y el catálogo canónico.</li>
+      <li>✅ 660 referencias locales (HTML/CSS) resolubles; las 6 rutas <code>/api/auth/google/start</code> son endpoints runtime, no archivos estáticos.</li>
+      <li>✅ Backup de hoy idéntico al catálogo vivo (11.491 B, SHA igual) y catálogo sin IDs duplicados ni referencias huérfanas (10 Suites · 41 Tools · 6 Extras).</li>
+      <li><code>madre/sw.js</code>: cache <code>v9</code>, precache completo, limpieza de versiones viejas y fallback a <code>/madre/app.html</code>. Manifests PWA válidos con 3 iconos cada uno.</li>
+      <li>✅ Suite de tests: 553/553 pass, 0 fail (18,8 s).</li>
+    </ul>
+  </div>
+
+  <h2>📊 Comparación de código (antes / después)</h2>
+  <div class="diff">
+    <div><span class="same">ANTES</span>                                                          <span class="same">DESPUÉS</span>                                                        <span class="same">Δ</span></div>
+    <div>madre/app.html                22.756 B  →   22.756 B   <span class="same">sin cambios</span></div>
+    <div>server.mjs                    123.263 B →   123.263 B  <span class="same">sin cambios</span></div>
+    <div>assets/catalog.json           11.491 B  →   11.491 B   <span class="same">idéntico al backup 21-12</span></div>
+    <div>tests                         553 pass  →    553 pass  <span class="same">0 regresiones</span></div>
+    <div>archivos modificados          0         →       0       <span class="same">barrida sin diff</span></div>
+  </div>
+  <p class="small muted">No hay diff que mostrar porque no se aplicó ningún cambio: el estado anterior ya era el estado objetivo. Cualquier “optimización” aquí sería edición sin beneficio medible.</p>
+
+  <h2>📈 Métricas de estado</h2>
+  <table>
+    <tr><th>Métrica</th><th style="width:110px">Antes</th><th style="width:110px">Después</th><th style="width:70px">Δ</th><th>Salud</th></tr>
+    <tr><td>Tests en verde</td><td>553</td><td>553</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>JSON inválidos</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Imágenes sin alt</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Controles sin nombre accesible</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>IDs duplicados</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Assets locales rotos</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Peso total de imágenes</td><td>0,49 MB</td><td>0,49 MB</td><td>0</td><td><div class="bar amber"><i style="width:78%"></i></div></td></tr>
+    <tr><td>Shell PWA Madre</td><td>22,8 KB</td><td>22,8 KB</td><td>0</td><td><div class="bar amber"><i style="width:64%"></i></div></td></tr>
+  </table>
+  <p class="small muted">Barras verdes = control total; ámbar = tamaño de carga informativo (no es deuda, es el peso real del activo).</p>
+
+  <h2>🌳 Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt"><b>A) Rama secundaria</b><span class="tiny muted"><code>feature/PPA-2026-12-21</code></span><br>Útil solo si hubiera cambios que revisar a mano. Hoy no hay diff que promover.</div>
+    <div class="opt"><b>B) Sobrescribir directamente</b><span class="tiny muted">commit en <code>main</code></span><br>Requiere un cambio real; no lo hay. No recomendado para una barrida verde.</div>
+    <div class="opt rec"><b>C) Solo reporte</b> <span class="tag rec">Recomendado</span><br>Dejar el repo en <code>c42670c</code>, conservar este HTML como registro auditable y volver a barridar en el próximo ciclo.</div>
+    <div class="opt"><b>D) Ejecutar parcialmente</b><span class="tiny muted">p. ej. logo → WebP</span><br>Aplicar solo la recomendación #4 con rebuild de <code>worker/public</code> y prueba de 553 tests. Es una tarea discreta, no una corrección de falla.</div>
+  </div>
+
+  <h2>❓ Pregunta de aprobación</h2>
+  <div class="card">
+    <p style="margin-top:0">¿Aprobamos la <strong>opción C (solo reporte)</strong> y dejamos la barrida registrada sin cambios?</p>
+    <p class="small muted">Si preferís otra: respondé <strong>A</strong> (rama para revisión), <strong>B</strong> (sobrescribir, solo con un cambio concreto) o <strong>D</strong> (aplicar solo la migración del logo a WebP con rebuild). No se ejecutará nada hasta tu confirmación.</p>
+  </div>
+
+  <div class="foot">
+    PPA v2.0 · generado 21/12/2026 12:30 UTC · commit <code>c42670c</code> · repo <code>C:\Users\julii\hubie</code> · mediciones locales, no sustituyen Lighthouse ni monitoreo de producción.
+  </div>
+
+</div>
+</body>
+</html>
