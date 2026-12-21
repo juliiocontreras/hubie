@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --line:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E;
+    --amber:#F59E0B; --blue:#38BDF8; --purple:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{background:linear-gradient(135deg,#172033 0%,#1E293B 55%,#2A1220 100%);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:18px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+  h2{margin:30px 0 10px;font-size:21px}
+  h3{margin:18px 0 6px;font-size:16px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:#0F172A;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:#CBD5E1}
+  .pill.red{border-color:#7F1D1D;color:#FCA5A5}
+  .pill.green{border-color:#14532D;color:#86EFAC}
+  .pill.amber{border-color:#78350F;color:#FDE68A}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin-top:0}
+  .kpi{font-size:26px;font-weight:900;line-height:1.1}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tiny{font-size:12px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#CBD5E1;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  code{background:#0F172A;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  .ok{color:#86EFAC} .warn{color:#FDE68A} .bad{color:#FCA5A5} .muted{color:var(--muted)}
+  .bar{height:10px;background:#0F172A;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#4ADE80);border-radius:999px}
+  .bar.amber>i{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+  .bar.red>i{background:linear-gradient(90deg,#E40613,#F87171)}
+  .metric{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #263449}
+  .metric:last-child{border-bottom:0}
+  .mname{color:#CBD5E1} .mval{font-weight:900;white-space:nowrap}
+  .diff{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px}
+  .diff div{white-space:pre}
+  .del{color:#FCA5A5} .add{color:#86EFAC}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
+  .opt b{display:block;margin-bottom:4px}
+  .opt .letter{color:var(--red);font-weight:900}
+  .ask{border:1px solid #7F1D1D;background:#2A1220;border-radius:14px;padding:16px;margin-top:22px}
+  .ask b{color:#FCA5A5}
+  footer{margin:26px 0 8px;color:var(--muted);font-size:12px;text-align:center}
+  @media print{body{background:#fff;color:#111827;padding:0}.card,.opt,header.hero,.ask{background:#fff;border-color:#999;break-inside:avoid}code{background:#f3f4f6}.muted,.sub{color:#4b5563}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub"><strong>Proyecto:</strong> <code>madre/app.html</code> + <code>assets/admin-console.js</code> · Panel administrativo multitenant de Suites, Tools, cobros y auditoría.</p>
+    <div class="meta">
+      <span class="pill red">📅 2026-12-21 08:30 UTC · 02:30 CST</span>
+      <span class="pill">HEAD <code>a2785c7</code></span>
+      <span class="pill">Service Worker <code>v9</code></span>
+      <span class="pill">Catálogo <code>v3</code></span>
+      <span class="pill green">✅ 553/553 tests</span>
+      <span class="pill">Build sync 9/9 clave</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="tiny muted">Críticos</div><div class="kpi ok">0</div><div class="tiny muted">Sin bloqueos de producción</div></div>
+    <div class="card"><div class="tiny muted">Altos</div><div class="kpi ok">0</div><div class="tiny muted">Sin degradaciones conocidas</div></div>
+    <div class="card"><div class="tiny muted">Bajos conocidos</div><div class="kpi warn">1</div><div class="tiny muted">Deuda CSS estable</div></div>
+    <div class="card"><div class="tiny muted">Informativos</div><div class="kpi">2</div><div class="tiny muted">Medición y catálogo provisional</div></div>
+    <div class="card"><div class="tiny muted">Docs cerrados</div><div class="kpi ok">1</div><div class="tiny muted">Catálogo 30 → 41 tools</div></div>
+  </div>
+
+  <section>
+    <h2>🔎 Alcance y estado del árbol</h2>
+    <p class="small">Barrida sobre el repositorio real <code>C:/Users/julii/hubie</code>. No se usaron rutas obsoletas del guion (<code>madre/index.html</code>, <code>template/</code>, <code>panel/</code>, <code>data/*.json</code>): existen como referencias eliminadas o respaldos, y se auditaron los caminos vigentes.</p>
+    <table>
+      <tr><th>Archivo / grupo</th><th>Bytes</th><th>Líneas</th><th>Última mod.</th><th>Observación</th></tr>
+      <tr><td><code>madre/app.html</code></td><td>22,756</td><td>80</td><td>2026-12-20 23:41</td><td>Shell PWA; todo el comportamiento en módulos</td></tr>
+      <tr><td><code>assets/admin-console.js</code></td><td>38,544</td><td>627</td><td>2026-12-20 23:41</td><td>Consola Madre; 0 errores de consola en smoke</td></tr>
+      <tr><td><code>assets/demo-backend.js</code></td><td>289,438</td><td>4,015</td><td>2026-12-20 23:41</td><td>Solo modo <code>?demo=1</code>; cargado dinámicamente</td></tr>
+      <tr><td><code>assets/pwa-navigation.css</code></td><td>42,151</td><td>668</td><td>2026-12-20 23:41</td><td>Incluye regla de nav cerrada (commit <code>ac6f665</code>)</td></tr>
+      <tr><td><code>assets/pwa-refined.css</code></td><td>28,007</td><td>398</td><td>2026-12-20 23:41</td><td>Estilo base / temas</td></tr>
+      <tr><td><code>assets/pwa-console.css</code></td><td>9,519</td><td>32</td><td>2026-12-20 23:41</td><td>Componentes de consola</td></tr>
+      <tr><td><code>assets/search.css</code></td><td>4,274</td><td>56</td><td>2026-12-16 11:24</td><td>Buscar / filtros</td></tr>
+      <tr><td><code>assets/catalog.json</code></td><td>11,491</td><td>441</td><td>2026-12-16 11:24</td><td>10 Suites · 41 Tools · 6 Extras · 3 reglas</td></tr>
+      <tr><td><code>madre/sw.js</code></td><td>1,460</td><td>18</td><td>2026-12-20 23:41</td><td>Caché <code>v9</code>; precarga 19 URLs</td></tr>
+      <tr><td><code>scripts/build-worker-assets.mjs</code></td><td>4,002</td><td>95</td><td>2026-12-16 11:24</td><td>Sincroniza assets a <code>worker/public</code></td></tr>
+      <tr><td><code>scripts/migrate.mjs</code> / <code>migrate-test-db.mjs</code></td><td>1,226 / 5,588</td><td>18 / 109</td><td>2026-12-16 / 2026-12-20</td><td>Migraciones y base de pruebas</td></tr>
+      <tr><td><code>data/backup/legados/*.json</code></td><td>24,486</td><td>381</td><td>2026-12-20 23:41</td><td>7 JSON legados; todos válidos; sin IDs duplicados</td></tr>
+      <tr><td><code>data/backup/2026-12-21_catalog.json</code></td><td>11,491</td><td>441</td><td>2026-12-21 02:09</td><td>Igual que vivo y a <code>worker/public</code> (SHA-256 idéntico)</td></tr>
+    </table>
+    <p class="tiny muted" style="margin-top:8px">Composición: 61 HTML, 344 JS/MJS, 18 CSS, 17 JSON válidos (incluye <code>package-lock.json</code> y catálogo de despliegue), 36 migraciones SQL y 31 documentos. El checklist anterior con <code>template/</code>, <code>panel/</code> y <code>data/suites.json</code> está obsoleto por diseño; esos caminos no son faltantes.</p>
+  </section>
+
+  <section>
+    <h2>🔍 Problemas encontrados</h2>
+    <p class="small">0 críticos · 0 altos · 1 bajo (deuda conocida y estable) · 2 informativos · 1 documental cerrado durante esta barrida. Todo verificado con comandos reales; ninguno es un fallo de producción.</p>
+
+    <h3>1. Deuda de CSS conocida, estable <span class="pill amber">Bajo · mantenimiento</span></h3>
+    <ul class="small" style="margin:6px 0 0">
+      <li><strong>132 <code>!important</code></strong> en 18 hojas (66 raíz + 66 copias de despliegue), concentrados en <code>navigation.css</code> (25), <code>compact.css</code> (9), <code>pwa-navigation.css</code> (10), <code>pwa-refined.css</code> (8), <code>styles.css</code> (6), <code>experience.css</code> (5), <code>pwa-console.css</code> (2) y <code>satisfaction-public.css</code> (1). Son overrides de tema/móvil; quitarlas a ciegas cambiaría el render sin prueba visual.</li>
+      <li><strong>13 reglas exactas duplicadas</strong> en las 9 hojas raíz (8 en <code>styles.css</code>, 2 en <code>pwa-navigation.css</code>, 1 cada una en <code>navigation.css</code>, <code>pwa-console.css</code> y <code>pwa-refined.css</code>); 26 contando copias. Redundantes por definición, pero exigen borrado + recarga de caché para notarse.</li>
+      <li><strong>0 variables CSS duplicadas</strong> dentro de una misma regla y <strong>0 referencias a variables inexistentes</strong>. Los “duplicados” del escaneo son overrides scoped (<code>:root</code> vs tema), no deuda real.</li>
+    </ul>
+
+    <h3>2. Cobertura de medición <span class="pill">Informativo</span></h3>
+    <p class="small" style="margin:6px 0 0">No se ejecutó Lighthouse ni prueba de carga en este entorno. Las métricas son estructurales (tests, sintaxis, JSON, a11y, sync, consola) y una medición local del demo (21 peticiones, 502 KB, 2,012 nodos, 527 ms de carga, 312 ms por cambio de vista). No se inventan porcentajes de velocidad.</p>
+
+    <h3>3. Catálogo provisional <code>complete:false</code> <span class="pill amber">Informativo · decisión comercial</span></h3>
+    <p class="small" style="margin:6px 0 0">El catálogo funciona (10 Suites, 41 Tools, 6 Extras, 3 reglas; 0 IDs duplicados y 0 referencias huérfanas), pero declara <code>complete:false</code> como marcador de fuente provisional. Ningún panel lo lee como fallo; <code>E006</code> tiene <code>price:null</code> con <code>pricing:"quote"</code> (a cotizar). La copia de despliegue y el respaldo del día comparten el mismo SHA-256 <code>51e3436ad3b5cf35…</code>. <code>data/backup/legados/</code> (14 Suites / 30 Tools) es histórico y no se mezcla con v5.</p>
+
+    <h3>4. Imagen sin <code>alt</code> en una presentación anterior <span class="pill">Informativo · no es código de app</span></h3>
+    <p class="small" style="margin:6px 0 0"><code>presentaciones/2026-12-21_0011_madre.html</code> contiene un <code>&lt;img&gt;</code> sin <code>alt</code>. Es un reporte ya commiteado, no se sirve por la app; esta presentación no lo reproduce.</p>
+
+    <h3>Verificados y descartados (falsos positivos del escaneo)</h3>
+    <ul class="small" style="margin:6px 0 0">
+      <li><strong>627 nombres de función repetidos</strong> entre los 344 archivos JS: helpers genéricos (<code>reload</code>, <code>rows</code>, <code>draw</code>, <code>$</code>), helpers de pruebas y duplicaciones legítimas entre <code>server.mjs</code> y <code>worker/src/index.js</code>. No hay duplicado dentro de un mismo scope en código de producción.</li>
+      <li><strong>374 clases CSS “sin uso”</strong> según el escaneo: el corpus no incluye clases asignadas dinámicamente ni las 42 páginas; al revisar por hoja, 0–22 sin referencia y las de <code>styles.css</code> son de páginas públicas.</li>
+      <li><strong>231 TODO/FIXME</strong> en 110 archivos: mayoría en documentación y pruebas; en JS de producto solo comentarios de migración/alcance.</li>
+      <li><strong>16 inputs sin <code>type</code></strong>: valor por defecto <code>text</code>, válido y sin riesgo; <strong>0 botones sin <code>type</code></strong>.</li>
+      <li><strong>6 <code>console.log/info</code></strong> en servidor: informativos; el de onboarding omite el token explícitamente.</li>
+      <li><strong><code>document.write</code></strong> (1 en <code>assets/operational-commerce.js</code> + copia): abre ventana de impresión y escapa el título; no es vector XSS ni bloquea carga principal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <ul class="small">
+      <li><strong>Documentación sincronizada (<code>a2785c7</code>):</strong> <code>docs/PWA-MADRE-MULTITENANT.md</code> decía “10 suites, 30 tools”; el catálogo real tiene 41 (adenda 2026-11-24: 32 → 41). Corregido a 41 con la referencia a la adenda. Cambio documental, cero impacto runtime.</li>
+      <li><strong>0 reescritas de código en esta barrida.</strong> El árbol estaba verde: 553/553 tests, 344/344 sintaxis, 17/17 JSON, 61/61 integridad HTML. Reescribir código estable sin defecto nuevo añadiría riesgo sin beneficio medible.</li>
+      <li><strong>Smoke test real del demo:</strong> recorrido Overview → Companies → detalle de empresa → Catalog → Billing → Audit → Notifications. 21 peticiones, 502 KB, 2,012 nodos, 0 errores de consola, 0 mensajes de error en <code>#feedback</code>.</li>
+      <li><strong>Integridad de datos:</strong> 17/17 JSON válidos; catálogo 10/41/6 con 0 IDs duplicados y 0 referencias huérfanas; SHA-256 <code>51e3436ad3b5cf35…</code> idéntico en vivo, <code>worker/public</code> y respaldo 2026-12-21.</li>
+      <li><strong>Sincronización de despliegue:</strong> 9/9 archivos clave idénticos entre repo y <code>worker/public</code> (incluye <code>madre/app.html</code>, <code>admin-console.js</code>, las 3 hojas CSS, <code>catalog.json</code>, <code>ui-icons.js</code> y <code>sw.js</code>). Sin drift de build.</li>
+      <li><strong>Accesibilidad y HTML:</strong> 0 IDs duplicados dentro de una página, 0 tags con cierre inconsistente, 0 assets locales que no existen, 0 imágenes sin alt en la app (la 1 excepción es una presentación anterior).</li>
+      <li><strong>Seguridad:</strong> 0 <code>innerHTML</code> con interpolación de usuario en <code>admin-console.js</code>, 0 <code>eval(</code>, 0 tokens en <code>localStorage</code>, 0 <code>catch</code> vacío, 0 <code>setInterval</code>. Los textos dinámicos se insertan con <code>textContent</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <tr><th>Métrica</th><th>Antes (04:17 UTC)</th><th>Ahora (08:30 UTC)</th><th>Δ</th><th>Estado</th></tr>
+      <tr><td>HEAD</td><td><code>ec71df0</code></td><td><code>a2785c7</code></td><td>+1 commit (docs)</td><td class="ok">Verificado</td></tr>
+      <tr><td>Tests automatizados</td><td>553/553</td><td>553/553</td><td>0</td><td class="ok">Sin regresiones</td></tr>
+      <tr><td>JS/MJS con <code>node --check</code></td><td>344/344</td><td>344/344</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>JSON válidos</td><td>16/16</td><td>17/17</td><td>+1 (incluye <code>package-lock.json</code>)</td><td class="ok">Todos válidos</td></tr>
+      <tr><td>HTML: IDs duplicados por página</td><td>0</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>HTML: tags con cierre inconsistente</td><td>0</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>HTML: assets locales faltantes</td><td>0</td><td>0</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>Errores de consola en smoke de demo</td><td>0</td><td>0 (6 vistas + detalle)</td><td>0</td><td class="ok">Sin cambios</td></tr>
+      <tr><td>Docs: catálogo en PWA-MADRE</td><td>30 tools</td><td>41 tools</td><td>+11 (corrección)</td><td class="ok">Cerrado</td></tr>
+      <tr><td>Cambios de código en esta barrida</td><td>—</td><td>0 líneas de runtime</td><td>0</td><td class="ok">Sin ediciones</td></tr>
+      <tr><td>Cambios sin versionar en código</td><td>—</td><td>0 (doc committeado)</td><td>0</td><td class="ok">Cerrado</td></tr>
+      <tr><td><code>!important</code> (raíz + copias)</td><td>132</td><td>132</td><td>0</td><td class="warn">Deuda estable</td></tr>
+      <tr><td>Reglas CSS duplicadas exactas (raíz)</td><td>13</td><td>13</td><td>0</td><td class="warn">Deuda estable</td></tr>
+      <tr><td>Archivos de despliegue distintos (clave)</td><td>0</td><td>0 (9/9)</td><td>0</td><td class="ok">Build sync</td></tr>
+      <tr><td>SHA-256 del catálogo</td><td><code>51e3436a…</code></td><td><code>51e3436a…</code></td><td>0</td><td class="ok">Idéntico</td></tr>
+    </table>
+    <div class="diff" style="margin-top:12px">
+      <div><span class="del">- El catálogo operativo y comercial es <code>assets/catalog.json</code> … <b>10 suites, 30 tools</b>.</span></div>
+      <div><span class="add">+ El catálogo operativo y comercial es <code>assets/catalog.json</code> … <b>10 suites, 41 tools</b> (adenda 2026-11-24: 32 → 41).</span></div>
+    </div>
+    <p class="tiny muted" style="margin-top:8px">Patrón vigente: reserva de espacio con <code>width</code>/<code>height</code> para evitar CLS, caché versionada en los service workers (<code>madre/sw.js</code> v9, <code>app/sw.js</code> v8) e icono touch de 192/512 px en las entradas. Ningún cambio de esta barrida toca ese patrón.</p>
+  </section>
+
+  <section>
+    <h2>📈 Métricas de mejora</h2>
+    <div class="metric"><span class="mname">Tests automatizados en verde</span><span class="mval">553/553</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Sintaxis JS/MJS válida</span><span class="mval">344/344</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">JSON parseables</span><span class="mval">17/17</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Integridad HTML (61 páginas)</span><span class="mval">61/61</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Despliegue sincronizado (archivos clave)</span><span class="mval">9/9</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Errores de consola en smoke de demo</span><span class="mval">0</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Docs: catálogo documentado</span><span class="mval">41/41 tools</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Hallazgos altos/críticos</span><span class="mval">0</span></div><div class="bar"><i style="width:100%"></i></div>
+    <div class="metric"><span class="mname">Deuda conocida (estable, no degradación)</span><span class="mval">132 + 13</span></div><div class="bar amber"><i style="width:38%"></i></div>
+    <div class="metric"><span class="mname">Hallazgos abiertos que requieren acción de código</span><span class="mval">0</span></div><div class="bar"><i style="width:100%"></i></div>
+    <p class="small" style="margin-top:12px">Medición local del demo: <strong>21 peticiones · 502 KB · 2,012 nodos · 527 ms carga · 312 ms cambio de vista</strong>. El demo incluye <code>demo-backend.js</code> (283 KB), cargado solo con <code>?demo=1</code>; sin él, el shell inicial ronda 219 KB. No es una medición de producción ni sustituye Lighthouse.</p>
+  </section>
+
+  <section>
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><span class="letter">A)</span><b>Crear rama secundaria</b><span class="tiny muted"><code>feature/PPA-2026-12-21</code> con el cambio documental y la presentación. Revisión y revert limpio; no toca <code>main</code>.</span></div>
+      <div class="opt"><span class="letter">B)</span><b>Sobrescribir directamente</b><span class="tiny muted">El commit <code>a2785c7</code> ya está local en <code>main</code>. Solo falta publicar; bajo riesgo porque es un cambio de texto en docs.</span></div>
+      <div class="opt"><span class="letter">C)</span><b>Solo reporte</b><span class="tiny muted">No se aplicaría ningún cambio; la presentación quedaría como evidencia. No recomendado: la docs sigue diciendo 30 tools.</span></div>
+      <div class="opt"><span class="letter">D)</span><b>Ejecutar parcialmente</b><span class="tiny muted">Aplicar solo la docs y dejar la deuda CSS para una barrida aparte con Lighthouse y prueba visual. Es la opción conservadora.</span></div>
+    </div>
+    <div class="ask">
+      <b>❓ Pregunta de aprobación</b>
+      <p class="small" style="margin:8px 0 0"><code>a2785c7</code> quedó commiteado localmente (solo <code>docs/PWA-MADRE-MULTITENANT.md</code>) y esta presentación se generará en <code>presentaciones/</code>. ¿Publicas <code>a2785c7</code> a <code>origin</code> y dejamos la presentación en <code>main</code>?</p>
+      <p class="small" style="margin:6px 0 0"><strong>A)</strong> Rama <code>feature/PPA-2026-12-21</code> · <strong>B)</strong> Directo a <code>main</code> · <strong>C)</strong> Solo reporte, sin commit · <strong>D)</strong> Parcial: docs sí, deuda CSS después.</p>
+    </div>
+  </section>
+
+  <footer>
+    PPA v2.0 · 2026-12-21 08:30 UTC · Hubie SaaS · Reporte generado con verificación real (tests, sintaxis, JSON, HTML, consola y hashes).<br>
+    Este reporte no sustituye una auditoría de Lighthouse ni una prueba de carga; los residuales son deuda técnica conocida, no fallos nuevos.
+  </footer>
+
+</div>
+</body>
+</html>
