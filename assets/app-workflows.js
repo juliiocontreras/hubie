@@ -58,6 +58,49 @@ export function button(label,kind='btn'){
  const btn=document.createElement('button');btn.type='button';btn.className=kind;btn.textContent=label;return btn;
 }
 export function container(className){const el=document.createElement('div');el.className=className;return el;}
+/**
+ * Fila de estadística: etiqueta + valor, sin formato adicional.
+ * @param {HTMLElement} host Contenedor cuyo contenido se reemplaza.
+ * @param {Array<[string, string|number]>} entries Pares etiqueta/valor.
+ * @returns {void}
+ */
+export function statRow(host, entries){
+ host.replaceChildren();
+ for(const [label,value] of entries){
+  const card=container('stat');card.append(line(label,'stat-label'),line(String(value),'stat-number'));host.append(card);
+ }
+}
+/**
+ * Estado vacío reutilizable. Con `q` activo muestra "Sin resultados" y el
+ * botón para limpiar la búsqueda; sin búsqueda, el texto de alta.
+ * @param {string} q Término de búsqueda actual ('' = sin filtro).
+ * @param {string} emptyText Mensaje mostrado cuando no hay búsqueda.
+ * @param {()=>void} clearSearch Acción del botón "Limpiar búsqueda".
+ * @returns {HTMLElement} Contenedor del estado vacío.
+ */
+export function emptyState(q, emptyText, clearSearch){
+ const wrap=container('empty empty-state');
+ if(q){
+  wrap.append(line('Sin resultados para tu búsqueda',''));
+  const clear=button('Limpiar búsqueda','btn');clear.type='button';
+  clear.addEventListener('click',clearSearch);
+  wrap.append(clear);
+ }else{
+  wrap.append(line(emptyText,''));
+ }
+ return wrap;
+}
+/**
+ * Descarga un Blob como archivo y revoca su URL tras un segundo.
+ * @param {Blob} blob Contenido del archivo.
+ * @param {string} filename Nombre con el que se guarda.
+ * @returns {void}
+ */
+export function saveBlob(blob, filename){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 export async function openOperationalModule(ctx){
  closeOperationalModule();
  activeController=new AbortController();

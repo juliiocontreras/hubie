@@ -9,9 +9,12 @@ const read = p => readFile(new URL(p, import.meta.url), 'utf8');
 
 test('commerce: las 5 listas usan emptyState con Sin resultados + Limpiar búsqueda', async () => {
  const src = await read('../assets/operational-commerce.js');
- assert.match(src, /function emptyState\(q,emptyText,clearSearch\)/);
- assert.match(src, /Sin resultados para tu búsqueda/);
- assert.match(src, /Limpiar búsqueda/);
+ const shared = await read('../assets/app-workflows.js');
+ // El helper vive en app-workflows.js (fuente única, sin duplicados); la
+ // contrato sigue vigente: las 5 listas commerce lo usan con sus textos.
+ assert.match(shared, /export function emptyState\(q, emptyText, clearSearch\)/);
+ assert.match(shared, /Sin resultados para tu búsqueda/);
+  assert.match(shared, /Limpiar búsqueda/);
  for (const msg of [
   'Sin cotizaciones; crea la primera',
   'Sin artículos en el catálogo',

@@ -5,15 +5,10 @@
 // falla se muestra el error, nunca se inventan filas.
 // Marca Hubie: Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899.
 // Sin emojis como iconografía, sin letras como iconos, sin barras visibles.
-import {field,line,button,container,date} from './app-workflows.js';
+import {field,line,button,container,date,saveBlob} from './app-workflows.js';
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-function saveBlob(blob,filename){
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
 // --- AJUSTE FÁCIL (segunda pasada, con las fotos de referencia de Julio) ---
 // `category` es TEXTO LIBRE en el backend (sin enum cerrado): esta lista son
 // solo sugerencias del desplegable; añadir o cambiar una categoría es tocar

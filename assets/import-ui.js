@@ -5,13 +5,9 @@
 // valida, deduplica e importa; el resumen y los errores por fila vienen del
 // servidor. En modo demo el mismo panel llama a demo-backend, que valida e
 // importa en local (sessionStorage).
+import {saveBlob} from './app-workflows.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
-function saveBlob(blob,filename){
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
 function renderResult(host,result){
  host.replaceChildren();
  if(!result||!result.summary)return;

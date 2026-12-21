@@ -3,7 +3,7 @@
 // presupuestos/reporte mensual de gastos (C007).
 // Marca Hubie: Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899.
 // Sin emojis como iconografía, sin letras como iconos, sin barras visibles.
-import {field,line,money,button,container} from './app-workflows.js';
+import {field,line,money,button,container,statRow,emptyState} from './app-workflows.js';
 const baseFor=(ctx,module)=>'/api/app/'+encodeURIComponent(ctx.config.tenant.slug)+'/workflows/'+module;
 const canWrite=ctx=>ctx.config.tenant.role!=='viewer';
 const today=()=>new Date().toISOString().slice(0,10);
@@ -12,24 +12,6 @@ const fmtDate=iso=>iso?new Date(iso+'T00:00:00').toLocaleDateString('es-MX',{dat
 const mxn=cents=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(cents||0)/100);
 const pesosToCents=value=>{const n=Number(value);if(!Number.isFinite(n)||n<0)throw Error('Ingresa un monto válido.');return Math.round(n*100);};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function statRow(host,entries){
- host.replaceChildren();
- for(const [label,value] of entries){
-  const card=container('stat');card.append(line(label,'stat-label'),line(String(value),'stat-number'));host.append(card);
- }
-}
-function emptyState(q,emptyText,clearSearch){
- const wrap=container('empty empty-state');
- if(q){
-  wrap.append(line('Sin resultados para tu búsqueda',''));
-  const clear=button('Limpiar búsqueda','btn');clear.type='button';
-  clear.addEventListener('click',clearSearch);
-  wrap.append(clear);
- }else{
-  wrap.append(line(emptyText,''));
- }
- return wrap;
-}
 function saveBlob(text,filename){
  const blob=new Blob([text],{type:'text/csv; charset=utf-8'}),url=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();

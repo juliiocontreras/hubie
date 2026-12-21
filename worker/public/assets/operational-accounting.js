@@ -8,15 +8,11 @@
 // Marca Hubie: Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899.
 // Sin emojis como iconografía, sin letras como iconos, sin barras visibles.
 // Etiqueta: "Sin conexión al SAT" — cálculo y reportes, sin timbrado.
-import {field,line,button,container,money} from './app-workflows.js';
+import {field,line,button,container,money,saveBlob} from './app-workflows.js';
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-function saveBlob(blob,filename){
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
+
 export const ACCOUNT_TYPES=[['activo','Activo'],['pasivo','Pasivo'],['capital','Capital'],['ingreso','Ingreso'],['gasto','Gasto']];
 export const ACCOUNT_TYPE_LABELS={activo:'Activo',pasivo:'Pasivo',capital:'Capital',ingreso:'Ingreso',gasto:'Gasto'};
 export const ENTRY_STATUSES={borrador:'Borrador',registrada:'Registrada',cancelada:'Cancelada'};

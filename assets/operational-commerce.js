@@ -2,7 +2,7 @@
 // cobros (T014), facturación sin CFDI (T015) y reportes (T020).
 // Marca Hubie: Nunito, tinta #16123a, morado #7c5cfc, rosa #ec4899.
 // Sin emojis como iconografía, sin letras como iconos, sin barras visibles.
-import {field,line,money,button,container} from './app-workflows.js';
+import {field,line,money,button,container,statRow,emptyState,saveBlob} from './app-workflows.js';
 import {createImportPanel,CATALOG_CSV_TEMPLATE} from './import-ui.js';
 import {renderExpenseBudgetsPanel} from './operational-p1b.js';
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
@@ -12,11 +12,6 @@ const today=()=>new Date().toISOString().slice(0,10);
 const fmtDate=iso=>iso?new Date(iso+'T00:00:00').toLocaleDateString('es-MX',{dateStyle:'medium'}):'—';
 const mxn=cents=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(cents||0)/100);
 const pesosToCents=value=>{const n=Number(value);if(!Number.isFinite(n)||n<0)throw Error('Ingresa un monto válido.');return Math.round(n*100);};
-function saveBlob(blob,filename){
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
 function printDocument(title,innerHtml){
  const win=window.open('','_blank','width=820,height=900');
  if(!win){throw Error('El navegador bloqueó la ventana de impresión.');}
@@ -57,26 +52,6 @@ const invoiceDocHtml=(inv,tenantName)=>'<p class="brand">HUBIE · '+esc(tenantNa
  '<div class="grand"><span>Total</span><span>'+mxn(inv.totalCents)+'</span></div></div>'+
  '<p class="muted">Documento administrativo interno. No es un comprobante fiscal: no tiene timbrado CFDI, folio fiscal, sello ni cadena original. El timbrado con PAC está pendiente de integración.</p>';
 
-function statRow(host,entries){
- host.replaceChildren();
- for(const [label,value] of entries){
-  const card=container('stat');card.append(line(label,'stat-label'),line(String(value),'stat-number'));host.append(card);
- }
-}
-// Estado vacío con acción: sin búsqueda muestra el texto de alta; con
-// búsqueda activa muestra "Sin resultados" + botón Limpiar búsqueda.
-function emptyState(q,emptyText,clearSearch){
- const wrap=container('empty empty-state');
- if(q){
-  wrap.append(line('Sin resultados para tu búsqueda',''));
-  const clear=button('Limpiar búsqueda','btn');clear.type='button';
-  clear.addEventListener('click',clearSearch);
-  wrap.append(clear);
- }else{
-  wrap.append(line(emptyText,''));
- }
- return wrap;
-}
 function linesEditor(){
  const wrap=container('stack');
  const head=line('Partidas de la cotización','group-label');
