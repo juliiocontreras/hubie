@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#1E293B; --card2:#172033; --line:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22C55E;
+    --amber:#F59E0B; --blue:#38BDF8; --purple:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.hero{background:linear-gradient(135deg,#172033 0%,#1E293B 55%,#2A1220 100%);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:18px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+  h2{margin:30px 0 10px;font-size:21px}
+  h3{margin:18px 0 6px;font-size:16px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:#0F172A;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:#CBD5E1}
+  .pill.red{border-color:#7F1D1D;color:#FCA5A5}
+  .pill.green{border-color:#14532D;color:#86EFAC}
+  .pill.amber{border-color:#78350F;color:#FDE68A}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin-top:0}
+  .kpi{font-size:26px;font-weight:900;line-height:1.1}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tiny{font-size:12px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#CBD5E1;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  code{background:#0F172A;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  .ok{color:#86EFAC} .warn{color:#FDE68A} .bad{color:#FCA5A5} .muted{color:var(--muted)}
+  .bar{height:8px;background:#0F172A;border:1px solid var(--line);border-radius:99px;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:var(--green)}
+  .bar.amber i{background:var(--amber)}
+  .bar.blue i{background:var(--blue)}
+  pre.code{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;margin:10px 0}
+  pre.code .cm{color:#64748b}
+  pre.code .del{color:#FCA5A5;text-decoration:line-through}
+  pre.code .add{color:#86EFAC}
+  pre.code .same{color:#CBD5E1}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+  .opt{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .opt.rec{border-color:#7F1D1D;background:#2A1220}
+  .opt b{display:block;margin-bottom:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:#CBD5E1}
+  .tag.rec{border-color:#7F1D1D;color:#FCA5A5}
+  .note{border-left:3px solid var(--red);background:#2A1220;padding:10px 12px;border-radius:0 10px 10px 0;margin:12px 0}
+  .note.blue{border-left-color:var(--blue);background:#10233A}
+  .note.green{border-left-color:var(--green);background:#0F2418}
+  .foot{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+  ul{margin:6px 0 6px 18px;padding:0} li{margin:4px 0}
+  @media print{body{background:#fff;color:#111;padding:0}.card,.opt,header.hero{background:#fff;border-color:#999}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Panel administrativo multitenant de Hubie: empresas, Suites, Tools, cobros y auditoría.</p>
+    <div class="meta">
+      <span class="pill red">📅 21/12/2026 · 10:50 CST (16:50 UTC)</span>
+      <span class="pill green">✅ Estado: verde (sin bloqueos)</span>
+      <span class="pill">🔖 Rama <code>feature/ppa-2026-12-21</code></span>
+      <span class="pill">🔖 Commit <code>4e47100</code></span>
+      <span class="pill">📦 21 HTML · 113 JS · 14 JSON</span>
+      <span class="pill">🧪 553 tests / 0 fallos</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="tiny muted">Hallazgos críticos</div><div class="kpi ok">0</div><div class="small">Sin errores de sintaxis, datos ni seguridad bloqueantes.</div></div>
+    <div class="card"><div class="tiny muted">Duplicados idénticos consolidados</div><div class="kpi">3</div><div class="small"><code>emptyState</code>, <code>statRow</code> y <code>saveBlob(blob)</code>.</div></div>
+    <div class="card"><div class="tiny muted">Tests en verde</div><div class="kpi">553</div><div class="small">0 fallos · 14.8 s (después del cambio).</div></div>
+    <div class="card"><div class="tiny muted">JSON válidos</div><div class="kpi">14/14</div><div class="small">Catálogo vivo idéntico al respaldo del día.</div></div>
+  </div>
+
+  <div class="note blue">
+    <b>Alcance real (corrección de rutas).</b> La barrida solicitó <code>madre/index.html</code>, <code>template/index.html</code>, <code>panel/index.html</code> y <code>data/*.json</code>. En el árbol actual esas rutas no existen por diseño: Madre se sirve desde <code>madre/app.html</code>, <code>template/</code> y <code>panel/</code> ya no forman parte de la arquitectura (Workers + Turso), y <code>data/</code> solo contiene <code>backup/</code>; los 7 JSON históricos están en <code>data/backup/legados/</code> y no se restauran (catálogo incompatible con v5). La capa viva es <code>assets/catalog.json</code> + <code>worker/public/assets/catalog.json</code>. Se auditaron esas rutas reales y se verificó su ausencia contra <code>data/backup/2026-12-21_resumen.md</code>.
+  </div>
+
+  <h2>1 · Archivos auditados (tamaño, fecha y líneas)</h2>
+  <table>
+    <tr><th>Archivo</th><th>Tamaño</th><th>Líneas</th><th>Última mod.</th><th>Observación</th></tr>
+    <tr><td><code>madre/app.html</code></td><td>22,756 B</td><td>79</td><td>2026-12-20 23:41</td><td>Shell administrativo (login, navegación, vistas). Sin cambios.</td></tr>
+    <tr><td><code>madre/sw.js</code></td><td>1,460 B</td><td>—</td><td>2026-12-20 23:41</td><td>Service Worker PWA. Sin cambios.</td></tr>
+    <tr><td><code>madre/manifest.webmanifest</code></td><td>751 B</td><td>—</td><td>2026-12-20 23:41</td><td>Manifest PWA. Sin cambios.</td></tr>
+    <tr><td><code>assets/app-workflows.js</code></td><td>5,170 → 6,981 B</td><td>80 → 123</td><td>2026-12-21 10:46</td><td>Helpers compartidos: 3 exportaciones nuevas + JSDoc.</td></tr>
+    <tr><td><code>assets/operational-commerce.js</code></td><td>50,911 → 50,767 B</td><td>810 → 785</td><td>2026-12-21 10:46</td><td>Cotizaciones/catálogo/gastos/cobros/facturas: duplicados eliminados.</td></tr>
+    <tr><td><code>assets/operational-p1b.js</code></td><td>41,965 → 42,091 B</td><td>705 → 687</td><td>2026-12-21 10:46</td><td>Compras/caja/xCxP/xCPa: duplicados eliminados (saveBlob de texto se conserva).</td></tr>
+    <tr><td><code>assets/operational-accounting.js</code></td><td>25,098 → 25,311 B</td><td>437 → 433</td><td>2026-12-21 10:46</td><td>Contabilidad: <code>saveBlob(blob)</code> eliminado.</td></tr>
+    <tr><td><code>assets/operational-training.js</code></td><td>59,134 → 59,847 B</td><td>939 → 934</td><td>2026-12-21 10:46</td><td>Capacitación: <code>saveBlob(blob)</code> eliminado.</td></tr>
+    <tr><td><code>assets/import-ui.js</code></td><td>6,068 → 5,983 B</td><td>104 → 100</td><td>2026-12-21 10:46</td><td>Importación CSV/JSON: <code>saveBlob(blob)</code> eliminado.</td></tr>
+    <tr><td><code>tests/commerce-ux.test.mjs</code></td><td>—</td><td>29 → 32</td><td>2026-12-21 10:46</td><td>Contrato UX actualizado al nuevo lugar del helper.</td></tr>
+    <tr><td><code>assets/catalog.json</code></td><td>11,491 B</td><td>—</td><td>2026-12-16 11:24</td><td>Sin cambios · SHA-256 <code>51e3436a…</code></td></tr>
+    <tr><td><code>data/backup/2026-12-21_resumen.md</code></td><td>41,780 B</td><td>—</td><td>2026-12-21 10:29</td><td>Verificación de datos 10:29 (sin cambios).</td></tr>
+    <tr><td><code>scripts/validate.py</code></td><td>10,176 B</td><td>—</td><td>2026-12-21 06:36</td><td>Validador de salud (sin cambios).</td></tr>
+    <tr><td><code>scripts/health_check.py</code></td><td>4,591 B</td><td>—</td><td>2026-12-21 08:13</td><td>Monitoreo/health check (sin cambios).</td></tr>
+  </table>
+  <p class="small muted">Código fuente modificado: 6 archivos (5 de lógica + 1 de test). Mirror de despliegue actualizado en <code>worker/public/assets/</code> (mismos 6 archivos). Total fuente: 3,075 → 3,062 líneas (−13) y 188,346 → 190,980 B (+2,634 B por JSDoc e imports).</p>
+
+  <h2>2 · Problemas encontrados</h2>
+  <table>
+    <tr><th>#</th><th>Severidad</th><th>Ubicación</th><th>Hallazgo</th><th>Estado</th></tr>
+    <tr><td>1</td><td><span class="warn">🟡 Baja</span></td><td><code>operational-commerce.js</code> + <code>operational-p1b.js</code></td><td><code>emptyState(q,emptyText,clearSearch)</code> idéntica en dos módulos (2 copias).</td><td>✅ Consolidada</td></tr>
+    <tr><td>2</td><td><span class="warn">🟡 Baja</span></td><td><code>operational-commerce.js</code> + <code>operational-p1b.js</code></td><td><code>statRow(host,entries)</code> idéntica en dos módulos (2 copias).</td><td>✅ Consolidada</td></tr>
+    <tr><td>3</td><td><span class="warn">🟡 Baja</span></td><td><code>import-ui.js</code>, <code>operational-accounting.js</code>, <code>operational-commerce.js</code>, <code>operational-training.js</code></td><td><code>saveBlob(blob,filename)</code> idéntica en 4 módulos (4 copias).</td><td>✅ Consolidada (3) · ⏸ 1 intencional</td></tr>
+    <tr><td>4</td><td><span class="muted">⚪ Obs.</span></td><td><code>assets/*.css</code></td><td>66 ocurrencias de <code>!important</code>, máx. 12 en <code>navigation.css</code>. Son overrides deliberados de layout; modificarlas rompería responsividad sin medición previa.</td><td>⏸ Sin acción (deuda baja)</td></tr>
+    <tr><td>5</td><td><span class="muted">⚪ Falso positivo</span></td><td><code>assets/styles.css</code></td><td>El barrido inicial marco <code>--ghost</code>/<code>--primary</code> como variables no usadas; en realidad coinciden con las pseudo-clases <code>.btn--ghost:hover</code> y <code>.btn--primary:hover</code>. No son variables.</td><td>✅ Descartado</td></tr>
+    <tr><td>6</td><td><span class="ok">✅</span></td><td>Todo</td><td>0 errores de sintaxis JS (113 archivos), 0 JSON inválidos (14), 0 IDs duplicados, 0 imágenes sin <code>alt</code>, 0 controles sin nombre accesible (21 HTML), 0 referencias huérfanas, 0 assets rotos.</td><td>✅ Verificado</td></tr>
+  </table>
+  <p class="small muted">No se inventaron hallazgos: el código ya estaba en buen estado. Los únicos puntos reales eran duplicaciones de mantenimiento, no fallas de funcionamiento.</p>
+
+  <h2>3 · Optimizaciones realizadas</h2>
+  <div class="note green">
+    <b>Resultado:</b> 3 grupos de duplicados idénticos reducidos a una sola fuente en <code>assets/app-workflows.js</code>, con JSDoc y contrato de test actualizado. Neto en fuente: −13 líneas y +2,634 B (el crecimiento de bytes es el JSDoc y los importes; no es una ganancia de peso). El shell <code>madre/app.html</code> y <code>admin-console.js</code> no se tocaron.
+  </div>
+
+  <h3>3.1 · <code>emptyState</code> — 2 copias → 1 fuente</h3>
+<pre class="code"><span class="cm">// ANTES: copias idénticas en operational-commerce.js y operational-p1b.js</span>
+<span class="del">function emptyState(q,emptyText,clearSearch){
+  const wrap=container('empty empty-state');
+  if(q){ ... } else { wrap.append(line(emptyText,'')); }
+  return wrap;
+}</span>
+<span class="cm">// DESPUÉS: una sola implementación exportada</span>
+<span class="add">export function emptyState(q, emptyText, clearSearch){
+  const wrap=container('empty empty-state');
+  if(q){ ... } else { wrap.append(line(emptyText,'')); }
+  return wrap;
+}</span>
+<span class="cm">// Llamadores: importan el helper y borran su copia local</span>
+<span class="del">import {field,line,money,button,container} from './app-workflows.js';</span>
+<span class="add">import {field,line,money,button,container,statRow,emptyState} from './app-workflows.js';</span></pre>
+
+  <h3>3.2 · <code>statRow</code> — 2 copias → 1 fuente</h3>
+<pre class="code"><span class="cm">// ANTES: misma función en operational-commerce.js y operational-p1b.js</span>
+<span class="del">function statRow(host,entries){
+  host.replaceChildren();
+  for(const [label,value] of entries){ ... }
+}</span>
+<span class="cm">// DESPUÉS: exportada desde app-workflows.js (misma firma y comportamiento)</span>
+<span class="add">export function statRow(host, entries){
+  host.replaceChildren();
+  for(const [label,value] of entries){ ... }
+}</span></pre>
+
+  <h3>3.3 · <code>saveBlob(blob,filename)</code> — 4 copias → 1 fuente</h3>
+<pre class="code"><span class="cm">// ANTES: idéntica en import-ui.js, operational-accounting.js,
+//         operational-commerce.js y operational-training.js</span>
+<span class="del">function saveBlob(blob,filename){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}</span>
+<span class="cm">// DESPUÉS: exportada desde app-workflows.js e importada por los 3 módulos</span>
+<span class="add">export function saveBlob(blob, filename){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}</span>
+<span class="cm">// Se conserva EN operational-p1b.js la variante texto→CSV: firma distinta
+// (recibe texto y crea el Blob), no un duplicado idéntico.</span></pre>
+
+  <h3>3.4 · Contrato de test y mirror de despliegue</h3>
+  <ul>
+    <li><code>tests/commerce-ux.test.mjs</code>: ahora verifica la definición en <code>app-workflows.js</code> y sigue exigiendo las 5 llamadas <code>emptyState(q, ...)</code> con sus textos exactas en <code>operational-commerce.js</code>. La intención del contrato (5 listas con “Sin resultados” + “Limpiar búsqueda”) se mantiene.</li>
+    <li><code>worker/public/assets/</code>: los 6 archivos modificados se replicaron para que la copia de despliegue quede idéntica al repo (sin rebuild completo).</li>
+    <li>Verificación: <code>node --check</code> OK en los 6 archivos; <code>scripts/validate.py</code> → “todo OK”; <code>node --test</code> → 553 pass / 0 fail.</li>
+  </ul>
+
+  <h2>4 · Comparación de código y métricas</h2>
+  <table>
+    <tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Δ</th><th>Salud</th></tr>
+    <tr><td>Duplicados idénticos de funciones</td><td>3 grupos (2/2/4 copias)</td><td>0 grupos (1/1/1; saveBlob texto intencional)</td><td>−3 grupos</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Líneas fuente (6 archivos)</td><td>3,075</td><td>3,062</td><td>−13</td><td><div class="bar"><i style="width:96%"></i></div></td></tr>
+    <tr><td>Bytes fuente (6 archivos)</td><td>188,346 B</td><td>190,980 B</td><td>+2,634 B</td><td><div class="bar amber"><i style="width:78%"></i></div></td></tr>
+    <tr><td>Tests en verde</td><td>553 / 0 fallos</td><td>553 / 0 fallos</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>JS con sintaxis inválida</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>JSON inválidos</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Controles sin nombre accesible</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Imágenes sin <code>alt</code></td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>IDs duplicados</td><td>0</td><td>0</td><td>0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Peso <code>madre/app.html</code> (shell)</td><td>22,756 B</td><td>22,756 B</td><td>0</td><td><div class="bar amber"><i style="width:64%"></i></div></td></tr>
+  </table>
+  <p class="small muted">Barras verdes = control total; ámbar = tamaño informativo (no es deuda, es el peso real del activo). El refactor no reduce payload: mejora single-source-of-truth y mantenibilidad. El shell inicial no cambia porque <code>admin-console.js</code> no se modificó.</p>
+
+  <h2>5 · Verificación ejecutada</h2>
+  <table>
+    <tr><th>Comando / comprobación</th><th>Resultado</th></tr>
+    <tr><td><code>python3 scripts/validate.py</code></td><td>14/14 JSON · 42/42 HTML · 10 bloques JS · 113 JS OK · catálogo vs respaldo OK · repo vs <code>worker/public</code> OK · producción OK → “todo OK”</td></tr>
+    <tr><td><code>node --test tests/*.test.mjs</code></td><td>553 pass / 0 fail / 0 skipped · 14.8 s</td></tr>
+    <tr><td><code>node --check</code> en 6 archivos modificados</td><td>Sintaxis OK en todos</td></tr>
+    <tr><td>Barrido de duplicados (funciones top-level por módulo)</td><td>3 grupos idénticos detectados y consolidados; variantes no idénticas conservadas</td></tr>
+    <tr><td>Barrido de accesibilidad (21 HTML: label[for], aria-label, alt, ids)</td><td>0 elementos sin nombre accesible · 0 imágenes sin alt · 0 IDs duplicados</td></tr>
+    <tr><td>Barrido de datos (14 JSON + catálogo SHA)</td><td>14/14 válidos · SHA <code>51e3436a…</code> idéntico al respaldo 21-12</td></tr>
+    <tr><td><code>git diff --numstat</code> / commit</td><td>13 archivos (6 fuente + 6 mirror + 1 test) · <code>4e47100</code></td></tr>
+  </table>
+  <p class="small muted">Mediciones locales en el repo; no sustituyen Lighthouse, monitoreo de producción ni pruebas manuales en dispositivo.</p>
+
+  <h2>6 · Observaciones y deudas (no bloqueantes)</h2>
+  <ul>
+    <li><b>66 <code>!important</code></b> en CSS: overrides deliberados de layout; se deja intacto para no romper responsividad. Candidato a revisión en una barrida dedicada con pruebas visuales.</li>
+    <li><b><code>saveBlob</code> de texto en <code>operational-p1b.js</code></b>: no es duplicado (recibe texto y genera CSV); se conserva para no cambiar contratos.</li>
+    <li><b>Logo <code>hubie-logo-official.png</code> (207 KB) como fallback</b>: el <code>&lt;picture&gt;</code> usa el WebP de 26 KB cuando el navegador lo soporta; el PNG es fallback por decisión de diseño (docs dictan “nunca alterar el logo oficial”). No se modifica.</li>
+    <li><b><code>data/</code> raíz solo con <code>backup/</code></b>: los 7 JSON legados en <code>data/backup/legados/</code> son código muerto intencional (eliminado 2026-11-13) y no se restauran.</li>
+  </ul>
+
+  <h2>7 · Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt rec"><b>A) Rama secundaria</b> <span class="tag rec">Ejecutada</span><br>
+      <code>feature/ppa-2026-12-21</code> · commit <code>4e47100</code> · 13 archivos. Sin push. Lista para revisión y merge.</div>
+    <div class="opt"><b>B) Sobrescribir directamente</b><br>
+      <code>main</code> + deploy. No ejecutado: requiere merge, 553 tests en <code>main</code> y aprobación.</div>
+    <div class="opt"><b>C) Solo reporte</b><br>
+      No aplica como acción: el cambio ya está en rama. El HTML es el registro auditable; se puede revertir con <code>git revert 4e47100</code>.</div>
+    <div class="opt"><b>D) Ejecutar parcialmente</b><br>
+      Podría limitarse al mirror o a los tests, pero no hay falla que justifique parcialidad: todo verde.</div>
+  </div>
+
+  <h2>❓ Pregunta de aprobación</h2>
+  <div class="card">
+    <p style="margin-top:0">¿Mergeas <code>feature/ppa-2026-12-21</code> (<code>4e47100</code>) a <code>main</code> y despliegas, o prefieres revisar la rama antes?</p>
+    <p class="small muted">Responde <b>A</b> (merge + deploy), <b>B</b> (mantener rama para revisión), <b>C</b> (revertir el cambio) o <b>D</b> (aplicar solo una parte, p. ej. sin JSDoc). No se hace push ni despliegue sin tu confirmación.</p>
+  </div>
+
+  <div class="foot">
+    PPA v2.0 · generado 21/12/2026 10:50 CST · commit <code>4e47100</code> · repo <code>C:\Users\julii\hubie</code> · mediciones locales, no sustituyen Lighthouse ni monitoreo de producción.
+  </div>
+
+</div>
+</body>
+</html>
