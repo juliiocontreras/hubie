@@ -368,6 +368,10 @@ html.sidebar-light .sidebar .workspace-switch select.search{
  transition:transform .3s cubic-bezier(.4,0,.2,1)}
 .nav-group[open]>.nav-group-summary svg:last-child{transform:rotate(180deg)}
 .nav-group-items{position:relative;display:grid;gap:2px;padding:2px 6px 11px 14px}
+/* display:grid revierte el estado cerrado nativo de <details>: sin esta regla
+   el contenido de los grupos cerrados sigue siendo visible y se solapa
+   con los encabezados siguientes. */
+.nav-group:not([open]) > .nav-group-items{display:none}
 .nav-group-items::before{content:"";position:absolute;left:25px;top:5px;bottom:15px;width:1px;
  background:linear-gradient(180deg,var(--nav-line),transparent)}
 .nav-group-items .nav-item{min-height:40px;padding:8px 12px 8px 16px;font-size:13px}
