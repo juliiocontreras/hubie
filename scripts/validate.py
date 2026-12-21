@@ -181,6 +181,31 @@ def check_deploy_drift():
     return problems
 
 
+def check_live_catalog():
+    """Compara el catálogo desplegado en producción con el del repo."""
+    url = "https://hubie-api.juliiocontreras.workers.dev/assets/catalog.json"
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+    try:
+        r = subprocess.run(
+            ["curl", "-sS", "--max-time", "15", "-A", ua, url],
+            capture_output=True, text=True, timeout=30,
+        )
+        if r.returncode != 0 or not r.stdout.strip():
+            return None, [f"producción no respondió: {(r.stderr or 'sin cuerpo')[:120]}"]
+        live = json.loads(r.stdout)
+    except Exception as e:
+        return None, [f"no se pudo verificar producción: {e}"]
+    repo = json.load(open(os.path.join(ROOT, "assets/catalog.json"), encoding="utf-8"))
+    problems = []
+    for k in ("suites", "tools", "extras", "rules"):
+        a = {str(i.get("id") or i.get("sku") or i.get("code")) for i in live.get(k, []) if isinstance(i, dict)}
+        b = {str(i.get("id") or i.get("sku") or i.get("code")) for i in repo.get(k, []) if isinstance(i, dict)}
+        if a != b:
+            problems.append(f"{k}: producción={len(a)} repo={len(b)}")
+    return (not problems), problems
+
+
 def main():
     print("=" * 62)
     print("VALIDADOR DE SALUD · Hubie")
@@ -224,6 +249,15 @@ def main():
     for p in drift:
         print("    ✗", p)
     total_issues += len(drift)
+
+    live_ok, live_problems = check_live_catalog()
+    if live_ok is None:
+        print(f"[7] Producción (catálogo) ... NO VERIFICABLE ({live_problems[0]})")
+    else:
+        print(f"[7] Producción (catálogo) ... {'OK' if live_ok else 'DESALINEADO'}")
+        for p in live_problems:
+            print("    ✗", p)
+        total_issues += len(live_problems)
 
     print("\n" + "-" * 62)
     print("RESULTADO:", "todo OK" if total_issues == 0 else f"{total_issues} hallazgo(s)")
