@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-21 21:31</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --line:rgba(148,163,184,.16);
+    --txt:#e6ecf7; --muted:#93a3bd; --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;padding:28px 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{border:1px solid var(--line);border-radius:18px;padding:22px 24px;
+    background:linear-gradient(160deg,#16233d,#101a2e);margin-bottom:18px}
+  .kicker{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,34px);line-height:1.15}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.12);
+    border:1px solid rgba(34,197,94,.45);color:#b7f7c9;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card .n{font-size:26px;font-weight:800;line-height:1.1}
+  .card .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .ok{color:#b7f7c9}.warn{color:#fcd9a8}.bad{#fecdd3}
+  h2{font-size:20px;margin:30px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:18px 0 8px;color:#cfe0ff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 6px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:hover td{background:rgba(148,163,184,.05)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .muted{color:var(--muted)}
+  li{margin:5px 0}
+  .bars{margin:12px 0 4px}
+  .bar{display:grid;grid-template-columns:190px 1fr 74px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+  .track{background:#0b1424;border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#ff5a68)}
+  .fill.blue{background:linear-gradient(90deg,#1d6feb,#38bdf8)}
+  .fill.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+  .fill.amber{background:linear-gradient(90deg,#b45309,#f59e0b)}
+  .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .opt .k{font-weight:800;color:var(--red);letter-spacing:.08em}
+  .quest{margin-top:22px;border:1px solid rgba(228,6,19,.5);background:rgba(228,6,19,.08);
+    border-radius:14px;padding:16px 18px}
+  footer{margin-top:26px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ .bar{grid-template-columns:130px 1fr 58px} table{font-size:12.5px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Panel administrativo multitenant de Hubie: empresas, Suites, Tools, cobros y auditoría.</p>
+    <div class="meta">
+      <span>📅 <b>21/12/2026 · 21:31 CST</b> (03:31 UTC)</span>
+      <span>🔖 Rama: <span class="mono">feature/ppa-2026-12-21</span> @ <span class="mono">7fff922</span></span>
+      <span>📦 16 archivos clave: 419,665 B · 6,685 líneas</span>
+      <span>🧪 553 tests · 0 fallos</span>
+      <span>🌐 healthz OK · API producción 200</span>
+    </div>
+    <p style="margin:16px 0 0"><span class="badge">✅ Estado verde — 0 hallazgos nuevos</span></p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="n">553</div><div class="l">tests · 0 fallos</div></div>
+    <div class="card"><div class="n">17/17</div><div class="l">JSON válidos</div></div>
+    <div class="card"><div class="n">42/42</div><div class="l">HTML estructurado</div></div>
+    <div class="card"><div class="n">113/113</div><div class="l">JS sintaxis válida</div></div>
+    <div class="card"><div class="n">0</div><div class="l">enlaces rotos reales</div></div>
+    <div class="card"><div class="n">0</div><div class="l">refs de datos colgadas</div></div>
+  </div>
+
+  <h2>0 · Alcance y corrección de rutas</h2>
+  <ul>
+    <li>La barrida solicitó <span class="mono">madre/index.html</span>, <span class="mono">template/index.html</span>, <span class="mono">panel/index.html</span> y <span class="mono">data/*.json</span>. <b>Esas rutas no existen por diseño</b>: Madre se sirve desde <span class="mono">madre/app.html</span>, <span class="mono">template/</span> y <span class="mono">panel/</span> ya no forman parte de la arquitectura (Workers + Turso), y <span class="mono">data/</span> en la raíz solo contiene <span class="mono">backup/</span>; los 7 JSON históricos están en <span class="mono">data/backup/legados/</span> y no se restauran (catálogo incompatible con v5).</li>
+    <li>Se auditaron las rutas reales (<span class="mono">madre/app.html</span>, <span class="mono">assets/</span>, <span class="mono">worker/src/index.js</span>, <span class="mono">platform/</span>, <span class="mono">scripts/</span>, <span class="mono">assets/catalog.json</span>) y se verificó la ausencia de las rutas pedidas contra <span class="mono">data/backup/2026-12-21_resumen.md</span>. <span class="mono">scripts/</span> sí existe y se revisó (validador y health check).</li>
+  </ul>
+
+  <h2>1 · Archivos auditados (tamaño, fecha y líneas)</h2>
+  <table>
+    <thead><tr><th>Archivo</th><th>Tamaño</th><th>Líneas</th><th>Última mod.</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">madre/app.html</td><td>22,756 B</td><td>79</td><td>2026-12-20 23:41</td><td>Shell administrativo (login, navegación, vistas). Sin cambios.</td></tr>
+      <tr><td class="mono">madre/sw.js</td><td>1,460 B</td><td>18</td><td>2026-12-20 23:41</td><td>Service Worker PWA. Sin cambios.</td></tr>
+      <tr><td class="mono">madre/manifest.webmanifest</td><td>751 B</td><td>30</td><td>2026-12-20 23:41</td><td>Manifest PWA. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/admin-console.js</td><td>38,544 B</td><td>627</td><td>2026-12-20 23:41</td><td>Lógica del panel Madre. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/app-workflows.js</td><td>6,981 B</td><td>123</td><td>2026-12-21 10:42</td><td>Helpers consolidados. Fuente única de <span class="mono">emptyState</span>, <span class="mono">statRow</span> y <span class="mono">saveBlob</span>. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-commerce.js</td><td>50,767 B</td><td>785</td><td>2026-12-21 10:42</td><td>Cotizaciones/catálogo/gastos/cobros/facturas. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-p1b.js</td><td>42,091 B</td><td>687</td><td>2026-12-21 10:43</td><td>Compras/caja/xCxP/xCPa. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-accounting.js</td><td>25,311 B</td><td>433</td><td>2026-12-21 10:43</td><td>Contabilidad. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-training.js</td><td>59,847 B</td><td>934</td><td>2026-12-21 10:43</td><td>Capacitación. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/import-ui.js</td><td>5,983 B</td><td>100</td><td>2026-12-21 10:47</td><td>Importación CSV/JSON. Sin cambios.</td></tr>
+      <tr><td class="mono">worker/src/index.js</td><td>116,603 B</td><td>1,570</td><td>2026-12-20 23:41</td><td>Puerto del Worker (generado de <span class="mono">server.mjs</span>). Sin cambios.</td></tr>
+      <tr><td class="mono">platform/import.mjs</td><td>15,871 B</td><td>289</td><td>2026-12-20 23:41</td><td>Importación de clientes/catálogo. Sin cambios.</td></tr>
+      <tr><td class="mono">scripts/validate.py</td><td>10,176 B</td><td>267</td><td>2026-12-21 06:36</td><td>Validador de salud. Ejecutado: “todo OK” (7/7 bloques).</td></tr>
+      <tr><td class="mono">scripts/health_check.py</td><td>4,591 B</td><td>118</td><td>2026-12-21 08:13</td><td>Monitoreo/health check. Ejecutado: 11/11 OK.</td></tr>
+      <tr><td class="mono">data/backup/legados/suites.json</td><td>6,442 B</td><td>184</td><td>2026-12-20 23:41</td><td>14 suites legados. Válido, sin cambios.</td></tr>
+      <tr><td class="mono">assets/catalog.json</td><td>11,491 B</td><td>441</td><td>2026-12-16 11:24</td><td>Catálogo vivo v3 (<span class="mono">complete:false</span>). SHA idéntico al respaldo.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">16 archivos clave: 419,665 B y 6,685 líneas. Inventario completo: <b>585 archivos, 6.04 MB</b> (incluye tests, docs, presentaciones y copias de build). Alcance de producción: 42 HTML, 113 JS, 18 CSS y 17 JSON, más 93 módulos <span class="mono">platform/</span>, 36 migraciones y 553 tests.</p>
+
+  <h2>2 · Problemas encontrados</h2>
+  <table>
+    <thead><tr><th>#</th><th>Severidad</th><th>Ubicación</th><th>Hallazgo</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td>Menor</td><td>6 páginas marketing + copias <span class="mono">worker/public/</span></td><td>Saltos de nivel de encabezado: <span class="mono">h2→h4</span> y <span class="mono">h3→h5</span> en <span class="mono">index.html</span>, <span class="mono">productos.html</span>, <span class="mono">ia-para-empresas.html</span>, <span class="mono">odoo-multitenant.html</span>, <span class="mono">odoo-saltillo.html</span> y <span class="mono">gestion-recursos-saltillo.html</span>. No afecta funcionamiento; el CSS apunta a esos niveles.</td></tr>
+      <tr><td>M2</td><td>Menor</td><td><span class="mono">server.mjs:1359</span> y <span class="mono">worker/src/index.js:1317</span></td><td>Los logs de onboarding registran el enlace de activación de un solo uso. Recomendado redactarlo en producción (privacidad), no es fallo funcional.</td></tr>
+    </tbody>
+  </table>
+  <p><b>0 críticos · 0 medios · 2 menores (observaciones).</b> No hay errores de sintaxis, datos, seguridad ni accesibilidad bloqueantes.</p>
+
+  <h3>Verificado y descartado (falsos positivos corregidos en esta barrida)</h3>
+  <ul>
+    <li><b>2 h1 por página</b> en <span class="mono">madre/app.html</span> y <span class="mono">app/index.html</span>: son vistas mutuamente excluyentes (login vs. aplicación), no duplicados.</li>
+    <li><b>22 <img> sin <code>loading</code></b>: todos son logos de cabecera (arriba de la dobla), no conviene peleterizarlos.</li>
+    <li><b>96 botones sin aria-label</b>: todos tienen texto visible; 0 botones sin nombre accesible.</li>
+    <li><b>Variables CSS “muertas”</b>: eran clases <span class="mono">.btn--ghost</span> / <span class="mono">.btn--primary</span> mal parseadas por el analizador. 0 variables custom sin uso real.</li>
+    <li><b>190 TODO/FIXME</b>: eran “todo” en español; el marcador real en código es 0.</li>
+    <li><b>84 pares duplicados</b> <span class="mono">assets/</span> ↔ <span class="mono">worker/public/assets/</span>: idénticos por diseño de build (el validador confirma repo↔worker sincronizados).</li>
+    <li><b>document.write</b> en <span class="mono">operational-commerce.js:18</span>: intencional para generar un documento independiente y escapa el título; se deja.</li>
+    <li><b>innerHTML</b> con concatenación: únicamente en <span class="mono">quote.js</span> con <span class="mono">escape()</span> aplicado; sin XSS hallado.</li>
+  </ul>
+
+  <h2>3 · Optimizaciones realizadas</h2>
+  <div class="card">
+    <p style="margin:0 0 8px"><b>0 cambios de código en esta barrida.</b> Motivo: no hay defecto reproducible que justifique modificar un build en producción; <span class="mono">validate.py</span>, los 553 tests y <span class="mono">health_check.py</span> están en verde, y cualquier cambio sin causa añade riesgo sin mejora medible.</p>
+    <p style="margin:0"><b>Verificaciones ejecutadas (resultados reales):</b></p>
+    <ul style="margin:8px 0 0">
+      <li><span class="mono">python3 scripts/validate.py</span> → JSON 14/14, catálogo vs. respaldo OK, HTML 42/42, JS inline 10 bloques, JS archivos 113 válidos, repo↔worker OK, producción OK → <b>RESULTADO: todo OK</b>.</li>
+      <li><span class="mono">npm test</span> → <b>553 pass · 0 fail · 0 skipped</b> (20.6 s).</li>
+      <li><span class="mono">python3 scripts/health_check.py</span> → repo GitHub 200, main sincronizado, working tree limpio, API producción 200, 36 migraciones, repo↔worker sincronizados → <b>TODO OK</b>.</li>
+      <li>Auditoría estática: 1.245 referencias locales, 0 rotas reales (solo <code>/api/auth/google/start</code>, que es ruta de API); 17/17 JSON; 344 archivos JS con <code>node --check</code>, 0 fallos; 0 IDs duplicados y 0 tags sin cerrar en 65 HTML.</li>
+      <li>Navegación real en local (<span class="mono">http://localhost:8787/</span>): DOMContentLoaded 600 ms, load 927 ms, 12 recursos, 311 KB transferidos, 5 imágenes (4 completas), 1 h1, 0 botones sin nombre.</li>
+    </ul>
+  </div>
+
+  <h2>4 · Comparación de código (antes / después)</h2>
+  <table>
+    <thead><tr><th>Métrica</th><th>Antes (barrida 21:20)</th><th>Después (21:31)</th><th>Δ</th></tr></thead>
+    <tbody>
+      <tr><td>Cambios de código</td><td>0</td><td>0</td><td>=</td></tr>
+      <tr><td>Hallazgos nuevos</td><td>0</td><td>0</td><td>=</td></tr>
+      <tr><td>Tests passing</td><td>553</td><td>553</td><td>=</td></tr>
+      <tr><td>Tamaño de 16 archivos clave</td><td>419,665 B</td><td>419,665 B</td><td>=</td></tr>
+      <tr><td>Working tree</td><td>limpio</td><td>limpio</td><td>=</td></tr>
+    </tbody>
+  </table>
+  <div class="bars" aria-label="Sin cambios">
+    <div class="bar"><span>Tests pass</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">553/553</span></div>
+    <div class="bar"><span>Hallazgos críticos</span><div class="track"><div class="fill amber" style="width:0%"></div></div><span class="val">0</span></div>
+    <div class="bar"><span>Cambios aplicados</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="val">0</span></div>
+  </div>
+
+  <h2>5 · Métricas de mejora (performance, accesibilidad, tamaño)</h2>
+  <table>
+    <thead><tr><th>Dimensión</th><th>Métrica</th><th>Resultado</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">Performance</td><td>Carga local (load)</td><td>927 ms · 311 KB · 12 recursos</td><td class="ok">✅</td></tr>
+      <tr><td>Imágenes <img> en index.html</td><td>4, todas con <code>src</code> y <code>alt</code> (0 sin origen, 0 sin texto alternativo)</td><td class="ok">✅</td></tr>
+      <tr><td>Recursos por página</td><td>Sin fuentes externas bloqueantes</td><td class="ok">✅</td></tr>
+      <tr><td rowspan="3">Accesibilidad</td><td>Botones sin nombre accesible</td><td>0</td><td class="ok">✅</td></tr>
+      <tr><td>Imágenes sin alt / IDs duplicados / tags sin cerrar</td><td>0 / 0 / 0</td><td class="ok">✅</td></tr>
+      <tr><td>Saltos de nivel h2→h4, h3→h5</td><td>6 páginas (menor, no bloqueante)</td><td class="warn">⚠️</td></tr>
+      <tr><td rowspan="2">Datos</td><td>JSON válidos / catálogo vs. respaldo</td><td>17/17 / OK</td><td class="ok">✅</td></tr>
+      <tr><td>Referencias a tools inexistentes / IDs duplicados</td><td>0 / 0 (14 suites, 30 tools + 46 extras)</td><td class="ok">✅</td></tr>
+      <tr><td>Tamaño</td><td>Cambio de bytes en código</td><td>0 B</td><td class="ok">✅</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Medición local en red local (no producción); no sustituye un RUM real.</p>
+
+  <h2>6 · Deuda y observaciones (no bloqueantes)</h2>
+  <ul>
+    <li><b>Normalizar niveles de heading</b> en 6 páginas (h2→h3, h3→h4) y verificar apoyos CSS antes de tocar. Impacto: semántica/SEO, cero funcional.</li>
+    <li><b>Redactar enlaces de activación</b> en logs de onboarding (server/worker). Impacto: privacidad.</li>
+    <li><b>84 pares de assets duplicados</b> por build: intencionales; el repo pesa 6.04 MB incluyendo tests/docs/presentaciones.</li>
+    <li><b>3 commits locales sin push</b> en <span class="mono">feature/ppa-2026-12-21</span> (18:43, 20:39, 21:15 — verificaciones de datos). <span class="mono">main</span> está sincronizado con <span class="mono">origin/main</span>.</li>
+    <li><b>1 imagen externa</b> (Unsplash) en <span class="mono">index.html</span>, cargada con <code>loading="lazy"</code>. Opción: autoalojar el archivo en <span class="mono">assets/</span> y servirlo local para eliminar la petición de un tercero (privacidad y disponibilidad).</li>
+  </ul>
+
+  <h2>7 · Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt"><span class="k">A]</span> Rama secundaria<br>Crear <span class="mono">feature/ppa-2026-12-21b</span>, abrir PR y revisar antes de merge. Máximo control.</div>
+    <div class="opt"><span class="k">B]</span> Sobrescribir directamente<br>Push de los 3 commits a <span class="mono">feature/ppa-2026-12-21</span> y merge a main cuando se decida despliegue.</div>
+    <div class="opt"><span class="k">C]</span> Solo reporte<br>No ejecutar: dejar rama y commits tal cual; estado verde conservado.</div>
+    <div class="opt"><span class="k">D]</span> Ejecutar parcialmente<br>Aplicar solo M1 (niveles de heading) en rama aparte; dejar M2 (logs) para un cambio posterior.</div>
+  </div>
+
+  <div class="quest">
+    <b>❓ Pregunta de aprobación</b><br>
+    ¿Cuál opción ejecutas: <b>A</b>, <b>B</b>, <b>C</b> o <b>D</b>? Si no hay respuesta, se mantiene el estado actual (verde, 0 cambios) y la próxima barrida reverifica sin modificar nada.
+  </div>
+
+  <footer>
+    PPA v2.0 · datos verificados contra el disco y ejecuciones reales (validate.py, npm test, health_check.py, navegador local). Sin inventarios ni hallazgos inventados.
+    Generado 2026-12-21 21:31 CST · Rama <span class="mono">feature/ppa-2026-12-21</span> @ <span class="mono">7fff922</span>.
+  </footer>
+
+</div>
+</body>
+</html>
