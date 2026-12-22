@@ -34,7 +34,8 @@ def sh(args):
 def http_code(url):
     try:
         r = subprocess.run(
-            ["curl", "-s", "-m", "20", "-o", "/dev/null", "-w", "%{http_code}", url],
+            ["curl", "-s", "-m", "20", "-A", "hubie-health-check/1.0",
+             "-o", "/dev/null", "-w", "%{http_code}", url],
             capture_output=True, text=True, timeout=30,
         )
         return r.stdout.strip()
@@ -47,7 +48,7 @@ def main():
     code = http_code(f"https://api.github.com/repos/{REPO}")
     check(f"Repo GitHub {REPO} (API)", code == "200", f"HTTP {code}")
 
-    out, _, _ = sh(["curl", "-s",
+    out, _, _ = sh(["curl", "-s", "-A", "hubie-health-check/1.0",
                     f"https://api.github.com/repos/{REPO}/commits?per_page=1"])
     gh_date = gh_msg = ""
     try:
