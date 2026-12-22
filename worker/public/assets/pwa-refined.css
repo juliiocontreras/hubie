@@ -213,7 +213,6 @@ h3{letter-spacing:-.02em}
 .insight-meta{flex:1;min-width:0}
 .insight-meta strong{display:block}
 .insight-meta small{display:block}
-.kpi-spark{height:7px;max-width:90px;flex:1;background:linear-gradient(90deg,#e3ddf9 0%,var(--brand-1) var(--fill,45%),#fdeaf4 var(--fill,45%))}
 .client-dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .client-dashboard-kpis .stat{min-height:120px}
 .client-dashboard-kpis .stat-number{font-size:34px}
