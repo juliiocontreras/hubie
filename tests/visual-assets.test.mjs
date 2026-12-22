@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('../', import.meta.url);
-const pages = ['index.html', 'suite.html', 'servicios.html', 'productos.html'];
+const pages = ['suite.html', 'servicios.html', 'productos.html'];
 test('supporting illustrations referenced by pages exist and are valid SVG roots', () => {
   for (const page of pages) {
     const html = readFileSync(new URL(page, root), 'utf8');

@@ -1,0 +1,107 @@
+/* Inicio Hubie — rediseño según referencia de Julio (2026-12-22) */
+:root{--ink:#16123a;--ink-soft:#5b5872;--purple:#6d1df2;--purple-deep:#4c0fb8;--lav:#f1eafd;--lav-2:#e7dcfc;--line:#e9e4f7}
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:#fff;margin:0}
+.hm{max-width:1200px;margin:0 auto;padding:0 20px}
+.hm section{padding:34px 0 6px}
+.hm h1{font-size:clamp(36px,6vw,64px);line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:26px 0 14px;max-width:14ch;text-wrap:balance}
+.hm h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;max-width:22ch;text-wrap:balance}
+.hm .accent{color:var(--purple)}
+.hm .lead{color:var(--ink-soft);font-size:clamp(16px,2vw,20px);line-height:1.45;font-weight:600;margin:0 0 22px;max-width:52ch}
+.hm-btn{display:inline-flex;align-items:center;gap:9px;background:var(--purple);color:#fff!important;font-weight:800;font-size:17px;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 12px 26px #6d1df240}
+.hm-btn svg{width:18px;height:18px}
+.hm-link{display:inline-flex;align-items:center;gap:8px;color:var(--purple);font-weight:800;font-size:17px;text-decoration:none}
+.hm-link svg{width:19px;height:19px}
+.hm-photo{position:relative;margin-top:30px}
+.hm-photo>img{width:100%;height:clamp(300px,52vw,560px);object-fit:cover;border-radius:22px;display:block}
+.hm-dash{position:absolute;left:50%;transform:translateX(-50%);bottom:-46px;width:min(88%,640px);background:#fff;border-radius:18px;box-shadow:0 24px 55px #16123a30;display:flex;overflow:hidden;text-align:left}
+.hm-dash__side{background:#2a1160;color:#fff;padding:16px 14px;display:flex;flex-direction:column;gap:16px;align-items:center;min-width:74px}
+.hm-dash__side b{font-size:15px}
+.hm-dash__side svg{width:21px;height:21px}
+.hm-dash__side .on{background:var(--purple);border-radius:10px;padding:7px;display:grid;place-items:center}
+.hm-dash__main{padding:16px 18px;flex:1;min-width:0}
+.hm-dash__sel{display:inline-flex;align-items:center;gap:8px;background:var(--lav);border-radius:9px;padding:7px 12px;font-weight:800;font-size:14px}
+.hm-dash__sel svg{width:15px;height:15px}
+.hm-dash__menu{margin:10px 0 4px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px #16123a14;padding:6px;max-width:300px}
+.hm-dash__menu div{padding:8px 10px;border-radius:8px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.hm-dash__menu .sel{background:#e7f8ee}
+.hm-dash__menu svg{width:16px;height:16px;color:#1d9d57;flex:none}
+.hm-dash__sales{margin-top:10px}
+.hm-dash__sales small{color:var(--ink-soft);font-weight:700}
+.hm-dash__sales b{display:block;font-size:27px;font-weight:900}
+.hm-dash__sales svg{width:100%;height:64px;display:block}
+.hm-hero-pad{height:58px}
+.hm-duo{display:grid;grid-template-columns:1fr 1fr;margin-top:26px}
+.hm-duo>div{text-align:center;padding:6px 12px}
+.hm-duo>div+div{border-left:1px solid var(--line)}
+.hm-duo svg{width:64px;height:64px;color:var(--ink)}
+.hm-duo p{color:var(--ink-soft);font-weight:700;font-size:17px;margin:10px 0 0}
+.hm-modules{background:var(--lav);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);padding:24px 6px;margin-top:20px}
+.hm-modules>div{text-align:center;padding:0 6px}
+.hm-modules>div+div{border-left:1px solid #d9ccf8}
+.hm-modules svg{width:46px;height:46px;color:var(--ink)}
+.hm-modules p{font-weight:800;font-size:16px;margin:8px 0 0}
+.hm-sectors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.hm-sector{position:relative;border-radius:18px;overflow:hidden;display:block}
+.hm-sector img{width:100%;height:clamp(170px,30vw,320px);object-fit:cover;display:block}
+.hm-chip{position:absolute;left:14px;bottom:14px;background:#f3ecfe;color:var(--ink);font-weight:800;font-size:15px;padding:9px 16px;border-radius:12px;display:inline-flex;gap:8px;align-items:center}
+.hm-chip svg{width:19px;height:19px}
+.hm-more{margin-top:18px}
+.hm-check{position:absolute;left:50%;transform:translateX(-50%);bottom:-42px;width:min(84%,480px);background:#fff;border-radius:18px;box-shadow:0 24px 55px #16123a2b;padding:10px 22px}
+.hm-check div{display:flex;align-items:center;gap:16px;padding:13px 0;font-weight:800;font-size:17px}
+.hm-check div+div{border-top:1px solid var(--line)}
+.hm-check svg{width:30px;height:30px;color:var(--purple);flex:none}
+.hm-check .ok{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#e7f8ee;display:grid;place-items:center;flex:none}
+.hm-check .ok svg{width:16px;height:16px;color:#1d9d57}
+.hm-price{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--lav),#e2d4fd);border-radius:22px;padding:34px;margin-top:74px}
+.hm-price small{color:var(--ink-soft);font-weight:700;font-size:17px}
+.hm-price b{display:block;font-size:clamp(32px,5vw,48px);font-weight:900;margin:4px 0 8px}
+.hm-price p{color:var(--ink-soft);font-weight:600;font-size:17px;margin:0 0 22px}
+.hm-price .chev{position:absolute;right:-30px;top:50%;transform:translateY(-50%);width:230px;height:230px;color:#b794f6;opacity:.55;pointer-events:none}
+.hm-faq{margin-top:14px}
+.hm-faq details{border-bottom:1px solid var(--line)}
+.hm-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-weight:800;font-size:18px;color:var(--ink)}
+.hm-faq summary::-webkit-details-marker{display:none}
+.hm-faq summary svg{width:22px;height:22px;flex:none;transition:transform .2s}
+.hm-faq details[open] summary svg{transform:rotate(180deg)}
+.hm-faq details p{color:var(--ink-soft);font-weight:600;line-height:1.55;margin:0 2px 20px;max-width:70ch}
+.hm-support img{width:100%;height:clamp(240px,42vw,440px);object-fit:cover;border-radius:22px;display:block}
+.hm-support .hm-chip{bottom:16px}
+.hm-guides{margin-top:10px}
+.hm-guides a{display:flex;align-items:center;gap:18px;padding:20px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
+.hm-guides a svg:first-child{width:38px;height:38px;color:var(--purple);flex:none}
+.hm-guides a svg:last-child{width:22px;height:22px;color:var(--purple);margin-left:auto;flex:none}
+.hm-serv img{width:100%;height:clamp(220px,38vw,400px);object-fit:cover;border-radius:22px;display:block;margin-bottom:26px;background:var(--lav)}
+.hm-cta{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--lav),#e2d4fd);border-radius:22px;padding:36px 34px;margin:44px 0 54px}
+.hm-cta h2{margin-bottom:24px}
+.hm-cta .chev{position:absolute;right:-34px;top:50%;transform:translateY(-50%);width:240px;height:240px;color:#b794f6;opacity:.55;pointer-events:none}
+.hm-wa{display:inline-flex;align-items:center;gap:10px;color:var(--purple);font-weight:800;font-size:18px;text-decoration:none;margin-top:22px}
+.hm-wa svg{width:26px;height:26px}
+.hm-foot{background:var(--lav);padding:48px 0 30px}
+.hm-foot .hm{display:block}
+.hm-foot__logo{height:52px;width:auto;display:block}
+.hm-foot__tag{color:var(--ink-soft);font-weight:600;font-size:17px;margin:14px 0 20px}
+.hm-social{display:flex;gap:20px;margin-bottom:34px}
+.hm-social a{color:var(--ink)}
+.hm-social svg{width:27px;height:27px;display:block}
+.hm-foot__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.hm-foot__grid h3{font-size:19px;font-weight:900;margin:0 0 14px}
+.hm-foot__grid ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.hm-foot__grid a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:16px}
+.hm-foot__legal{border-top:1px solid #d9ccf8;margin-top:38px;padding-top:20px;color:var(--ink-soft);font-weight:600;font-size:14px;line-height:1.6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){
+ .hm{padding:0 16px}.hm section{padding:28px 0 4px}
+ .hm-dash{width:92%;bottom:-52px}.hm-dash__side{min-width:58px;padding:14px 8px}
+ .hm-hero-pad{height:64px}
+ .hm-modules svg{width:38px;height:38px}.hm-modules p{font-size:14px}
+ .hm-sectors{gap:12px}
+ .hm-price,.hm-cta{padding:28px 24px}
+ .hm-price .chev,.hm-cta .chev{width:170px;height:170px;right:-56px}
+ .hm-foot__grid{grid-template-columns:1fr 1fr}
+ .hm-duo svg{width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){.hm-faq summary svg{transition:none}}
+
+.hm-photo>img{object-position:28% 30%}
+@media(max-width:760px){.hm-photo>img{height:340px}}
+@media(max-width:760px){.hm-photo>img{height:430px;object-position:32% 18%}.hm-dash{bottom:-78px}.hm-hero-pad{height:92px}}
