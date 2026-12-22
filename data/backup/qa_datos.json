@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-12-22",
+  "info": {
+    "catalog": {
+      "suites": 10,
+      "tools": 41,
+      "extras": 6,
+      "version": 3,
+      "complete": false
+    },
+    "suites_sin_herramientas": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S010"
+    ],
+    "legados": {
+      "suites.json": 14,
+      "tools.json": 30,
+      "tools_extras.json": 46,
+      "servicios.json": 10,
+      "extras.json": 6,
+      "insumos.json": 15,
+      "reglas-cobro.json": 0
+    },
+    "aviso": "catalog.complete != true"
+  },
+  "problemas": [
+    "herramientas en data/backup/legados/tools.json no están en assets/catalog.json: ['C011', 'C012', 'C013', 'C014', 'C015', 'C016', 'C017', 'C018', 'C019', 'C020', 'C021', 'C022', 'C023', 'C024', 'C025']",
+    "suites en legados no están en catálogo: ['S011', 'S012', 'S013', 'S014']"
+  ],
+  "ok": false
+}
