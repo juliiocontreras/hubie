@@ -95,7 +95,7 @@
 
   <div class="grid">
     <div class="card"><div class="n">553</div><div class="l">tests · 0 fallos</div></div>
-    <div class="card"><div class="n">18/18</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
+    <div class="card"><div class="n">21/21</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
     <div class="card"><div class="n">42/42</div><div class="l">HTML estructurado · 0 IDs duplicados</div></div>
     <div class="card"><div class="n">344/344</div><div class="l">JS con sintaxis válida</div></div>
     <div class="card"><div class="n">3/3</div><div class="l">Endpoints live con 200</div></div>
@@ -122,7 +122,7 @@
       <tr><td class="mono">assets/catalog.json</td><td>11,491 B</td><td>441</td><td>2026-12-16 11:24</td><td>Catálogo vivo v3 (<span class="mono">complete:false</span>), SHA <span class="mono">51e3436…</span>. Sin cambios.</td></tr>
       <tr><td class="mono">assets/pwa-refined.css</td><td>27,861 B</td><td>—</td><td>2026-12-22 12:07</td><td>CSS de shells. Hoy se eliminó 1 regla muerta (<span class="mono">.kpi-spark</span>), 1 línea.</td></tr>
       <tr><td class="mono">worker/public/assets/pwa-refined.css</td><td>27,861 B</td><td>—</td><td>2026-12-22 12:07</td><td>Espejo de build, mismo cambio. Aún no desplegado.</td></tr>
-      <tr><td class="mono">data/backup/verificacion_qa.json</td><td>3,578 B</td><td>141</td><td>2026-12-22 12:07</td><td>Verificación de esta barrida: 553/553, 0 problemas, 1 decisión.</td></tr>
+      <tr><td class="mono">data/backup/verificacion_qa.json</td><td>3,578 B</td><td>141</td><td>2026-12-22 12:28</td><td>Verificación de la barrida (12:07) y refresco del runner (12:28): 553/553, 0 problemas, 1 decisión.</td></tr>
       <tr><td class="mono">scripts/qa_monitor.py</td><td>4,730 B</td><td>119</td><td>2026-12-22 11:31</td><td>Runner de QA con chequeo live (healthz + páginas). Sin cambios hoy.</td></tr>
     </tbody>
   </table>
@@ -211,7 +211,7 @@
       <tr><td>Hallazgos menores</td><td>2 (D2, D3)</td><td>2 (D2, D3)</td><td>=</td></tr>
       <tr><td>Decisiones de datos abiertas</td><td>1 (D5)</td><td>1 (D5, sin cambios)</td><td>=</td></tr>
       <tr><td>Tests passing</td><td>553</td><td>553</td><td>=</td></tr>
-      <tr><td>JSON válidos / claves duplicadas</td><td>18/18 / 0</td><td>18/18 / 0</td><td>=</td></tr>
+      <tr><td>JSON válidos / claves duplicadas</td><td>21/21 / 0</td><td>21/21 / 0</td><td>=</td></tr>
       <tr><td>HTML estructurado / IDs duplicados</td><td>42/42 / 0</td><td>42/42 / 0</td><td>=</td></tr>
       <tr><td>JS con sintaxis válida</td><td>344 archivos</td><td>344 archivos</td><td>=</td></tr>
       <tr><td>Endpoints live 200</td><td>3/3</td><td>3/3 + DB connected</td><td>=</td></tr>
@@ -223,7 +223,7 @@
   <p class="muted small">*Cálculo: 2 CSS × 145 B de la línea eliminada. El JSON de verificación conserva el mismo tamaño (1 inserción / 1 eliminación por fecha).</p>
   <div class="bars" aria-label="Métricas de verificación">
     <div class="bar"><span>Tests passing</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">553/553</span></div>
-    <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">18/18</span></div>
+    <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">21/21</span></div>
     <div class="bar"><span>HTML estructurado</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">42/42</span></div>
     <div class="bar"><span>JS sintaxis válida</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">344/344</span></div>
     <div class="bar"><span>Accesibilidad (bloqueantes)</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">0 bloqueantes</span></div>
@@ -242,7 +242,7 @@
       <tr><td>Imágenes sin alt / IDs duplicados / H1 ausente</td><td>0 / 0 / 0 en 42 HTML</td><td><span class="pill green">✅</span></td></tr>
       <tr><td>Enlaces sin destino</td><td>18 fuente + 18 espejillos (D2)</td><td><span class="pill amber">⚠️</span></td></tr>
       <tr><td>Saltos de heading</td><td>16 fuente + 16 espejillos (D3)</td><td><span class="pill amber">⚠️</span></td></tr>
-      <tr><td rowspan="3">Datos</td><td>JSON válidos / claves duplicadas</td><td>18/18 / 0</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td rowspan="3">Datos</td><td>JSON válidos / claves duplicadas</td><td>21/21 / 0</td><td><span class="pill green">✅</span></td></tr>
       <tr><td>Referencias huérfanas / IDs duplicados en catálogo</td><td>0 / 0 (10 suites, 41 tools, 6 extras, 3 reglas)</td><td><span class="pill green">✅</span></td></tr>
       <tr><td>Catálogo vs. respaldo / SHA</td><td>Idéntico · <span class="mono">51e3436…</span> desde 2026-12-16</td><td><span class="pill green">✅</span></td></tr>
       <tr><td rowspan="3">Seguridad</td><td>eval / new Function / document.write / handlers inline</td><td>0 / 0 / 0 / 0 en 42 HTML</td><td><span class="pill green">✅</span></td></tr>
