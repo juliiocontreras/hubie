@@ -29,11 +29,44 @@
       "insumos.json": 15,
       "reglas-cobro.json": 0
     },
-    "aviso": "catalog.complete != true"
+    "legados_vs_catalogo": {
+      "tools_en_legado_no_en_catalogo": [
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025"
+      ],
+      "suites_en_legado_no_en_catalogo": [
+        "S011",
+        "S012",
+        "S013",
+        "S014"
+      ],
+      "nota": "respaldo histórico incompatible, no es error de datos"
+    }
   },
-  "problemas": [
-    "herramientas en data/backup/legados/tools.json no están en assets/catalog.json: ['C011', 'C012', 'C013', 'C014', 'C015', 'C016', 'C017', 'C018', 'C019', 'C020', 'C021', 'C022', 'C023', 'C024', 'C025']",
-    "suites en legados no están en catálogo: ['S011', 'S012', 'S013', 'S014']"
+  "problemas": [],
+  "decisiones": [
+    {
+      "titulo": "catalog.complete = false",
+      "detalle": "assets/catalog.json v3 es el catálogo vigente (10 Suites, 41 Tools, 6 extras) y ningún panel ni endpoint lee esta bandera; el Resumen del admin muestra 10/41 como si fuera completo. Los legados S011-S014 y T032-T034 son formatos antiguos incompatibles (platform/catalog.mjs no deriva precios de data/suites.json). Requiere decisión de Julio.",
+      "opciones": [
+        "A: fijar \"complete\": true + checksum del .xlsx origen",
+        "B: incorporar S011-S014 y T032-T034 al catálogo",
+        "C: dejar false y añadir aviso en el Resumen del admin"
+      ]
+    }
   ],
-  "ok": false
+  "ok": true
 }

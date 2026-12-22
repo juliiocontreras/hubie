@@ -13,6 +13,9 @@ def resolve(ref, page):
     if ref.startswith(("http", "//", "mailto:", "tel:", "data:")):
         return True
     if ref.startswith("/"):
+        # rutas de API no son archivos: /api/auth/google/start etc.
+        if ref.startswith("/api/"):
+            return True
         return (os.path.exists(os.path.join(PUB, ref.lstrip("/")))
                 or os.path.exists(os.path.join(ROOT, ref.lstrip("/"))))
     return os.path.exists(os.path.join(os.path.dirname(page), ref))
