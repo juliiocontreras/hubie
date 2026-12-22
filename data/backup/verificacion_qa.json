@@ -1,11 +1,28 @@
 {
-  "fecha": "2026-12-22 11:29",
+  "fecha": "2026-12-22 11:32",
   "ok": true,
   "problemas": [],
   "decisiones": [
     "datos: catalog.complete = false"
   ],
   "checks": {
+    "live": {
+      "base": "https://hubie-api.juliiocontreras.workers.dev",
+      "puntos": {
+        "/healthz": {
+          "http": 200,
+          "database": "connected",
+          "readyForLive": true
+        },
+        "/madre/app.html": {
+          "http": 200
+        },
+        "/app/": {
+          "http": 200
+        }
+      },
+      "ok": true
+    },
     "html": {
       "archivos": 42,
       "con_problemas": [],
@@ -89,7 +106,7 @@
       "ok": true
     },
     "json": {
-      "json_validos": 20,
+      "json_validos": 21,
       "json_invalidos": 0,
       "detalle_invalidos": [],
       "copias_catalogo": "ok",

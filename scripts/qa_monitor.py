@@ -33,8 +33,46 @@ def run(script):
         data = {"ok": r.returncode == 0, "resultado": data}
     return data
 
+def check_live():
+    """Comprueba el despliegue real (Worker + Turso)."""
+    import urllib.request
+    base = "https://hubie-api.juliiocontreras.workers.dev"
+    out = {"base": base, "puntos": {}}
+    ok = True
+    for path in ("/healthz", "/madre/app.html", "/app/"):
+        try:
+            req = urllib.request.Request(base + path, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+            })
+            with urllib.request.urlopen(req, timeout=15) as r:
+                item = {"http": r.status}
+                if path == "/healthz":
+                    body = r.read(4000).decode("utf-8", "replace")
+                    try:
+                        j = json.loads(body)
+                        item["database"] = j.get("database")
+                        item["readyForLive"] = j.get("setup", {}).get("readyForLive")
+                        if j.get("status") != "ok":
+                            ok = False
+                    except Exception:
+                        ok = False
+                out["puntos"][path] = item
+                if r.status != 200:
+                    ok = False
+        except Exception as e:
+            out["puntos"][path] = {"error": str(e)}
+            ok = False
+    out["ok"] = ok
+    return out
+
 def main():
     resultados, problemas, decisiones = {}, [], []
+    live = check_live()
+    resultados["live"] = live
+    if not live.get("ok"):
+        problemas.append("live: despliegue no responde bien (%s)" % live.get("puntos"))
     for nombre, script in CHECKS:
         datos = run(script)
         resultados[nombre] = datos
