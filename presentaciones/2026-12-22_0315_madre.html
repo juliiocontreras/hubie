@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-22 03:15</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --line:rgba(148,163,184,.16);
+    --txt:#e6ecf7; --muted:#93a3bd; --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;padding:28px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header{border:1px solid var(--line);border-radius:20px;padding:24px 26px;
+    background:linear-gradient(160deg,#16233d,#101a2e);margin-bottom:18px;
+    box-shadow:0 24px 60px rgba(2,6,23,.35)}
+  .kicker{color:var(--red);font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:900px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.12);
+    border:1px solid rgba(245,158,11,.45);color:#fde68a;padding:9px 15px;border-radius:999px;
+    font-weight:800;font-size:14px}
+  .badge.green{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45);color:#b7f7c9}
+  .badge.red{background:rgba(228,6,19,.12);border-color:rgba(228,6,19,.45);color:#fecdd3}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .card .n{font-size:28px;font-weight:900;line-height:1.1}
+  .card .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+  .ok{color:#b7f7c9}.warn{color:#fcd9a8}.bad{color:#fecdd3}
+  h2{font-size:22px;margin:34px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 8px;color:#cfe0ff}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0 9px 20px;padding:0}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 6px}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+  tbody tr:hover td{background:rgba(148,163,184,.05)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+  .pill.red{border-color:rgba(228,6,19,.5);color:#fecdd3;background:rgba(228,6,19,.10)}
+  .pill.amber{border-color:rgba(245,158,11,.5);color:#fde68a;background:rgba(245,158,11,.10)}
+  .pill.green{border-color:rgba(34,197,94,.5);color:#b7f7c9;background:rgba(34,197,94,.10)}
+  .pill.blue{border-color:rgba(56,189,248,.5);color:#bae6fd;background:rgba(56,189,248,.10)}
+  .bars{margin:14px 0 4px}
+  .bar{display:grid;grid-template-columns:230px 1fr 92px;gap:12px;align-items:center;font-size:13px;margin:9px 0}
+  .track{background:#0b1424;border:1px solid var(--line);border-radius:999px;height:17px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#ff5a68)}
+  .fill.blue{background:linear-gradient(90deg,#1d6feb,#38bdf8)}
+  .fill.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+  .fill.amber{background:linear-gradient(90deg,#b45309,#f59e0b)}
+  .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
+  .opt .k{font-weight:900;color:var(--red);letter-spacing:.1em;font-size:13px}
+  .opt h4{margin:6px 0 6px;font-size:16px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .quest{margin-top:24px;border:1px solid rgba(228,6,19,.55);background:rgba(228,6,19,.09);
+    border-radius:16px;padding:18px 20px}
+  .quest p{margin:6px 0 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){ .bar{grid-template-columns:140px 1fr 70px} table{font-size:12.5px} .two{grid-template-columns:1fr} header{padding:20px} }
+  @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;transition:none!important;animation:none!important} }
+  footer{margin-top:30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Panel administrativo multitenant de Hubie: empresas, Suites, Tools, cobros y auditoría. Alcance: rama <span class="mono">feature/ppa-2026-12-21</span> @ <span class="mono">30b16af</span> y producción <span class="mono">origin/main</span> @ <span class="mono">3df6463</span>.</p>
+    <div class="meta">
+      <span>📅 <b>22/12/2026 · 03:15 CST</b> (09:15 UTC)</span>
+      <span>🔖 Rama: <span class="mono">feature/ppa-2026-12-21</span> @ <span class="mono">30b16af</span> (remoto igual)</span>
+      <span>🌐 Producción: <span class="mono">origin/main</span> @ <span class="mono">3df6463</span> (2026-12-19)</span>
+      <span>📦 24 archivos clave: 468,582 B · 7,331 líneas</span>
+      <span>🧪 553 tests · 0 fallos</span>
+      <span>🌐 Demos local/producción: 0 errores de consola</span>
+    </div>
+    <p style="margin:16px 0 0"><span class="badge">🟡 Estado: funcional verde · 1 hallazgo medio de despliegue · 2 menores · 0 críticos</span></p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="n">553</div><div class="l">tests · 0 fallos</div></div>
+    <div class="card"><div class="n">18/18</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
+    <div class="card"><div class="n">42/42</div><div class="l">HTML estructurado · 0 IDs duplicados</div></div>
+    <div class="card"><div class="n">344/344</div><div class="l">JS con sintaxis válida</div></div>
+    <div class="card"><div class="n">0</div><div class="l">errores de consola en demos</div></div>
+    <div class="card"><div class="n">1</div><div class="l">hallazgo medio de despliegue</div></div>
+  </div>
+
+  <h2>0 · Alcance y corrección de rutas</h2>
+  <ul>
+    <li>La barrida solicitó <span class="mono">madre/index.html</span>, <span class="mono">template/index.html</span>, <span class="mono">panel/index.html</span> y <span class="mono">data/*.json</span>. <b>Esas rutas no existen por diseño</b>: Madre se sirve desde <span class="mono">madre/app.html</span>, App desde <span class="mono">app/index.html</span>, y <span class="mono">template/</span> y <span class="mono">panel/</span> ya no forman parte de la arquitectura (Workers + Turso). <span class="mono">data/</span> en la raíz solo contiene <span class="mono">backup/</span>; los 7 JSON históricos están en <span class="mono">data/backup/legados/</span> y no se restauran (catálogo incompatible con v5).</li>
+    <li>Se auditaron las rutas reales: <span class="mono">madre/app.html</span>, <span class="mono">app/index.html</span>, <span class="mono">assets/</span>, <span class="mono">worker/</span>, <span class="mono">platform/</span>, <span class="mono">scripts/</span> y <span class="mono">data/backup/</span>. <span class="mono">scripts/</span> existe y se ejecutó; <span class="mono">data/*.json</span> se interpretó como la capa viva <span class="mono">assets/catalog.json</span> + respaldos.</li>
+    <li>Inventario completo (excluye <span class="mono">node_modules</span>, <span class="mono">.git</span>, cachés): <b>588 archivos, 6,378,464 B (6.08 MB), 83,974 líneas</b>, incluyendo docs, tests, presentaciones y respaldos. Los 24 archivos clave suman <b>468,582 B y 7,331 líneas</b>.</li>
+    <li>Capa de datos viva: <span class="mono">assets/catalog.json</span> y su espejo <span class="mono">worker/public/assets/catalog.json</span>, SHA-256 <span class="mono">51e3436ad3b5cf35…</span>, idéntico desde 2026-12-16. 10 suites, 41 tools (31 con precio; suma 114,200 MXN), 6 extras (5 con precio; 15,180 MXN; E006 a cotizar) y 3 reglas de cobro. Los 7 JSON legados (14/30/46/10/6/15/5) están válidos y archivados.</li>
+    <li><b>Hallazgo de despliegue (ver sección 2, D1):</b> la producción sirve <span class="mono">origin/main</span>, no la rama de trabajo. Producción Madre SHA <span class="mono">6ce44a2…</span> = <span class="mono">origin/main:madre/app.html</span>; la rama HEAD tiene <span class="mono">90a6401…</span> y sí incluye “Crear Suite de cliente”/“Configurar cliente”. Producción App SHA <span class="mono">3b8b6a6…</span> = <span class="mono">origin/main:app/index.html</span>; la local tiene <span class="mono">b89fedfa…</span>. La rama está 74 commits adelante y 9 detrás de main; difieren 200 archivos. No es un fast-forward.</li>
+  </ul>
+
+  <h2>1 · Archivos auditados (tamaño, fecha y líneas)</h2>
+  <table>
+    <thead><tr><th>Archivo</th><th>Tamaño</th><th>Líneas</th><th>Última mod.</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">madre/app.html</td><td>22,756 B</td><td>79</td><td>2026-12-21 23:16</td><td>Shell Madre: login, navegación y vistas. Sin cambios.</td></tr>
+      <tr><td class="mono">madre/sw.js</td><td>1,460 B</td><td>18</td><td>2026-12-20 23:41</td><td>Service Worker PWA v6. Sin cambios.</td></tr>
+      <tr><td class="mono">madre/manifest.webmanifest</td><td>751 B</td><td>31</td><td>2026-12-20 23:41</td><td>Manifest PWA. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/admin-console.js</td><td>38,544 B</td><td>627</td><td>2026-12-21 23:16</td><td>Lógica del panel Madre. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/app-workflows.js</td><td>6,981 B</td><td>123</td><td>2026-12-21 10:42</td><td>Helpers consolidados (<span class="mono">emptyState</span>, <span class="mono">statRow</span>, <span class="mono">saveBlob</span>). Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-commerce.js</td><td>50,767 B</td><td>785</td><td>2026-12-21 10:42</td><td>Cotizaciones/catálogo/gastos/cobros/facturas. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-p1b.js</td><td>42,091 B</td><td>687</td><td>2026-12-21 23:16</td><td>Compras/caja/xCxP/xCPa. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-accounting.js</td><td>25,311 B</td><td>433</td><td>2026-12-21 10:43</td><td>Contabilidad. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/operational-training.js</td><td>59,847 B</td><td>934</td><td>2026-12-21 10:43</td><td>Capacitación. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/import-ui.js</td><td>5,983 B</td><td>100</td><td>2026-12-21 23:16</td><td>Importación CSV/JSON. Sin cambios.</td></tr>
+      <tr><td class="mono">assets/catalog.json</td><td>11,491 B</td><td>441</td><td>2026-12-16 11:24</td><td>Catálogo vivo v3 (<span class="mono">complete:false</span>), SHA <span class="mono">51e3436…</span>. Sin cambios.</td></tr>
+      <tr><td class="mono">worker/src/index.js</td><td>116,603 B</td><td>1,570</td><td>2026-12-21 23:16</td><td>Puerto del Worker (generado de <span class="mono">server.mjs</span>). Sin cambios.</td></tr>
+      <tr><td class="mono">platform/import.mjs</td><td>15,871 B</td><td>289</td><td>2026-12-21 23:16</td><td>Importación de clientes/catálogo. Sin cambios.</td></tr>
+      <tr><td class="mono">scripts/validate.py</td><td>10,176 B</td><td>268</td><td>2026-12-21 06:36</td><td>Validador de salud. Ejecutado: “todo OK” (7/7 bloques). Sin cambios.</td></tr>
+      <tr><td class="mono">scripts/health_check.py</td><td>4,591 B</td><td>119</td><td>2026-12-21 08:13</td><td>Monitoreo/health check. Ejecutado: TODO OK. Sin cambios.</td></tr>
+      <tr><td class="mono">data/backup/legados/suites.json</td><td>6,442 B</td><td>184</td><td>2026-12-20 23:41</td><td>14 suites legados. Válido, sin cambios.</td></tr>
+      <tr><td class="mono">data/backup/legados/tools.json</td><td>9,152 B</td><td>32</td><td>2026-12-20 23:41</td><td>30 tools legados. Válido.</td></tr>
+      <tr><td class="mono">data/backup/legados/tools_extras.json</td><td>15,100 B</td><td>48</td><td>2026-12-20 23:41</td><td>46 extras legados. Válido.</td></tr>
+      <tr><td class="mono">data/backup/legados/servicios.json</td><td>2,387 B</td><td>12</td><td>2026-12-20 23:41</td><td>10 servicios legados. Válido.</td></tr>
+      <tr><td class="mono">data/backup/legados/extras.json</td><td>1,379 B</td><td>8</td><td>2026-12-20 23:41</td><td>6 extras legados. Válido.</td></tr>
+      <tr><td class="mono">data/backup/legados/insumos.json</td><td>4,464 B</td><td>17</td><td>2026-12-20 23:41</td><td>15 insumos legados. Válido.</td></tr>
+      <tr><td class="mono">data/backup/legados/reglas-cobro.json</td><td>662 B</td><td>28</td><td>2026-12-20 23:41</td><td>5 reglas de cobro. Válido.</td></tr>
+      <tr><td class="mono">data/backup/2026-12-22_catalog.json</td><td>11,491 B</td><td>441</td><td>2026-12-16 11:24*</td><td>Respaldo del catálogo vigente, idéntico al vivo. *mtime de origen.</td></tr>
+      <tr><td class="mono">data/backup/2026-12-22_resumen.md</td><td>4,282 B</td><td>56</td><td>2026-12-22 01:07</td><td>Resumen del backup 01:05. Sin cambios.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted small"><b>Total 24 archivos clave:</b> 468,582 B y 7,331 líneas. El resto del repo (tests, docs, espejos de build en <span class="mono">worker/public/</span>, presentaciones) suma 119 archivos / 5,909,882 B / 76,643 líneas.</p>
+
+  <h2>2 · Problemas encontrados</h2>
+  <table>
+    <thead><tr><th>#</th><th>Severidad</th><th>Ubicación</th><th>Hallazgo</th><th>Evidencia</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>D1</td><td><span class="pill amber">Medio</span></td>
+        <td>Producción vs. rama<br><span class="mono">madre/app.html</span>, <span class="mono">app/index.html</span></td>
+        <td><b>Despliegue pendiente / divergencia rama-main.</b> Producción sirve <span class="mono">origin/main</span>; la rama <span class="mono">feature/ppa-2026-12-21</span> tiene 74 commits con mejoras de Madre/App (incl. “Crear Suite de cliente”, “Configurar cliente”, Dashboard/Usuarios Core en App) que aún no están en producción. La rama está 9 commits detrás de main y difiere en 200 archivos: no es fast-forward.</td>
+        <td class="mono small">SHA: prod Madre 6ce44a2… = origin/main:madre/app.html; rama 90a6401…. Prod App 3b8b6a6… = origin/main:app/index.html; local b89fedfa…. <span class="bad">grep:</span> “Crear Suite de cliente” local=2 / prod=0. <span class="bad">git:</span> 74 ahead · 9 behind · 200 files. Producción <span class="mono">Cache-Control: no-store</span>, no es caché.</td>
+        <td>Rebase de la rama sobre <span class="mono">origin/main</span>, resolver conflictos, abrir PR y desplegar tras 553 tests + demo. Alternativa: cherry-pick de los commits validados. <b>No sobrescribir main</b>.</td>
+      </tr>
+      <tr>
+        <td>D2</td><td><span class="pill amber">Menor</span></td>
+        <td>4 páginas marketing + 2 espejos de build<br><span class="mono">index.html</span>, <span class="mono">productos.html</span></td>
+        <td><b>20 enlaces huérfanos en pie de página</b> (4 páginas × 5): Blog, Guías, Centro de ayuda, WhatsApp y Correo con <span class="mono">href="#"</span>. Además 16 iconos sociales con <span class="mono">href="#"</span> (placeholders). Total 36 <span class="mono">href="#"</span>; 20 son texto navegable y sí son enlaces rojos.</td>
+        <td class="mono small"><span class="bad">grep:</span> 9 por página × 4 = 36. Los 5 de texto aparecen en <span class="mono">index.html</span>/<span class="mono">productos.html</span> y sus espejos. No hay manejadores inline ni rutas de blog/ayuda en el repo.</td>
+        <td>Julio define destinos (o se retiran los placeholders). Parchear 4 fuentes + 2 espejos y reconstruir <span class="mono">worker/public</span>.</td>
+      </tr>
+      <tr>
+        <td>D3</td><td><span class="pill amber">Menor</span></td>
+        <td>6 páginas marketing + 6 espejos<br><span class="mono">index.html</span>, <span class="mono">productos.html</span>, <span class="mono">ia-para-empresas.html</span>, <span class="mono">odoo-multitenant.html</span>, <span class="mono">odoo-saltillo.html</span>, <span class="mono">gestion-recursos-saltillo.html</span></td>
+        <td><b>16 saltos de nivel de heading en fuente</b> (h2→h4 y h3→h5): index 5, productos 3 y cuatro páginas con 2 cada una; 32 contando los 6 espejos de build (16 + 16). No afecta funcionamiento; el CSS apunta a h4/h5 en varios componentes.</td>
+        <td class="mono small"><span class="bad">regex:</span> 32 saltos (2,4) y (3,5). 16 en HTML fuente + 16 en copias de build. CSS: <span class="mono">.footer-col h5</span>, <span class="mono">.branch-card h4</span>, etc.</td>
+        <td>Auditar CSS y normalizar a h3/h4 en una rama aparte; verificar que no rompa estilos. O dejarlo como deuda semántica/SEO.</td>
+      </tr>
+      <tr>
+        <td>D4</td><td><span class="pill blue">Informativo</span></td>
+        <td><span class="mono">server.mjs</span>, <span class="mono">worker/src/index.js</span>, scripts, tests</td>
+        <td><b>Ruido operativo, no defectos:</b> 13 consolas (11 en server/worker/scripts para errores y operación; 2 en tests/QA), 132 <span class="mono">!important</span> en 18 CSS (66 fuente + 66 build; ~3.5% de 3,734 bloques), 60 variables CSS duplicadas (tokens de tema/build, no código muerto) y 341 nombres de función repetidos (helpers de alcance de módulo). El log de onboarding omite el token.</td>
+        <td class="mono small"><span class="mono">grep:</span> 13 console.*, 132 !important, 60 vars duplicadas, 341 nombres repetidos. El token de activación se imprime sin query string.</td>
+        <td>Ninguna ahora. Si se quiere, reducir consolas de producción y unificar tokens en un siguiente tidy-up.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Verificado y descartado (falsos positivos corregidos en esta barrida)</h3>
+  <ul>
+    <li><b>33 botones sin nombre en App producción:</b> falso positivo. El conteo inicial usaba <span class="mono">innerText</span>, que devuelve vacío dentro de <span class="mono">&lt;details&gt;</span> colapsados. Con <span class="mono">textContent</span> hay <b>107 botones y 0 sin nombre accesible</b>. Los 33 son ítems de grupo ocultos que sí llevan texto al expandirse.</li>
+    <li><b>2 h1 por página</b> en Madre/App: son vistas mutuamente excluyentes (login vs. aplicación), no duplicados.</li>
+    <li><b>22 imágenes sin <span class="mono">loading="lazy"</span>:</b> son logos de cabecera arriba de la dobla; no conviene peleterizarlos. Las 35 <span class="mono">&lt;img&gt;</span> tienen alt y dimensiones; 19 llevan lazy.</li>
+    <li><b>Variables CSS “muertas”:</b> las 60 duplicadas son tokens de tema/build, no propiedades sin uso. El escaneo naïf confundía selectores con valores; no se modificó CSS.</li>
+    <li><b>341 funciones con nombre repetido:</b> son helpers de alcance de módulo (por ejemplo <span class="mono">init</span>, <span class="mono">render</span>), no código duplicado entre archivos.</li>
+    <li><b>190 TODO/FIXME:</b> eran “todo” en español; el marcador real en código es 0.</li>
+    <li><b>84 pares assets ↔ worker/public:</b> idénticos por diseño de build; el validador confirma repo↔worker sincronizados.</li>
+    <li><b>document.write e innerHTML:</b> 0 <span class="mono">document.write</span>; 2 asignaciones <span class="mono">innerHTML</span> en <span class="mono">quote.js</span> con <span class="mono">escape()</span>. Sin XSS hallado.</li>
+  </ul>
+
+  <h2>3 · Optimizaciones realizadas</h2>
+  <div class="card">
+    <p style="margin:0 0 8px"><b>0 cambios de código en esta barrida.</b> Motivo: no hay defecto funcional reproducible que justifique modificar un build en producción. Los 553 tests pasan, <span class="mono">validate.py</span> y <span class="mono">health_check.py</span> están en verde, las demos locales/producción cargan sin errores de consola y el catálogo no cambió. Los únicos hallazgos son de despliegue (D1), enlaces sin destino (D2) y semántica de headings (D3); corregirlos requiere decisiones de contenido/CSS y no debe hacerse a ciegas.</p>
+    <p class="small muted" style="margin:0"><b>Mejora de diagnóstico:</b> se detectó y documentó la divergencia producción/rama por SHA y contenido (D1). Esto no cambia archivos, pero evita que la próxima barrida asuma que “producción = rama”.</p>
+  </div>
+  <table>
+    <thead><tr><th>Acción</th><th>Archivos</th><th>Estado</th><th>Riesgo</th></tr></thead>
+    <tbody>
+      <tr><td>Verificar sintaxis JS, JSON, HTML y datos</td><td>344 JS · 18 JSON · 42 HTML</td><td>✅ Hecho</td><td>Ninguno</td></tr>
+      <tr><td>Ejecutar suite y health check</td><td><span class="mono">npm test</span> · <span class="mono">validate.py</span> · <span class="mono">health_check.py</span></td><td>✅ 553/553 · TODO OK</td><td>Ninguno</td></tr>
+      <tr><td>Navegar demos local y producción</td><td>Madre/App (local + prod)</td><td>✅ 0 errores de consola</td><td>Ninguno</td></tr>
+      <tr><td>Detectar drift producción/rama</td><td>SHA + contenido + git</td><td>✅ Detectado (D1)</td><td>Ninguno (solo reporte)</td></tr>
+      <tr><td>Modificar código/build</td><td>—</td><td>⏸ No ejecutado</td><td>Evitado: sin causa funcional</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4 · Comparación de código (antes / después)</h2>
+  <table>
+    <thead><tr><th>Métrica</th><th>Antes (barrida 21:31)</th><th>Después (03:15)</th><th>Δ</th></tr></thead>
+    <tbody>
+      <tr><td>Cambios de código</td><td>0</td><td>0</td><td>=</td></tr>
+      <tr><td>Hallazgos críticos / altos</td><td>0 / 0</td><td>0 / 0</td><td>=</td></tr>
+      <tr><td>Hallazgo medio de despliegue</td><td>No medido</td><td>1</td><td>▲ nuevo</td></tr>
+      <tr><td>Hallazgos menores</td><td>2 (observaciones)</td><td>2 (D2, D3)</td><td>=</td></tr>
+      <tr><td>Tests passing</td><td>553</td><td>553</td><td>=</td></tr>
+      <tr><td>JSON válidos / claves duplicadas</td><td>17/17 / 0</td><td>18/18 / 0</td><td>+1 archivo</td></tr>
+      <tr><td>HTML estructurado / IDs duplicados</td><td>42/42 / 0</td><td>42/42 / 0</td><td>=</td></tr>
+      <tr><td>JS con sintaxis válida</td><td>113 archivos</td><td>344 archivos (.js+.mjs)</td><td>cobertura ampliada</td></tr>
+      <tr><td>Imágenes sin alt / IDs duplicados</td><td>0 / 0</td><td>0 / 0</td><td>=</td></tr>
+      <tr><td>Errores de consola en demos</td><td>0</td><td>0</td><td>=</td></tr>
+      <tr><td>Producción vs. rama</td><td>No comparado</td><td>Desalineada (D1)</td><td>▲ diagnóstico nuevo</td></tr>
+      <tr><td>Tamaño 24 archivos clave</td><td>419,665 B (16 archivos)</td><td>468,582 B (24 archivos)</td><td>+48,917 B / +8 archivos de datos</td></tr>
+    </tbody>
+  </table>
+  <div class="bars" aria-label="Métricas de verificación">
+    <div class="bar"><span>Tests passing</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">553/553</span></div>
+    <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">18/18</span></div>
+    <div class="bar"><span>HTML estructurado</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">42/42</span></div>
+    <div class="bar"><span>JS sintaxis válida</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">344/344</span></div>
+    <div class="bar"><span>Accesibilidad (bloqueantes)</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="val">0 bloqueantes</span></div>
+    <div class="bar"><span>Despliegue sincronizado</span><div class="track"><div class="fill amber" style="width:0%"></div></div><span class="val">0/1 · pendiente</span></div>
+  </div>
+
+  <h2>5 · Métricas de mejora (performance, accesibilidad, tamaño)</h2>
+  <table>
+    <thead><tr><th>Dimensión</th><th>Métrica</th><th>Resultado</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4">Performance</td><td>Carga demo Madre local / producción</td><td>351 ms / 310 ms · 18 / 19 recursos</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Carga demo App local / producción</td><td>510 ms / 55 recursos · ~300 KB</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Imágenes</td><td>35 img · 0 sin alt · 0 sin dimensiones · 19 lazy (logos arriba de dobla sin lazy, intencional)</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Recursos externos</td><td>Fuentes Google con preconnect; sin bloqueo crítico medido</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td rowspan="4">Accesibilidad</td><td>Botones sin nombre accesible</td><td>0 / 37 (Madre local), 0 / 32 (Madre prod), 0 / 107 (App)</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Imágenes sin alt / IDs duplicados / H1 ausente</td><td>0 / 0 / 0 en 42 HTML</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Enlaces sin destino</td><td>20 texto + 16 iconos social (D2)</td><td><span class="pill amber">⚠️</span></td></tr>
+      <tr><td>Saltos de heading</td><td>16 en fuente / 32 con build (D3)</td><td><span class="pill amber">⚠️</span></td></tr>
+      <tr><td rowspan="3">Datos</td><td>JSON válidos / claves duplicadas</td><td>18/18 / 0</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Referencias huérfanas / IDs duplicados en catálogo</td><td>0 / 0 (10 suites, 41 tools, 6 extras, 3 reglas)</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Catálogo vs. respaldo / SHA</td><td>Idéntico · <span class="mono">51e3436…</span> desde 2026-12-16</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td rowspan="3">Seguridad</td><td>eval / new Function / document.write / handlers inline</td><td>0 / 0 / 0 / 0 en 42 HTML</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>innerHTML con escape / XSS</td><td>2 asignaciones con escape en quote.js; 0 hallazgos</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Token de activación en logs</td><td>Omitido en worker (path sin query string)</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td rowspan="3">Tamaño / mantenimiento</td><td>24 archivos clave / repo completo</td><td>468,582 B / 7,331 líneas · 588 archivos / 6.08 MB / 83,974 líneas</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Tests / migraciones / tablas</td><td>553 pass · 0 fail · 36 migraciones · 84 tablas</td><td><span class="pill green">✅</span></td></tr>
+      <tr><td>Cambios de bytes en código</td><td>0 B (sin modificaciones)</td><td><span class="pill green">✅</span></td></tr>
+    </tbody>
+  </table>
+  <p class="muted small">Medición local en red local y en producción (demos sin datos reales); no sustituye un RUM real ni una prueba de carga. La métrica de despliegue es el único punto amarillo: la producción funciona, pero no corre el mismo commit que la rama.</p>
+
+  <h2>6 · Despliegue y opciones</h2>
+  <div class="card">
+    <p style="margin:0 0 8px"><b>Estado actual:</b> producción en <span class="mono">origin/main</span> @ <span class="mono">3df6463</span> (diseño/navegación de 2026-12-19). La rama <span class="mono">feature/ppa-2026-12-21</span> @ <span class="mono">30b16af</span> tiene 74 commits (mejoras de Madre/App, accesibilidad, build) y está 9 commits detrás de main; difieren en 200 archivos. No se hizo push nuevo ni merge: la rama ya está en <span class="mono">origin/feature/ppa-2026-12-21</span> igual que HEAD. Working tree limpio.</p>
+  </div>
+  <div class="opts">
+    <div class="opt">
+      <div class="k">OPCIÓN A</div>
+      <h4>Rama secundaria solo para el reporte</h4>
+      <p>Crear <span class="mono">feature/ppa-2026-12-22</span> desde <span class="mono">origin/main</span>, commitear este HTML y no tocar código ni producción. Máximo control; la deuda de despliegue queda registrada.</p>
+    </div>
+    <div class="opt">
+      <div class="k">OPCIÓN B</div>
+      <h4>Rebase + PR + despliegue</h4>
+      <p>Rebase de <span class="mono">feature/ppa-2026-12-21</span> sobre <span class="mono">origin/main</span>, resolver los 200 archivos diferidos, abrir PR, correr 553 tests y demos, y desplegar Madre/App. Trae las mejoras nuevas y las 9 de main; requiere revisión.</p>
+    </div>
+    <div class="opt">
+      <div class="k">OPCIÓN C</div>
+      <h4>Solo reporte (estado actual)</h4>
+      <p>No ejecutar: mantener producción en main (funcional, sin las mejoras nuevas) y dejar la rama como está. Conserva el verde operativo y evita un deploy sin aprobación.</p>
+    </div>
+    <div class="opt">
+      <div class="k">OPCIÓN D</div>
+      <h4>Ejecutar parcialmente</h4>
+      <p>Aplicar solo lo validado: desplegar por cherry-pick los commits de Madre/App, o parchear los 20 enlaces/destinos y los 12 headings en una rama aparte. No toca el resto ni fuerza un merge completo.</p>
+    </div>
+  </div>
+
+  <div class="quest">
+    <b>❓ Pregunta de aprobación</b>
+    <p>¿Cuál opción ejecutas: <b>A</b>, <b>B</b>, <b>C</b> o <b>D</b>? Si no hay respuesta, se mantiene el estado actual (producción en main, rama sin merge) y la próxima barrida reverifica el despliegue y el drift por SHA.</p>
+  </div>
+
+  <footer>
+    PPA v2.0 · datos verificados contra el disco y ejecuciones reales (<span class="mono">validate.py</span>, <span class="mono">npm test</span>, <span class="mono">health_check.py</span>, navegador local/producción). Sin inventarios ni hallazgos inventados.<br>
+    Generado 2026-12-22 03:15 CST · HEAD <span class="mono">30b16af</span> · origin/main <span class="mono">3df6463</span> · Rama remota <span class="mono">origin/feature/ppa-2026-12-21</span> = HEAD.
+  </footer>
+
+</div>
+</body>
+</html>
