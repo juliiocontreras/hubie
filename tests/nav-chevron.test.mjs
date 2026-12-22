@@ -11,8 +11,8 @@ test('los desplegables del menú usan chevron SVG, no la v de texto',async()=>{
  assert.doesNotMatch(css,/\.hubie-navigation summary::after\s*\{\s*content:/,'el indicador del menú vuelve a ser ::after con texto');
  assert.match(css,/\.hubie-navigation details\[open\] summary \.hubie-chevron\{transform:rotate\(180deg\)\}/,'el chevron gira al abrir');
  const server=await readFile('server.mjs','utf8');
- for(const name of ['Suites','Tools','Soluciones']){
+ for(const name of ['Suites','Soluciones']){
   assert.match(server,new RegExp(`<summary>${name}<svg[^>]*class=\\\\?"hubie-chevron`),`el menú ${name} lleva el chevron SVG`);
  }
- assert.doesNotMatch(server,/<summary>(Suites|Tools|Soluciones)<\/summary>/,'un summary del menú quedó sin chevron');
+ assert.doesNotMatch(server,/<summary>(Suites|Soluciones)<\/summary>/,'un summary del menú quedó sin chevron');
 });

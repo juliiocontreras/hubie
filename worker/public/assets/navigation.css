@@ -49,8 +49,8 @@ main,.hero,.hero__grid,.feature-split,.contact-grid{min-width:0}
 .container{width:min(100% - 40px,1200px);max-width:1200px;padding-inline:0;margin-inline:auto}
 .site-header .container{width:min(100% - 40px,1200px)}
 .hubie-brand{display:flex;align-items:center;flex:0 0 auto;min-width:0;text-decoration:none}
-.hubie-brand img{display:block;width:176px;height:auto;max-height:52px;object-fit:contain}
-.site-header .nav{gap:12px;min-height:78px}
+.hubie-brand img{display:block;width:148px;height:auto;max-height:42px;object-fit:contain}
+.site-header .nav{gap:12px;min-height:66px}
 .hubie-navigation{gap:0}
 .hubie-navigation>a,.hubie-navigation summary{padding-inline:9px}
 .hubie-header-cta{flex:0 0 auto;font-size:12px!important;padding:10px 13px!important;white-space:nowrap}
@@ -67,9 +67,9 @@ img{height:auto}
 .form input,.form select,.form textarea{max-width:100%;min-width:0}
 .hubie-site-footer .container{max-width:1200px}
 @media(max-width:1180px){.hubie-header-cta{display:none}}
-@media(max-width:1050px){.site-header .nav{min-height:70px}.hubie-brand img{width:158px}.hubie-menu-toggle{margin-left:auto}}
+@media(max-width:1050px){ .site-header .nav{min-height:60px}.hubie-brand img{width:134px}.hubie-menu-toggle{margin-left:auto}}
 @media(max-width:760px){.container,.site-header .container{width:calc(100% - 32px)}.hero__grid{gap:28px}.hero__cta .btn{width:100%}.h-hero{font-size:clamp(32px,9vw,48px)}.contact-grid{gap:24px}.form{padding:20px}}
-@media(max-width:440px){.hubie-brand img{width:138px}.site-header .nav{gap:8px}.hubie-menu-toggle{font-size:13px}}
+@media(max-width:440px){.hubie-brand img{width:116px}.site-header .nav{gap:8px}.hubie-menu-toggle{font-size:13px}}
 
 /* Hubie visual refresh: light, vibrant, accessible */
 :root{--hubie-ink:#16123a;--hubie-blue:#7c5cfc;--hubie-purple:#a855f7}

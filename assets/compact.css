@@ -232,3 +232,30 @@
 #hubie-tool-catalog .hc-choice a{flex:none;margin-left:auto;color:#5b34f0;
  display:inline-flex;padding:4px}
 @media(prefers-reduced-motion:reduce){.hc-choice{transition:none}}
+
+/* 2026-12-22 (Julio): al dar clic en una Suite se despliega su
+   descripcion dentro de la tarjeta. Una abierta a la vez. */
+.hc-suite{padding:0;overflow:hidden}
+.hc-suite__head{display:flex;flex-direction:column;gap:11px;width:100%;padding:17px;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.hc-suite__head b{font:700 17px Outfit,sans-serif;color:#16123a}
+.hc-suite__more{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5b34f0}
+.hc-suite__chev{transition:transform .3s ease}
+.hc-suite.is-open .hc-suite__chev{transform:rotate(180deg)}
+.hc-suite__detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.hc-suite.is-open .hc-suite__detail{grid-template-rows:1fr}
+.hc-suite__detail-in{overflow:hidden;min-height:0}
+.hc-suite__detail-body{padding:0 17px 17px;display:grid;gap:10px}
+.hc-suite__detail img{width:100%;height:auto;border-radius:14px;display:block}
+.hc-suite__detail p{margin:0;font-size:13.5px;line-height:1.55;color:#3d3a5c;font-weight:400;text-align:left}
+.hc-suite__detail .hc-suite__for{font-size:12.5px;color:#5b5872}
+.hc-suite__chips{display:flex;flex-wrap:wrap;gap:6px}
+.hc-suite__chips span{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--suite-bg,#efeafe);color:#16123a}
+.hc-suite__price{font-size:13px;font-weight:800;color:#16123a}
+.hc-suite__price small{display:block;font-weight:400;color:#5b5872;margin-top:2px}
+.hc-suite__detail .hc-cta{justify-content:center;border-radius:999px}
+.hc-suite.is-open{grid-column:span 2}
+@media(max-width:680px){.hc-suite.is-open{grid-column:1/-1}.hc-suite__head{padding:13px}.hc-suite__detail-body{padding:0 13px 13px}}
+@media(prefers-reduced-motion:reduce){.hc-suite__detail,.hc-suite__chev{transition:none}}
+.hc-suite__tools{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hc-suite__tools li{font-size:12.5px;line-height:1.45;color:#5b5872;text-align:left}
+.hc-suite__tools b{color:#16123a}

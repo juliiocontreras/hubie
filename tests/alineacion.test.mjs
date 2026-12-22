@@ -31,8 +31,8 @@ test('alineación pública: párrafos parejos y botones del hero parejos',async(
  const css=await read('assets/styles.css');
  const pass=css.slice(css.indexOf('Alineación tipográfica'));
  assert.ok(pass.length>0,'existe la sección pública de alineación');
- assert.match(pass,/text-align:justify;hyphens:auto/,
-  'párrafos largos justificados sin pegarse a los bordes');
+ assert.doesNotMatch(css,/text-align:justify/,
+  'texto nunca justificado (regla de Julio 2026-12-20)');
  assert.match(pass,/\.hero__cta \.btn\{width:100%/,
   'botones del hero del mismo ancho en móvil');
 });

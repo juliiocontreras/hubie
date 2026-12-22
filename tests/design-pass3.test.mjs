@@ -64,6 +64,7 @@ test('públicas: fondo sereno, tarjetas sólidas y cotizador parejo',async()=>{
  assert.match(quote,/\.hc-quote__summary \.hc-cta[^{]*\{width:100%/,
   'botones del resumen de ancho parejo');
  const tools=await read('tools.html');
- assert.doesNotMatch(tools,/#1769d6/,'sin enlace azul en el catálogo público');
- assert.match(tools,/t\.description/,'el catálogo público muestra la descripción');
+ assert.doesNotMatch(tools,/#1769d6/,'sin enlace azul');
+ assert.match(tools,/url=\/suite\.html/,
+  'tools solo dentro de cada suite: tools.html redirige a Suites');
 });

@@ -412,9 +412,9 @@ section[style*="--bg-soft"]{background:#f6f7fb}
    Estas reglas espejan navigation.css para que la página se vea
    igual servida estática o con el header inyectado.
    ============================================================ */
-.site-header .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px;height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:nowrap}
+.site-header .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;height:auto;padding-top:8px;padding-bottom:10px;flex-wrap:nowrap}
 .hubie-brand{display:flex;align-items:center;flex:0 0 auto;min-width:0;text-decoration:none}
-.hubie-brand img{display:block;width:176px;height:auto;max-height:52px;object-fit:contain}
+.hubie-brand img{display:block;width:148px;height:auto;max-height:42px;object-fit:contain}
 .hubie-navigation{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;margin-left:auto;font:700 13px 'Nunito',sans-serif}
 .hubie-navigation>a,.hubie-navigation summary{display:block;padding:11px 10px;color:#3d3a5c;text-decoration:none;border-radius:12px;cursor:pointer;white-space:nowrap}
 .hubie-navigation summary{list-style:none}
@@ -432,7 +432,7 @@ section[style*="--bg-soft"]{background:#f6f7fb}
 @media(max-width:1180px){.hubie-header-cta{display:none}}
 @media(max-width:1050px){
  .site-header .nav{flex-wrap:wrap;min-height:70px}
- .hubie-brand img{width:158px}
+ .hubie-brand img{width:134px}
  .hubie-menu-toggle{display:inline-flex;order:2;margin-left:auto}
  .hubie-navigation{display:none;order:4;flex:0 0 100%;width:100%;margin:0;padding:10px 0 6px;border-top:1px solid #eceaf6;flex-direction:column;align-items:stretch;max-height:calc(100dvh - 90px);overflow-y:auto;overflow-x:hidden}
  .hubie-navigation.is-open{display:flex}
@@ -440,7 +440,7 @@ section[style*="--bg-soft"]{background:#f6f7fb}
  .hubie-navigation details{position:static}
  .hubie-submenu{position:static;min-width:0;max-width:none;box-shadow:none;border:0;border-left:2px solid #e3ddf9;margin:0 12px 8px;padding:4px 8px;border-radius:0}
 }
-@media(max-width:440px){.hubie-brand img{width:138px}.site-header .nav{gap:8px}}
+@media(max-width:440px){.hubie-brand img{width:116px}.site-header .nav{gap:8px}}
 @media(prefers-reduced-motion:reduce){.hubie-navigation summary .hubie-chevron{transition:none}}
 .hubie-arrow{display:inline-block;vertical-align:-2px;flex:none}
 
@@ -470,7 +470,7 @@ section[style*="--bg-soft"]{background:#f6f7fb}
    botones del hero parejos en móvil, cifras tabulares. */
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
-.lead,.section p,.impl-grid p,.feature-split p{text-align:justify;hyphens:auto}
+.lead,.section p,.impl-grid p,.feature-split p{text-align:left}
 .hero .lead{text-align:left}
 .btn{line-height:1.25;font-variant-numeric:tabular-nums}
 .price,.amount,td,th{font-variant-numeric:tabular-nums}
@@ -481,3 +481,21 @@ p{text-wrap:pretty}
 
 /* Palabra clave del H1 en gradiente de marca (Julio 2026-12-19) */
 h1 .h1-accent{background:var(--grad-brand,linear-gradient(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* 2026-12-22 (Julio): menos texto, mas imagen. Apoyos ligeros,
+   ramas en dos columnas en movil y tiras visuales de marca. */
+.lead,.section p,.feature-split p,.impl-grid p{font-weight:400;color:#5b5872}
+.hubie-visual-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1200px;margin:8px auto 0;padding:0 24px}
+.hubie-visual-strip img{width:100%;height:auto;border-radius:20px;border:1px solid #eceaf6;display:block}
+.hc-intro--visual{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:center}
+.hc-intro--visual img{width:100%;height:auto;border-radius:20px;border:1px solid #eceaf6;display:block}
+@media(max-width:760px){
+ .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .branch-card{padding:10px 12px;gap:9px;border-radius:18px}
+ .branch-card .ic{width:36px;height:36px;border-radius:11px}
+ .branch-card .ic svg{width:19px;height:19px}
+ .branch-card h4{font-size:13.5px}
+ .branch-card small{display:none}
+ .hc-intro--visual{grid-template-columns:1fr}
+ .hc-intro--visual img{max-height:190px;object-fit:cover}
+}
