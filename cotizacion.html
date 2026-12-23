@@ -19,9 +19,9 @@
  .quote-accept{background:#7c5cfc;color:#fff}
  .quote-reject{background:#fff;color:#16123a}
  .quote-status{display:inline-block;border:1.5px solid #7c5cfc;color:#7c5cfc;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-</style><link rel="stylesheet" href="/assets/public.css"></head>
-<body><main class="survey-viewport"><section class="survey-shell">
-<header class="brandline"><span class="mark" aria-hidden="true">H</span><div><b>Hubie</b><small>Cotizaciones</small></div></header>
+</style><link rel="stylesheet" href="/assets/public.css"><link rel="stylesheet" href="/assets/estandar.css"></head>
+<body class="std"><main class="survey-viewport"><section class="survey-shell">
+<header class="brandline"><img src="/assets/hubie-logo-official.png" alt="Hubie" style="height:38px;width:auto"><div><small>Cotizaciones</small></div></header>
 <div id="quote-message" role="status">Cargando cotización…</div>
 <div id="quote-public" hidden>
 <p class="eyebrow">COTIZACIÓN</p>
@@ -42,7 +42,7 @@
 </div>
 <p class="privacy">Este enlace es privado: solo quien lo recibió puede responder. No te pedimos contraseña ni acceso a Hubie.</p>
 </div>
-<footer>Powered by <strong>Hubie</strong></footer>
+<footer>Hecho con <strong>Hubie</strong> · Tu negocio, organizado.</footer>
 </section></main>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -50,7 +50,7 @@ const money=cents=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN
 const labels={draft:'Borrador',sent:'Enviada',accepted:'Aceptada',rejected:'Rechazada'};
 const token=new URLSearchParams(location.search).get('token')||'';
 async function load(){
- if(!/^[A-Za-z0-9]{32}$/.test(token)){$('quote-message').textContent='Este enlace no es válido.';return;}
+ if(!/^[A-Za-z0-9]{32}$/.test(token)){$('quote-message').innerHTML='Este enlace no es válido. <a href="/precios.html">Cotiza tu Hubie</a> o <a href="/contacto.html">habla con un asesor</a>.';return;}
  try{
   const r=await fetch('/api/public/quotes/'+token,{cache:'no-store'});
   const data=await r.json();

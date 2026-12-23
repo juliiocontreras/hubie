@@ -1,0 +1,143 @@
+/* Estándar del inicio (Julio, 2026-12-23: «Esta es la mas acertada»).
+   Se carga al final en suite/precios/productos/shop/cotizacion/
+   landings/marca: fondo blanco, título corto con palabra morada,
+   botón morado sólido sin sombra pesada, tarjetas lavanda suaves
+   compactas, secciones pegadas, sin hero enorme ni blob. */
+body.std{background:#fff;color:var(--ink);font-family:Nunito,sans-serif}
+body.std section{padding:28px 0 4px}
+body.std .container{max-width:1200px;padding:0 20px}
+body.std .hero{background:#fff;padding:6px 0 4px}
+body.std .hero::before{display:none}
+body.std .hero h1{margin:26px 0 14px;max-width:16ch}
+body.std .hero .lead{margin:0 0 22px}
+body.std .tag,body.std .hc-kicker,body.std .hx-kicker,body.std .hx-eyebrow{display:none}
+body.std .btn{border-radius:14px;padding:15px 26px;font-size:16px;font-weight:800;box-shadow:none}
+body.std .btn--primary{background:var(--purple);color:#fff;box-shadow:none}
+body.std .btn--primary:hover{background:var(--purple);box-shadow:none;transform:none}
+body.std .btn--ghost{background:#fff;border:1px solid var(--lav-2);color:var(--purple)}
+body.std .btn--ghost:hover{border-color:var(--lav-2);color:var(--purple)}
+body.std .hero__cta{justify-items:start}
+body.std .hero__cta .btn{width:auto}
+body.std .section-head{max-width:1200px;margin:0 0 18px;text-align:left}
+body.std .section-head .lead{margin:8px 0 0}
+body.std .lead--center{margin-left:0;margin-right:0}
+body.std .h-sec{font-size:clamp(27px,4.4vw,40px);line-height:1.12;max-width:24ch;text-wrap:balance}
+body.std .lead{color:var(--ink-soft);font-weight:600;line-height:1.5}
+body.std .link-arrow{color:var(--purple)}
+/* Tarjetas lavanda suaves, iconos morados sobre blanco */
+body.std .rama,body.std .tool,body.std .svc-card,body.std .step,body.std .pillar,body.std .branch-card,body.std .card{background:var(--lav);border:0;border-radius:20px;box-shadow:none}
+body.std .rama:hover,body.std .branch-card:hover{transform:none;box-shadow:none}
+body.std .rama{padding:20px;gap:8px}
+body.std .rama p,body.std .svc-card p,body.std .tool p{color:var(--ink-soft);font-weight:600}
+body.std .tool{text-align:left;align-items:flex-start;padding:18px}
+body.std .ic,body.std .rama .ic,body.std .tool .ic,body.std .benefit .ic,body.std .step .ic,body.std .pillar .ic,body.std .branch-card .ic,body.std .svc-card__ic{background:#fff!important;color:var(--purple)!important}
+body.std .svc-card{padding:22px}
+body.std .mock{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:none}
+body.std .mock__bar{background:var(--lav)}
+body.std .stat{background:var(--lav)}
+body.std .mock__row{border-color:var(--line)}
+body.std .float-card{box-shadow:0 10px 24px #16123a1f;border-radius:12px;background:#f3ecfe}
+body.std .float-card .ic{background:#fff!important;color:var(--purple)!important}
+body.std .cta-banner{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border-radius:22px;padding:32px 30px;box-shadow:none;margin-bottom:40px}
+body.std .cta-banner p{color:var(--ink-soft);font-weight:600}
+body.std .cta-banner .btn{background:var(--purple);color:#fff}
+body.std .cta-banner__ic{background:#fff;color:var(--purple)}
+body.std .checklist .dot,body.std .svc-card .dot{background:#fff;color:var(--purple)}
+body.std .benefit h4,body.std .step h4{font-size:17px}
+body.std .benefits{gap:16px;margin:18px 0}
+body.std .fineprint{color:var(--ink-soft)}
+/* Suite y cotizador (.hc) */
+body.std .hc{background:#fff}
+body.std .hc-intro{max-width:1200px;padding:26px 20px 6px}
+body.std .hc-intro h1{margin:0 0 14px;max-width:16ch}
+body.std .hc-intro p{color:var(--ink-soft);font-size:17px;font-weight:600;line-height:1.5;margin:0}
+body.std .hc-stage{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border-radius:22px;max-width:1160px;margin:24px auto 8px;padding:30px;min-height:0}
+body.std .hc-stage h2{color:var(--ink);margin:0 0 8px}
+body.std .hc-stage p{color:var(--ink-soft);font-weight:600}
+body.std .hc-cta{background:var(--purple);color:#fff!important;border-radius:14px;box-shadow:none;padding:14px 24px;font-size:15px}
+body.std .hc-cta:hover{transform:none}
+body.std .hc-product-image{border:0;border-radius:22px;box-shadow:none;transform:none;animation:none;width:100%;height:clamp(230px,40vw,400px);object-fit:cover}
+body.std .hc-float{background:#f3ecfe;color:var(--ink);box-shadow:none;border-radius:12px;animation:none}
+body.std .hc-wrap{max-width:1200px;padding:28px 20px 6px}
+body.std .hc-head{margin-bottom:16px}
+body.std .hc-head h2{margin:0 0 6px}
+body.std .hc-head p{color:var(--ink-soft);font-size:16px;font-weight:600}
+body.std .hc-suite{background:var(--lav);border:0;border-radius:20px;box-shadow:none}
+body.std .hc-suite:hover{transform:none;box-shadow:none}
+body.std .hc-suite-explorer .hc-suite.is-selected{border-color:transparent;box-shadow:0 0 0 2px var(--purple)}
+body.std .hc-suite-explorer .hc-suite__icon,body.std .hc-sector-preview__icon{background:#fff;color:var(--purple);border:0;box-shadow:none;text-shadow:none;transform:none}
+body.std .hc-suite-explorer .hc-suite__icon::before,body.std .hc-suite-explorer .hc-suite__icon::after,body.std .hc-sector-preview__icon::before,body.std .hc-sector-preview__icon::after{display:none}
+body.std .hc-suite__head b{font-family:Nunito,sans-serif;font-weight:900}
+body.std .hc-suite__more{color:var(--purple)}
+body.std .hc-suite__chips span{background:#fff}
+body.std .hc-suite__detail .hc-cta{border-radius:14px}
+body.std .hc-sector-preview{background:var(--lav);border:0;border-radius:22px;box-shadow:none}
+body.std .hc-sector-preview__device{border:0;border-radius:18px;box-shadow:none}
+body.std .hc-sector-preview__bar{background:var(--ink)}
+body.std .hc-sector-preview__metrics span{background:var(--lav);border:0;color:var(--ink)}
+body.std .hc-sector-preview__lines i{background:linear-gradient(0deg,var(--purple),#c9a7f5)}
+body.std .hc-sector-preview__bottom>span{font-family:Nunito,sans-serif;font-weight:900}
+body.std .hc-editorial-card{border:1px solid var(--line);border-radius:18px;box-shadow:none;color:var(--ink)}
+body.std .hc-editorial-card:hover{transform:none;box-shadow:none}
+body.std .hc-editorial-card strong{font-family:Nunito,sans-serif;font-weight:900}
+body.std .hc-editorial-card small{color:var(--ink-soft);font-family:Nunito,sans-serif;font-weight:600}
+body.std .hc-pill{background:var(--lav);border:0;font-weight:700}
+body.std .hc-pill i{color:var(--purple)}
+/* Precios: resumen lavanda como la tarjeta de precio del inicio */
+body.std .hc-intro--visual img{border-radius:22px;width:100%;height:clamp(210px,36vw,360px);object-fit:cover;display:block;margin-top:24px}
+body.std .hc-quote{max-width:1200px;padding:18px 20px 44px;margin:0 auto}
+body.std .hc-panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:22px}
+body.std .hc-panel h2{font-family:Nunito,sans-serif;font-weight:900;font-size:22px}
+body.std .hc-choice{border:1px solid var(--line);border-radius:16px;background:#fff}
+body.std .hc-choice:has(input:checked){border-color:var(--purple);background:var(--lav)}
+body.std .hc-choice input{accent-color:var(--purple)}
+body.std .hc-choice__icon{background:#fff;color:var(--purple);border:0;box-shadow:none}
+body.std .hc-quote__summary{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border-radius:22px;box-shadow:none;padding:28px 26px}
+body.std .hc-quote__summary .hc-kicker{display:block;color:var(--purple)!important}
+body.std .hc-quote__summary h2{color:var(--ink)}
+body.std .hc-quote__summary p{color:var(--ink-soft);font-weight:600}
+body.std .hc-price{color:var(--ink);font-weight:900}
+body.std .hc-total-line{border-bottom:1px solid #d9ccf8}
+body.std .hc-total-line strong{color:var(--ink)}
+body.std .hc-quote__summary .field label{color:var(--ink)}
+body.std .hc-quote__summary .field input{border:2px solid #eceaf6;border-radius:12px;min-height:48px}
+body.std .hc-quote__summary .hc-cta{background:var(--purple);color:#fff!important;border-radius:14px;box-shadow:none}
+body.std .hc-quote__summary .hc-copy{background:#fff;color:var(--purple);border:1px solid var(--lav-2);border-radius:14px;font-weight:800}
+/* Cotización privada */
+body.std .survey-viewport{background:#fff}
+body.std .survey-shell{box-shadow:none;border:1px solid var(--line);border-radius:22px;text-align:left}
+body.std .survey-shell .mark{background:var(--purple)}
+body.std .quote-accept{background:var(--purple);border-color:var(--purple);border-radius:14px;box-shadow:none}
+body.std .quote-reject{border-color:var(--lav-2);color:var(--purple);border-radius:14px}
+body.std .quote-status{border-color:var(--purple);color:var(--purple);background:var(--lav)}
+body.std #quote-message{font-weight:700;color:var(--ink)}
+body.std #quote-message a{color:var(--purple);font-weight:800}
+/* Marca (Brand Book): compacto, sin subrayados ni justificado */
+body.std .toc a{text-decoration:none;background:var(--lav);border:0;border-radius:14px}
+body.std .callout{background:linear-gradient(120deg,var(--lav),#fdeaf4);border-radius:20px}
+body.std .arch-tree{background:var(--ink);border-radius:20px}
+body.std .card p,body.std .card li{text-align:left}
+@media(max-width:760px){
+ body.std .container{padding:0 16px}
+ body.std .hc-intro{padding:22px 16px 4px}
+ body.std .hc-stage{margin:18px 16px 4px;padding:24px 20px}
+ body.std .hc-wrap{padding:24px 16px 4px}
+ body.std .hc-quote{padding:14px 16px 36px}
+ body.std .cta-banner{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){body.std .hc-float,body.std .hc-product-image{animation:none}}
+body.std .hubie-visual-strip{padding:0;margin:0 0 20px}
+body.std .hubie-visual-strip img{border:0;border-radius:18px;height:150px;object-fit:cover}
+body.std .hero__grid{gap:28px}
+body.std .pb-photo figcaption{box-shadow:none}
+@media(max-width:760px){body.std .hubie-visual-strip img{height:96px}}
+body.std .hero{margin:0;border:0;border-radius:0;box-shadow:none;min-height:0;background:#fff}
+body.std .hero .hero__grid{min-height:0}
+body.std .hero .container{max-width:1200px}
+body.std .hc-sector-preview__bar,body.std .hc-sector-preview__metrics span{font-family:Nunito,sans-serif}
+body.std .survey-viewport{display:block;min-height:0;padding:0;background:#fff}
+body.std .survey-shell{width:100%;border:0;border-radius:0;padding:0;background:#fff}
+body.std #quote-message{max-width:760px;margin:0 auto;padding:34px 20px;font-size:18px}
+body.std #quote-public{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+body.std .survey-shell footer{text-align:left}
+body.std .hero .pb-photo img{height:clamp(230px,40vw,380px)}
