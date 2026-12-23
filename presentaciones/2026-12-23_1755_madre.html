@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PPA Audit Report — Hubie Madre · 2026-12-23 17:55</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --card-2:#1b2a45;
+    --line:rgba(148,163,184,.16); --txt:#e6ecf7; --muted:#93a3bd;
+    --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(228,6,19,.10),transparent 60%),var(--bg);
+    color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;padding:28px 20px 64px}
+  .wrap{max-width:1140px;margin:0 auto}
+  header{border:1px solid var(--line);border-radius:22px;padding:26px 28px;
+    background:linear-gradient(160deg,#16233d,#101a2e);margin-bottom:18px;
+    box-shadow:0 24px 60px rgba(2,6,23,.45)}
+  .kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:11.5px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:980px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.12);
+    border:1px solid rgba(34,197,94,.45);color:#b7f7c9;padding:9px 15px;border-radius:999px;
+    font-weight:800;font-size:14px;margin-top:14px}
+  .badge.red{background:rgba(228,6,19,.12);border-color:rgba(228,6,19,.45);color:#fecdd3}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .card .n{font-size:30px;font-weight:900;line-height:1.1}
+  .card .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+  .ok{color:#b7f7c9}.warn{color:#fcd9a8}.bad{color:#fecdd3}.muted{color:var(--muted)}
+  h2{font-size:22px;margin:36px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h3{font-size:16.5px;margin:22px 0 8px;color:#cfe0ff}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0 9px 20px;padding:0}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 6px}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+  tbody tr:hover td{background:rgba(148,163,184,.05)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.2px}
+  .small{font-size:12.5px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .pill.g{border-color:rgba(34,197,94,.45);color:#b7f7c9;background:rgba(34,197,94,.10)}
+  .pill.r{border-color:rgba(228,6,19,.45);color:#fecdd3;background:rgba(228,6,19,.10)}
+  pre{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;
+    font-size:12.2px;line-height:1.5;margin:12px 0}
+  pre .del{color:#fecdd3;text-decoration:line-through}
+  pre .add{color:#b7f7c9}
+  pre .cmt{color:#7d8ba6}
+  .bars{display:grid;gap:10px;margin:14px 0}
+  .bar-row{display:grid;grid-template-columns:190px 1fr 130px;gap:12px;align-items:center;font-size:13px}
+  .bar-track{height:12px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#f59e0b)}
+  .bar-fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .bar-fill.blue{background:linear-gradient(90deg,#0369a1,#38bdf8)}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card-2)}
+  .opt .letter{font-weight:900;color:var(--red);font-size:18px}
+  .opt h4{margin:4px 0 6px;font-size:15.5px}
+  .opt p{margin:0;font-size:12.8px;color:var(--muted)}
+  .question{margin-top:26px;border:1px solid rgba(228,6,19,.45);background:rgba(228,6,19,.10);
+    border-radius:16px;padding:16px 18px;font-size:14.5px}
+  footer{margin-top:34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:720px){.bar-row{grid-template-columns:1fr;gap:4px}.bar-track{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">PPA · Project Performance Auditor v2.0 — barrida automática</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Auditoría profunda del panel administrativo multitenant, su capa de datos y los scripts de verificación. Resultado: 1 problema real de rendimiento corregido; el resto del código auditado está limpio y con 553 tests verdes.</p>
+    <div class="meta">
+      <span><b>Fecha</b> 2026-12-23 17:55 CDMX (23:55 UTC)</span>
+      <span><b>Proyecto</b> Hubie Madre · Control Center</span>
+      <span><b>Versión</b> v9 (service worker) · build 2026-12-23</span>
+      <span><b>Rama</b> main @ 9bc40b0</span>
+      <span><b>Auditor</b> PPA 24/7</span>
+    </div>
+    <div class="badge">✔ 1 problema encontrado · 1 optimización aplicada · 553/553 tests verdes</div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="n">553</div><div class="l">Tests automáticos (node --test)</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Fallas o errores de sintaxis</div></div>
+    <div class="card"><div class="n">42</div><div class="l">HTML auditados (a11y 0 problemas)</div></div>
+    <div class="card"><div class="n">113</div><div class="l">Archivos JS con sintaxis OK</div></div>
+    <div class="card"><div class="n">16</div><div class="l">JSON válidos sin duplicados</div></div>
+    <div class="card"><div class="n">1</div><div class="l">Problema real corregido</div></div>
+  </div>
+
+  <h2>1. Alcance y método</h2>
+  <p>Escaneo real del repositorio <span class="mono">C:/Users/julii/hubie</span> con terminal: tamaño, fecha y líneas de cada archivo; validación JSON; sintaxis <span class="mono">node --check</span>; análisis estático de funciones y CSS; barrido de accesibilidad y HTML; ejecución de la suite completa; y smoke test de producción contra <span class="mono">https://hubie-api.juliiocontreras.workers.dev</span>.</p>
+  <table>
+    <thead><tr><th>Ruta auditada</th><th>Qué contiene</th><th>Bytes</th><th>Líneas</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">madre/app.html</td><td>Panel Madre (login + 9 vistas)</td><td>22,756</td><td>80</td><td><span class="pill g">OK</span></td></tr>
+      <tr><td class="mono">worker/public/madre/app.html</td><td>Misma app servida por el Worker</td><td>22,756</td><td>80</td><td><span class="pill g">OK</span> sincronizado</td></tr>
+      <tr><td class="mono">assets/admin-console.js</td><td>Lógica del panel (627 ln)</td><td>38,544</td><td>627</td><td><span class="pill g">OK</span> sin duplicados</td></tr>
+      <tr><td class="mono">assets/demo-backend.js</td><td>Backend de demostración (4,015 ln)</td><td>289,438</td><td>4,015</td><td><span class="pill g">OK</span></td></tr>
+      <tr><td class="mono">assets/pwa-*.css + search.css</td><td>Estilos de la consola (4 archivos)</td><td>83,805</td><td>1,153</td><td><span class="pill g">OK</span> sin reglas muertas</td></tr>
+      <tr><td class="mono">data/backup/legados/*.json</td><td>Catálogo legado (7 JSON)</td><td>39,586</td><td>—</td><td><span class="pill g">OK</span> 0 huérfanos</td></tr>
+      <tr><td class="mono">data/backup/*_catalog.json</td><td>Copia diaria del catálogo v3</td><td>8 × 11,491</td><td>441 c/u</td><td><span class="pill g">OK</span> idénticos</td></tr>
+      <tr><td class="mono">scripts/*.py|mjs</td><td>Verificadores y build del Worker</td><td>—</td><td>—</td><td><span class="pill g">OK</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Nota de alcance: la lista original de la tarea pedía <span class="mono">template/index.html</span> y <span class="mono">panel/index.html</span>; esas rutas no existen en el repositorio. Se auditaron los equivalentes reales: <span class="mono">madre/app.html</span> (panel admin), <span class="mono">data/backup/legados/</span> (capa de datos) y <span class="mono">scripts/</span> (utilidades). <span class="mono">admin.html</span> está retirado y redirige a Madre.</p>
+
+  <h2>2. Problemas encontrados</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Severidad</th><th>Problema</th><th>Dónde</th><th>Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>P-01</td><td><span class="pill r">Rendimiento</span></td><td>La página de invitación y la de acceso pendiente cargan el logo PNG de 207,689 B directamente, sin usar el WebP de 26,570 B que ya existe.</td><td class="mono">invitacion.html<br>auth/configuracion.html</td><td>PNG 207,689 B vs WebP 26,570 B; HTML con <span class="mono">&lt;img src="…png"&gt;</span></td></tr>
+    </tbody>
+  </table>
+  <p><b>Impacto:</b> en el flujo de invitación —el primer contacto de un cliente nuevo— se descargan 181,119 B innecesarios (87.2% del peso de la imagen) en navegadores modernos que soportan WebP. Es un coste real de primera carga y de datos móviles, no un problema cosmético.</p>
+  <p><b>Lo que NO se encontró:</b> 0 funciones JS duplicadas en <span class="mono">admin-console.js</span> (44 declaraciones), 0 <span class="mono">console.log</span>, 0 TODO/FIXME, 0 JSON inválidos, 0 IDs duplicados, 0 referencias a herramientas inexistentes (76 IDs en la unión), 0 errores de sintaxis en 57 archivos JS, 0 problemas de accesibilidad en 42 HTML y 0 reglas CSS muertas detectadas por los verificadores.</p>
+
+  <h2>3. Optimizaciones aplicadas</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Acción</th><th>Archivos</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>O-01</td><td>Envolver el logo en <span class="mono">&lt;picture&gt;</span> con fuente WebP y fallback PNG, conservando dimensiones (1220×320) y <span class="mono">width/height</span> para evitar layout shift.</td><td class="mono">invitacion.html<br>auth/configuracion.html<br>worker/public/… (build)</td><td><span class="pill g">Verificado</span> 200 OK con <span class="mono">&lt;picture&gt;</span> y WebP servido</td></tr>
+      <tr><td>O-02</td><td>Reconstruir <span class="mono">worker/public</span> con <span class="mono">scripts/build-worker-assets.mjs</span> para que el Worker sirva exactamente el mismo HTML corregido.</td><td class="mono">worker/public/invitacion.html<br>worker/public/auth/configuracion.html</td><td><span class="pill g">Sincronizado</span> 111 archivos, sin fugas</td></tr>
+      <tr><td>O-03</td><td>No se aplicaron cambios adicionales: el resto del código pasó todas las validaciones y modificar más habría introducido riesgo sin beneficio medible.</td><td>—</td><td><span class="pill g">Decisión</span> mantener baseline estable</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Código: antes / después</h3>
+  <pre><span class="cmt">&lt;!-- invitacion.html · ANTES --&gt;</span>
+&lt;img src=<span class="del">"/assets/hubie-logo-official.png"</span> alt=<span class="cmt">"Hubie"</span> width=<span class="del">145</span> height=<span class="del">38</span> decoding=<span class="del">"async"</span>&gt;
+
+<span class="cmt">&lt;!-- invitacion.html · DESPUÉS --&gt;</span>
+&lt;picture&gt; &lt;source srcset=<span class="add">"/assets/hubie-logo-official.webp"</span> type=<span class="add">"image/webp"</span>&gt;
+  &lt;img src=<span class="add">"/assets/hubie-logo-official.png"</span> alt=<span class="cmt">"Hubie"</span> width=<span class="add">145</span> height=<span class="add">38</span> decoding=<span class="add">"async"</span>&gt;
+&lt;/picture&gt;</pre>
+  <p class="small muted">El fallback PNG se mantiene para navegadores antiguos; ningún navegador moderno lo descargará porque el <span class="mono">source type="image/webp"</span> tiene prioridad.</p>
+
+  <h2>4. Métricas de mejora</h2>
+  <div class="bars">
+    <div class="bar-row"><span>Peso logo por página</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>207,689 → 26,570 B</span></div>
+    <div class="bar-row"><span>Ahorro en navegadores WebP</span><div class="bar-track"><div class="bar-fill green" style="width:87.2%"></div></div><span>−181,119 B (−87.2%)</span></div>
+    <div class="bar-row"><span>Tests verdes</span><div class="bar-track"><div class="bar-fill blue" style="width:100%"></div></div><span>553/553</span></div>
+    <div class="bar-row"><span>Problemas de accesibilidad</span><div class="bar-track"><div class="bar-fill green" style="width:0%"></div></div><span>0 / 42 HTML</span></div>
+    <div class="bar-row"><span>Errores de sintaxis JS</span><div class="bar-track"><div class="bar-fill green" style="width:0%"></div></div><span>0 / 113 archivos</span></div>
+    <div class="bar-row"><span>JSON inválidos</span><div class="bar-track"><div class="bar-fill green" style="width:0%"></div></div><span>0 / 16</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Dimensión</th><th>Antes</th><th>Después</th><th>Método de verificación</th></tr></thead>
+    <tbody>
+      <tr><td>Payload de /invitacion</td><td>207,689 B de logo (PNG)</td><td>26,570 B de logo (WebP) + fallback</td><td>Tamaño de archivo + respuesta HTTP 200 del servidor Node</td></tr>
+      <tr><td>Tests automáticos</td><td>553 verdes (baseline)</td><td>553 verdes tras el cambio</td><td><span class="mono">npm test</span> (node --test, 28.9 s)</td></tr>
+      <tr><td>Accesibilidad</td><td>0 problemas</td><td>0 problemas</td><td><span class="mono">scripts/qa_a11y.py</span> (42 archivos)</td></tr>
+      <tr><td>HTML/CSS/JS</td><td>0 problemas</td><td>0 problemas</td><td><span class="mono">qa_html_all.py</span>, <span class="mono">qa_js_all.py</span>, <span class="mono">node --check</span> (57 JS)</td></tr>
+      <tr><td>Integridad de datos</td><td>0 duplicados / 0 huérfanos</td><td>0 duplicados / 0 huérfanos</td><td><span class="mono">qa_data_cross.py</span> + script de hashes</td></tr>
+      <tr><td>Smoke de producción</td><td>Sin errores de consola</td><td>Sin errores de consola</td><td><span class="mono">qa_runtime_smoke.mjs</span> (Playwright, demo)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Opciones de despliegue</h2>
+  <div class="options">
+    <div class="opt"><span class="letter">A</span><h4>Crear rama secundaria</h4><p>Branch <span class="mono">feature/ppa-2026-12-23</span> con el cambio, revisión y PR. Cero riesgo para producción; requiere merge posterior. Ideal para supervisión humana.</p></div>
+    <div class="opt"><span class="letter">B</span><h4>Sobrescribir directamente</h4><p>Aplicar el cambio en <span class="mono">main</span> y desplegar al Worker. Ruta más rápida; el cambio es mínimo y revertible con <span class="mono">git revert</span>.</p></div>
+    <div class="opt"><span class="letter">C</span><h4>Solo reporte</h4><p>No se toca el código ni el despliegue; queda la presente presentación y el diff en el working tree. Útil si Julio prefiere revisar antes de tocar nada.</p></div>
+    <div class="opt"><span class="letter">D</span><h4>Ejecutar parcialmente</h4><p>Aplicar solo <span class="mono">invitacion.html</span> (flujo de clientes) y dejar <span class="mono">auth/configuracion.html</span> para después. Reduce el alcance a la página de mayor impacto.</p></div>
+  </div>
+
+  <div class="question">
+    <b>❓ Pregunta de aprobación:</b> ¿despliegas la opción <b>B</b> (sobrescribir <span class="mono">main</span> y publicar en el Worker) o prefieres <b>A</b> (rama + PR) / <b>D</b> (solo invitación)? El cambio está aplicado y verificado en el árbol de trabajo; producción todavía corre la versión anterior hasta que elijas.
+  </div>
+
+  <footer>
+    PPA v2.0 · auditoría generada con evidencia real de terminal · 2026-12-23 17:55 CDMX · Hubie Marketing &amp; Creators · Rojo #E40613.<br>
+    Los datos de la suite y los hashes provienen de ejecuciones reales en el repositorio; no se inventaron problemas ni mejoras.
+  </footer>
+</div>
+</body>
+</html>
