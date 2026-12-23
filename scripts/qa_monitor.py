@@ -16,11 +16,13 @@ CHECKS = [
     ("json", "scripts/qa_json.py"),
     ("rutas", "scripts/qa_routes.py"),
     ("a11y", "scripts/qa_a11y.py"),
+    ("runtime", "scripts/qa_runtime_smoke.mjs"),
 ]
 
 def run(script):
+    cmd = [sys.executable, script] if script.endswith(".py") else ["node", script]
     try:
-        r = subprocess.run([sys.executable, script], capture_output=True, text=True, cwd=ROOT, timeout=180)
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=180)
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": "timeout"}
     try:

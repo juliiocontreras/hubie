@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-22 13:25",
+  "fecha": "2026-12-23 17:51",
   "ok": true,
   "problemas": [],
   "decisiones": [
@@ -34,7 +34,7 @@
       "ok": true
     },
     "datos": {
-      "fecha": "2026-12-22",
+      "fecha": "2026-12-23",
       "info": {
         "catalog": {
           "suites": 10,
@@ -106,7 +106,7 @@
       "ok": true
     },
     "json": {
-      "json_validos": 21,
+      "json_validos": 23,
       "json_invalidos": 0,
       "detalle_invalidos": [],
       "copias_catalogo": "ok",
@@ -131,6 +131,44 @@
       "con_problemas": 0,
       "detalle": [],
       "ok": true
+    },
+    "runtime": {
+      "ok": true,
+      "puntos": [
+        {
+          "url": "https://hubie-api.juliiocontreras.workers.dev/madre/app.html?demo=1",
+          "status": 200,
+          "title": "Hubie Madre · Demostración sin conexión",
+          "h1": "El sistema operativopara empresas.",
+          "loginVisible": false,
+          "consoleVisible": true,
+          "inputs": 95,
+          "buttons": 32,
+          "links": 6,
+          "demoBanner": true,
+          "bodyTextLength": 1623,
+          "lang": "es",
+          "hasSkipLink": false,
+          "errors": []
+        },
+        {
+          "url": "https://hubie-api.juliiocontreras.workers.dev/app/?demo=1",
+          "status": 200,
+          "title": "Hubie App · Demostración sin conexión",
+          "h1": "Tu negocio,organizado con Hubie.",
+          "loginVisible": false,
+          "consoleVisible": true,
+          "inputs": 7,
+          "buttons": 107,
+          "links": 4,
+          "demoBanner": true,
+          "bodyTextLength": 4756,
+          "lang": "es",
+          "hasSkipLink": false,
+          "errors": []
+        }
+      ],
+      "fallos": []
     }
   },
   "tests_backend": {
