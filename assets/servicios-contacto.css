@@ -1,0 +1,38 @@
+/* Servicios y Contacto rehechos en el lenguaje del inicio (2026-12-23):
+   fondo blanco, título corto, foto con chip, tarjetas lavanda suaves,
+   sin blob, sin aire muerto. Se carga después de home.css/public.css. */
+.pg .hm-btn{box-shadow:none}
+.pg .pb-photo{max-width:none;margin:26px 0 0;padding:0}
+.pg .pb-photo img{height:clamp(230px,40vw,420px);border-radius:22px}
+.pg-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.pg-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.pg-card{background:var(--lav);border-radius:20px;padding:22px;text-decoration:none;color:var(--ink);display:block}
+.pg-card svg{width:34px;height:34px;color:var(--purple);display:block}
+.pg-card h3{font-size:20px;font-weight:900;margin:12px 0 4px;letter-spacing:-.01em}
+.pg-card p{color:var(--ink-soft);font-weight:600;font-size:15.5px;line-height:1.45;margin:0}
+.pg-card span{display:inline-flex;align-items:center;gap:7px;color:var(--purple);font-weight:800;font-size:15px;margin-top:14px}
+.pg-card span svg{width:16px;height:16px}
+.pg-steps{background:var(--lav);border-radius:20px;padding:8px 22px;margin-top:18px}
+.pg-step{display:flex;gap:16px;align-items:flex-start;padding:16px 0}
+.pg-step+.pg-step{border-top:1px solid #ddd0f9}
+.pg-step b{background:#fff;color:var(--purple);border-radius:50%;width:38px;height:38px;flex:none;display:grid;place-items:center;font-size:15px;font-weight:900}
+.pg-step strong{display:block;font-size:17px;font-weight:900}
+.pg-step p{color:var(--ink-soft);font-weight:600;font-size:15.5px;line-height:1.45;margin:2px 0 0}
+.pg-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:18px}
+.pg-form h2{margin-bottom:6px}
+.pg-form .sub{color:var(--ink-soft);font-weight:600;font-size:16px;margin:0 0 8px}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pg-field label{display:block;font-weight:800;font-size:14.5px;margin:16px 0 7px;color:var(--ink)}
+.pg-field input,.pg-field select,.pg-field textarea{width:100%;box-sizing:border-box;padding:13px 15px;border:2px solid #eceaf6;border-radius:12px;font-family:Nunito,sans-serif;font-size:15.5px;font-weight:600;color:var(--ink);background:#fbfafe}
+.pg-field input:focus,.pg-field select:focus,.pg-field textarea:focus{outline:none;border-color:var(--purple)}
+.pg-field textarea{resize:vertical;min-height:104px}
+.pg-wide{grid-column:1/-1}
+.pg-form button{border:0;cursor:pointer;font-family:Nunito,sans-serif;margin-top:22px}
+.pg-note{color:var(--ink-soft);font-weight:600;font-size:14px;margin:14px 0 0}
+@media(max-width:760px){
+ .pg-cards{grid-template-columns:1fr}
+ .pg-grid{grid-template-columns:1fr}
+ .pg-form{padding:22px 18px}
+ .pg .pb-photo img{height:250px}
+}
+.pg h1{max-width:18ch}
