@@ -164,3 +164,21 @@ section{padding:48px 0}
  .section-head{margin-bottom:18px}
  .hx-heading{margin-bottom:16px}
 }
+
+/* Pie lavanda compartido, igual que el inicio (2026-12-23) */
+.hubie-site-footer.hm-foot{background:#f1eafd;border-top:0;margin-top:54px;padding:48px 0 30px;font-family:Nunito,sans-serif;color:#16123a}
+.hm-foot .hm{max-width:1200px;margin:0 auto;padding:0 20px}
+.hm-foot__logo{height:52px;width:auto;display:block}
+.hm-foot__tag{color:#5b5872;font-weight:600;font-size:17px;margin:14px 0 20px}
+.hm-social{display:flex;gap:20px;margin-bottom:34px}
+.hm-social a{color:#16123a}
+.hm-social svg{width:27px;height:27px;display:block}
+.hm-foot__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.hm-foot__grid h3{font-size:19px;font-weight:900;margin:0 0 14px;color:#16123a}
+.hm-foot__grid ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.hm-foot__grid a{color:#5b5872;text-decoration:none;font-weight:600;font-size:16px}
+.hm-foot__legal{border-top:1px solid #d9ccf8;margin-top:38px;padding-top:20px;color:#5b5872;font-weight:600;font-size:14px;line-height:1.6}
+@media(max-width:760px){.hm-foot .hm{padding:0 16px}.hm-foot__grid{grid-template-columns:1fr 1fr}}
+
+/* Escala del inicio nuevo en todas las públicas (2026-12-23) */
+.hero .h-hero,.hero h1,.h-hero,.hc-intro h1{font-size:clamp(36px,6vw,64px)!important;line-height:1.06!important;letter-spacing:-.02em!important}
