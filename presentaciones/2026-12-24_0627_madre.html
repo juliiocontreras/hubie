@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-24 06:27</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:#26344f; --text:#e8edf7; --muted:#94a3b8; --dim:#64748b;
+    --red:#E40613; --violet:#7c5cfc; --green:#22c55e; --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 12% -10%, #1d2b4d 0%, transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, #2a1230 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font:15px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding:24px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{
+    background:linear-gradient(135deg,#16213a 0%,#1b2742 55%,#241735 100%);
+    border:1px solid var(--line); border-radius:20px; padding:26px 28px;
+    box-shadow:0 18px 50px #0006; position:relative; overflow:hidden;
+  }
+  header.top:before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:linear-gradient(#E40613,#f59e0b)}
+  .eyebrow{color:var(--red); font-weight:900; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  h1{margin:6px 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted); font-size:13.5px}
+  .meta b{color:#cbd5e1; font-weight:700}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:900; letter-spacing:.04em; margin:2px 4px 2px 0}
+  .pill.g{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .pill.a{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .pill.m{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .pill.b{background:#14263a; color:#93c5fd; border:1px solid #1e3a5f}
+  .pill.i{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  h2{font-size:21px; margin:34px 0 12px; letter-spacing:-.01em}
+  h2:first-child{margin-top:8px}
+  h2 .ico{margin-right:6px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:16px; padding:18px 20px; box-shadow:0 10px 30px #0004}
+  .grid{display:grid; gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}}
+  @media(max-width:560px){.g4{grid-template-columns:1fr}}
+  .kpi .n{font-size:26px; font-weight:900; letter-spacing:-.02em}
+  .kpi .l{font-size:12.5px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .kpi .s{font-size:12px; color:var(--dim)}
+  .kpi.red .n{color:#fda4af} .kpi.green .n{color:#86efac} .kpi.blue .n{color:#93c5fd} .kpi.violet .n{color:#c4b5fd}
+  table{width:100%; border-collapse:collapse; font-size:13.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid #22304a; vertical-align:top}
+  th{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td .num{font-variant-numeric:tabular-nums; font-weight:800}
+  .up{color:#fda4af} .down{color:#86efac} .flat{color:var(--muted)}
+  .prob{border-left:4px solid var(--red)}
+  .prob.media{border-left-color:var(--amber)}
+  .prob.baja{border-left-color:var(--blue)}
+  .prob.info{border-left-color:var(--dim)}
+  .prob h3{margin:0 0 4px; font-size:16px}
+  .prob .ev{color:var(--muted); font-size:13.5px}
+  .prob .fix{margin-top:8px; font-size:13.5px; color:#cbd5e1}
+  .tag{display:inline-block; font-size:11px; font-weight:900; letter-spacing:.06em; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:1px}
+  .tag.ok{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .tag.warn{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .tag.open{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .tag.info{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  .bar{height:10px; background:#0b1220; border:1px solid #22304a; border-radius:999px; overflow:hidden; min-width:120px}
+  .bar>span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#22c55e,#86efac)}
+  .bar.red>span{background:linear-gradient(90deg,#E40613,#fda4af)}
+  .bar.amber>span{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+  .bar.blue>span{background:linear-gradient(90deg,#3b82f6,#93c5fd)}
+  .meter{display:grid; grid-template-columns:220px 1fr 90px; gap:12px; align-items:center; padding:7px 0; font-size:13.5px}
+  @media(max-width:640px){.meter{grid-template-columns:1fr 70px; } .meter .lbl{grid-column:1/-1}}
+  .opts{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  @media(max-width:980px){.opts{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line); border-radius:16px; padding:16px; background:#131d33; position:relative}
+  .opt .letter{font-size:24px; font-weight:900; color:var(--red); line-height:1}
+  .opt h4{margin:6px 0 6px; font-size:15.5px}
+  .opt p{margin:0; font-size:13px; color:var(--muted)}
+  .opt .rec{position:absolute; top:12px; right:12px}
+  .opt.best{border-color:#5c3d0a; background:linear-gradient(180deg,#2a2110,#1b2742)}
+  footer{margin:28px 0 10px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:#0b1220; border:1px solid #22304a; padding:1px 5px; border-radius:6px; font-size:12.5px}
+  .ask{margin-top:18px; border:1px solid #5c3d0a; background:linear-gradient(180deg,#2a2110,#16213a); border-radius:16px; padding:16px 18px}
+  .ask b{color:#fcd34d}
+  @media print{
+    body{background:#fff; color:#111; padding:0; font-size:11.5px}
+    .card,header.top,.opt,.ask{box-shadow:none; background:#fff; color:#111; border:1px solid #ccc}
+    .kpi .l,.meta,.prob .ev,.opt p,footer{color:#333}
+    h2{page-break-after:avoid} .card,.opt{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha/hora:</b> 2026-12-24 06:27 (CST, UTC−6) ·
+      <b>Proyecto:</b> Hubie SaaS — repo <code>juliiocontreras/hubie</code>, foco PWA Madre (admin multiltenant) y build estático ·
+      <b>Versión:</b> rama <code>feature/ppa-2026-12-24</code> · commit <code>6410a33</code> ·
+      <b>Alcance:</b> 42 HTML, 26 JSON, 113 JS, 12 bloques inline, CSS de la app y datos del catálogo
+    </div>
+    <div style="margin-top:10px">
+      <span class="pill g">VERIFICACIÓN EN VERDE</span>
+      <span class="pill b">SIN DESPLIEGUE EN PRODUCCIÓN</span>
+      <span class="pill i">CAMBIOS COMITEADO EN RAMA</span>
+    </div>
+  </header>
+
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card kpi red"><div class="n">7</div><div class="l">Hallazgos</div><div class="s">4 corregidos · 2 recomendados · 1 abierto heredado</div></div>
+    <div class="card kpi green"><div class="n">102,056 B</div><div class="l">Peso liberado</div><div class="s">PNG legacy en las 2 copias (−24,6 %)</div></div>
+    <div class="card kpi blue"><div class="n">553/553</div><div class="l">Tests</div><div class="s">+ 42/42 HTML · 113/113 JS · 26/26 JSON</div></div>
+    <div class="card kpi violet"><div class="n">0</div><div class="l">Accesibilidad</div><div class="s">0 botones/labels/alt/IDs duplicados</div></div>
+  </div>
+
+  <h2><span class="ico">🗺️</span> 1. Escaneo de los proyectos</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Archivo / ruta real</th><th>Tamaño</th><th>Líneas</th><th>Resultado del escaneo</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code> (PWA admin)</td><td class="num">23,043 B</td><td class="num">79</td><td>1 script inline, sin problemas de balance/IDs/referencias</td></tr>
+        <tr><td><code>app/index.html</code> (PWA cliente)</td><td class="num">14,683 B</td><td class="num">33</td><td>0 problemas, 0 scripts inline</td></tr>
+        <tr><td><code>worker/public/madre/app.html</code></td><td class="num">23,043 B</td><td class="num">79</td><td>Espejo exacto del build; 0 problemas</td></tr>
+        <tr><td><code>assets/admin-console.js</code> (lógica admin)</td><td class="num">37,978 → 38,960 B</td><td class="num">629 → 636</td><td>45 funciones, todas referenciadas; 0 innerHTML con datos de usuario</td></tr>
+        <tr><td><code>assets/pwa-console.css</code></td><td class="num">10,124 B</td><td class="num">—</td><td>126 selectores / 71 clases; las clases "sin uso" se usan en otras páginas; 2 <code>!important</code></td></tr>
+        <tr><td><code>worker/src/index.js</code> (backend)</td><td class="num">116,603 B</td><td class="num">1,570</td><td>Sin cambios; 113/113 archivos JS válidos</td></tr>
+        <tr><td><code>server.mjs</code> (estático/API local)</td><td class="num">123,263 B</td><td class="num">1,556</td><td>Sin cambios; rutas y límites de cuerpo verificados por tests</td></tr>
+        <tr><td><code>data/</code> y <code>assets/catalog.json</code></td><td class="num">26/26 JSON</td><td class="num">—</td><td>JSON válidos; catálogo vs respaldo OK; legados S011–S014 documentados</td></tr>
+      </tbody>
+    </table>
+    <p class="ev" style="margin:12px 0 0">
+      <b>Nota de rutas:</b> <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> no existen en el repo.
+      Se auditaron los equivalentes reales: <code>madre/app.html</code> (panel admin), <code>app/index.html</code> (instancia/cliente) y <code>worker/public/*</code> (build que sirve el worker).
+      No se inventaron problemas para rutas inexistentes.
+    </p>
+  </div>
+
+  <h2><span class="ico">🔍</span> 2. Problemas encontrados (7)</h2>
+
+  <div class="grid g2">
+    <div class="card prob media">
+      <h3>P1 · Ficha de empresa todo-o-nada <span class="tag warn">MEDIA</span></h3>
+      <div class="ev"><code>openDetail()</code> esperaba en paralelo el tenant, los miembros y las invitaciones. Si <code>/api/admin/tenants/{id}/members</code> fallaba, el <code>catch</code> se come la ficha y la config no se pintaba.</div>
+      <div class="fix"><b>Corregido:</b> se pinta el tenant primero y miembros/invitaciones se cargan aislados; el error se muestra sin perder la información ya cargada. +7 líneas, +982 B.</div>
+    </div>
+
+    <div class="card prob baja">
+      <h3>P2 · Slug con guión final <span class="tag b">BAJA</span></h3>
+      <div class="ev">La generación automática recortaba a 63 caracteres <i>después</i> de limpiar guiones, así que un nombre largo podía dejar un <code>-</code> final (inválido o ambiguo en la ruta).</div>
+      <div class="fix"><b>Corregido:</b> <code>.slice(0,63).replace(/-+$/,'')</code>. Sin cambios en la validación del servidor.</div>
+    </div>
+
+    <div class="card prob media">
+      <h3>P3 · Logo PNG legacy pesado <span class="tag warn">MEDIA</span></h3>
+      <div class="ev"><code>hubie-logo-official.png</code> pesaba 207,689 B (1220×320) frente al WebP de 26,570 B: 7,8× más peso para el fallback de navegadores antiguos.</div>
+      <div class="fix"><b>Optimizado lossless:</b> 156,661 B (−51,028 B por copia; −102,056 B en <code>assets/</code> y <code>worker/public/assets/</code>). Verificado píxel a píxel idéntico y mismas dimensiones.</div>
+    </div>
+
+    <div class="card prob baja">
+      <h3>P4 · Falso negativo en el smoke test <span class="tag b">BAJA</span></h3>
+      <div class="ev"><code>qa_local_smoke.mjs</code> comprobaba <code>locator('noscript').isVisible()</code>, siempre falso: <code>&lt;noscript&gt;</code> no es un elemento renderizable. El mensaje sí se veía.</div>
+      <div class="fix"><b>Contrato corregido:</b> detecta el mensaje por el texto del body. El smoke ahora reporta <code>noscriptVisible: true</code> y sigue en verde.</div>
+    </div>
+
+    <div class="card prob info">
+      <h3>P5 · Cabeceras de seguridad incompletas <span class="tag info">INFO</span></h3>
+      <div class="ev">En producción responde <code>x-content-type-options: nosniff</code>, pero no hay <code>Content-Security-Policy</code> ni <code>Referrer-Policy</code>. La app usa scripts inline y módulos, así que un CSP estricto requiere ajuste previo.</div>
+      <div class="fix"><b>Recomendado, no aplicado:</b> añadir <code>Referrer-Policy: strict-origin-when-cross-origin</code> y un CSP por report-only antes de enforcement. Requiere despliegue y validación.</div>
+    </div>
+
+    <div class="card prob info">
+      <h3>P6 · Ubicación de los JSON <span class="tag info">INFO</span></h3>
+      <div class="ev">No hay <code>data/*.json</code> en la raíz: el catálogo vivo es <code>assets/catalog.json</code> y los legados están en <code>data/backup/legados/</code>. No es un fallo de datos (26/26 válidos), pero confunde el escaneo.</div>
+      <div class="fix"><b>Documentado:</b> el PPA apunta al catálogo real y a los respaldos. Sin mover archivos para no romper referencias.</div>
+    </div>
+
+    <div class="card prob info" style="grid-column:1/-1">
+      <h3>P7 · Catálogo incompleto frente a legados <span class="tag open">ABIERTO / HERENADO</span></h3>
+      <div class="ev"><code>catalog.complete = false</code> y los legados S011–S014 / T032–T034 no están en el catálogo vigente (10 Suites, 41 Tools, 6 extras). Decisión pendiente de Julio desde el reporte 02:15; no se tocó el catálogo ni los precios.</div>
+      <div class="fix"><b>Sin cambios:</b> opciones A (fijar <code>complete</code> + checksum), B (incorporar legados) o C (aviso en el Resumen) siguen abiertas.</div>
+    </div>
+  </div>
+
+  <h2><span class="ico">🔧</span> 3. Optimizaciones realizadas (5)</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>O1 · Aislamiento de errores en la ficha</h3>
+      <p class="ev">Se separó la carga del tenant de los módulos secundarios. Una caída de <code>/members</code> o de invitaciones ya no borra la configuración; solo se muestra el aviso correspondiente.</p>
+    </div>
+    <div class="card">
+      <h3>O2 · Slug determinista</h3>
+      <p class="ev">Recorte y limpieza de guiones finales en la misma expresión, para que el identificador generado siempre sea válido.</p>
+    </div>
+    <div class="card">
+      <h3>O3 · Logo PNG lossless</h3>
+      <p class="ev">−51,028 B por copia sin tocar un solo píxel. El WebP (26,570 B) sigue siendo la vía principal y no se modificó.</p>
+    </div>
+    <div class="card">
+      <h3>O4 · Contrato de prueba honesto</h3>
+      <p class="ev">El smoke detecta el estado no-JS por texto, no por un selector inexistente. Menos falsos negativos en la barrida.</p>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>O5 · Sincronización repo ↔ worker/public</h3>
+      <p class="ev">Se copiaron los dos cambios de JS y el logo al build estático. <code>validate.py</code> pasa de “1 hallazgo (drift)” a “todo OK” sin drift.</p>
+    </div>
+  </div>
+
+  <h2><span class="ico">📊</span> 4. Comparación de código (antes / después)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Δ</th><th>Qué cambió</th></tr></thead>
+      <tbody>
+        <tr><td><code>assets/admin-console.js</code></td><td class="num">629 lí · 37,978 B</td><td class="num">636 lí · 38,960 B</td><td class="num up">+7 lí / +982 B</td><td>O1 + O2</td></tr>
+        <tr><td><code>worker/public/assets/admin-console.js</code></td><td class="num">629 lí · 37,978 B</td><td class="num">636 lí · 38,960 B</td><td class="num up">+7 lí / +982 B</td><td>Espejo del build</td></tr>
+        <tr><td><code>assets/hubie-logo-official.png</code></td><td class="num">207,689 B</td><td class="num">156,661 B</td><td class="num down">−51,028 B (−24,6 %)</td><td>O3 lossless</td></tr>
+        <tr><td><code>worker/public/assets/hubie-logo-official.png</code></td><td class="num">207,689 B</td><td class="num">156,661 B</td><td class="num down">−51,028 B (−24,6 %)</td><td>O3 lossless</td></tr>
+        <tr><td><code>scripts/qa_local_smoke.mjs</code></td><td class="num">80 lí · 3,767 B</td><td class="num">81 lí · 3,883 B</td><td class="num up">+1 lí / +116 B</td><td>O4 contrato de prueba</td></tr>
+        <tr style="background:#10201a"><td><b>Total repo</b></td><td class="num">—</td><td class="num">—</td><td class="num down"><b>−102,056 B de asset</b></td><td>5 archivos · +22/−7 líneas</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px">
+      <div class="meter"><span class="lbl"><b>Logo PNG por copia</b></span><div class="bar red"><span style="width:100%"></span></div><span class="num up">207,689 → 156,661</span></div>
+      <div class="meter"><span class="lbl"><b>Peso total de las 2 copias</b></span><div class="bar red"><span style="width:100%"></span></div><span class="num">415,378 → 313,322 B</span></div>
+      <div class="meter"><span class="lbl"><b>Código admin (añadido)</b></span><div class="bar blue"><span style="width:12%"></span></div><span class="num">+982 B</span></div>
+      <div class="meter"><span class="lbl"><b>Test harness (añadido)</b></span><div class="bar blue"><span style="width:3%"></span></div><span class="num">+116 B</span></div>
+    </div>
+  </div>
+
+  <h2><span class="ico">📈</span> 5. Métricas de mejora</h2>
+  <div class="card">
+    <div class="meter"><span class="lbl"><b>Tests de la suite</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">553/553</span></div>
+    <div class="meter"><span class="lbl"><b>HTML estructurado (42 páginas)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">42/42</span></div>
+    <div class="meter"><span class="lbl"><b>Archivos JS válidos (113)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">113/113</span></div>
+    <div class="meter"><span class="lbl"><b>JSON válidos (incluye respaldos)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">26/26</span></div>
+    <div class="meter"><span class="lbl"><b>Contratos locales (flows / UI-a11y / smoke)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">3/3</span></div>
+    <div class="meter"><span class="lbl"><b>Accesibilidad (botones, labels, alt, IDs)</b></span><div class="bar amber"><span style="width:0%"></span></div><span class="num">0 incidencias</span></div>
+    <div class="meter"><span class="lbl"><b>Drift repo ↔ worker/public</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0</span></div>
+    <div class="meter"><span class="lbl"><b>Peso PNG legacy por copia</b></span><div class="bar amber"><span style="width:75.4%"></span></div><span class="num">−24,6 %</span></div>
+    <div class="meter"><span class="lbl"><b>Funciones muertas en admin-console.js</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0 de 45</span></div>
+    <div class="meter"><span class="lbl"><b>innerHTML con datos de usuario</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0 (1 plantilla interna fija)</span></div>
+  </div>
+  <p class="ev" style="margin:10px 0 0">
+    Verificación ejecutada en esta barrida: <code>npm test</code> → 553 pass / 0 fail;
+    <code>validate.py</code> → todo OK (23/23 JSON del repo, 42/42 HTML, 12/12 bloques inline, 113/113 JS, sin drift, catálogo producción OK);
+    <code>qa_local_flows</code> → crear, validar, buscar, detalle, toggle, cobros y notificaciones sin errores;
+    <code>qa_local_ui</code> → 0 botones sin nombre, 0 inputs sin label, 0 imágenes sin alt, 0 IDs duplicados;
+    <code>qa_local_smoke</code> → normal, módulo bloqueado (fallback visible) y sin JavaScript (mensaje <code>noscript</code> visible).
+  </p>
+
+  <h2><span class="ico">🌳</span> 6. Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt best">
+      <span class="pill rec">RECOMENDADA</span>
+      <div class="letter">A</div>
+      <h4>Rama secundaria + PR</h4>
+      <p>Crear <code>feature/ppa-2026-12-24_0627</code> desde <code>6410a33</code>, abrir PR y desplegar tras revisión. Aísla el cambio y permite revertir un solo commit.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">B</div>
+      <h4>Sobrescribir main</h4>
+      <p>Fusionar <code>feature/ppa-2026-12-24</code> en <code>main</code> y desplegar. Rápido, sin revisión extra; un fallo requiere revert inmediato.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">C</div>
+      <h4>Solo reporte</h4>
+      <p>No aplicar nada: revertir <code>6410a33</code> y dejar el árbol limpio. Se conservan los hallazgos documentados para la próxima barrida.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">D</div>
+      <h4>Ejecutar parcialmente</h4>
+      <p>Conservar O3 (logo) y O4 (harness), revertir O1/O2 (ficha y slug). Útil si se quiere el ahorro de peso sin tocar la lógica.</p>
+    </div>
+  </div>
+
+  <div class="ask">
+    <b>¿Aprobación?</b> Los cambios están comiteados en <code>feature/ppa-2026-12-24</code> (<code>6410a33</code>) y <b>no se ha desplegado nada</b>.
+    Confirma opción A (rama + PR), B (main + deploy), C (solo reporte / revertir) o D (parcial). Si no hay respuesta, se mantiene el estado actual: cambios en rama, producción intacta.
+  </div>
+
+  <footer>
+    <b>Método:</b> escaneo con <code>wc</code>/JSON validation, <code>validate.py</code>, <code>qa_full/qa_json/qa_html/qa_js/qa_datos</code>,
+    suite <code>node --test</code> (553) y contratos Playwright locales contra <code>http://127.0.0.1:8787</code> en modo demostración.
+    <b>Sin cambios en:</b> datos, catálogo, precios, autenticación, esquema Turso ni rutas de la API.
+    <b>Reporte generado:</b> <code>presentaciones/2026-12-24_0627_madre.html</code> · PPA v2.0 · 2026-12-24 06:27 CST.
+  </footer>
+
+</div>
+</body>
+</html>
