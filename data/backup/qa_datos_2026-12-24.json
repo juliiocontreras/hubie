@@ -1,0 +1,197 @@
+{
+  "fecha_utc": "2026-12-24 13:16 UTC",
+  "fecha_cdmx": "2026-12-24T07:16 CDMX",
+  "json": [
+    {
+      "archivo": "assets/catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-16_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-17_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-18_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-19_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-20_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-21_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-22_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-22_verificacion.json",
+      "ok": true,
+      "bytes": 2825,
+      "sha256": "939ebedb8d75a4cc920e94413681d1edef8b0fd8cfb2c2d1ff5269ee35dc228d"
+    },
+    {
+      "archivo": "data/backup/2026-12-23_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-23_verificacion.json",
+      "ok": true,
+      "bytes": 4366,
+      "sha256": "884c694faa1d6d03da58563fe6892e618c77255f13769712359040b4c4e2f95a"
+    },
+    {
+      "archivo": "data/backup/2026-12-23_verificacion_qa.json",
+      "ok": true,
+      "bytes": 1685,
+      "sha256": "4ca15bbb515fff6d9742528488fe6787d11880073aa02bac8e298b9eeca5c5ff"
+    },
+    {
+      "archivo": "data/backup/2026-12-24_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "data/backup/2026-12-24_verificacion.json",
+      "ok": true,
+      "bytes": 4586,
+      "sha256": "bc3248db70cb0dc1b715864b0ddf7196e051e768a0659e1e96e8a20f7cb01c5a"
+    },
+    {
+      "archivo": "data/backup/legados/extras.json",
+      "ok": true,
+      "bytes": 1379,
+      "sha256": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91"
+    },
+    {
+      "archivo": "data/backup/legados/insumos.json",
+      "ok": true,
+      "bytes": 4464,
+      "sha256": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b"
+    },
+    {
+      "archivo": "data/backup/legados/reglas-cobro.json",
+      "ok": true,
+      "bytes": 662,
+      "sha256": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87"
+    },
+    {
+      "archivo": "data/backup/legados/servicios.json",
+      "ok": true,
+      "bytes": 2387,
+      "sha256": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85"
+    },
+    {
+      "archivo": "data/backup/legados/suites.json",
+      "ok": true,
+      "bytes": 6442,
+      "sha256": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706"
+    },
+    {
+      "archivo": "data/backup/legados/tools.json",
+      "ok": true,
+      "bytes": 9152,
+      "sha256": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a"
+    },
+    {
+      "archivo": "data/backup/legados/tools_extras.json",
+      "ok": true,
+      "bytes": 15100,
+      "sha256": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3"
+    },
+    {
+      "archivo": "data/backup/qa_datos.json",
+      "ok": true,
+      "bytes": 1839,
+      "sha256": "214b98190a058e0521948b3f51ff80f775c0a47188d7beab0a1295f1328bc7df"
+    },
+    {
+      "archivo": "data/backup/verificacion_qa.json",
+      "ok": true,
+      "bytes": 4757,
+      "sha256": "386e7cfbd38622c408e3deeae971cc779755b8411bf43bcf9b98af3e430426b6"
+    },
+    {
+      "archivo": "worker/public/assets/catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    }
+  ],
+  "invalidos": [],
+  "catalog": {
+    "version": 3,
+    "complete": false,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "servicios": 0,
+    "insumos": 0
+  },
+  "legados": {
+    "suites.json": {
+      "ruta": "data/backup/legados/suites.json",
+      "items": 14
+    },
+    "tools.json": {
+      "ruta": "data/backup/legados/tools.json",
+      "items": 30
+    },
+    "tools_extras.json": {
+      "ruta": "data/backup/legados/tools_extras.json",
+      "items": 46
+    },
+    "servicios.json": {
+      "ruta": "data/backup/legados/servicios.json",
+      "items": 10
+    },
+    "insumos.json": {
+      "ruta": "data/backup/legados/insumos.json",
+      "items": 15
+    },
+    "extras.json": {
+      "ruta": "data/backup/legados/extras.json",
+      "items": 6
+    },
+    "reglas-cobro.json": {
+      "ruta": "data/backup/legados/reglas-cobro.json",
+      "items": 5
+    }
+  },
+  "duplicados_suites": [],
+  "duplicados_tools": [],
+  "referencias_huerfanas": [],
+  "snapshot_ok": true,
+  "worker_catalog_identico": true,
+  "ok": true
+}
