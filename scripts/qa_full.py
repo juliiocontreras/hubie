@@ -9,8 +9,8 @@ FILES = ["madre/app.html", "app/index.html", "index.html",
 
 def resolve(ref, page):
     ref = ref.split("?")[0].split("#")[0]
-    if ref.startswith(("http", "//", "mailto:", "tel:", "data:")):
-        return True
+    if ref.startswith(("http", "//", "mailto:", "tel:", "data:", "/api/")):
+            return True
     if ref.startswith("/"):
         return (os.path.exists(os.path.join(PUB, ref.lstrip("/")))
                 or os.path.exists(os.path.join(ROOT, ref.lstrip("/"))))
@@ -45,7 +45,7 @@ def main():
         paneles = sorted(set(re.findall(r'id="(?:view|panel|page|screen)-([a-z0-9-]+)"', s, re.I)))
         if not paneles:
             paneles = sorted(set(re.findall(r'data-(?:view|page|screen)=["\']([a-z0-9-]+)', s, re.I)))
-        scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", s, re.I)
+        scripts = re.findall(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>([\s\S]*?)</script>", s, re.I)
         js_errs = []
         for i, b in enumerate(scripts, 1):
             if not b.strip():

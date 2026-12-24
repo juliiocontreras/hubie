@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-23 19:54",
+  "fecha": "2026-12-24 00:19",
   "ok": true,
   "problemas": [],
   "decisiones": [
@@ -34,7 +34,7 @@
       "ok": true
     },
     "datos": {
-      "fecha": "2026-12-23",
+      "fecha": "2026-12-24",
       "info": {
         "catalog": {
           "suites": 10,
@@ -106,7 +106,7 @@
       "ok": true
     },
     "json": {
-      "json_validos": 23,
+      "json_validos": 25,
       "json_invalidos": 0,
       "detalle_invalidos": [],
       "copias_catalogo": "ok",
