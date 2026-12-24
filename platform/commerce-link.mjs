@@ -74,7 +74,7 @@ export function verifyLinkToken(secret,token){
  let data=null;
  try{data=JSON.parse(b64urlDecode(payload));}catch{return null;}
  if(!data||typeof data.c!=='string'||!Number.isFinite(data.exp))return null;
- if(data.exp*1000<Date.now())return null;
+ if(data.exp<Date.now()/1000)return null;
  return {companySlug:data.c};
 }
 
