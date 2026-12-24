@@ -1,6 +1,6 @@
 {
-  "fecha_utc": "2026-12-24 06:17 UTC",
-  "fecha_cdmx": "2026-12-24 00:17 CDMX",
+  "fecha_utc": "2026-12-24 11:08 UTC",
+  "fecha_cdmx": "2026-12-24 05:08 CDMX",
   "json": [
     {
       "archivo": "C:/Users/julii/hubie/assets/catalog.json",
@@ -58,6 +58,12 @@
     },
     {
       "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-23_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-24_catalog.json",
       "ok": true,
       "bytes": 11491,
       "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
