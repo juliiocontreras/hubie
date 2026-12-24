@@ -53,7 +53,11 @@ test('buildWorkerAssets copia la lista permitida y nada prohibido', async t => {
  const {count} = await buildWorkerAssets({root: repo, out});
  assert.ok(count >= ROOT_FILES.length + 7, `copió ${count}`);
  assert.equal(await readFile(join(out, 'index.html'), 'utf8'),
-  await readFile(join(repo, 'index.html'), 'utf8'));
+   await readFile(join(repo, 'index.html'), 'utf8'));
+ assert.equal(await readFile(join(out, 'app/index.html'), 'utf8'),
+   await readFile(join(repo, 'app/index.html'), 'utf8'));
+ assert.equal(await readFile(join(out, 'madre/app.html'), 'utf8'),
+   await readFile(join(repo, 'madre/app.html'), 'utf8'));
  await access(join(out, 'app', 'sw.js'));
  await access(join(out, 'madre', 'manifest.webmanifest'));
  await access(join(out, 'assets', 'catalog.json'));
