@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-24 14:47</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:#26344f; --text:#e8edf7; --muted:#94a3b8; --dim:#64748b;
+    --red:#E40613; --violet:#7c5cfc; --green:#22c55e; --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 12% -10%, #1d2b4d 0%, transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, #2a1230 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font:15px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding:24px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{
+    background:linear-gradient(135deg,#16213a 0%,#1b2742 55%,#241735 100%);
+    border:1px solid var(--line); border-radius:20px; padding:26px 28px;
+    box-shadow:0 18px 50px #0006; position:relative; overflow:hidden;
+  }
+  header.top:before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:linear-gradient(#E40613,#f59e0b)}
+  .eyebrow{color:var(--red); font-weight:900; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  h1{margin:6px 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted); font-size:13.5px}
+  .meta b{color:#cbd5e1; font-weight:700}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:900; letter-spacing:.04em; margin:2px 4px 2px 0}
+  .pill.g{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .pill.a{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .pill.m{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .pill.b{background:#14263a; color:#93c5fd; border:1px solid #1e3a5f}
+  .pill.i{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  h2{font-size:21px; margin:34px 0 12px; letter-spacing:-.01em}
+  h2:first-child{margin-top:8px}
+  h2 .ico{margin-right:6px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:16px; padding:18px 20px; box-shadow:0 10px 30px #0004}
+  .grid{display:grid; gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}}
+  @media(max-width:560px){.g4{grid-template-columns:1fr}}
+  .kpi .n{font-size:26px; font-weight:900; letter-spacing:-.02em}
+  .kpi .l{font-size:12.5px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .kpi .s{font-size:12px; color:var(--dim)}
+  .kpi.red .n{color:#fda4af} .kpi.green .n{color:#86efac} .kpi.blue .n{color:#93c5fd} .kpi.violet .n{color:#c4b5fd}
+  table{width:100%; border-collapse:collapse; font-size:13.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid #22304a; vertical-align:top}
+  th{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td .num{font-variant-numeric:tabular-nums; font-weight:800}
+  .up{color:#fda4af} .down{color:#86efac} .flat{color:var(--muted)}
+  .prob{border-left:4px solid var(--red)}
+  .prob.media{border-left-color:var(--amber)}
+  .prob.baja{border-left-color:var(--blue)}
+  .prob.info{border-left-color:var(--dim)}
+  .prob h3{margin:0 0 4px; font-size:16px}
+  .prob .ev{color:var(--muted); font-size:13.5px}
+  .prob .fix{margin-top:8px; font-size:13.5px; color:#cbd5e1}
+  .tag{display:inline-block; font-size:11px; font-weight:900; letter-spacing:.06em; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:1px}
+  .tag.ok{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .tag.warn{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .tag.open{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .tag.info{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  .bar{height:10px; background:#0b1220; border:1px solid #22304a; border-radius:999px; overflow:hidden; min-width:120px}
+  .bar>span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#22c55e,#86efac)}
+  .bar.red>span{background:linear-gradient(90deg,#E40613,#fda4af)}
+  .bar.amber>span{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+  .bar.blue>span{background:linear-gradient(90deg,#3b82f6,#93c5fd)}
+  .meter{display:grid; grid-template-columns:220px 1fr 90px; gap:12px; align-items:center; padding:7px 0; font-size:13.5px}
+  @media(max-width:640px){.meter{grid-template-columns:1fr 70px} .meter .lbl{grid-column:1/-1}}
+  .opts{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  @media(max-width:980px){.opts{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line); border-radius:16px; padding:16px; background:#131d33; position:relative}
+  .opt .letter{font-size:24px; font-weight:900; color:var(--red); line-height:1}
+  .opt h4{margin:6px 0 6px; font-size:15.5px}
+  .opt p{margin:0; font-size:13px; color:var(--muted)}
+  .opt .rec{position:absolute; top:12px; right:12px}
+  .opt.best{border-color:#5c3d0a; background:linear-gradient(180deg,#2a2110,#1b2742)}
+  footer{margin:28px 0 10px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:#0b1220; border:1px solid #22304a; padding:1px 5px; border-radius:6px; font-size:12.5px}
+  .ask{margin-top:18px; border:1px solid #5c3d0a; background:linear-gradient(180deg,#2a2110,#16213a); border-radius:16px; padding:16px 18px}
+  .ask b{color:#fcd34d}
+  .note{background:#10201a; border:1px solid #1f5133; border-radius:12px; padding:12px 14px; font-size:13.5px; color:#cbd5e1}
+  .warnbox{background:#241b3d; border:1px solid #43307a; border-radius:12px; padding:12px 14px; font-size:13.5px; color:#ddd6fe}
+  @media print{
+    body{background:#fff; color:#111; padding:0; font-size:11.5px}
+    .card,header.top,.opt,.ask{box-shadow:none; background:#fff; color:#111; border:1px solid #ccc}
+    .kpi .l,.meta,.prob .ev,.opt p,footer,.note,.warnbox{color:#333}
+    h2{page-break-after:avoid} .card,.opt{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha/hora:</b> 2026-12-24 14:47 (CST, UTC−6) ·
+      <b>Proyecto:</b> Hubie SaaS — repo <code>juliiocontreras/hubie</code>, foco PWA Madre (admin multiltenant) + PWA App + backend Worker/Turso ·
+      <b>Versión:</b> rama <code>feature/ppa-2026-12-24</code> · commit <code>facfc4d</code> ·
+      <b>Alcance:</b> 631 archivos / 6,16 MB · 92.375 líneas · 73 HTML · 349 JS/MJS · 28 JSON · 18 CSS
+    </div>
+    <div style="margin-top:10px">
+      <span class="pill g">0 PROBLEMAS BLOQUEANTES</span>
+      <span class="pill g">1 OPTIMIZACIÓN APLICADA</span>
+      <span class="pill b">555/555 TESTS</span>
+      <span class="pill m">SIN DESPLIEGUE EN PRODUCCIÓN</span>
+    </div>
+  </header>
+
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card kpi green"><div class="n">0</div><div class="l">Bloqueantes</div><div class="s">Ningún fallo funcional, dato o sintaxis</div></div>
+    <div class="card kpi violet"><div class="n">1</div><div class="l">Optimización</div><div class="s">Demo backend bajo demanda (−282,7 KB)</div></div>
+    <div class="card kpi blue"><div class="n">555/555</div><div class="l">Tests</div><div class="s">+1 caso de regresión del precache</div></div>
+    <div class="card kpi red"><div class="n">−282,7 KB</div><div class="l">Precache Madre</div><div class="s">514,2 → 231,5 KB por instalación</div></div>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    <b>Lectura rápida:</b> el árbol estaba limpio antes de esta pasada (554/554 tests, validador OK, 0 IDs duplicados, 0 controles sin nombre).
+    Se aplicó una optimización medible y de bajo riesgo: <code>/assets/demo-backend.js</code> (282,7 KB) ya se cargaba solo con <code>?demo=1</code>, pero el Service Worker lo precacheaba en cada instalación.
+    Ahora queda fuera del precache y se carga bajo demanda; se agregó un test de regresión y se actualizaron las dos versiones de SW (Madre v11, App v10).
+    <b>Trade-off:</b> la demo offline deja de funcionar sin red; en línea funciona igual. No se desplegó: producción intacta (0 bytes).
+  </div>
+
+  <h2><span class="ico">🗺️</span> 1. Escaneo real vs. rutas del proceso</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Archivo / ruta real</th><th>Tamaño</th><th>Líneas</th><th>Resultado del escaneo</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code> (PWA admin)</td><td class="num">23.043 B</td><td class="num">79</td><td>IDs OK, 0 duplicados, 0 errores de estructura, 1 script <code>defer</code>, 0 <code>TODO</code></td></tr>
+        <tr><td><code>app/index.html</code> (PWA cliente)</td><td class="num">14.683 B</td><td class="num">33</td><td>0 scripts inline, imgs con <code>loading="lazy"</code>/<code>decoding="async"</code>, OK</td></tr>
+        <tr><td><code>assets/admin-console.js</code> + <code>app-console.js</code></td><td class="num">38.960 / 31.400 B</td><td class="num">636 / 487</td><td>0 errores de sintaxis, 0 funciones muertas detectadas, 0 <code>eval</code></td></tr>
+        <tr><td><code>assets/catalog.json</code> (catálogo vivo)</td><td class="num">11.491 B</td><td class="num">—</td><td>10 suites / 41 tools / 6 extras / 3 reglas; 0 duplicados y 0 huérfanos</td></tr>
+        <tr><td><code>data/backup/legados/</code> (capa legacy)</td><td class="num">7 JSON</td><td class="num">—</td><td>14/30/46/10/6/15 entidades + reglas dict; IDs únicos, 0 fallos</td></tr>
+        <tr><td><code>scripts/</code> (QA/build)</td><td class="num">~30 archivos</td><td class="num">—</td><td>0 fallos de sintaxis; <code>validate.py</code> y <code>qa_datos_backup.py</code> OK</td></tr>
+        <tr><td><code>worker/public/*</code> (build)</td><td class="num">111 archivos</td><td class="num">—</td><td>Build regenerado; repo ↔ worker sin drift (validador OK)</td></tr>
+      </tbody>
+    </table>
+    <p class="ev" style="margin:12px 0 0">
+      <b>Nota de rutas:</b> <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> no existen por diseño
+      (dead-code cleanup de 2026-11-13; vivas: <code>madre/app.html</code>, <code>app/index.html</code> y el Worker).
+      Tampoco hay <code>data/*.json</code> en raíz: el catálogo vivo es <code>assets/catalog.json</code> y los legados están en <code>data/backup/legados/</code>.
+      No se inventaron problemas para rutas inexistentes.
+    </p>
+  </div>
+
+  <h2><span class="ico">🔍</span> 2. Problemas encontrados (0 bloqueantes · 2 recomendaciones · 1 nota documental)</h2>
+
+  <div class="grid g2">
+    <div class="card prob info">
+      <h3>Resumen del barrido <span class="tag info">VERIFICACIÓN</span></h3>
+      <div class="ev">
+        555/555 tests pass (21,1 s) · <code>validate.py</code>: 25/25 JSON, 42/42 HTML, 12/12 JS inline, 114/114 JS archivos, repo↔worker OK ·
+        0 IDs duplicados · 0 controles sin nombre accesible · 0 <code>onclick</code> inline · 0 <code>target="_blank"</code> sin <code>rel="noopener"</code> ·
+        0 formularios sin label · 0 imágenes sin <code>width/height</code> · 0 JSON inválidos · 0 roturas de referencias locales en las 6 páginas clave.
+      </div>
+      <div class="fix">
+        <b>Estado:</b> el núcleo del proyecto está sano. Los hallazgos siguientes son de contenido o de deuda técnica menor, no fallos.
+      </div>
+    </div>
+
+    <div class="card prob baja">
+      <h3>R1 · 18 enlaces placeholder <code>href="#"</code> <span class="tag warn">BAJA / CONTENIDO</span></h3>
+      <div class="ev">
+        En <code>index.html</code> y <code>productos.html</code> (y su espejo en <code>worker/public/</code>): 4 iconos sociales + Blog/Guías/Centro de ayuda + WhatsApp/Correo.
+        Al hacer clic, el navegador salta al inicio; no destinan a ninguna página ni perfil. Son 9 por página, 18 en root y 36 con el espejo del Worker.
+      </div>
+      <div class="fix">
+        <b>No aplicado:</b> requiere URLs reales de redes y las páginas de Blog/Guías/Centro de ayuda (no existen en el repo).
+        <b>Acción:</b> Julio envía URLs/contenido y se convierten en enlaces reales; hasta entonces, conviene marcarlos como pendientes en el menú.
+        <b>Estado: abierto / decisión de contenido.</b>
+      </div>
+    </div>
+
+    <div class="card prob baja">
+      <h3>R2 · <code>document.write</code> en <code>operational-commerce.js:18</code> <span class="tag info">BAJA / LEGADO</span></h3>
+      <div class="ev">
+        La función <code>printDocument()</code> abre un popup y escribe ahí el documento de impresión (cotización/factura), con el título y el contenido escapados.
+        Funciona y es el patrón establecido para ventana de impresión; el <code>eval</code> restante está en <code>scripts/qa_nav_24_7.mjs</code> (herramienta QA, no en producción).
+      </div>
+      <div class="fix">
+        <b>No aplicado:</b> migrar a Blob/URL u <code>iframe</code> requiere prueba en navegador y puede afectar el flujo de impresión.
+        <b>Recomendación:</b> dejarlo como está hasta una pasada de impresión con pruebas reales; no es un riesgo explotable confirmado.
+      </div>
+    </div>
+
+    <div class="card prob info">
+      <h3>D1 · Rutas nominales del proceso no existen <span class="tag info">DOCUMENTAL</span></h3>
+      <div class="ev">
+        El proceso pide <code>madre/index.html</code>, <code>template/index.html</code>, <code>panel/index.html</code> y <code>data/*.json</code>.
+        La arquitectura viva es otra: <code>madre/app.html</code>, <code>app/index.html</code>, <code>assets/admin-console.js</code>,
+        <code>assets/catalog.json</code> y <code>data/backup/legados/</code>. Se auditó lo que existe y sirve en producción.
+      </div>
+      <div class="fix">
+        <b>Acción:</b> actualizar el checklist del proceso a estas rutas para próximas barridas. Sin impacto en el producto.
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="ico">🔧</span> 3. Optimizaciones realizadas (1)</h2>
+
+  <div class="card">
+    <h3>O1 · Backend de demo bajo demanda (fuera del precache del Service Worker) <span class="tag ok">APLICADA</span></h3>
+    <div class="ev">
+      <b>Problema de rendimiento:</b> <code>assets/demo-backend.js</code> pesa 282,7 KB y solo se usa en modo demo (<code>?demo=1</code>),
+      pero estaba en <code>FILES</code> del precache de Madre y App. Cada instalación descargaba ~283 KB innecesarios.
+      <b>Cambio:</b> se eliminó del array <code>FILES</code> y se subieron versiones (Madre <code>v11</code>, App <code>v10</code>);
+      el dynamic import de <code>admin-console.js</code>/<code>app-console.js</code> sigue cargándolo solo al usar demo.
+      <b>Regresión:</b> se agregó un test que verifica que <code>demo-backend.js</code> no está en el precache, que todos los paths existen y que no hay rutas duplicadas;
+      se actualizó el regex de versión del test visual para v11 (cambio de test, no de comportamiento).
+    </div>
+    <div class="fix">
+      <b>Medida:</b> precache Madre 514,2 → 231,5 KB (−282,7 KB, −55%) y App 588,8 → 306,1 KB (−282,7 KB, −48%).
+      <b>Verificación:</b> <code>node --check</code> OK en ambos SW · build regenerado (111 archivos) · 555/555 tests · <code>validate.py</code> todo OK ·
+      commit local <code>facfc4d</code> en <code>feature/ppa-2026-12-24</code>.
+      <b>Trade-off:</b> la demo offline requiere red; en línea y con PWA actualizada funciona igual.
+    </div>
+  </div>
+
+  <div class="warnbox" style="margin-top:12px">
+    <b>Qué no se hizo a propósito:</b> no se tocó producción, datos, catálogo, precios, autenticación ni esquema.
+    No se modificó <code>demo-backend.js</code> ni la lógica de demo; solo su precache. No se desplegó por falta de credenciales de producción.
+  </div>
+
+  <h2><span class="ico">📊</span> 4. Comparación de código (antes / después)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Métrica</th><th class="num">Antes</th><th class="num">Después</th><th>Movimiento</th></tr></thead>
+      <tbody>
+        <tr><td>Precache Madre (paths / peso)</td><td class="num">19 / 514,2 KB</td><td class="num">18 / 231,5 KB</td><td><span class="down">−282,7 KB (−55%)</span></td></tr>
+        <tr><td>Precache App (paths / peso)</td><td class="num">26 / 588,8 KB</td><td class="num">25 / 306,1 KB</td><td><span class="down">−282,7 KB (−48%)</span></td></tr>
+        <tr><td>Tests automáticos</td><td class="num">554</td><td class="num">555</td><td><span class="down">+1 regresión</span></td></tr>
+        <tr><td>Fallos de sintaxis JS (114 archivos + 12 inline)</td><td class="num">0</td><td class="num">0</td><td class="flat">= sin cambios</td></tr>
+        <tr><td>JSON inválidos (25)</td><td class="num">0</td><td class="num">0</td><td class="flat">= sin cambios</td></tr>
+        <tr><td>Controles sin nombre accesible (42 HTML)</td><td class="num">0</td><td class="num">0</td><td class="flat">= sin cambios</td></tr>
+        <tr><td>IDs duplicados (producción)</td><td class="num">0</td><td class="num">0</td><td class="flat">= sin cambios</td></tr>
+        <tr><td>Bytes tocados en producción</td><td class="num">0</td><td class="num">0</td><td class="flat">sin deploy</td></tr>
+      </tbody>
+    </table>
+    <p class="ev" style="margin:12px 0 0">
+      Los colores <span class="down">verde</span> indican mejora/reducción; <span class="flat">gris</span> indica que ya estaba en cero.
+      La “después” incluye el commit <code>facfc4d</code> y la copia regenerada en <code>worker/public/</code>.
+    </p>
+  </div>
+
+  <h2><span class="ico">📈</span> 5. Métricas de mejora</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px">⚡ Performance / caché</h3>
+      <div class="meter"><span class="lbl">Precache Madre</span><span class="bar green"><span style="width:45%"></span></span><span class="num">−55%</span></div>
+      <div class="meter"><span class="lbl">Precache App</span><span class="bar green"><span style="width:52%"></span></span><span class="num">−48%</span></div>
+      <div class="meter"><span class="lbl">Tests verdes</span><span class="bar green"><span style="width:100%"></span></span><span class="num">555/555</span></div>
+      <p class="ev" style="margin:8px 0 0">Instalación más ligera; demo sigue disponible bajo demanda.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px">♿ Accesibilidad / estructura</h3>
+      <div class="meter"><span class="lbl">Controles sin nombre</span><span class="bar green"><span style="width:0%"></span></span><span class="num">0</span></div>
+      <div class="meter"><span class="lbl">IDs duplicados</span><span class="bar green"><span style="width:0%"></span></span><span class="num">0</span></div>
+      <div class="meter"><span class="lbl">Handlers inline</span><span class="bar green"><span style="width:0%"></span></span><span class="num">0</span></div>
+      <p class="ev" style="margin:8px 0 0">Sin cambios: ya estaba en cero; se mantiene con tests y validación.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:16px">📦 Tamaño / repo</h3>
+      <div class="meter"><span class="lbl">Repo analizable</span><span class="bar blue"><span style="width:72%"></span></span><span class="num">6,16 MB</span></div>
+      <div class="meter"><span class="lbl">Líneas</span><span class="bar blue"><span style="width:80%"></span></span><span class="num">92.375</span></div>
+      <div class="meter"><span class="lbl">Ahorro por instalación</span><span class="bar green"><span style="width:100%"></span></span><span class="num">−282,7 KB</span></div>
+      <p class="ev" style="margin:8px 0 0">Código no duplicado entre módulos; espejos de build y snapshots diarios son intencionales.</p>
+    </div>
+  </div>
+
+  <h2><span class="ico">🌳</span> 6. Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt best"><span class="rec pill b">RECOMENDADA</span><div class="letter">A</div>
+      <h4>Continuar en rama y validar en staging</h4>
+      <p>El cambio ya está commiteado en <code>feature/ppa-2026-12-24</code> (<code>facfc4d</code>). Se despliega a staging, se prueba la demo en línea y la carga de la PWA, y luego se promociona.</p>
+    </div>
+    <div class="opt"><div class="letter">B</div>
+      <h4>Sobrescribir directamente en main/producción</h4>
+      <p>Rápido, pero salta la validación y requiere credenciales y ventana de despliegue. No recomendado para un cambio de SW sin prueba en staging.</p>
+    </div>
+    <div class="opt"><div class="letter">C</div>
+      <h4>Solo reporte (revertir <code>facfc4d</code>)</h4>
+      <p>Deja el árbol limpio y el precache anterior. Se pierde el ahorro de 282,7 KB pero no se toca nada más.</p>
+    </div>
+    <div class="opt"><div class="letter">D</div>
+      <h4>Ejecutar parcialmente (solo Madre)</h4>
+      <p>Aplicaría el cambio a Madre y no a App. No recomendado: el test y el build son simétricos, y partirlo deja dos comportamientos distintos sin beneficio.</p>
+    </div>
+  </div>
+
+  <div class="ask">
+    <b>Pregunta de aprobación:</b> ¿dejo <code>facfc4d</code> aplicado en la rama y lo preparo para staging/despliegue cuando tengas credenciales (A),
+    o preferís revertir y quedarte solo con el reporte (C)? Si elegís B o D, decime cuál y lo ejecuto.
+  </div>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · barrida automática 2026-12-24 14:47 CST ·
+    Auditoría estática + 555 tests + validador; no se midieron Core Web Vitals en caliente (sin navegador en este entorno).
+    Producción: sin cambios. Reporte generado desde los archivos reales del repo.
+  </footer>
+</div>
+</body>
+</html>
