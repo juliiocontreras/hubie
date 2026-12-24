@@ -90,7 +90,8 @@ export async function renderClients(ctx){
   }
   const q=ctx.search.value.toLowerCase().trim();
   const filtered=clients.filter(c=>(c.name+' '+c.company+' '+c.email+' '+c.phone).toLowerCase().includes(q));
-  document.getElementById('record-count').textContent=filtered.length+' contactos';
+  const total=filtered.length;
+  document.getElementById('record-count').textContent=total+(total===1?' contacto':' contactos');
   if(!filtered.length){list.append(line('Todavía no hay contactos. Registra un prospecto para comenzar.','empty'));return;}
   for(const c of filtered){
    const card=container('record'),info=container('stack');
