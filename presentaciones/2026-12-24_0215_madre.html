@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-24 02:15</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:#26344f; --text:#e8edf7; --muted:#94a3b8; --dim:#64748b;
+    --red:#E40613; --violet:#7c5cfc; --green:#22c55e; --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 12% -10%, #1d2b4d 0%, transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, #2a1230 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font:15px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding:24px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{
+    background:linear-gradient(135deg,#16213a 0%,#1b2742 55%,#241735 100%);
+    border:1px solid var(--line); border-radius:20px; padding:26px 28px;
+    box-shadow:0 18px 50px #0006; position:relative; overflow:hidden;
+  }
+  header.top:before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:linear-gradient(#E40613,#f59e0b);
+  }
+  .eyebrow{color:var(--red); font-weight:900; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  h1{margin:6px 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted); font-size:13.5px}
+  .meta b{color:#cbd5e1; font-weight:700}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:900; letter-spacing:.04em; margin:2px 4px 2px 0}
+  .pill.g{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .pill.a{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .pill.m{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .pill.i{background:#14243a; color:#93c5fd; border:1px solid #1e3a5f}
+  .pill.s{background:#241b3a; color:#d8b4fe; border:1px solid #4c1d95}
+  section{margin-top:22px}
+  h2{font-size:19px; margin:0 0 12px; display:flex; align-items:center; gap:8px}
+  .card{
+    background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);
+    border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    box-shadow:0 8px 24px #0003;
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .kpi .n{font-size:26px; font-weight:900; letter-spacing:-.02em}
+  .kpi .l{color:var(--muted); font-size:13px; margin-top:2px}
+  .kpi .s{font-size:12px; color:var(--dim); margin-top:4px}
+  table{width:100%; border-collapse:collapse; font-size:13.5px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  td.mono, .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px}
+  .bar{height:10px; border-radius:999px; background:#0b1220; overflow:hidden; border:1px solid #1e2b45}
+  .bar > i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--red),#f59e0b)}
+  .bar.g > i{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:760px){ .compare{grid-template-columns:1fr} body{padding:14px} h1{font-size:23px} }
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .opt{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#111c33}
+  .opt .letter{font-weight:900; color:var(--red); font-size:18px}
+  .opt h4{margin:4px 0 6px; font-size:15px}
+  .opt p{margin:0; color:var(--muted); font-size:13px}
+  .ok{color:#86efac} .warn{color:#fcd34d} .bad{color:#fda4af} .muted{color:var(--muted)}
+  ul{margin:8px 0 0 18px; padding:0} li{margin:5px 0}
+  .foot{color:var(--dim); font-size:12.5px; margin-top:22px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:#0b1220; border:1px solid #1e2b45; padding:1px 6px; border-radius:6px; font-size:12.5px}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
+  .tag{display:inline-block; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-right:6px}
+  .note{border-left:3px solid var(--amber); background:#1a1710; padding:12px 14px; border-radius:10px; font-size:13.5px; color:#fcd34d}
+  .scope{border-left:3px solid var(--blue); background:#101a2b; padding:12px 14px; border-radius:10px; font-size:13.5px; color:#bfdbfe}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · Barrida automática</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha/hora:</b> 2026-12-24 02:15 CST (UTC−6) ·
+      <b>Proyecto:</b> <span class="mono">madre/app.html</span> (PWA Madre, panel admin multitenant) ·
+      <b>Versión:</b> PWA Madre v9 (cache <span class="mono">hubie-madre-pwa-premium-v9</span>) ·
+      <b>Rama/commit:</b> <span class="mono">feature/ppa-2026-12-24</span> @ <span class="mono">bd5fe0d</span>
+    </div>
+    <div style="margin-top:14px">
+      <span class="pill g">✅ AUDITORÍA VERDE (con 1 corrección)</span>
+      <span class="pill a">🔧 1 hallazgo corregido</span>
+      <span class="pill m">⚠️ 1 observación pendiente + 1 trade-off</span>
+      <span class="pill i">📋 2 conocidas + 1 nota de alcance</span>
+      <span class="pill s">🌍 Producción: no desplegada aún</span>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="kpi"><div class="n">42/42</div><div class="l">HTML válidos</div><div class="s">0 problemas de estructura, IDs duplicados o rutas rotas</div></div>
+    <div class="kpi"><div class="n">113/113</div><div class="l">JS con sintaxis válida</div><div class="s">0 errores de parseo, incluidos los 3 nuevos contratos</div></div>
+    <div class="kpi"><div class="n">26/26</div><div class="l">JSON válidos</div><div class="s">0 inválidos · copias de catálogo idénticas</div></div>
+    <div class="kpi"><div class="n">553/553</div><div class="l">Tests de backend</div><div class="s">0 fallos · 13,7 s</div></div>
+    <div class="kpi"><div class="n">7/7</div><div class="l">Flujos críticos</div><div class="s">crear, validar, buscar, detalle/toggle, cobros, notificaciones</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Problemas de accesibilidad básica</div><div class="s">botones, labels, alt e IDs duplicados: 0/0/0/0</div></div>
+  </div>
+
+  <section>
+    <h2>🧭 Alcance y método</h2>
+    <table>
+      <thead><tr><th style="width:190px">Ruta del prompt</th><th style="width:90px">¿Existe?</th><th>Realidad del repo / reemplazo</th><th style="width:150px">Resultado</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">madre/index.html</td><td>No</td><td>El panel administrativo real es <span class="mono">madre/app.html</span> (PWA Madre).</td><td><span class="ok">Auditado</span></td></tr>
+        <tr><td class="mono">template/index.html</td><td>No</td><td>La PWA cliente es <span class="mono">app/index.html</span> (y su copia <span class="mono">worker/public/app/index.html</span>).</td><td><span class="ok">Incluido en 42 HTML</span></td></tr>
+        <tr><td class="mono">panel/index.html</td><td>No</td><td>No existe un panel separado: la supervisión de agentes vive en los scripts de QA y en el panel Madre.</td><td><span class="muted">N/A</span></td></tr>
+        <tr><td class="mono">data/*.json</td><td>Parcial</td><td>Los datos viven en <span class="mono">assets/catalog.json</span> y <span class="mono">data/backup/legados/*.json</span> (suites, tools, servicios, insumos, extras, reglas).</td><td><span class="ok">26/26 JSON</span></td></tr>
+        <tr><td class="mono">scripts/</td><td>Sí</td><td>30 scripts en <span class="mono">scripts/</span> (27 previos + 3 contratos locales nuevos); se ejecutaron los relevantes.</td><td><span class="ok">113/113 JS</span></td></tr>
+      </tbody>
+    </table>
+    <div class="scope" style="margin-top:12px">
+      <b>Nota de alcance:</b> el prompt asumía <span class="mono">template/index.html</span>, <span class="mono">panel/index.html</span>, <span class="mono">madre/index.html</span> y <span class="mono">data/suites.json</span>. Esa estructura no existe en el repo actual; la barrida se hizo sobre los caminos reales (<span class="mono">madre/app.html</span>, <span class="mono">app/index.html</span>, <span class="mono">assets/catalog.json</span>, <span class="mono">data/backup/legados/</span> y <span class="mono">scripts/</span>). No se inventaron hallazgos para rutas inexistentes.
+    </div>
+  </section>
+
+  <section>
+    <h2>🔍 Problemas encontrados</h2>
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th style="width:120px">Severidad</th><th>Hallazgo / evidencia</th><th style="width:170px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">P-01</td><td><span class="pill a">ALTA</span></td>
+          <td><b>Pantalla vacía si <span class="mono">admin-console.js</span> no carga o falla.</b> Ambos <span class="mono">#login</span> y <span class="mono">#console</span> nacen con <code>hidden</code> y no había fallback. Evidencia con el módulo bloqueado: console=false, login=false, body=29 caracteres y stats en «—».</td>
+          <td><span class="pill g">CORREGIDO</span><br><span class="muted">commit bd5fe0d</span><br><span class="muted">prueba: smoke</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-02</td><td><span class="pill m">MEDIA (código)</span></td>
+          <td><b>Un fallo de <span class="mono">/api/admin/appearance</span> aborta todo <span class="mono">init()</span> y muestra el login</b> aunque catálogo y tenants ya cargaron. Evidencia: <span class="mono">Promise.all</span> de las tres llamadas sin <code>catch</code> por ruta (línea ~585). No reproducible en demo porque el demo intercepta la API; requiere sesión real para verificar.</td>
+          <td><span class="pill a">PENDIENTE</span><br><span class="muted">recomendado: catch aparte + defaults</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-03</td><td><span class="pill m">TRADE-OFF</span></td>
+          <td><b>El precache del SW incluye <span class="mono">demo-backend.js</span> (289,438 B = 55,0% de 526,175 B)</b> para todos los usuarios, aunque solo se carga con <span class="mono">?demo=1</span>. No se cambió: el SW tiene scope <span class="mono">/madre/</span> y no controla <span class="mono">/assets/</span> en runtime; quitarlo rompería la demo offline de primera visita.</td>
+          <td><span class="pill i">CONOCIDO</span><br><span class="muted">requiere root SW/caché lazy</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-04</td><td><span class="pill i">INFO</span></td>
+          <td><span class="mono">catalog.complete = false</span>: la fuente <span class="mono">Hubie_Tabla_Datos_Simple_v5.xlsx</span> está incompleta. Decisión de datos, no fallo técnico.</td>
+          <td><span class="pill i">CONOCIDO</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-05</td><td><span class="pill i">INFO</span></td>
+          <td>4 Suites legacy (<span class="mono">S011</span>–<span class="mono">S014</span>) en <span class="mono">data/backup/legados/suites.json</span> pero no en el catálogo de 10. 0 referencias huérfanas (76 IDs de tools).</td>
+          <td><span class="pill i">LEGADO</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-06</td><td><span class="pill s">ALCANCE</span></td>
+          <td>Rutas del prompt <span class="mono">template/index.html</span>, <span class="mono">panel/index.html</span>, <span class="mono">madre/index.html</span> y <span class="mono">data/*.json</span> en raíz no existen; se usaron los reemplazos reales. No es un fallo de código.</td>
+          <td><span class="pill s">NOTA</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">Lo que <b>no</b> se cambió: las 4 Suites legacy y <span class="mono">catalog.complete</span> (decisión de datos), y el precache de la demo (trade-off de offline). Los 420 «duplicados» de nombres del repo anterior son variables locales genéricas (<code>el</code>, <code>q</code>, <code>init</code>) en módulos independientes, no lógica duplicada; <span class="mono">admin-console.js</span> tiene 33 funciones únicas y 0 nombres repetidos.</p>
+  </section>
+
+  <section>
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <div class="two">
+      <div class="card">
+        <div class="tag">O-01</div>
+        <h3 style="margin:0 0 6px;font-size:16px">Fallback de arranque en <span class="mono">madre/app.html</span></h3>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px">Se añadió <span class="mono">#boot-fallback</span> (role=status, aria-live=polite) y una puerta <code>.js</code> en el <code>&lt;head&gt;</code>. Si el módulo principal carga, <span class="mono">init()</span> lo oculta en su primera línea; si no carga (red, cache, error de sintaxis), queda visible con una instrucción clara. Sin JavaScript sigue mostrando el aviso existente (etiqueta noscript): el fallback queda oculto por CSS.</p>
+        <div class="bar g" style="max-width:420px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">Pantalla vacía → fallback informativo en 3/3 modos de prueba.</p>
+      </div>
+      <div class="card">
+        <div class="tag">O-02</div>
+        <h3 style="margin:0 0 6px;font-size:16px">Contrato de QA local para futuras barridas</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px">Se añadieron <span class="mono">scripts/qa_local_smoke.mjs</span> (3 modos), <span class="mono">qa_local_flows.mjs</span> (7 comprobaciones) y <span class="mono">qa_local_ui.mjs</span> (móvil, búsqueda vacía y a11y básica). Corren contra <span class="mono">http://127.0.0.1:8787</span> en modo demo, sin datos reales, y fallan el build si algún contrato regresa.</p>
+        <div class="bar g" style="max-width:420px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">3/3 contratos en verde; 0 errores de consola.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="tag">O-03</div>
+      <h3 style="margin:0 0 6px;font-size:16px">Sincronización de build y metadata de SW</h3>
+      <p class="muted" style="margin:0">Se copiaron los cuatro archivos cambiados a <span class="mono">worker/public/</span> (app.html, admin-console.js, pwa-console.css, sw.js) para que el build estático no quede desincronizado. Se añadió un comentario <span class="mono">v9.1</span> en <span class="mono">sw.js</span> para forzar la actualización del service worker sin romper el test de versionado, que exige cache <span class="mono">v2–v9</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Delta</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">madre/app.html</span></td><td class="mono">22,756 B</td><td class="mono">23,043 B</td><td class="muted">+287 B (+1,3%)</td></tr>
+        <tr><td><span class="mono">assets/admin-console.js</span></td><td class="mono">38,544 B</td><td class="mono">38,607 B</td><td class="muted">+63 B (+0,2%)</td></tr>
+        <tr><td><span class="mono">assets/pwa-console.css</span></td><td class="mono">9,519 B</td><td class="mono">10,124 B</td><td class="muted">+605 B (+6,4%)</td></tr>
+        <tr><td><span class="mono">madre/sw.js</span></td><td class="mono">1,460 B</td><td class="mono">1,520 B</td><td class="muted">+60 B (comentario v9.1)</td></tr>
+        <tr><td>Scripts de QA locales nuevos</td><td class="mono">0 B</td><td class="mono">15,936 B</td><td class="muted">+15,936 B (3 archivos)</td></tr>
+        <tr><td>Pantalla con <span class="mono">admin-console.js</span> bloqueado</td><td class="mono">29 B de body, stats «—»</td><td class="mono">120 B, fallback visible</td><td class="bad">De pantalla vacía a mensaje accionable</td></tr>
+        <tr><td>Panel normal (demo)</td><td>2 empresas · 10 suites · 41 tools · 10 core</td><td>2 · 10 · 41 · 10</td><td class="ok">Sin regresión</td></tr>
+        <tr><td>Tests de backend</td><td class="mono">553/553</td><td class="mono">553/553</td><td class="ok">0 fallos</td></tr>
+        <tr><td>HTML / JS / JSON</td><td class="mono">42/42 · 113/113 · 26/26</td><td class="mono">42/42 · 113/113 · 26/26</td><td class="ok">0 problemas</td></tr>
+        <tr><td>Flujos críticos automatizados</td><td class="mono">0</td><td class="mono">7/7</td><td class="ok">Cobertura nueva</td></tr>
+        <tr><td>Accesibilidad básica</td><td class="mono">No medido</td><td class="mono">0/0/0/0</td><td class="ok">Botones/labels/alt/IDs</td></tr>
+      </tbody>
+    </table>
+    <div class="compare" style="margin-top:14px">
+      <div class="card">
+        <div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em">Antes: módulo bloqueado</div>
+        <div class="n" style="font-size:28px;font-weight:900;margin-top:4px">29 B</div>
+        <div class="bar" style="margin-top:10px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">Pantalla en blanco: console=false, login=false, stats «—».</p>
+      </div>
+      <div class="card">
+        <div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em">Después: mismo fallo</div>
+        <div class="n" style="font-size:28px;font-weight:900;margin-top:4px;color:#86efac">120 B</div>
+        <div class="bar g" style="margin-top:10px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">Fallback visible con «Cargando / recarga o demo»; sin errores de consola.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 Métricas de mejora</h2>
+    <div class="grid">
+      <div class="kpi"><div class="n">+1,3%</div><div class="l">Peso de madre/app.html</div><div class="s">22,756 → 23,043 B; markup + 2 líneas de JS</div></div>
+      <div class="kpi"><div class="n">3/3</div><div class="l">Modos de smoke en verde</div><div class="s">normal · módulo bloqueado · sin JavaScript</div></div>
+      <div class="kpi"><div class="n">7/7</div><div class="l">Flujos críticos</div><div class="s">crear, validar, buscar, detalle/toggle, cobros, notificaciones</div></div>
+      <div class="kpi"><div class="n">0</div><div class="l">Regresiones de a11y</div><div class="s">0 botones sin nombre · 0 campos sin label · 0 img sin alt · 0 IDs duplicados</div></div>
+      <div class="kpi"><div class="n">55,0%</div><div class="l">Precache dedicado a demo</div><div class="s">289,438 B de 526,175 B (trade-off documentado)</div></div>
+      <div class="kpi"><div class="n">10/41/6</div><div class="l">Suites / tools / extras</div><div class="s">10 core incluidos · 0 duplicados · 0 huérfanos</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><span class="letter">A</span><h4>Crear rama secundaria</h4><p>Ya existe <span class="mono">feature/ppa-2026-12-24</span> con <span class="mono">bd5fe0d</span>. Revisión y PR; producción intacta. Ideal para P-02, que necesita una prueba con API real antes de merge.</p></div>
+      <div class="opt"><span class="letter">B</span><h4>Sobrescribir / merge + deploy</h4><p>Merge a <span class="mono">main</span> y deploy del Worker. El respaldo de 00:17 indica que producción sirve <span class="mono">main</span>, así que este fallback todavía no está en producción. Riesgo bajo y reversible con revert; requiere aprobación/deploy.</p></div>
+      <div class="opt"><span class="letter">C</span><h4>Solo reporte</h4><p>Revertir <span class="mono">bd5fe0d</span> y conservar este reporte. Se pierde el fallback y el contrato de QA, pero no se toca producción ni el branch.</p></div>
+      <div class="opt"><span class="letter">D</span><h4>Ejecutar parcialmente</h4><p>Aplicar solo HTML/CSS o solo los scripts de QA. <b>No recomendado</b>: sin el hide de <span class="mono">init()</span> el fallback permanecería en la carga normal; sin las pruebas no hay contrato de regresión.</p></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">Recomendación: <b>B</b> para este fix (pequeño, aislado y probado) y <b>A</b> para P-02, con una prueba de <span class="mono">/api/admin/appearance</span> fallido en una sesión real. Si no hay ventana de deploy, <b>C</b> es seguro pero deja la pantalla vacía posible.</p>
+  </section>
+
+  <section>
+    <h2>🧪 Verificación ejecutada</h2>
+    <ul>
+      <li><span class="mono">npm test</span> → 553 pass / 0 fail (≈13,7 s).</li>
+      <li><span class="mono">scripts/qa_html_all.py</span> → 42 archivos, 0 problemas (DOCTYPE, cierre de tags, IDs duplicados, rutas inexistentes, sintaxis inline).</li>
+      <li><span class="mono">scripts/qa_js_all.py</span> → 113 JS, 0 errores de sintaxis.</li>
+      <li><span class="mono">scripts/qa_json.py</span> → 26 JSON válidos, 0 inválidos, copias de catálogo OK.</li>
+      <li><span class="mono">scripts/qa_full.py</span> → 6/6 páginas (incluye copias worker/public), 0 problemas.</li>
+      <li><span class="mono">scripts/qa_local_smoke.mjs</span> → ok:true. Normal: console visible, fallback oculto. Módulo bloqueado: fallback visible, console/login false. Sin JS: fallback oculto + mensaje noscript.</li>
+      <li><span class="mono">scripts/qa_local_flows.mjs</span> → ok:true. Creó «Empresa Test PPA» (3 empresas, 1 miembro, 11/41 tools), validó formulario vacío, buscó 1 fila, alternó una Tool (11→10), vio 3 filas de cobros y 1 notificación sin leer (2 nodos); 0 errores.</li>
+      <li><span class="mono">scripts/qa_local_ui.mjs</span> → ok:true. Menú móvil abre/cierra y se cierra con Escape; búsqueda sin resultados muestra acción «Limpiar búsqueda» y restablece 2 filas; a11y 0/0/0/0; fallback oculto en carga normal.</li>
+      <li>Servidor local <span class="mono">http://127.0.0.1:8787</span>, modo demo, sin datos reales.</li>
+      <li>Nota de verificación: <span class="mono">hubie.mx</span> respondió 000 desde este entorno (DNS/red no disponible); el Worker de staging respondió 200 en <span class="mono">/healthz</span> (servicio <span class="mono">hubie-dev</span>). El estado de producción no se dio por probado.</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <b>PPA v2.0 · Hubie SaaS</b> — barrida automática 2026-12-24 02:15 CST.
+    Los datos provienen de los archivos reales del repo (<span class="mono">C:/Users/julii/hubie</span>) y de la ejecución de las pruebas; no se inventaron hallazgos.
+    Commit de la corrección: <span class="mono">bd5fe0d</span> (<span class="mono">feature/ppa-2026-12-24</span>). Próxima revisión sugerida: tras merge/deploy y cuando P-02 pueda probarse con una sesión real de Super Admin.
+  </div>
+
+</div>
+</body>
+</html>
