@@ -51,7 +51,8 @@ async function run(name, { js = true, blockConsole = false } = {}) {
       })
     : {
         fallbackVisible: await page.locator('#boot-fallback').isVisible().catch(() => null),
-        noscriptVisible: await page.locator('noscript').isVisible().catch(() => null),
+        // <noscript> no es un elemento renderizable: se detecta por el texto del body.
+        noscriptVisible: (await page.locator('body').innerText().catch(() => '')).includes('necesita JavaScript'),
         bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 300),
       };
 

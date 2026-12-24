@@ -468,8 +468,15 @@ async function renderAdminImport(t){
  */
 async function openDetail(id){
  state.selected=id;screen('detail');$('detail-heading').textContent='Cargando empresa…';
- try{const [t,m]=await Promise.all([api('/api/admin/tenants/'+id),api('/api/admin/tenants/'+id+'/members')]);renderDetail(t.tenant);renderMembers(m.members);await loadInvitations(id).catch(e=>notice('No se pudieron cargar las invitaciones: '+e.message,true));}
- catch(e){notice('No fue posible cargar la empresa: '+e.message,true);}
+ let t;
+ try{t=(await api('/api/admin/tenants/'+id)).tenant;renderDetail(t);}
+ catch(e){notice('No fue posible cargar la empresa: '+e.message,true);return;}
+ // La ficha se pinta con el tenant antes de pedir miembros/invitaciones: si
+ // un endpoint secundario falla, la configuración sigue usable y el error
+ // se indica sin perder la información que ya se cargó.
+ try{const m=await api('/api/admin/tenants/'+id+'/members');renderMembers(m.members);}
+ catch(e){notice('La empresa se cargó, pero no se pudieron cargar sus miembros: '+e.message,true);}
+ await loadInvitations(id).catch(e=>notice('No se pudieron cargar las invitaciones: '+e.message,true));
 }
 /**
  * Crea una empresa desde el formulario de la vista Crear.
@@ -560,7 +567,7 @@ function initEvents(){
  $('filter-companies').addEventListener('input',filterCompanies);
  $('reset-tools').addEventListener('click',()=>{for(const c of $('create-tools').querySelectorAll('input'))c.checked=!!toolList().find(t=>t.id===c.dataset.toolId)?.included;});
  $('create-slug').addEventListener('input',()=>{slugTouched=true;});
- $('create-name').addEventListener('input',ev=>{if(!slugTouched)$('create-slug').value=ev.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,63);});
+ $('create-name').addEventListener('input',ev=>{if(!slugTouched)$('create-slug').value=ev.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,63).replace(/-+$/,'');});
  $('logout').addEventListener('click',async()=>{if(demoMode){location.href='/madre/app.html';return;}await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'});location.reload();});
 }
 async function init(){
