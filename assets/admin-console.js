@@ -564,6 +564,8 @@ function initEvents(){
  $('logout').addEventListener('click',async()=>{if(demoMode){location.href='/madre/app.html';return;}await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'});location.reload();});
 }
 async function init(){
+  const boot=$('boot-fallback');
+  if(boot)boot.hidden=true;
   try{
     [themeUI,iconUI,invitationsUI,auditUI]=await Promise.all([import('./appearance-ui.js'),import('./ui-icons.js'),import('./invitations-ui.js'),import('./audit-ui.js')]);
   }catch(e){

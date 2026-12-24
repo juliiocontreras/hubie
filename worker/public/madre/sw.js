@@ -1,3 +1,4 @@
+// v9.1 — fallback de arranque y pruebas locales de flujo (PPA 2026-12-24).
 const CACHE='hubie-madre-pwa-premium-v9';
 const FILES=['/madre/app.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/admin-console.js',
