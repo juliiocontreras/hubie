@@ -74,6 +74,22 @@ test('token de enlace: se verifica, rechaza alterado y expirado',()=>{
  assert.equal(verifyLinkToken('otro-secreto',token),null);
 });
 
+// Contrato de TTL: a 599s el token sigue válido; a 601s debe rechazarse.
+// Nota: el cambio 78528cd (exp*1000 vs exp<Date.now()/1000) es equivalente;
+// este test cubre el comportamiento, no ese commit en particular.
+test('token de enlace: cumple el TTL (599s válido / 601s expirado)',()=>{
+ const token=makeLinkToken(SECRET,'empresa-demo',600);
+ const realNow=Date.now;
+ try{
+  Date.now=()=>realNow()+599_000;
+  assert.deepEqual(verifyLinkToken(SECRET,token),{companySlug:'empresa-demo'});
+  Date.now=()=>realNow()+601_000;
+  assert.equal(verifyLinkToken(SECRET,token),null);
+ }finally{
+  Date.now=realNow;
+ }
+});
+
 test('precios sin IVA: 1160 con IVA -> 1000 sin IVA; título del pedido',()=>{
  assert.equal(exVatUnitPriceCents(1160),1000);
  assert.equal(exVatUnitPriceCents(100),86);
