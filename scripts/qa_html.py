@@ -38,7 +38,15 @@ def check_html(path):
         res["problemas"].append("id duplicados: %s" % sorted(dupes)[:8])
     # href/src rotos locales (sin protocolo, sin #)
     refs = set(re.findall(r'(?:href|src)=["\'](?!#|data:|https?:|mailto:|tel:)([^"#]+)', s, re.I))
-    missing = [r for r in refs if not os.path.exists(os.path.join(os.path.dirname(path), r.split("?")[0].split("#")[0]))]
+    server_root = os.path.join(ROOT, "worker", "public")
+    missing = []
+    for r in refs:
+        clean = r.split("?")[0].split("#")[0]
+        if clean.startswith("/api/") or clean in ("/app/", "/app/?demo=1"):
+            continue
+        target = clean.lstrip("/") if clean.startswith("/") else os.path.join(os.path.dirname(path), clean)
+        if not os.path.exists(os.path.join(server_root, target)):
+            missing.append(r)
     if missing:
         res["problemas"].append("rutas locales inexistentes: %s" % sorted(set(missing))[:8])
     # paneles
@@ -52,6 +60,9 @@ def check_html(path):
     for attrs, body in scripts:
         src = re.search(r'src=["\']([^"\']+)', attrs)
         if src:
+            continue
+        type_match = re.search(r'type=["\']([^"\']+)', attrs, re.I)
+        if type_match and type_match.group(1).lower() not in ("", "text/javascript", "application/javascript", "module"):
             continue
         body = body.strip()
         if not body:
