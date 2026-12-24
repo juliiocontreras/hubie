@@ -1,5 +1,5 @@
-// v9.1 — fallback de arranque y pruebas locales de flujo (PPA 2026-12-24).
-const CACHE='hubie-madre-pwa-premium-v9';
+// v10 — invalidación de caché tras cambios de assets (PPA 2026-12-24).
+const CACHE='hubie-madre-pwa-premium-v10';
 const FILES=['/madre/app.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/admin-console.js',
  '/assets/demo-backend.js','/assets/import-ui.js','/assets/notifications.js','/assets/invitations-ui.js','/assets/audit-ui.js','/assets/catalog.json','/assets/search.css','/assets/hubie-logo-official.webp','/assets/icon-192.png','/assets/icon-512.png','/assets/favicon.svg'];
