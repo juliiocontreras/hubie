@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verificación diaria de datos Hubie SaaS. Escribe data/backup/<fecha>_verif.json."""
-import json, os, sys, hashlib, datetime
+import json, os, sys, hashlib, datetime, glob
 from datetime import timezone
 try:
     from zoneinfo import ZoneInfo
@@ -13,8 +13,7 @@ ROOT = "C:/Users/julii/hubie"
 FILES = [
     "assets/catalog.json",
     "worker/public/assets/catalog.json",
-    "data/backup/2026-12-22_catalog.json",
-]
+] + sorted(glob.glob("data/backup/*_catalog.json"))
 LEGADOS = ["suites.json", "tools.json", "tools_extras.json", "servicios.json",
            "extras.json", "insumos.json", "reglas-cobro.json"]
 
@@ -88,7 +87,7 @@ out["sha_catalog"] = sha(ROOT + "/assets/catalog.json")
 out["catalog_iguales"] = len({sha(p) for p in catalog_paths}) == 1
 
 os.makedirs(ROOT + "/data/backup", exist_ok=True)
-dest = ROOT + "/data/backup/2026-12-22_verificacion.json"
+dest = ROOT + "/data/backup/" + datetime.datetime.now(TZ).strftime("%Y-%m-%d") + "_verificacion.json"
 json.dump(out, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps({k: v for k, v in out.items() if k != "json"}, ensure_ascii=False, indent=2))
 print("archivos:", len(out["json"]), "problemas:", problems)
