@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-23 21:58</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:#26344f; --text:#e8edf7; --muted:#94a3b8; --dim:#64748b;
+    --red:#E40613; --violet:#7c5cfc; --green:#22c55e; --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 12% -10%, #1d2b4d 0%, transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, #2a1230 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font:15px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding:24px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header.top{
+    background:linear-gradient(135deg,#16213a 0%,#1b2742 55%,#241735 100%);
+    border:1px solid var(--line); border-radius:20px; padding:26px 28px;
+    box-shadow:0 18px 50px #0006; position:relative; overflow:hidden;
+  }
+  header.top:before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:linear-gradient(#E40613,#f59e0b);
+  }
+  .eyebrow{color:var(--red); font-weight:900; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  h1{margin:6px 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted); font-size:13.5px}
+  .meta b{color:#cbd5e1; font-weight:700}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:900; letter-spacing:.04em}
+  .pill.g{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .pill.a{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .pill.m{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .pill.i{background:#14243a; color:#93c5fd; border:1px solid #1e3a5f}
+  section{margin-top:22px}
+  h2{font-size:19px; margin:0 0 12px; display:flex; align-items:center; gap:8px}
+  .card{
+    background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);
+    border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    box-shadow:0 8px 24px #0003;
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .kpi .n{font-size:26px; font-weight:900; letter-spacing:-.02em}
+  .kpi .l{color:var(--muted); font-size:13px; margin-top:2px}
+  .kpi .s{font-size:12px; color:var(--dim); margin-top:4px}
+  table{width:100%; border-collapse:collapse; font-size:13.5px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  td.mono, .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px}
+  .bar{height:10px; border-radius:999px; background:#0b1220; overflow:hidden; border:1px solid #1e2b45}
+  .bar > i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--red),#f59e0b)}
+  .bar.g > i{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:760px){ .compare{grid-template-columns:1fr} body{padding:14px} h1{font-size:23px} }
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .opt{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#111c33}
+  .opt .letter{font-weight:900; color:var(--red); font-size:18px}
+  .opt h4{margin:4px 0 6px; font-size:15px}
+  .opt p{margin:0; color:var(--muted); font-size:13px}
+  .ok{color:#86efac} .warn{color:#fcd34d} .bad{color:#fda4af} .muted{color:var(--muted)}
+  ul{margin:8px 0 0 18px; padding:0} li{margin:5px 0}
+  .foot{color:var(--dim); font-size:12.5px; margin-top:22px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:#0b1220; border:1px solid #1e2b45; padding:1px 6px; border-radius:6px; font-size:12.5px}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
+  .tag{display:inline-block; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · Barrida automática</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha/hora:</b> 2026-12-23 21:58 CST (UTC−6) ·
+      <b>Proyecto:</b> <span class="mono">madre/app.html</span> (PWA Madre, panel admin multitenant) ·
+      <b>Versión:</b> PWA Madre v9 (cache <span class="mono">hubie-madre-pwa-premium-v9</span>) ·
+      <b>Commit:</b> <span class="mono">cb2dc53</span>
+    </div>
+    <div style="margin-top:14px">
+      <span class="pill g">✅ AUDITORÍA VERDE</span>
+      <span class="pill a">1 hallazgo corregido</span>
+      <span class="pill i">3 observaciones informativas</span>
+      <span class="pill m">1 bloqueo de contenido pendiente de dato de negocio</span>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="kpi"><div class="n">42/42</div><div class="l">HTML válidos</div><div class="s">0 problemas de estructura, IDs duplicados o rutas rotas</div></div>
+    <div class="kpi"><div class="n">113/113</div><div class="l">JS con sintaxis válida</div><div class="s">0 errores de parseo en 113 archivos</div></div>
+    <div class="kpi"><div class="n">23/23</div><div class="l">JSON válidos</div><div class="s">0 inválidos · copias de catálogo idénticas</div></div>
+    <div class="kpi"><div class="n">553/553</div><div class="l">Tests de backend</div><div class="s">0 fallos · 10,3 s</div></div>
+    <div class="kpi"><div class="n">84/84</div><div class="l">Copias de assets idénticas</div><div class="s">assets/ vs worker/public/assets, 0 diferencias</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">IDs duplicados / <code>alt</code> faltantes</div><div class="s">42 HTML revisados</div></div>
+  </div>
+
+  <section>
+    <h2>🔍 Problemas encontrados</h2>
+    <table>
+      <thead><tr><th style="width:70px">ID</th><th style="width:110px">Severidad</th><th>Hallazgo</th><th style="width:150px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">P-01</td><td><span class="pill a">ALTA (peso)</span></td>
+          <td><span class="mono">admin.html</span> (redirección legada) cargaba el PNG oficial de <b>207,689 B</b> sin fuente WebP: <b>209,216 B</b> por visita solo para redirigir a Madre.</td>
+          <td><span class="pill g">CORREGIDO</span><br><span class="muted">commit cb2dc53</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-02</td><td><span class="pill m">MEDIA</span></td>
+          <td>Enlaces de pieza con <span class="mono">href="#"</span> en <span class="mono">index.html</span> y <span class="mono">productos.html</span>: WhatsApp, Correo, Blog, Guías y Centro de ayuda. Al hacer clic no llevan a ningún destino.</td>
+          <td><span class="pill a">PENDIENTE</span><br><span class="muted">requiere URLs reales</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-03</td><td><span class="pill i">INFO</span></td>
+          <td><span class="mono">catalog.complete = false</span> en <span class="mono">assets/catalog.json</span>: la fuente <span class="mono">Hubie_Tabla_Datos_Simple_v5.xlsx</span> está incompleta. Es una decisión de datos, no un fallo técnico.</td>
+          <td><span class="pill i">CONOCIDO</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-04</td><td><span class="pill i">INFO</span></td>
+          <td>4 Suites legacy (<span class="mono">S011</span>–<span class="mono">S014</span>) existen en <span class="mono">data/backup/legados/suites.json</span> pero no en el catálogo de 10. Sin referencias huérfanas (76 IDs de tools, 0 sin resolver).</td>
+          <td><span class="pill i">LEGADO</span></td>
+        </tr>
+        <tr>
+          <td class="mono">P-05</td><td><span class="pill i">INFO</span></td>
+          <td><span class="mono">demo-backend.js</span> (289,438 B / 4,015 ln) se precachea en la PWA para que la demo funcione offline. Es 48–55% del precache, pero solo carga con <span class="mono">?demo=1</span>.</td>
+          <td><span class="pill i">TRADE-OFF</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">Lo que <b>no</b> se cambió: los dos <code>h1</code> de las PWA están en la sección de login <code>hidden</code> y en el encabezado visible; es un patrón válido y no se toca. Los 420 “duplicados” de nombre detectados son variables locales genéricas (<code>el</code>, <code>q</code>, <code>init</code>) en módulos independientes, no lógica duplicada.</p>
+  </section>
+
+  <section>
+    <h2>🔧 Optimizaciones aplicadas</h2>
+    <div class="two">
+      <div class="card">
+        <div class="tag">O-01</div>
+        <h3 style="margin:0 0 6px;font-size:16px">Logo WebP con fallback PNG en <span class="mono">admin.html</span></h3>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px">Se reemplazó el <code>&lt;img src="…png"&gt;</code> por <code>&lt;picture&gt;</code> con <code>&lt;source srcset="…webp" type="image/webp"&gt;</code>. El PNG queda como fallback para navegadores sin WebP. Aplicado en <span class="mono">admin.html</span> y <span class="mono">worker/public/admin.html</span> para que el build no quede desincronizado.</p>
+        <div class="bar" style="max-width:420px"><i style="width:86.5%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">−86.5% de peso por visita del redirect legado.</p>
+      </div>
+      <div class="card">
+        <div class="tag">O-02</div>
+        <h3 style="margin:0 0 6px;font-size:16px">Verificación completa del cambio</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px">Se reejecutó la suite completa y los validadores estáticos después del parche: 553/553 tests, 42/42 HTML, 23/23 JSON, 113/113 JS sin errores de sintaxis y 84/84 copias de assets idénticas.</p>
+        <div class="bar g" style="max-width:420px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">Suite verde tras el cambio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Delta</th></tr></thead>
+      <tbody>
+        <tr><td>Peso de <span class="mono">admin.html</span> (HTML)</td><td class="mono">1,527 B</td><td class="mono">1,614 B</td><td class="muted">+87 B (marca <code>&lt;picture&gt;</code>)</td></tr>
+        <tr><td>Payload del logo</td><td class="mono">207,689 B (PNG)</td><td class="mono">26,570 B (WebP)</td><td class="bad">−181,119 B (−87.2%)</td></tr>
+        <tr><td><b>Total de la página de redirección</b></td><td class="mono"><b>209,216 B</b></td><td class="mono"><b>28,184 B</b></td><td class="bad"><b>−181,032 B (−86.5%)</b></td></tr>
+        <tr><td>Solicitudes HTTP</td><td class="mono">2</td><td class="mono">2</td><td class="muted">sin cambio (misma cantidad, menos bytes)</td></tr>
+        <tr><td>Tests de backend</td><td class="mono">553 / 553</td><td class="mono">553 / 553</td><td class="ok">0 fallos</td></tr>
+        <tr><td>HTML con problemas</td><td class="mono">0</td><td class="mono">0</td><td class="muted">sin regresión</td></tr>
+      </tbody>
+    </table>
+    <div class="compare" style="margin-top:14px">
+      <div class="card">
+        <div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em">Antes</div>
+        <div class="n" style="font-size:28px;font-weight:900;margin-top:4px">209.2 KB</div>
+        <div class="bar" style="margin-top:10px"><i style="width:100%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">PNG de 207,689 B + HTML 1,527 B.</p>
+      </div>
+      <div class="card">
+        <div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em">Después</div>
+        <div class="n" style="font-size:28px;font-weight:900;margin-top:4px;color:#86efac">28.2 KB</div>
+        <div class="bar g" style="margin-top:10px"><i style="width:13.5%"></i></div>
+        <p class="muted" style="font-size:12.5px;margin:8px 0 0">WebP de 26,570 B + HTML 1,614 B.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 Métricas de mejora</h2>
+    <div class="grid">
+      <div class="kpi"><div class="n">−86.5%</div><div class="l">Peso por visita del redirect</div><div class="s">de 209.2 KB a 28.2 KB</div></div>
+      <div class="kpi"><div class="n">0</div><div class="l">Regresiones de accesibilidad</div><div class="s"><code>alt</code> y estructura preservados</div></div>
+      <div class="kpi"><div class="n">1,865</div><div class="l">Reglas CSS auditadas</div><div class="s">9 hojas, 183.3 KB, 9/9 referenciadas</div></div>
+      <div class="kpi"><div class="n">76</div><div class="l">IDs de herramientas verificados</div><div class="s">0 referencias sin resolver</div></div>
+      <div class="kpi"><div class="n">14</div><div class="l">Suites legacy / 10 en catálogo</div><div class="s">S011–S014 documentadas como legado</div></div>
+      <div class="kpi"><div class="n">10,3 s</div><div class="l">Duración de la suite</div><div class="s">553 tests, 0 fallos</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt"><span class="letter">A</span><h4>Crear rama secundaria</h4><p>Branch <span class="mono">feature/ppa-2026-12-23</span> con <span class="mono">cb2dc53</span>, revisión y PR. Cero riesgo para producción; requiere merge posterior. Ideal si Julio quiere ver el diff antes de tocar el deploy.</p></div>
+      <div class="opt"><span class="letter">B</span><h4>Sobrescribir directamente</h4><p>El cambio ya está aplicado en el working tree y commiteado en <span class="mono">cb2dc53</span> (root + worker). Falta el paso de publicar/desplegar según el pipeline de Hubie. Riesgo bajo y reversible con revert.</p></div>
+      <div class="opt"><span class="letter">C</span><h4>Solo reporte</h4><p>Revertir <span class="mono">cb2dc53</span> y dejar el PNG en <span class="mono">admin.html</span>. Se conserva el reporte y las métricas; se pierde el ahorro de 181 KB por visita.</p></div>
+      <div class="opt"><span class="letter">D</span><h4>Ejecutar parcialmente</h4><p>Aplicar el fix solo en <span class="mono">admin.html</span> raíz y no en <span class="mono">worker/public</span>. <b>No recomendado</b>: generaría drift entre el servidor estático y el build del Worker.</p></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">Recomendación: <b>B</b> (ya aplicado) seguido de publicación; si hay ventana de revisión, <b>A</b> para el próximo cambio. <b>P-02</b> requiere que Julio aporte las URLs reales de WhatsApp/correo/blog/guiás/centro de ayuda antes de convertir esos <code>href="#"</code> en enlaces funcionales.</p>
+  </section>
+
+  <section>
+    <h2>🧪 Verificación ejecutada</h2>
+    <ul>
+      <li><span class="mono">npm test</span> → 553 pass / 0 fail (≈10,3 s).</li>
+      <li><span class="mono">scripts/qa_html_all.py</span> → 42 archivos, 0 problemas (DOCTYPE, cierre de tags, IDs duplicados, rutas inexistentes, sintaxis inline).</li>
+      <li><span class="mono">scripts/qa_json.py</span> → 23 JSON válidos, 0 inválidos, copias de catálogo idénticas.</li>
+      <li><span class="mono">scripts/qa_js_all.py</span> → 113 JS, 0 errores de sintaxis.</li>
+      <li><span class="mono">scripts/qa_monitor.py</span> → OK; única decisión: <span class="mono">catalog.complete = false</span>.</li>
+      <li>Análisis propio: copias assets/ vs worker/public/assets (84/84 idénticas), precache SW vs filesystem (0 faltantes reales), 0 IDs duplicados, 0 <code>img</code> sin <code>alt</code>, 9/9 CSS referenciados.</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <b>PPA v2.0 · Hubie SaaS</b> — barrida automática 2026-12-23 21:58 CST.
+    Los datos provienen de los archivos reales del repo (<span class="mono">C:/Users/julii/hubie</span>) y de la ejecución de las pruebas; no se inventaron hallazgos.
+    Próxima revisión sugerida: tras el despliegue de <span class="mono">cb2dc53</span> y cuando existan destinos para los enlaces de pieza.
+  </div>
+
+</div>
+</body>
+</html>
