@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-24 10:35</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:#26344f; --text:#e8edf7; --muted:#94a3b8; --dim:#64748b;
+    --red:#E40613; --violet:#7c5cfc; --green:#22c55e; --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 12% -10%, #1d2b4d 0%, transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, #2a1230 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font:15px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding:24px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{
+    background:linear-gradient(135deg,#16213a 0%,#1b2742 55%,#241735 100%);
+    border:1px solid var(--line); border-radius:20px; padding:26px 28px;
+    box-shadow:0 18px 50px #0006; position:relative; overflow:hidden;
+  }
+  header.top:before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:linear-gradient(#E40613,#f59e0b)}
+  .eyebrow{color:var(--red); font-weight:900; letter-spacing:.14em; font-size:12px; text-transform:uppercase}
+  h1{margin:6px 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted); font-size:13.5px}
+  .meta b{color:#cbd5e1; font-weight:700}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:900; letter-spacing:.04em; margin:2px 4px 2px 0}
+  .pill.g{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .pill.a{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .pill.m{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .pill.b{background:#14263a; color:#93c5fd; border:1px solid #1e3a5f}
+  .pill.i{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  h2{font-size:21px; margin:34px 0 12px; letter-spacing:-.01em}
+  h2:first-child{margin-top:8px}
+  h2 .ico{margin-right:6px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:16px; padding:18px 20px; box-shadow:0 10px 30px #0004}
+  .grid{display:grid; gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}}
+  @media(max-width:560px){.g4{grid-template-columns:1fr}}
+  .kpi .n{font-size:26px; font-weight:900; letter-spacing:-.02em}
+  .kpi .l{font-size:12.5px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .kpi .s{font-size:12px; color:var(--dim)}
+  .kpi.red .n{color:#fda4af} .kpi.green .n{color:#86efac} .kpi.blue .n{color:#93c5fd} .kpi.violet .n{color:#c4b5fd}
+  table{width:100%; border-collapse:collapse; font-size:13.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid #22304a; vertical-align:top}
+  th{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td .num{font-variant-numeric:tabular-nums; font-weight:800}
+  .up{color:#fda4af} .down{color:#86efac} .flat{color:var(--muted)}
+  .prob{border-left:4px solid var(--red)}
+  .prob.media{border-left-color:var(--amber)}
+  .prob.baja{border-left-color:var(--blue)}
+  .prob.info{border-left-color:var(--dim)}
+  .prob h3{margin:0 0 4px; font-size:16px}
+  .prob .ev{color:var(--muted); font-size:13.5px}
+  .prob .fix{margin-top:8px; font-size:13.5px; color:#cbd5e1}
+  .tag{display:inline-block; font-size:11px; font-weight:900; letter-spacing:.06em; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:1px}
+  .tag.ok{background:#14351f; color:#86efac; border:1px solid #1f5133}
+  .tag.warn{background:#3a2608; color:#fcd34d; border:1px solid #5c3d0a}
+  .tag.open{background:#3a1420; color:#fda4af; border:1px solid #5c1f2b}
+  .tag.info{background:#241b3d; color:#c4b5fd; border:1px solid #43307a}
+  .bar{height:10px; background:#0b1220; border:1px solid #22304a; border-radius:999px; overflow:hidden; min-width:120px}
+  .bar>span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#22c55e,#86efac)}
+  .bar.red>span{background:linear-gradient(90deg,#E40613,#fda4af)}
+  .bar.amber>span{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+  .bar.blue>span{background:linear-gradient(90deg,#3b82f6,#93c5fd)}
+  .meter{display:grid; grid-template-columns:220px 1fr 90px; gap:12px; align-items:center; padding:7px 0; font-size:13.5px}
+  @media(max-width:640px){.meter{grid-template-columns:1fr 70px} .meter .lbl{grid-column:1/-1}}
+  .opts{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  @media(max-width:980px){.opts{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line); border-radius:16px; padding:16px; background:#131d33; position:relative}
+  .opt .letter{font-size:24px; font-weight:900; color:var(--red); line-height:1}
+  .opt h4{margin:6px 0 6px; font-size:15.5px}
+  .opt p{margin:0; font-size:13px; color:var(--muted)}
+  .opt .rec{position:absolute; top:12px; right:12px}
+  .opt.best{border-color:#5c3d0a; background:linear-gradient(180deg,#2a2110,#1b2742)}
+  footer{margin:28px 0 10px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:#0b1220; border:1px solid #22304a; padding:1px 5px; border-radius:6px; font-size:12.5px}
+  .ask{margin-top:18px; border:1px solid #5c3d0a; background:linear-gradient(180deg,#2a2110,#16213a); border-radius:16px; padding:16px 18px}
+  .ask b{color:#fcd34d}
+  .note{background:#10201a; border:1px solid #1f5133; border-radius:12px; padding:12px 14px; font-size:13.5px; color:#cbd5e1}
+  @media print{
+    body{background:#fff; color:#111; padding:0; font-size:11.5px}
+    .card,header.top,.opt,.ask{box-shadow:none; background:#fff; color:#111; border:1px solid #ccc}
+    .kpi .l,.meta,.prob .ev,.opt p,footer{color:#333}
+    h2{page-break-after:avoid} .card,.opt{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">PPA · Project Performance Auditor v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <b>Fecha/hora:</b> 2026-12-24 10:35 (CST, UTC−6) ·
+      <b>Proyecto:</b> Hubie SaaS — repo <code>juliiocontreras/hubie</code>, foco PWA Madre (admin multiltenant) + backend Worker/Turso ·
+      <b>Versión:</b> rama <code>feature/ppa-2026-12-24</code> · commit <code>4fa32c3</code> (antes <code>128fd21</code>) ·
+      <b>Alcance:</b> 632 archivos / 6,30 MB · 72 HTML · 349 JS · 28 JSON · 18 CSS
+    </div>
+    <div style="margin-top:10px">
+      <span class="pill g">0 PROBLEMAS NUEVOS</span>
+      <span class="pill b">1 HALLAZGO DOCUMENTAL</span>
+      <span class="pill i">554/554 TESTS</span>
+      <span class="pill m">SIN DESPLIEGUE EN PRODUCCIÓN</span>
+    </div>
+  </header>
+
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card kpi green"><div class="n">0</div><div class="l">Problemas nuevos</div><div class="s">El barrido no encontró regresiones ni roturas</div></div>
+    <div class="card kpi blue"><div class="n">1</div><div class="l">Hallazgo documental</div><div class="s">Mensaje del commit 78528cd inexacto</div></div>
+    <div class="card kpi violet"><div class="n">554/554</div><div class="l">Tests</div><div class="s">+1 caso de límite TTL (antes 553)</div></div>
+    <div class="card kpi red"><div class="n">0 B</div><div class="l">Producción tocada</div><div class="s">Sin deploy; solo test en rama</div></div>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    <b>Lectura rápida:</b> el proyecto está estable. Esta barrida verificó el arreglo de tokens de enlace del 06:38,
+    añadió un test de límite TTL y confirmó que <code>78528cd</code> es un refactor equivalente, no una corrección de un bug de expiración.
+    El único hallazgo es documental (el mensaje del commit). No se tocó producción, datos, catálogo, precios, autenticación ni esquema.
+  </div>
+
+  <h2><span class="ico">🗺️</span> 1. Escaneo de los proyectos</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Archivo / ruta real</th><th>Tamaño</th><th>Líneas</th><th>Resultado del escaneo</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code> (PWA admin)</td><td class="num">23,043 B</td><td class="num">80</td><td>Balance/IDs/alt OK; 1 script <code>defer</code>; 0 handlers inline; 0 <code>TODO</code></td></tr>
+        <tr><td><code>app/index.html</code> (PWA cliente)</td><td class="num">14,683 B</td><td class="num">33</td><td>0 scripts inline; imgs con <code>loading="lazy"</code> y <code>decoding="async"</code>; OK</td></tr>
+        <tr><td><code>platform/commerce-link.mjs</code> (HMAC/TTL)</td><td class="num">11,421 B*</td><td class="num">218</td><td>Firma y token correctos; 0 errores de sintaxis; 1 línea equivalente del 06:38</td></tr>
+        <tr><td><code>tests/commerce-link.test.mjs</code></td><td class="num">7,526 B</td><td class="num">154</td><td>10 tests; incluye el nuevo caso 599 s válido / 601 s expirado</td></tr>
+        <tr><td><code>server.mjs</code> (estático/API local)</td><td class="num">123,263 B</td><td class="num">1,556</td><td>Rutas y límites de cuerpo; 0 errores de sintaxis; 0 <code>TODO</code></td></tr>
+        <tr><td><code>assets/catalog.json</code> (catálogo vivo)</td><td class="num">11,491 B</td><td class="num">—</td><td>10 suites / 41 tools / 6 extras / 3 reglas; 0 duplicados y 0 huérfanos</td></tr>
+        <tr><td><code>data/backup/</code> + <code>legados/</code></td><td class="num">28 JSON</td><td class="num">—</td><td>0 inválidos; 7/7 legados; snapshot del día idéntico al vigente</td></tr>
+        <tr><td><code>scripts/</code> (QA/validación)</td><td class="num">~30 archivos</td><td class="num">—</td><td>0 <code>TODO/FIXME</code>; <code>validate.py</code> → todo OK</td></tr>
+        <tr><td><code>worker/public/*</code> (build)</td><td class="num">espejo</td><td class="num">—</td><td><code>validate.py</code>: repo ↔ worker sin drift</td></tr>
+      </tbody>
+    </table>
+    <p class="ev" style="margin:12px 0 0">
+      <b>*</b> Tamaño de trabajo (CRLF); el blob del commit es 11,205 B. <b>Nota de rutas:</b>
+      <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> no existen por diseño
+      (fueron eliminados en el dead-code cleanup de 2026-11-13; las capas vivas son <code>madre/app.html</code>, <code>app/index.html</code> y el Worker).
+      Tampoco hay <code>data/*.json</code> en la raíz: el catálogo vivo es <code>assets/catalog.json</code> y los legados están en <code>data/backup/legados/</code>.
+      No se inventaron problemas para rutas inexistentes.
+    </p>
+  </div>
+
+  <h2><span class="ico">🔍</span> 2. Problemas encontrados (1 documental + 2 heredados/recomendaciones)</h2>
+
+  <div class="grid g2">
+    <div class="card prob baja">
+      <h3>D1 · Mensaje del commit 78528cd inexacto <span class="tag b">BAJA / DOC</span></h3>
+      <div class="ev">
+        El commit dice “expira tokens de enlace (segundos vs milisegundos)” y “nunca expiraban”, pero el diff cambia
+        <code>if(data.exp*1000&lt;Date.now())</code> por <code>if(data.exp&lt;Date.now()/1000)</code>.
+        Ambas expresiones son matemáticamente equivalentes: <code>exp*1000</code> ya está en milisegundos.
+        No había bug de expiración: el token de 600 s caducaba igual antes y después.
+      </div>
+      <div class="fix">
+        <b>Verificado:</b> con la expresión antigua temporalmente restaurada, el nuevo test de TTL pasa 10/10.
+        <b>Acción:</b> no se revertió el cambio (es correcto y más legible); se recomienda un follow-up que corrija el mensaje
+        o una nota en la PR. <b>Estado: abierto/documental</b>, sin impacto en producción.
+      </div>
+    </div>
+
+    <div class="card prob info">
+      <h3>H1 · <code>catalog.complete = false</code> <span class="tag open">HERENADO / DECISIÓN</span></h3>
+      <div class="ev">
+        Bandera de UI, no un error de datos: el catálogo vigente tiene 10 suites / 41 tools / 6 extras / 3 reglas y
+        <code>complete:false</code> desde antes. Los legados S011–S014 / T032–T034 no están en el catálogo por diseño (v2 incompatível con v5).
+      </div>
+      <div class="fix">
+        <b>Sin cambios:</b> la decisión A/B/C sigue pendiente desde el reporte 02:15. Los 28 JSON del repo son válidos y sin duplicados/huérfanos.
+      </div>
+    </div>
+
+    <div class="card prob info">
+      <h3>R1 · CSP / Referrer-Policy <span class="tag info">RECOMENDACIÓN</span></h3>
+      <div class="ev">
+        La app usa scripts inline y módulos; un CSP estricto requiere ajuste previo. El 06:27 lo dejó como recomendación, no aplicado.
+      </div>
+      <div class="fix">
+        <b>No aplicado:</b> requiere despliegue y validación en producción. No es un fallo funcional ni de seguridad explotable confirmada.
+      </div>
+    </div>
+
+    <div class="card prob info" style="grid-column:1/-1">
+      <h3>Falsos positivos descartados (no son defectos)</h3>
+      <div class="ev">
+        <b>524 nombres repetidos</b> entre JS (<code>audit</code>, <code>q</code>, <code>el</code>, <code>draw</code>, <code>reset</code>) son helpers comunes y espejos de build, no duplicación de lógica.
+        <b>19 variables CSS duplicadas en <code>styles.css</code></b> son overrides de tema en scopes distintos (línea 240 <code>:root</code> vs 318 tema),
+        igual que 6 en <code>pwa-navigation.css</code>, 4 en <code>pwa-refined.css</code> y 1 en <code>compact.css</code>.
+        El heurístico “función sin llamar” marca APIs exportadas y renderizadores por nombre de cadena; <code>admin-console.js</code> tiene 45/45 funciones referenciadas y la suite pasa 554/554.
+        0 IDs duplicados y 0 alt/etiquetas perdidas en páginas vivas (los avisos de a11y eran <code>aria-label</code>/<code>title</code> o presentaciones archivadas).
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="ico">🔧</span> 3. Optimizaciones realizadas (1 de código + 2 verificaciones)</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>O1 · Test de límite TTL <span class="tag ok">NUEVO</span></h3>
+      <p class="ev">
+        Se añadieron 16 líneas a <code>tests/commerce-link.test.mjs</code>: crea un token de 600 s, avanza el reloj a 599 s (debe ser válido)
+        y a 601 s (debe rechazarse), restaurando <code>Date.now</code> en <code>finally</code>.
+        <b>Verificación:</b> con la comprobación de expiración eliminada el test falla (8/10 en el archivo, 2 failures);
+        con el código actual pasa 10/10. Suite: 553 → 554/554.
+      </p>
+      <p class="fix"><b>Commit:</b> <code>4fa32c3</code> en <code>feature/ppa-2026-12-24</code>. No se desplegó.</p>
+    </div>
+
+    <div class="card">
+      <h3>O2 · Verificación del refactor 78528cd <span class="tag info">SIN CAMBIO</span></h3>
+      <p class="ev">
+        Se confirmó que la línea nueva es equivalente a la anterior y más legible. Se mantuvo (no se revertió) y se documenta que el
+        mensaje del commit es el problema real (D1). El comportamiento de expiración es el mismo: 600 s desde la emisión.
+      </p>
+    </div>
+
+    <div class="card" style="grid-column:1/-1">
+      <h3>O3 · Barrido completo y evidencia <span class="tag ok">VERIFICACIÓN</span></h3>
+      <p class="ev">
+        <code>node --test</code> → 554 pass / 0 fail (duración ~12 s); <code>validate.py</code> → 25/25 JSON de su alcance, 42/42 HTML,
+        12/12 bloques inline, 113/113 JS, repo ↔ worker OK, catálogo producción OK;
+        barrido propio → 72/72 HTML balanceados, 349/349 JS con <code>node --check</code>, 28/28 JSON válidos, 0 drift y 0 archivos no rastreados.
+        No se modificaron datos, catálogo, precios, autenticación, esquema Turso ni rutas de API.
+      </p>
+    </div>
+  </div>
+
+  <h2><span class="ico">📊</span> 4. Comparación de código (antes / después)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Δ</th><th>Qué cambió</th></tr></thead>
+      <tbody>
+        <tr><td><code>tests/commerce-link.test.mjs</code></td><td class="num">138 lí · 6,753 B</td><td class="num">154 lí · 7,526 B</td><td class="num up">+16 lí / +773 B</td><td>O1: caso de límite TTL</td></tr>
+        <tr><td><code>platform/commerce-link.mjs</code></td><td class="num">218 lí · 1 línea</td><td class="num">218 lí · 1 línea</td><td class="num flat">0 líneas netas / +2 B (blob)</td><td>O2: refactor equivalente (78528cd)</td></tr>
+        <tr style="background:#10201a"><td><b>Total repo</b></td><td class="num">—</td><td class="num">—</td><td class="num up"><b>+16 líneas / +773 B</b></td><td>1 archivo de test · 0 assets de producción</td></tr>
+        <tr><td>Activos de producción</td><td class="num">—</td><td class="num">—</td><td class="num down">0 B cambiados</td><td>Sin deploy</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px">
+      <div class="meter"><span class="lbl"><b>Tests de la suite</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">554/554</span></div>
+      <div class="meter"><span class="lbl"><b>Nuevos casos TTL (553→554)</b></span><div class="bar blue"><span style="width:18%"></span></div><span class="num">+1 (+0,18 %)</span></div>
+      <div class="meter"><span class="lbl"><b>Tamaño del test (773/6.753)</b></span><div class="bar amber"><span style="width:11.4%"></span></div><span class="num">+11,4 %</span></div>
+      <div class="meter"><span class="lbl"><b>Activos de producción tocados</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0 B</span></div>
+      <div class="meter"><span class="lbl"><b>Drift repo ↔ worker/public</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0</span></div>
+    </div>
+  </div>
+
+  <h2><span class="ico">📈</span> 5. Métricas de mejora</h2>
+  <div class="card">
+    <div class="meter"><span class="lbl"><b>Tests backend</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">554/554</span></div>
+    <div class="meter"><span class="lbl"><b>HTML estructurado (72 / alcance validate 42)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">72/72 · 42/42</span></div>
+    <div class="meter"><span class="lbl"><b>JS con sintaxis válida (349 / alcance validate 113)</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">349/349 · 113/113</span></div>
+    <div class="meter"><span class="lbl"><b>JSON válidos</b></span><div class="bar"><span style="width:100%"></span></div><span class="num down">28/28</span></div>
+    <div class="meter"><span class="lbl"><b>IDs duplicados / alt o etiquetas perdidas en vivas</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0 / 0</span></div>
+    <div class="meter"><span class="lbl"><b>Drift repo ↔ worker/public</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0</span></div>
+    <div class="meter"><span class="lbl"><b>Cambios no rastreados</b></span><div class="bar"><span style="width:0%"></span></div><span class="num">0</span></div>
+    <div class="meter"><span class="lbl"><b>Despliegues en producción</b></span><div class="bar amber"><span style="width:0%"></span></div><span class="num">0</span></div>
+  </div>
+  <p class="ev" style="margin:10px 0 0">
+    El test nuevo tiene dientes: al eliminar temporalmente la comprobación de expiración, falla (2 failures en <code>commerce-link.test.mjs</code>).
+    Con el código actual, 10/10 en ese archivo y 554/554 en la suite completa.
+  </p>
+
+  <h2><span class="ico">🌳</span> 6. Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt best">
+      <span class="pill rec">RECOMENDADA SI SE QUIERE EL TEST</span>
+      <div class="letter">A</div>
+      <h4>Rama secundaria + PR</h4>
+      <p>Crear <code>feature/ppa-2026-12-24_1035</code> desde <code>4fa32c3</code>, abrir PR con el test y la nota sobre 78528cd, revisar y fusionar/deployar si Julio lo aprueba. Aísla el cambio y permite revertir un commit.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">B</div>
+      <h4>Sobrescribir main</h4>
+      <p>Fusionar <code>feature/ppa-2026-12-24</code> en <code>main</code> y desplegar. Rápido, sin revisión extra; un fallo requiere revert inmediato. No recomendado para un cambio solo de test.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">C</div>
+      <h4>Solo reporte / revertir</h4>
+      <p>Revertir <code>4fa32c3</code> y volver a <code>128fd21</code>. Árbol limpio, sin cambios; se conservan los hallazgos documentados para la próxima barrida.</p>
+    </div>
+    <div class="opt">
+      <div class="letter">D</div>
+      <h4>Ejecutar parcialmente</h4>
+      <p>Conservar solo O1 (test TTL) y no hacer follow-up del mensaje de 78528cd; o mantener el refactor y rechazar el test. Útil si se quiere mínimo impacto.</p>
+    </div>
+  </div>
+
+  <div class="ask">
+    <b>¿Aprobación?</b> El test está comiteado en <code>feature/ppa-2026-12-24</code> (<code>4fa32c3</code>) y <b>no se ha desplegado nada</b>.
+    Confirma A (rama + PR), B (main + deploy), C (solo reporte / revertir) o D (parcial).
+    Si no hay respuesta, se mantiene <code>4fa32c3</code> en rama y producción intacta.
+  </div>
+
+  <footer>
+    <b>Método:</b> escaneo con <code>wc</code>/JSON validation, <code>node --check</code>, <code>validate.py</code>,
+    <code>node --test</code> (554) y verificación temporal del límite TTL; revisión manual de <code>madre/app.html</code>, <code>app/index.html</code>,
+    <code>platform/commerce-link.mjs</code> y <code>tests/commerce-link.test.mjs</code>.
+    <b>Sin cambios en:</b> datos, catálogo, precios, autenticación, esquema Turso ni rutas de la API.
+    <b>Reporte generado:</b> <code>presentaciones/2026-12-24_1035_madre.html</code> · PPA v2.0 · 2026-12-24 10:35 CST.
+  </footer>
+
+</div>
+</body>
+</html>
