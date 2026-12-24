@@ -22,7 +22,7 @@ test('client dashboard gives CRM data visualization and own actual KPI cards wit
 test('both service workers allow fresh page navigations and versioned styles',()=>{
  for(const source of [madreSW,clientSW]){
   assert.match(source,/e\.request\.mode==='navigate'/);
-  assert.match(source,/pwa-(?:premium-v(?:10|[2-9])|surveys-v(?:9|[4-9]))/);
+  assert.match(source,/pwa-(?:premium-v(?:1[0-9]|[2-9])|surveys-v(?:1[0-9]|[4-9]))/);
  }
 });
 test('suite distribution uses actual tenant counts and omits invented series',()=>{

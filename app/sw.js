@@ -1,7 +1,9 @@
-const CACHE='hubie-client-pwa-surveys-v9';
+// v10 — el backend de demo se carga bajo demanda (?demo=1), no se precachea:
+// evitaría descargar ~289 KB en cada instalación de la PWA cliente.
+const CACHE='hubie-client-pwa-surveys-v10';
 const FILES=['/app/index.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/app-console.js',
- '/assets/demo-backend.js','/assets/relationships-ui.js','/assets/catalog.json','/assets/app-records.js','/assets/attachments-ui.js',
+ '/assets/relationships-ui.js','/assets/catalog.json','/assets/app-records.js','/assets/attachments-ui.js',
  '/assets/tool-forms.js','/assets/app-workflows.js','/assets/operational-clients.js','/assets/operational-crm.js',
  '/assets/operational-agenda.js','/assets/operational-surveys.js','/assets/operational-cases.js','/assets/operational-stock.js','/assets/search.css','/assets/hubie-logo-official.webp','/assets/icon-192.png','/assets/icon-512.png','/assets/favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});

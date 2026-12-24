@@ -58,3 +58,16 @@ test('PWA: el cliente usa <picture> con WebP y fallback PNG', async () => {
   const pictures = html.match(/<picture><source srcset="\/assets\/hubie-logo-official\.webp" type="image\/webp"><img[^>]*hubie-logo-official\.png[^>]*><\/picture>/g) || [];
   assert.equal(pictures.length, 2, 'app/index.html: se esperan 2 <picture> WebP + fallback PNG');
 });
+
+test('PWA: el backend de demo no se precachea y todos los paths existen', async () => {
+  for (const sw of ['../madre/sw.js', '../app/sw.js']) {
+    const files = await precacheFiles(sw);
+    assert.ok(!files.includes('/assets/demo-backend.js'), `${sw}: demo-backend no debe precachearse (289 KB)`);
+    assert.ok(files.some(f => f.endsWith('admin-console.js') || f.endsWith('app-console.js')), `${sw}: falta el JS principal`);
+    assert.equal(new Set(files).size, files.length, `${sw}: rutas duplicadas en el precache`);
+    for (const f of files) {
+      const url = new URL('../' + f.replace(/^\//, ''), import.meta.url);
+      await assert.doesNotReject(readFile(url), `${sw}: path inexistente en precache: ${f}`);
+    }
+  }
+});
