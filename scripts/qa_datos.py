@@ -66,7 +66,7 @@ def main():
     leg_suites = ids(rows(legado.get("suites.json", {})))
     leg_tools = ids(rows(legado.get("tools.json", {})))
     leg_extras = ids(rows(legado.get("tools_extras.json", {})))
-    info["legados"] = {k: len(rows(v)) for k, v in legado.items()}
+    info["legados"] = {k: len(v) for k, v in legado.items()}
     # tools_extras -> suites?
     for nombre in ("tools_extras.json",):
         d = legado.get(nombre, {})

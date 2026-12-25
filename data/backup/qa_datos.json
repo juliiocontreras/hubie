@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-25",
   "info": {
     "catalog": {
       "suites": 10,
@@ -27,7 +27,7 @@
       "servicios.json": 10,
       "extras.json": 6,
       "insumos.json": 15,
-            "reglas-cobro.json": 5
+      "reglas-cobro.json": 5
     },
     "legados_vs_catalogo": {
       "tools_en_legado_no_en_catalogo": [
