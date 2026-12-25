@@ -62,7 +62,7 @@
           "servicios.json": 10,
           "extras.json": 6,
           "insumos.json": 15,
-          "reglas-cobro.json": 0
+                    "reglas-cobro.json": 5
         },
         "legados_vs_catalogo": {
           "tools_en_legado_no_en_catalogo": [

@@ -1,0 +1,63 @@
+{
+  "fecha_utc": "2026-12-25 06:09 UTC",
+  "fecha_local": "2026-12-25 00:09 CDMX",
+  "repo": {
+    "full_name": "juliiocontreras/hubie",
+    "rama_actual": "feature/ppa-2026-12-24",
+    "commit": "1b0cf61 2026-12-24 23:34:23 -0600 qa: validar build actual en local (prod va por detrás) + reporte 24/12 23:40"
+  },
+  "json_repo": {
+    "total": 33,
+    "validos": 33,
+    "invalidos": []
+  },
+  "json_data": {
+    "total": 29,
+    "validos": 29,
+    "invalidos": []
+  },
+  "json_legados": {
+    "total": 7,
+    "validos": 7,
+    "invalidos": []
+  },
+  "catalogo": {
+    "version": 3,
+    "complete": false,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+    "worker_identico": true,
+    "copias_diarias": 9,
+    "copias_todas_identicas": true
+  },
+  "legados": {
+    "suites": 14,
+    "tools": 30,
+    "tools_extras": 46,
+    "servicios": 10,
+    "insumos": 15,
+    "extras": 6,
+    "reglas_cobro_claves": 5
+  },
+  "turso": {
+    "migraciones": 36,
+    "rango": "001-037",
+    "numeros_faltantes": [
+      19
+    ],
+    "worker_js_ok": true,
+    "public_sincronizado": {
+      "madre/app.html": true,
+      "app/index.html": true
+    }
+  },
+  "faltantes_criticos": [],
+  "problemas": [
+    "catalog.complete=false: bandera de UI, no error de datos (decisión A/B/C pendiente)",
+    "numeraciones de migración ausentes: [19] (documentado como intencional)"
+  ],
+  "ok": true
+}
