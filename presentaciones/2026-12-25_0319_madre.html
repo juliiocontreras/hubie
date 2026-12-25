@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --panel:#1E293B; --panel-2:#172033; --border:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22c55e;
+    --amber:#f59e0b; --blue:#3b82f6; --purple:#a855f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding:24px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{border:1px solid var(--border);background:linear-gradient(135deg,#172033,#0F172A);border-radius:18px;padding:26px 28px;margin-bottom:22px;position:relative;overflow:hidden}
+  header.top:after{content:"";position:absolute;inset:auto -20% -60% auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(228,6,19,.22),transparent 65%);pointer-events:none}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 6px}
+  h1{margin:0;font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:14px;margin-top:10px}
+  .meta b{color:var(--text)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:rgba(228,6,19,.12);border:1px solid rgba(228,6,19,.45);color:#ffd9dd;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .badge.blue{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:#bfdbfe}
+  .badge.green{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45);color:#bbf7d0}
+  h2{font-size:22px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .ico{width:34px;height:34px;border-radius:10px;background:rgba(228,6,19,.12);border:1px solid rgba(228,6,19,.35);display:grid;place-items:center;font-size:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .stat .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .stat .value{font-size:28px;font-weight:900;margin-top:6px}
+  .stat .value small{font-size:14px;color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+  .pill.ok{background:rgba(34,197,94,.12);color:#bbf7d0;border:1px solid rgba(34,197,94,.4)}
+  .pill.info{background:rgba(59,130,246,.12);color:#bfdbfe;border:1px solid rgba(59,130,246,.4)}
+  .pill.warn{background:rgba(245,158,11,.14);color:#fde68a;border:1px solid rgba(245,158,11,.45)}
+  .ok{color:#bbf7d0} .muted{color:var(--muted)}
+  pre{background:#0B1220;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;color:#cbd5e1}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .before{color:#fecaca} .after{color:#bbf7d0}
+  .bars{margin-top:14px}
+  .bar{margin:12px 0}
+  .bar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:12px}
+  .bar .top span:last-child{color:var(--muted);white-space:nowrap}
+  .track{background:#0B1220;border:1px solid var(--border);border-radius:999px;height:14px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5a68)}
+  .fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .fill.blue{background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+  .fill.amber{background:linear-gradient(90deg,#b45309,#f59e0b)}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .option{border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--panel-2);display:flex;flex-direction:column;gap:10px}
+  .option .letter{width:34px;height:34px;border-radius:10px;background:rgba(228,6,19,.14);border:1px solid rgba(228,6,19,.45);display:grid;place-items:center;font-weight:900;color:#ffd9dd}
+  .option h3{margin:0;font-size:16px}
+  .option p{margin:0;color:var(--muted);font-size:13.5px}
+  .option .rec{margin-top:auto;font-size:12px;font-weight:800;color:#bbf7d0;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);padding:7px 9px;border-radius:10px}
+  .ask{margin-top:26px;border:1px solid rgba(228,6,19,.55);background:linear-gradient(135deg,rgba(228,6,19,.14),rgba(15,23,42,.6));border-radius:16px;padding:22px}
+  .ask h2{margin:0 0 8px;font-size:20px}
+  .ask p{margin:0;color:#cbd5e1}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media(max-width:640px){body{padding:14px 12px 40px} .card{padding:16px} th,td{padding:9px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">PPA · Project Performance Auditor v2.0</p>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <p class="meta">
+      <b>25/12/2026 · 03:19 CDMX</b> (09:19 UTC) · Barrida automática 24/7<br>
+      Rama <code>feature/ppa-2026-12-24</code> · commit <code>b6fa5a8</code> · build 03:03 CDMX<br>
+      Alcance: <code>madre/app.html</code> + <code>assets/admin-console.js</code> + CSS PWA + <code>data/</code> + <code>worker/public</code>
+    </p>
+    <div class="badges">
+      <span class="badge green">✅ 0 hallazgos nuevos</span>
+      <span class="badge blue">🧪 555/555 tests</span>
+      <span class="badge green">🗂️ 35/35 JSON válidos</span>
+      <span class="badge blue">🌐 101/101 HTML sin problemas</span>
+      <span class="badge">🔒 0/143 drift con worker/public</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stat"><div class="label">Archivos revisados</div><div class="value">621 <small>fuente</small></div><div class="muted" style="font-size:13px">+ 101 HTML activos · 350 JS · 18 CSS · 36 JSON</div></div>
+    <div class="stat"><div class="label">Tamaño repo (sin node_modules)</div><div class="value">5.75 <small>MB</small></div><div class="muted" style="font-size:13px">2.06 MB JS · 559 KB HTML · 377 KB CSS</div></div>
+    <div class="stat"><div class="label">Problemas encontrados</div><div class="value">0 <small>nuevos</small></div><div class="muted" style="font-size:13px">0 críticos · 0 medios · 0 bajos</div></div>
+    <div class="stat"><div class="label">Optimizaciones aplicadas</div><div class="value">0</div><div class="muted" style="font-size:13px">Sin cambios en código: no había defecto que corregir</div></div>
+  </div>
+
+  <h2><span class="ico">🔍</span> Problemas encontrados</h2>
+  <p>Ningún hallazgo nuevo. La barrida verifica el estado actual, no repite los arreglos del 24/12 23:11 (que ya estaban commiteados en <code>b741292</code> y siguen vigentes).</p>
+  <table>
+    <thead><tr><th style="width:210px">Área</th><th style="width:120px">Resultado</th><th>Detalle verificado</th></tr></thead>
+    <tbody>
+      <tr><td><b>JSON del repo</b></td><td><span class="pill ok">35/35 válidos</span></td><td>0 inválidos, 0 duplicados, 0 referencias huérfanas. Catálogo v3: 10 Suites / 41 Tools / 6 Extras / 3 reglas de cobro (SHA-256 <code>51e3436a…</code>).</td></tr>
+      <tr><td><b>HTML activos</b></td><td><span class="pill ok">101/101 limpios</span></td><td>0 IDs duplicados, 0 <code>img</code> sin alt, 0 etiquetas sin cerrar, 0 <code>html</code> sin <code>lang</code>, 0 iframes sin <code>title</code>. Los 6 hallazgos restantes están en presentaciones históricas, no en producto.</td></tr>
+      <tr><td><b>Sintaxis JS</b></td><td><span class="pill ok">350/350 archivos</span></td><td><code>node --check</code> sin errores en 113 .js y 238 .mjs (incluye <code>server.mjs</code>, <code>admin-console.js</code> y scripts).</td></tr>
+      <tr><td><b>Enlaces internos</b></td><td><span class="pill ok">0 rotos</span></td><td>101 HTML escaneados: rutas, <code>srcset</code> y manifest resuelven. Las únicas “referencias” inexistentes son <code>/api/auth/google/start</code>, que es endpoint, no archivo.</td></tr>
+      <tr><td><b>Despliegue (drift)</b></td><td><span class="pill ok">0/143</span></td><td>Comparación SHA-256 entre raíz y <code>worker/public</code>: 143 archivos, 0 diferencias. El build está alineado.</td></tr>
+      <tr><td><b>Tests backend</b></td><td><span class="pill ok">555/555 pass</span></td><td><code>node --test tests/*.test.mjs</code>: 116 archivos, 0 fallos, 0 skipped en 17,2 s.</td></tr>
+      <tr><td><b>Smoke demo (Playwright)</b></td><td><span class="pill ok">ok</span></td><td><code>/madre/app.html?demo=1</code>: 200, panel visible, stats 2 empresas / 10 suites / 41 tools / 10 Core, 4 empresas renderizadas, 10 tarjetas de catálogo, 41 inputs de Tool, 0 errores de consola y 0 peticiones fallidas. Fallback y <code>&lt;noscript&gt;</code> correctos.</td></tr>
+      <tr><td><b>Imágenes / lazy loading</b></td><td><span class="pill info">38 sin lazy · sin acción</span></td><td>Los 38 <code>img</code> sin <code>loading="lazy"</code> son logos de cabecera (above the fold). Añadir lazy empeoraría el LCP; se dejó igual.</td></tr>
+      <tr><td><b>CSS / variables</b></td><td><span class="pill ok">0 huérfanas</span></td><td><code>--pink</code> se usa en estilos inline de <code>worker/public</code>; <code>--primary</code> y <code>--ghost</code> son nombres de clase, no variables. Sin selectores muertos ni <code>!important</code> excesivos (2 y 8 en CSS de Madre).</td></tr>
+      <tr><td><b>Duplicación de funciones</b></td><td><span class="pill info">314 nombres repetidos · sin acción</span></td><td>Son helpers scope-locales por archivo/IIFE (<code>visible</code> 79, <code>list</code> 76, <code>rows</code> 61…), no lógica duplicada entre módulos. Sin consenso para extraerlos y arriesgar regresión.</td></tr>
+      <tr><td><b>Seguridad / consola</b></td><td><span class="pill ok">0 riesgos</span></td><td>0 <code>onclick</code> inline, 0 <code>target="_blank"</code> sin <code>rel</code>, 0 <code>console.log</code>, 0 TODO/FIXME, 0 <code>eval</code>/<code>new Function</code>. <code>innerHTML</code> solo en plantillas internas (<code>admin-console.js</code>:7-8, 90); textos de usuario con <code>textContent</code>.</td></tr>
+      <tr><td><b>Arreglos previos (verificación)</b></td><td><span class="pill ok">0 regresiones</span></td><td>27/27 SVG de <code>madre/app.html</code> y 13/13 de <code>app/index.html</code> con <code>aria-hidden</code>/<code>focusable</code>; copias en <code>worker/public</code> alineadas. WebP 26,570 B + <code>&lt;picture&gt;</code> presente en <code>server.mjs</code> y build.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="ico">✅</span> Verificaciones limpias</h2>
+  <div class="grid">
+    <div class="stat"><div class="label">JSON válidos</div><div class="value">35/35</div><div class="muted" style="font-size:13px">0 inválidos · catálogo v3 completo (10/41/6/3)</div></div>
+    <div class="stat"><div class="label">HTML sin problemas</div><div class="value">101/101</div><div class="muted" style="font-size:13px">0 ids duplicados · 0 alt faltantes · 0 tags abiertos</div></div>
+    <div class="stat"><div class="label">JS sin errores de sintaxis</div><div class="value">350/350</div><div class="muted" style="font-size:13px">node --check en todos los archivos</div></div>
+    <div class="stat"><div class="label">Drift con worker/public</div><div class="value">0/143</div><div class="muted" style="font-size:13px">SHA-256 idénticos</div></div>
+    <div class="stat"><div class="label">Tests passing</div><div class="value">555/555</div><div class="muted" style="font-size:13px">0 fallos · 0 skipped</div></div>
+    <div class="stat"><div class="label">Errores de consola en smoke demo</div><div class="value">0</div><div class="muted" style="font-size:13px">fallback y noscript correctos</div></div>
+  </div>
+
+  <h2><span class="ico">🔧</span> Optimizaciones realizadas</h2>
+  <div class="card">
+    <p style="margin:0 0 10px"><b>0 cambios aplicados en este ciclo.</b> No se encontró un defecto que justifique modificar código en producción: cualquier “mejora” cosmética habría añadido riesgo de regresión sin beneficio medible. El árbol quedó limpio (<code>git status</code> sin cambios) y el build desplegable sigue siendo <code>b6fa5a8</code>.</p>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>Verificación de regresiones:</b> se confirmó que los arreglos de accesibilidad (456 SVG) y WebP en cabeceras del 24/12 siguen intactos en fuente y en <code>worker/public</code>.</li>
+      <li><b>Verificación de datos y build:</b> 35/35 JSON, catálogo v3 sin huérfanos y 0/143 drift entre fuente y despliegue.</li>
+      <li><b>Smoke end-to-end:</b> el panel administrativo carga en modo demo con estadísticas correctas y sin errores de consola.</li>
+      <li><b>Documentación:</b> este reporte se archiva en <code>presentaciones/2026-12-25_0319_madre.html</code>.</li>
+    </ol>
+  </div>
+
+  <h2><span class="ico">📊</span> Comparación de código (antes / después)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">Diff del ciclo</h3>
+<pre><span class="before">$ git diff --stat</span>
+<span class="muted">(sin cambios: working tree limpio)</span>
+
+<span class="before">$ git status --short</span>
+<span class="muted">(vacío)</span></pre>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">Antes = después en todos los archivos. No se aplicó ninguna modificación para no introducir riesgo.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">Referencia: último cambio aplicado (24/12 23:11)</h3>
+<pre><span class="diff-del">- &lt;svg ...&gt;  <span class="muted">(sin aria-hidden)</span></span>
+<span class="diff-add">+ &lt;svg ... aria-hidden="true" focusable="false"&gt;</span>
+<span class="muted" style="font-size:12px">456 ocurrencias · 0 cambios de render</span>
+
+<span class="diff-del">- &lt;img src="...png" 156,661 B&gt;</span>
+<span class="diff-add">+ &lt;picture&gt;&lt;source srcset="...webp"&gt;…&lt;/picture&gt; · 26,570 B</span></pre>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">Ese cambio ya está commiteado en <code>b741292</code> y esta barrida lo re-verificó; no se repite.</p>
+    </div>
+  </div>
+
+  <h2><span class="ico">📈</span> Métricas de mejora</h2>
+  <div class="card">
+    <div class="bars">
+      <div class="bar"><div class="top"><span>Tests backend</span><span>555/555 → 555/555 (0 regresiones)</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>JSON válidos</span><span>35/35 → 35/35</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>HTML activos sin problemas</span><span>101/101 → 101/101</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Drift fuente / worker/public</span><span>0/143 → 0/143</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Errores de consola en smoke demo</span><span>0 → 0</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Código modificado en este ciclo</span><span>0 líneas</span></div><div class="track"><div class="fill amber" style="width:0%"></div></div></div>
+      <div class="bar"><div class="top"><span>Tamaño fuente (sin node_modules)</span><span>5.75 MB → 5.75 MB</span></div><div class="track"><div class="fill blue" style="width:100%"></div></div></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin:16px 0 0">Lectura: el proyecto está en estado estable. La única “métrica” que bajó es el trabajo de código, a propósito: no había qué arreglar.</p>
+  </div>
+
+  <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+  <div class="options">
+    <div class="option">
+      <div class="letter">A</div>
+      <h3>Crear rama secundaria</h3>
+      <p><code>feature/ppa-2026-12-25-auditoría</code> desde <code>b6fa5a8</code>, archivar el reporte y dejar un backlog de mejoras opcionales (por ejemplo, autoalojar la fuente Nunito para eliminar la petición externa de Google Fonts).</p>
+      <div class="rec">Solo si Julio quiere el backlog visible</div>
+    </div>
+    <div class="option">
+      <div class="letter">B</div>
+      <h3>Sobrescribir directamente</h3>
+      <p>No aplica: no hay cambios que desplegar. Forzar un deploy sería mover el commit sin contenido y riesgo de confusión en el historial.</p>
+      <div class="rec" style="color:#fde68a;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4)">No recomendado</div>
+    </div>
+    <div class="option">
+      <div class="letter">C</div>
+      <h3>Solo reporte (recomendado)</h3>
+      <p>Archivar este HTML, no tocar código y mantener <code>b6fa5a8</code> como build. La siguiente barrida vuelve a verificar regresiones.</p>
+      <div class="rec">Más seguro: cero cambios</div>
+    </div>
+    <div class="option">
+      <div class="letter">D</div>
+      <h3>Ejecutar parcialmente</h3>
+      <p>Aplicar solo una mejora concreta si Julio la pide (p. ej. autoalojamiento de fuentes o purga de <code>data/backup/legados</code> tras confirmar que no se usa). Se haría en rama y con verificación posterior.</p>
+      <div class="rec">Requiere decisión de negocio</div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <h2>❓ Pregunta de aprobación</h2>
+    <p>¿Aprueba <b>C) Solo reporte</b> — archivar esta auditoría sin cambiar código y mantener el build en <code>b6fa5a8</code>? Si prefiere <b>A</b> (rama con backlog) o <b>D</b> (una mejora concreta), dime cuál y la ejecuto en rama con verificación.</p>
+  </div>
+
+  <footer>
+    <span>PPA v2.0 · Hubie SaaS · reporte generado 25/12/2026 03:19 CDMX</span>
+    <span>Commit <code>b6fa5a8</code> · Rama <code>feature/ppa-2026-12-24</code></span>
+  </footer>
+</div>
+</body>
+</html>
