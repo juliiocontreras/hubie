@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-24 23:32",
+  "fecha": "2026-12-25 11:30",
   "ok": true,
   "problemas": [],
   "decisiones": [
@@ -34,7 +34,7 @@
       "ok": true
     },
     "datos": {
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-25",
       "info": {
         "catalog": {
           "suites": 10,
@@ -62,7 +62,7 @@
           "servicios.json": 10,
           "extras.json": 6,
           "insumos.json": 15,
-                    "reglas-cobro.json": 5
+          "reglas-cobro.json": 5
         },
         "legados_vs_catalogo": {
           "tools_en_legado_no_en_catalogo": [
@@ -106,7 +106,7 @@
       "ok": true
     },
     "json": {
-      "json_validos": 31,
+      "json_validos": 52,
       "json_invalidos": 0,
       "detalle_invalidos": [],
       "copias_catalogo": "ok",
