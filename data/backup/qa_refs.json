@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-25",
+  "info": {
+    "catalog-worker.json": "dict",
+    "catalog.json": "dict",
+    "extras.json": "list",
+    "insumos.json": "list",
+    "manifest.json": "dict",
+    "reglas-cobro.json": "dict",
+    "servicios.json": "list",
+    "suites.json": "list",
+    "suites_tools_refs": {
+      "suites": 14,
+      "refs": 51,
+      "tools": 76,
+      "orphans": []
+    },
+    "tools.json": "list",
+    "tools_extras.json": "list"
+  },
+  "problemas": [],
+  "ok": true
+}
