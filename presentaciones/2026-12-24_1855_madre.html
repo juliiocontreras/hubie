@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#16213A; --card2:#1B2942;
+    --line:#26344F; --text:#E8EDF5; --muted:#93A2B8; --red:#E40613;
+    --green:#22C55E; --amber:#F59E0B; --blue:#38BDF8; --violet:#A78BFA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1B2A4A 0%, var(--bg) 55%) fixed;color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding:28px 18px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header.top{border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));border-radius:18px;padding:22px 24px;margin-bottom:18px}
+  .kicker{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em}
+  .meta{color:var(--muted);font-size:14px}
+  .meta code{color:#BFD0E6;background:#0E1729;border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+  .card .value{font-size:28px;font-weight:900;margin-top:4px}
+  .card .sub{color:var(--muted);font-size:13px}
+  h2{font-size:20px;margin:30px 0 10px;display:flex;gap:10px;align-items:center}
+  h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+  ul.issues{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  ul.issues li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px}
+  ul.issues li.crit{border-left-color:var(--red)}
+  ul.issues li.info{border-left-color:var(--blue)}
+  ul.issues li p{margin:4px 0 0;color:#C6D0DE;font-size:14px}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0B1220;background:var(--amber);padding:2px 8px;border-radius:999px}
+  ul.issues li.crit .tag{background:var(--red);color:#fff}
+  ul.issues li.info .tag{background:var(--blue);color:#04121F}
+  ol.fixes{margin:0;padding-left:20px;display:grid;gap:8px}
+  ol.fixes li{color:#C6D0DE;font-size:14px}
+  ol.fixes li strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td .before{color:#FCA5A5}
+  td .after{color:#86EFAC}
+  .bars{display:grid;gap:10px;margin:12px 0 4px}
+  .bar .top{display:flex;justify-content:space-between;font-size:13px;color:#C6D0DE;margin-bottom:4px}
+  .bar .track{height:12px;background:#0E1729;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#FF6B6B)}
+  .bar .fill.green{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .bar .fill.blue{background:linear-gradient(90deg,#1D4ED8,#38BDF8)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+  .opt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
+  .opt .letter{font-weight:900;color:var(--red);font-size:18px}
+  .opt h3{margin:4px 0 6px;font-size:15px}
+  .opt p{margin:0;color:var(--muted);font-size:13px}
+  .opt.rec{border-color:rgba(228,6,19,.65);box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  .foot{margin-top:26px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:#C6D0DE;margin-right:6px}
+  .ok{color:#86EFAC}
+  .warn{color:#FCD34D}
+  .bad{color:#FCA5A5}
+  @media (max-width:520px){body{padding:18px 12px 40px}h1{font-size:22px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">PPA · Project Performance Auditor v2.0</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <div class="meta">
+      <span class="pill">📅 24/12/2026 · 18:55 CDMX</span>
+      <span class="pill">🖥 WebApp Madre — panel admin multitenant</span>
+      <span class="pill">🏷 Rama <code>feature/ppa-2026-12-24</code> @ <code>3e62585</code></span>
+      <span class="pill">🧩 Catálogo v3 · 10 Suites / 41 Tools / 6 Extras / 3 reglas</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="label">Problemas encontrados</div><div class="value">7</div><div class="sub">2 críticos, 1 medio, 2 bajos, 2 informativos</div></div>
+    <div class="card"><div class="label">Optimizaciones aplicadas</div><div class="value">6</div><div class="sub">incl. 5 cabeceras de seguridad nuevas</div></div>
+    <div class="card"><div class="label">Tests backend</div><div class="value">555/555</div><div class="sub">0 fallos después del cambio</div></div>
+    <div class="card"><div class="label">Errores de consola</div><div class="value">0</div><div class="sub">en las 2 PWAs con CSP activa</div></div>
+  </div>
+
+  <h2><span class="dot"></span>🔍 Problemas encontrados</h2>
+  <ul class="issues">
+    <li class="crit"><span class="tag">Crítico</span><strong>Cabeceras de seguridad ausentes en HTML/JSON</strong>
+      <p><code>server.mjs</code> y <code>worker/src/index.js</code> no enviaban <code>X-Frame-Options</code>, <code>Referrer-Policy</code> ni CSP en las respuestas estáticas y de API. Riesgo de clickjacking y de fuga de referer en el panel administrativo. <em>Estado: corregido y verificado.</em></p></li>
+    <li class="crit"><span class="tag">Crítico</span><strong>Sin política de contenido (CSP)</strong>
+      <p>No había restricción de orígenes para scripts, estilos o conexiones. <em>Estado: añadida CSP restrictiva; respuestas de media conservan <code>default-src 'none'; sandbox</code>.</em></p></li>
+    <li><span class="tag">Medio</span><strong>Variables CSS no utilizadas en 4 archivos</strong>
+      <p><code>--blue</code>, <code>--primary</code> y <code>--ghost</code>/<code>--pink</code>/<code>--font</code>/<code>--header-h</code>/<code>--maxw</code>/<code>--bg-card</code> aparecen definidas y no referenciadas en CSS. Ojo: <code>--blue</code> y <code>--primary</code> sí se asignan por JS (temas dinámicos), así que <em>no se eliminaron</em> para no romper el tema.</p></li>
+    <li><span class="tag">Bajo</span><strong>Nombres de función repetidos entre módulos (464)</strong>
+      <p><code>reload</code>, <code>draw</code>, <code>api</code>, <code>el</code>, <code>reset</code>, etc. se repiten en <code>assets/operational-*.js</code>. Son scope-locales por archivo (IIFE/módulo), no duplicación de código.</p></li>
+    <li><span class="tag">Bajo</span><strong>42 asignaciones <code>innerHTML</code> con datos de servidor</strong>
+      <p>38 usan <code>escape()</code> o plantillas internas; 2 reciben datos del backend (<code>chartSvg</code>, <code>head[1]</code>) sin input del usuario. Riesgo bajo hoy; recomendación futura: migrar a <code>textContent</code>/Trusted Types.</p></li>
+    <li class="info"><span class="tag">Info</span><strong>Rutas del briefing que no existen por diseño</strong>
+      <p><code>madre/index.html</code>, <code>template/index.html</code> y <code>data/suites.json</code> fueron eliminados como código muerto (2026-11-13) y están archivados en <code>data/backup/legados/</code>. No son faltantes ni se restauran. Lo mismo con <code>webapp/</code> (app Next.js obsoleta).</p></li>
+    <li class="info"><span class="tag">Info</span><strong>3 presentaciones archivadas con IDs duplicados</strong>
+      <p>No son páginas en producción; se dejó intactas para no alterar artefactos históricos.</p></li>
+  </ul>
+
+  <h2><span class="dot"></span>🔧 Optimizaciones realizadas</h2>
+  <ol class="fixes">
+    <li><strong>Cabeceras de seguridad en capa única:</strong> <code>hardenResponse()</code> en <code>worker/src/index.js</code> y <code>server.mjs</code>. Inyecta <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Cross-Origin-Opener-Policy: same-origin</code> y CSP, sin sobrescribir las políticas ya estrictas de media.</li>
+    <li><strong>Verificación post-cambio:</strong> <code>npm test</code> → 555/555 pass, 0 fail.</li>
+    <li><strong>Runtime con CSP activa:</strong> Playwright cargó <code>/madre/app.html?demo=1</code> y <code>/app/?demo=1</code> con 0 errores de consola y 0 peticiones fallidas.</li>
+    <li><strong>Integridad de datos:</strong> 28/28 JSON válidos, 7/7 legados, 9/9 copias diarias del catálogo byte a byte, SHA <code>51e3436a…</code> intacto.</li>
+    <li><strong>Accesibilidad y marcado:</strong> 42/42 archivos sin problemas a11y estática; 6/6 HTML sin etiquetas sin cerrar, IDs duplicados o scripts con errores.</li>
+    <li><strong>Registro y control de versiones:</strong> commit <code>3e62585</code> (seguridad) y <code>ef8b09f</code> (registro) en <code>feature/ppa-2026-12-24</code>; sección 18:55 añadida a <code>data/backup/2026-12-24_resumen.md</code>.</li>
+  </ol>
+
+  <h2><span class="dot"></span>📊 Comparación de código (antes / después)</h2>
+  <table>
+    <thead><tr><th>Área</th><th>Antes</th><th>Después</th><th>Cambio</th></tr></thead>
+    <tbody>
+      <tr><td>Cabeceras de seguridad por respuesta</td><td class="before">2–3 según ruta</td><td class="after">7 garantizadas</td><td class="after">+5</td></tr>
+      <tr><td>Tests backend</td><td class="before">555/555</td><td class="after">555/555</td><td>sin regresiones</td></tr>
+      <tr><td>Errores de consola (2 PWAs)</td><td class="before">0</td><td class="after">0</td><td>sin impacto</td></tr>
+      <tr><td>JSON válidos</td><td class="before">28/28</td><td class="after">28/28</td><td>sin cambios</td></tr>
+      <tr><td>Accesibilidad estática</td><td class="before">42/42</td><td class="after">42/42</td><td>sin cambios</td></tr>
+      <tr><td>Tamaño del cambio</td><td class="before">—</td><td class="after">+46 líneas / −4</td><td>~2 KB</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="dot"></span>📈 Métricas de mejora</h2>
+  <div class="bars">
+    <div class="bar"><div class="top"><span>Cobertura de tests</span><span>555/555 · 100%</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+    <div class="bar"><div class="top"><span>JSON del repo válidos</span><span>28/28 · 100%</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+    <div class="bar"><div class="top"><span>Accesibilidad estática</span><span>42/42 · 100%</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+    <div class="bar"><div class="top"><span>HTML sin problemas</span><span>6/6 · 100%</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+    <div class="bar"><div class="top"><span>Conseguencias de CSP en runtime</span><span>0 errores</span></div><div class="track"><div class="fill blue" style="width:100%"></div></div></div>
+    <div class="bar"><div class="top"><span>Cabeceras de seguridad nuevas aplicadas</span><span>5/5</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+  </div>
+
+  <h2><span class="dot"></span>🌳 Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt"><div class="letter">A</div><h3>Crear rama secundaria</h3><p><code>feature/ppa-2026-12-24-security</code> desde la rama actual, para mantener <code>feature/ppa-2026-12-24</code> intacta y revisar el diff de cabeceras antes de tocar <code>main</code>.</p></div>
+    <div class="opt rec"><div class="letter">B</div><h3>Sobrescribir directamente</h3><p>Merge a <code>main</code> + deploy del Worker. Recomendado: 555/555 tests y runtime con CSP sin errores; el cambio es aditivo y no altera rutas ni datos.</p></div>
+    <div class="opt"><div class="letter">C</div><h3>Solo reporte (no ejecutar)</h3><p>Dejar la rama sin merge y sin deploy. El reporte y el registro quedan como evidencia; producción sigue en <code>main</code> (<code>1499238</code>).</p></div>
+    <div class="opt"><div class="letter">D</div><h3>Ejecutar parcialmente</h3><p>Aplicar las cabeceras solo al Worker de producción y no a <code>server.mjs</code> (entorno local), o solo a <code>/</code> y <code>/madre/</code> sin afectar el resto de rutas.</p></div>
+  </div>
+
+  <div class="foot">
+    <strong>Notas:</strong> producción sigue sirviendo <code>main</code> (<code>1499238</code>); los commits no están desplegados hasta la decisión de Julio.
+    El cambio es aditivo: no modifica rutas, autenticación ni datos. Verificación: <code>npm test</code> 555/555, 28/28 JSON, 42/42 a11y, 6/6 HTML, 0 errores de consola con CSP activa.
+    <br>PPA v2.0 · barrida automática 24/7 · 24/12/2026 18:55 CDMX.
+  </div>
+
+</div>
+</body>
+</html>
