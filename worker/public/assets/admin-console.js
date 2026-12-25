@@ -81,8 +81,9 @@ const VIEW_HEADS={
 /**
  * Cambia de vista: muestra la sección pedida, actualiza el H1 y marca aria-current.
  * @param {string} view Clave de la vista (overview, companies, billing...).
+ * @param {{focus?:boolean}} [options] focus=true mueve el foco al H1 tras el cambio.
  */
-function screen(view){
+function screen(view,options={}){
  notice('');
  const head=VIEW_HEADS[view];
  if(head){
@@ -100,6 +101,10 @@ function screen(view){
  if(view==='billing')void renderBilling();
  if(view==='audit')void loadAudit(state.auditFilters||{});
  if(view==='notifications')void renderAdminNotifications();
+ if(options.focus){
+  const h=$('madre-h1');
+  if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+ }
  window.scrollTo({top:0,behavior:'auto'});
 }
 const toolList=()=>state.catalog.tools;
@@ -464,10 +469,11 @@ async function renderAdminImport(t){
 /**
  * Carga y pinta la ficha de una empresa: tenant, miembros, invitaciones y apariencia.
  * @param {string} id ID interno del tenant.
+ * @param {{focus?:boolean}} [options] focus=true mueve el foco al H1 del detalle.
  * @returns {Promise<void>} Resuelve cuando las vistas secundarias terminan de cargar.
  */
-async function openDetail(id){
- state.selected=id;screen('detail');$('detail-heading').textContent='Cargando empresa…';
+async function openDetail(id,options={}){
+ state.selected=id;screen('detail',{focus:options.focus!==false});$('detail-heading').textContent='Cargando empresa…';
  let t;
  try{t=(await api('/api/admin/tenants/'+id)).tenant;renderDetail(t);}
  catch(e){notice('No fue posible cargar la empresa: '+e.message,true);return;}
@@ -532,9 +538,19 @@ async function addMember(ev){
 let slugTouched=false;
 const setToggleLabel=(btn,open)=>{if(iconUI)btn.replaceChildren(iconUI.icon(open?'x':'menu',18),document.createTextNode(open?' Cerrar':' Menú'));else btn.textContent=open?'Cerrar':'Menú';};
 
-function closeMobileNav(){
+/**
+ * Cierra el menú móvil. Si el foco estaba dentro del sidebar, lo devuelve al
+ * botón de menú (que sigue siendo visible) para no dejarlo en un nodo oculto.
+ * @param {boolean} [returnFocus] true para devolver el foco al botón de menú.
+ */
+function closeMobileNav(returnFocus){
+ const wasOpen=document.documentElement.classList.contains('mobile-nav-open');
  document.documentElement.classList.remove('mobile-nav-open');
- const button=$('sidebar-toggle');if(button){button.setAttribute('aria-expanded','false');setToggleLabel(button,false);}
+ const button=$('sidebar-toggle');
+ if(button){button.setAttribute('aria-expanded','false');setToggleLabel(button,false);}
+ if(returnFocus&&wasOpen&&button&&button.offsetParent!==null&&document.querySelector('.sidebar')?.contains(document.activeElement)){
+  button.focus({preventScroll:true});
+ }
 }
 function initEvents(){
  const toggle=$('sidebar-toggle');
@@ -543,24 +559,22 @@ function initEvents(){
    toggle.setAttribute('aria-expanded',String(open));
    setToggleLabel(toggle,open);
  });
- document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMobileNav();});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMobileNav(true);});
  document.addEventListener('click',ev=>{
-  if(document.documentElement.classList.contains('mobile-nav-open')&&ev.target instanceof Element&&!ev.target.closest('.sidebar'))closeMobileNav();
+  if(document.documentElement.classList.contains('mobile-nav-open')&&ev.target instanceof Element&&!ev.target.closest('.sidebar'))closeMobileNav(false);
  });
  const search=$('global-search');
  search?.addEventListener('input',()=>{
   $('filter-companies').value=search.value;
   const q=search.value.trim();
-  if(q)screen('companies');
+  if(q)screen('companies',{focus:false});
   clearTimeout(tenantSearchTimer);
   if(q.length>=2)tenantSearchTimer=setTimeout(()=>void searchTenantsServer(q),300);
   else filterCompanies();
  });
- document.querySelectorAll('.sidebar [data-view]').forEach(btn=>btn.addEventListener('click',()=>{
-  closeMobileNav();
- }));
+ document.querySelectorAll('.sidebar [data-view]').forEach(btn=>btn.addEventListener('click',()=>closeMobileNav(false)));
 
- document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>screen(btn.dataset.view)));
+ document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',ev=>screen(btn.dataset.view,{focus:true})));
  $('create-form').addEventListener('submit',createCompany);
  $('detail-form').addEventListener('submit',saveDetail);
  $('member-form').addEventListener('submit',addMember);
@@ -582,14 +596,18 @@ async function init(){
   }
   if(demoMode){
   $('demo-banner').hidden=false;
-  document.querySelector('.sidebar a[href="/app/"]').href='/app/?demo=1';
+  const clientLink=document.querySelector('.sidebar a[href="/app/"]');
+  if(clientLink)clientLink.href='/app/?demo=1';
   if(iconUI)$('logout').replaceChildren(iconUI.icon('logout',18),document.createTextNode('Salir de la demostración'));else $('logout').textContent='Salir de la demostración';
   const foot=document.querySelector('footer.help');if(foot)foot.textContent='Hubie Madre · MODO DEMO: cambios ficticios en este navegador, no guardados en Turso.';
   document.title='Hubie Madre · Demostración sin conexión';
  }
  initEvents();
  if(iconUI)iconUI.decorateSidebar(document.querySelector('.sidebar'));
- if(demoMode)document.querySelector('.sidebar .brand').href='/madre/app.html?demo=1';
+ if(demoMode){
+  const brand=document.querySelector('.sidebar .brand');
+  if(brand)brand.href='/madre/app.html?demo=1';
+ }
  try{
   const [catalogData,tenantData,platformData]=await Promise.all([api('/api/admin/catalog'),api('/api/admin/tenants'),api('/api/admin/appearance')]);
   state.platformAppearance=platformData.appearance;
@@ -620,8 +638,8 @@ async function init(){
   suiteOptions($('create-suite'));suiteOptions($('detail-suite'));
   renderCreateTools();
   renderCatalog();renderTenants();
-  $('console').hidden=false;screen('overview');
-  if(location.search.includes('tenant=')){const id=new URLSearchParams(location.search).get('tenant');if(state.tenants.some(t=>t.id===id))await openDetail(id);}
+  $('console').hidden=false;screen('overview',{focus:false});
+  if(location.search.includes('tenant=')){const id=new URLSearchParams(location.search).get('tenant');if(state.tenants.some(t=>t.id===id))await openDetail(id,{focus:false});}
  }catch(e){
   $('login').hidden=false;
   if(e.status===503){
