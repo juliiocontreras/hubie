@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie App</title>
+<style>
+  :root{
+    --bg:#0F172A; --panel:#1E293B; --panel-2:#172033; --border:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --red:#E40613; --green:#22c55e;
+    --amber:#f59e0b; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding:24px 20px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  header.top{border:1px solid var(--border);background:linear-gradient(135deg,#172033,#0F172A);border-radius:18px;padding:26px 28px;margin-bottom:22px;position:relative;overflow:hidden}
+  header.top:after{content:"";position:absolute;inset:auto -20% -60% auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(228,6,19,.22),transparent 65%);pointer-events:none}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 6px}
+  h1{margin:0;font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:14px;margin-top:10px}
+  .meta b{color:var(--text)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);color:#bbf7d0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .badge.blue{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:#bfdbfe}
+  .badge.red{background:rgba(228,6,19,.12);border-color:rgba(228,6,19,.45);color:#ffd9dd}
+  .badge.amber{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#fde68a}
+  h2{font-size:22px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .ico{width:34px;height:34px;border-radius:10px;background:rgba(228,6,19,.12);border:1px solid rgba(228,6,19,.35);display:grid;place-items:center;font-size:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .stat .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .stat .value{font-size:28px;font-weight:900;margin-top:6px}
+  .stat .value small{font-size:14px;color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+  .pill.ok{background:rgba(34,197,94,.12);color:#bbf7d0;border:1px solid rgba(34,197,94,.4)}
+  .pill.info{background:rgba(59,130,246,.12);color:#bfdbfe;border:1px solid rgba(59,130,246,.4)}
+  .pill.warn{background:rgba(245,158,11,.14);color:#fde68a;border:1px solid rgba(245,158,11,.45)}
+  .pill.high{background:rgba(228,6,19,.14);color:#ffd9dd;border:1px solid rgba(228,6,19,.5)}
+  .pill.med{background:rgba(245,158,11,.14);color:#fde68a;border:1px solid rgba(245,158,11,.45)}
+  .pill.low{background:rgba(59,130,246,.12);color:#bfdbfe;border:1px solid rgba(59,130,246,.4)}
+  .ok{color:#bbf7d0} .muted{color:var(--muted)}
+  pre{background:#0B1220;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;color:#cbd5e1}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  ul{margin:8px 0 0;padding-left:20px} li{margin:6px 0}
+  .bars{margin-top:14px}
+  .bar{margin:12px 0}
+  .bar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:12px}
+  .bar .top span:last-child{color:var(--muted);white-space:nowrap}
+  .track{background:#0B1220;border:1px solid var(--border);border-radius:999px;height:14px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5a68)}
+  .fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .fill.blue{background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+  .fill.amber{background:linear-gradient(90deg,#b45309,#f59e0b)}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .option{border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--panel-2);display:flex;flex-direction:column;gap:10px}
+  .option .letter{width:34px;height:34px;border-radius:10px;background:rgba(228,6,19,.14);border:1px solid rgba(228,6,19,.45);display:grid;place-items:center;font-weight:900;color:#ffd9dd}
+  .option h3{margin:0;font-size:16px}
+  .option p{margin:0;color:var(--muted);font-size:13.5px}
+  .option.recommended{border-color:rgba(34,197,94,.55);box-shadow:0 0 0 1px rgba(34,197,94,.25) inset}
+  .option.recommended .letter{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.5);color:#bbf7d0}
+  .rec{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;color:#bbf7d0;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:999px}
+  .norec{color:#fca5a5}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">PPA · Project Performance Auditor · v2.0</p>
+    <h1>PPA Audit Report — <span>Hubie App</span></h1>
+    <p class="meta">
+      <b>Fecha y hora:</b> 2026-12-25 11:32 (CDMX, UTC-6) &nbsp;·&nbsp;
+      <b>Proyecto auditado:</b> Hubie SaaS — PWA cliente (<code>app/</code>) + barrida repo-wide<br>
+      <b>Versión:</b> commit <code>a4d1c25</code> · rama <code>feature/ppa-2026-12-24</code> · 187 commits sobre <code>origin/main</code> (18 commits de main no incluidos) · 333 archivos distintos (+25,273 / −4,146)
+    </p>
+    <div class="badges">
+      <span class="badge">0 defectos de código</span>
+      <span class="badge blue">555/555 tests OK</span>
+      <span class="badge blue">41/41 módulos E2E</span>
+      <span class="badge amber">1 riesgo de despliegue</span>
+      <span class="badge">Código: 0 cambios</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stat"><div class="label">Tests unitarios / E2E</div><div class="value">555<small> / 555 pass</small></div><div class="muted" style="font-size:13px"><code>node --test tests/*.test.mjs</code> · 13,8 s</div></div>
+    <div class="stat"><div class="label">Módulos de la PWA</div><div class="value">41<small> / 41 abren</small></div><div class="muted" style="font-size:13px">43 comprobaciones · 0 fallos · 0 errores de consola</div></div>
+    <div class="stat"><div class="label">Flujos E2E</div><div class="value">26<small> / 26 ok</small></div><div class="muted" style="font-size:13px">alta de cliente/cotización, búsqueda, móvil, cuentas</div></div>
+    <div class="stat"><div class="label">Sintaxis JS / MJS</div><div class="value">353<small> / 353</small></div><div class="muted" style="font-size:13px"><code>node --check</code> · 0 errores</div></div>
+    <div class="stat"><div class="label">HTML / accesibilidad</div><div class="value">42<small> / 42</small></div><div class="muted" style="font-size:13px">0 problemas estructurales o a11y</div></div>
+    <div class="stat"><div class="label">JSON del repo</div><div class="value">52<small> / 52 válidos</small></div><div class="muted" style="font-size:13px">0 inválidos · 50/50 en datos · 0 huérfanos</div></div>
+  </div>
+
+  <h2><span class="ico">🔍</span> Problemas encontrados</h2>
+  <div class="card">
+    <p style="margin:0 0 10px"><b class="ok">Ningún defecto de código nuevo.</b> La barrida re-verificó la PWA cliente y el repositorio completo: 555/555 tests, 41/41 módulos, 26/26 flujos, 353/353 sintaxis, 42/42 HTML/a11y y 52/52 JSON. Quedan 1 riesgo de despliegue, 1 hallazgo de mantenimiento y 1 decisión de producto, más 3 observaciones informativas.</p>
+    <table>
+      <thead><tr><th>#</th><th>Severidad</th><th>Hallazgo</th><th>Evidencia / por qué importa</th><th>Decisión</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="pill high">Alto · despliegue</span></td>
+          <td><b>Desalineación de ramas:</b> <code>HEAD</code> está 187 commits por delante de <code>origin/main</code> y <code>origin/main</code> 18 commits por delante de <code>HEAD</code>.</td>
+          <td><code>a4d1c25</code> vs <code>6cac8d6</code> · 333 archivos (+25,273/−4,146). Si el despliegue usa <code>main</code>, faltan los arreglos PPA/App; si usa la rama, <code>main</code> está obsoleto. No se ha fusionado ni publicado nada nuevo.</td>
+          <td>Requiere decisión de release. No se toca sin aprobación.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="pill med">Medio · mantenimiento</span></td>
+          <td><b>Duplicación en JS de producción:</b> 16 grupos de cuerpos idénticos y 45 copias extra.</td>
+          <td>149 archivos JS/MJS, 1.000 funciones &gt;120 caracteres. Top: <code>tabButton</code> ×10, <code>strictKeys</code>/<code>str</code> ×10, <code>loadDashboard</code> ×4, <code>validDate</code> ×7. No es un bug: es deuda de mantenimiento.</td>
+          <td>Sin refactorización automática; plan por dominio.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="pill low">Bajo · decisión de producto</span></td>
+          <td><b>Catálogo vivo marcado como incompleto:</b> <code>assets/catalog.json</code> con <code>"complete": false</code> (10 Suites / 41 Tools) frente a 14/30 del legado.</td>
+          <td>El panel muestra 10/41 sin advertir que el catálogo no está marcado como completo. Es una decisión de completar, reimportar o archivar el catálogo, no un bug de UI.</td>
+          <td>Sin cambio de datos; documentado como decisión.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="pill info">Informativa</span></td>
+          <td><b>CSS:</b> los emparejamientos <code>100vh → 100dvh</code> en media queries no son duplicados.</td>
+          <td>Son fallbacks responsive (viewport dinámico en móvil). Eliminarlos rompería la altura en móvil. El escáner naive los marcaba, pero el contexto los justifica.</td>
+          <td>Sin acción.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="pill info">Informativa</span></td>
+          <td><b>3 reportes antiguos contienen <code>&lt;img&gt;</code> literal:</b> <code>2026-12-21_0011</code> y <code>2026-12-21_2131</code>.</td>
+          <td>Son muestras de código dentro de <code>&lt;code&gt;</code>, no etiquetas <code>img</code> sin <code>alt</code>. No afectan a11y ni render.</td>
+          <td>Sin acción.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="pill info">Informativa</span></td>
+          <td><b>Árbol de trabajo con snapshot generado modificado:</b> <code>data/backup/verificacion_qa.json</code> pasó de 51/51 a 52/52 JSON.</td>
+          <td>Es un artefacto generado por el respaldo, no código. Se commitea para dejar la rama limpia y conservar la verificación vigente.</td>
+          <td>Commiteado como higiene; sin impacto en app.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="ico">🧪</span> Verificación ejecutada (terminal real)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Compuerta</th><th>Comando / fuente</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Tests unitarios/E2E</td><td><code>node --test tests/*.test.mjs</code></td><td class="ok">555 pass · 0 fail · 13,8 s</td></tr>
+        <tr><td>Módulos PWA (demo)</td><td><code>node scripts/qa_app_all_modules.mjs</code></td><td class="ok">41/41 · 43 checks · 0 fallos · 0 errores consola</td></tr>
+        <tr><td>Flujos PWA (demo)</td><td><code>node scripts/qa_app_flows.mjs</code></td><td class="ok">26/26 · 0 fallos · 0 errores consola</td></tr>
+        <tr><td>Sintaxis JS/MJS</td><td><code>node --check</code> sobre 353 archivos</td><td class="ok">0 errores</td></tr>
+        <tr><td>HTML/a11y</td><td><code>scripts/qa_html_all.py</code> · <code>scripts/qa_a11y.py</code></td><td class="ok">42/42 archivos · 0 problemas</td></tr>
+        <tr><td>JSON / referencias</td><td><code>scripts/qa_json_all.py</code> · <code>scripts/qa_refs_datos.py</code> · <code>data/backup/verificacion_qa.json</code></td><td class="ok">50/50 datos · 52/52 repo · 0 huérfanos</td></tr>
+        <tr><td>Estático repo</td><td><code>ppa_scan.py</code> (IDs, alt, botones, tags, CSS, imágenes)</td><td class="ok">0 IDs duplicados · 0 img sin alt en producto · 0 tags mal cerrados</td></tr>
+        <tr><td>Duplicación (producción)</td><td><code>ppa_dupes.py</code> sobre 149 archivos JS/MJS</td><td class="info">1.000 funciones &gt;120 · 16 grupos idénticos · 45 copias extra</td></tr>
+        <tr><td>Ramas / release</td><td><code>git rev-parse</code> · <code>git log origin/main..HEAD</code> · <code>git diff --stat</code></td><td class="pill warn">187 ahead / 18 behind · 333 archivos</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:12px 0 0;font-size:13px">Nota: los E2E usan el servidor local en <code>http://127.0.0.1:8787</code> con demo (sin datos reales). Los 41 módulos se recorren uno por uno y se verifica ausencia de <code>console.error</code>/<code>pageerror</code>.</p>
+  </div>
+
+  <h2><span class="ico">🔧</span> Optimizaciones realizadas</h2>
+  <div class="card">
+    <p style="margin:0 0 10px"><b>0 cambios en código de aplicación.</b> No se modificó <code>app/index.html</code>, <code>assets/app-console.js</code>, <code>madre/app.html</code>, <code>assets/admin-console.js</code> ni CSS. Con 0 defectos nuevos, cualquier refactorización añadiría riesgo de regresión sin beneficio medible.</p>
+    <ul>
+      <li><b>Verificación completa:</b> 555 tests, 41/41 módulos, 26/26 flujos, 353/353 sintaxis, 42/42 HTML/a11y, 52/52 JSON y 0 huérfanos.</li>
+      <li><b>Higiene de repositorio:</b> se commitea el snapshot generado <code>verificacion_qa.json</code> (52/52) y este reporte, dejando la rama sin cambios uncommitted.</li>
+      <li><b>No se refactorizó la duplicación:</b> 16 grupos tocan 149 archivos y dominios distintos; se recomienda un plan por dominio (helpers de UI y validaciones), no un commit suelto.</li>
+      <li><b>No se tocó el catálogo:</b> <code>complete:false</code> es una decisión de producto (completar/reimportar/archivar), no una corrección automatizable.</li>
+      <li><b>No se fusionaron ramas:</b> la desalineación es una decisión de release; fusionar sin revisión arriesga 333 archivos.</li>
+    </ul>
+  </div>
+
+  <h2><span class="ico">📊</span> Comparación de código (antes / después)</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes (PPA App 19/12 21:15)</th><th>Ahora (25/12 11:32)</th><th>Δ</th></tr></thead>
+      <tbody>
+        <tr><td>Tests pasando</td><td>553 / 553</td><td>555 / 555</td><td>+2</td></tr>
+        <tr><td>Módulos PWA recorridos en E2E</td><td>no medidos</td><td>41 / 41</td><td>+41</td></tr>
+        <tr><td>Flujos E2E</td><td>no medidos</td><td>26 / 26</td><td>+26</td></tr>
+        <tr><td>Errores de sintaxis JS</td><td>0</td><td>0</td><td>= 0</td></tr>
+        <tr><td>Problemas HTML/a11y</td><td>0</td><td>0</td><td>= 0</td></tr>
+        <tr><td>JSON válidos</td><td>17 / 17 (snapshot)</td><td>52 / 52 (repo)</td><td>+35 archivos auditados</td></tr>
+        <tr><td>Hallazgos de código</td><td>0</td><td>0</td><td>= 0</td></tr>
+        <tr><td>Riesgo de despliegue (ramas)</td><td>1 (rama local sin main)</td><td>1 (187/18 commits)</td><td>= 1 (persistido)</td></tr>
+        <tr><td>Duplicación en producción</td><td>no medida</td><td>16 grupos / 45 copias extra</td><td>dato nuevo, sin acción</td></tr>
+        <tr><td>Cambios en código aplicados</td><td>0</td><td>0</td><td>= 0</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:12px 0 0;font-size:13px">Nota: la mejora real es de cobertura (se miden módulos y flujos que antes no se E2Eaban), no de correcciones: el código ya pasaba. El riesgo de ramas sigue abierto y requiere una decisión de release explícita.</p>
+  </div>
+
+  <h2><span class="ico">📈</span> Métricas de mejora</h2>
+  <div class="card">
+    <div class="bars">
+      <div class="bar"><div class="top"><span>Tests unitarios/E2E pasando</span><span>555 / 555 (100%)</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Módulos PWA abriendo sin errores</span><span>41 / 41 (100%)</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Flujos E2E correctos</span><span>26 / 26 (100%)</span></div><div class="track"><div class="fill green" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Sintaxis JS/MJS válida</span><span>353 / 353 (100%)</span></div><div class="track"><div class="fill blue" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>HTML/a11y sin problemas</span><span>42 / 42 archivos (100%)</span></div><div class="track"><div class="fill blue" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>JSON parseables / referencias</span><span>52 / 52 y 0 huérfanos</span></div><div class="track"><div class="fill blue" style="width:100%"></div></div></div>
+      <div class="bar"><div class="top"><span>Cambios de código aplicados en esta barrida</span><span>0 / 0</span></div><div class="track"><div class="fill amber" style="width:0%"></div></div></div>
+    </div>
+    <p class="muted" style="margin:14px 0 0;font-size:13px">Repo analizado: 680 archivos · 6,45 MB · 98.178 líneas (incluye <code>.pyc</code> y presentaciones). JS de producción: 149 archivos · 1.000 funciones &gt;120 caracteres · 16 grupos duplicados. Datos: 10 Suites / 41 Tools / 6 extras / 5 reglas de cobro en el catálogo vivo; 14/30 en legados.</p>
+  </div>
+
+  <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+  <div class="options">
+    <div class="option">
+      <div class="letter">A</div>
+      <h3>Crear rama secundaria <span class="rec norec">NO RECOMENDADA</span></h3>
+      <p><code>feature/ppa-2026-12-25</code>. Solo útil si se aprueba un cambio preventivo; hoy no hay cambios de código que integrar. La rama actual ya contiene el reporte y el snapshot.</p>
+    </div>
+    <div class="option">
+      <div class="letter">B</div>
+      <h3>Sobrescribir / fusionar a main sin revisión <span class="rec norec">ALTO RIESGO</span></h3>
+      <p>Fusionaría 187 commits y 333 archivos a <code>main</code>, incluyendo 18 commits de main que aún no están en <code>HEAD</code>. Sin revisión y sin despliegue validado, podría perder o mezclar cambios.</p>
+    </div>
+    <div class="option recommended">
+      <div class="letter">C</div>
+      <h3>Solo reporte <span class="rec">RECOMENDADA</span></h3>
+      <p>Dejar <code>feature/ppa-2026-12-24</code> con este reporte y el snapshot 52/52, mantener la rama limpia y decidir el release por separado (merge explícito + deploy validado). Cero riesgo de regresión.</p>
+    </div>
+    <div class="option">
+      <div class="letter">D</div>
+      <h3>Ejecutar parcialmente</h3>
+      <p>Dos fases posibles con aprobación: (1) fusionar <code>origin/main</code> en <code>HEAD</code> para resolver los 18 commits y revisar el diff; (2) refactorizar los 16 grupos de duplicación por dominio, uno a uno, corriendo los 555 tests tras cada cambio. No se ejecuta nada sin permiso.</p>
+    </div>
+  </div>
+
+  <footer>
+    <b>PPA v2.0</b> · barrida automática 2026-12-25 11:32 CDMX · metodología: <code>node --test</code>, <code>qa_app_all_modules.mjs</code>, <code>qa_app_flows.mjs</code>, <code>node --check</code>, <code>qa_html_all.py</code>, <code>qa_a11y.py</code>, <code>qa_json_all.py</code>, <code>qa_refs_datos.py</code>, escaneo estático y análisis de duplicación.<br>
+    Sin cambios en código de aplicación. Reporte generado para Hubie SaaS · Operación privada.
+  </footer>
+
+</div>
+</body>
+</html>
