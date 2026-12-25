@@ -134,7 +134,7 @@ def main():
         "problemas": problemas,
         "ok": not problemas,
     }
-    diag_path = os.path.join(BACKUP, "verificacion_qa.json")
+    diag_path = os.path.join(BACKUP, "verificacion_datos_%s.json" % now.strftime("%H%M"))
     with open(diag_path, "w", encoding="utf-8") as fh:
         json.dump(diag, fh, ensure_ascii=False, indent=2)
 
