@@ -447,7 +447,7 @@ html.sidebar-light .sidebar .workspace-switch select.search{
 @media(min-width:1025px){.workspace{padding:26px clamp(24px,3.2vw,52px) 76px}}
 
 /* Topline: una fila con ritmo; buscador, campana y rol a la misma altura. */
-.topline{flex-wrap:nowrap;gap:14px;padding:2px 0 14px}
+.topline{flex-wrap:wrap;gap:14px;padding:2px 0 14px}
 .topline .breadcrumb{flex:none}
 .topline .pill{min-height:42px;display:inline-flex;align-items:center;
  background:#fff;border:1px solid #e8e2f7;box-shadow:0 4px 14px rgba(22,18,58,.05);
