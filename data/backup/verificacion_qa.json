@@ -1,179 +1,40 @@
 {
-  "fecha": "2026-12-24 21:28",
-  "ok": true,
-  "problemas": [],
-  "decisiones": [
-    "datos: catalog.complete = false"
-  ],
-  "checks": {
-    "live": {
-      "base": "https://hubie-api.juliiocontreras.workers.dev",
-      "puntos": {
-        "/healthz": {
-          "http": 200,
-          "database": "connected",
-          "readyForLive": true
-        },
-        "/madre/app.html": {
-          "http": 200
-        },
-        "/app/": {
-          "http": 200
-        }
-      },
-      "ok": true
-    },
-    "html": {
-      "archivos": 42,
-      "con_problemas": [],
-      "ok": true
-    },
-    "js": {
-      "total_js": 113,
-      "errores": [],
-      "ok": true
-    },
-    "datos": {
-      "fecha": "2026-12-24",
-      "info": {
-        "catalog": {
-          "suites": 10,
-          "tools": 41,
-          "extras": 6,
-          "version": 3,
-          "complete": false
-        },
-        "suites_sin_herramientas": [
-          "S001",
-          "S002",
-          "S003",
-          "S004",
-          "S005",
-          "S006",
-          "S007",
-          "S008",
-          "S009",
-          "S010"
-        ],
-        "legados": {
-          "suites.json": 14,
-          "tools.json": 30,
-          "tools_extras.json": 46,
-          "servicios.json": 10,
-          "extras.json": 6,
-          "insumos.json": 15,
-          "reglas-cobro.json": 0
-        },
-        "legados_vs_catalogo": {
-          "tools_en_legado_no_en_catalogo": [
-            "C011",
-            "C012",
-            "C013",
-            "C014",
-            "C015",
-            "C016",
-            "C017",
-            "C018",
-            "C019",
-            "C020",
-            "C021",
-            "C022",
-            "C023",
-            "C024",
-            "C025"
-          ],
-          "suites_en_legado_no_en_catalogo": [
-            "S011",
-            "S012",
-            "S013",
-            "S014"
-          ],
-          "nota": "respaldo histórico incompatible, no es error de datos"
-        }
-      },
-      "problemas": [],
-      "decisiones": [
-        {
-          "titulo": "catalog.complete = false",
-          "detalle": "assets/catalog.json v3 es el catálogo vigente (10 Suites, 41 Tools, 6 extras) y ningún panel ni endpoint lee esta bandera; el Resumen del admin muestra 10/41 como si fuera completo. Los legados S011-S014 y T032-T034 son formatos antiguos incompatibles (platform/catalog.mjs no deriva precios de data/suites.json). Requiere decisión de Julio.",
-          "opciones": [
-            "A: fijar \"complete\": true + checksum del .xlsx origen",
-            "B: incorporar S011-S014 y T032-T034 al catálogo",
-            "C: dejar false y añadir aviso en el Resumen del admin"
-          ]
-        }
-      ],
-      "ok": true
-    },
-    "json": {
-      "json_validos": 28,
-      "json_invalidos": 0,
-      "detalle_invalidos": [],
-      "copias_catalogo": "ok",
-      "ok": true
-    },
-    "rutas": {
-      "paginas": [
-        "madre/app.html",
-        "worker/public/madre/app.html",
-        "worker/public/app/index.html",
-        "index.html",
-        "worker/public/index.html"
-      ],
-      "endpoints_usados": 1,
-      "literales_en_server": 22,
-      "regex_en_server": 0,
-      "posiblemente_faltantes": [],
-      "ok": true
-    },
-    "a11y": {
-      "archivos": 42,
-      "con_problemas": 0,
-      "detalle": [],
-      "ok": true
-    },
-    "runtime": {
-      "ok": true,
-      "puntos": [
-        {
-          "url": "https://hubie-api.juliiocontreras.workers.dev/madre/app.html?demo=1",
-          "status": 200,
-          "title": "Hubie Madre · Demostración sin conexión",
-          "h1": "El sistema operativopara empresas.",
-          "loginVisible": false,
-          "consoleVisible": true,
-          "inputs": 95,
-          "buttons": 32,
-          "links": 6,
-          "demoBanner": true,
-          "bodyTextLength": 1623,
-          "lang": "es",
-          "hasSkipLink": false,
-          "errors": []
-        },
-        {
-          "url": "https://hubie-api.juliiocontreras.workers.dev/app/?demo=1",
-          "status": 200,
-          "title": "Hubie App · Demostración sin conexión",
-          "h1": "Tu negocio,organizado con Hubie.",
-          "loginVisible": false,
-          "consoleVisible": true,
-          "inputs": 7,
-          "buttons": 107,
-          "links": 4,
-          "demoBanner": true,
-          "bodyTextLength": 4756,
-          "lang": "es",
-          "hasSkipLink": false,
-          "errors": []
-        }
-      ],
-      "fallos": []
-    }
+  "fecha_utc": "2026-12-24 21:48 UTC",
+  "fecha_cdmx": "2026-12-24 21:48 CDMX",
+  "json_repo": {
+    "total": 28,
+    "validos": 28,
+    "invalidos": []
   },
-  "tests_backend": {
-    "pasados": 555,
-    "fallidos": 0,
-    "ok": true
-  }
+  "catalogo": {
+    "version": 3,
+    "complete": false,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+  },
+  "legados": {
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46,
+    "servicios.json": 10,
+    "extras.json": 6,
+    "insumos.json": 15,
+    "reglas-cobro.json": 5
+  },
+  "copias_catalogo_ok": [
+    "data/backup/2026-12-16_catalog.json",
+    "data/backup/2026-12-17_catalog.json",
+    "data/backup/2026-12-18_catalog.json",
+    "data/backup/2026-12-19_catalog.json",
+    "data/backup/2026-12-20_catalog.json",
+    "data/backup/2026-12-21_catalog.json",
+    "data/backup/2026-12-22_catalog.json",
+    "data/backup/2026-12-23_catalog.json",
+    "data/backup/2026-12-24_catalog.json"
+  ],
+  "problemas": [],
+  "ok": true
 }
