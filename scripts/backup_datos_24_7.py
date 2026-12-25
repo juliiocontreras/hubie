@@ -173,7 +173,7 @@ def main():
     lineas.append("")
     lineas.append("## Notas estructurales")
     lineas.append("")
-    lineas.append("- `data/` en la raíz solo contiene `backup/`; los 7 JSON históricos viven en `data/backup/legados/` y son respaldo v2 incompatible con el catálogo v5 por diseño. No se restauran.")
+    lineas.append("- `data/` en la raíz solo contiene `backup/`; los 7 JSON históricos viven en `data/backup/legados/` y no son la fuente del catálogo vigente (v3, 10 suites). No se restauran.")
     lineas.append("- `catalog.complete = false` es una bandera de UI, no un error de datos (decisión abierta de Julio).")
     lineas.append("")
     lineas.append("## Detalle")
