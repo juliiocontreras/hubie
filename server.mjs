@@ -166,7 +166,30 @@ async function processApi(req,res,fn,{admin=false,methods=['GET'],maxBytes=16000
   return sendApi(res,status,{error:status===503?'Operación temporalmente no disponible':message});
  }
 }
+// Cabeceras de seguridad para toda la respuesta. No sobrescriben las ya
+// presentes: las respuestas de media conservan su política más estricta.
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'cross-origin-opener-policy': 'same-origin',
+  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://hubie-api.juliiocontreras.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+};
+
+function hardenResponse(res){
+  const writeHead = res.writeHead.bind(res);
+  res.writeHead = (status, heads={}) => {
+    const merged = {...heads};
+    for(const [name,value] of Object.entries(SECURITY_HEADERS)){
+      if(!(name in merged)) merged[name]=value;
+    }
+    return writeHead(status, merged);
+  };
+  return res;
+}
+
 createServer(async(req,res)=>{
+  res=hardenResponse(res);
   const pathname=new URL(req.url||'/','http://localhost').pathname;
   if(pathname==='/api/auth/google/start'){
     if(req.method!=='GET'){res.writeHead(405);res.end();return;}

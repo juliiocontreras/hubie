@@ -1548,8 +1548,27 @@ function responseSink(){
  }};
 }
 
+// Cabeceras de seguridad para toda la respuesta (HTML, JSON y estático).
+// No sobrescriben las ya presentes: las respuestas de media llevan su propia
+// política más estricta (default-src 'none'; sandbox) y se conservan.
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'cross-origin-opener-policy': 'same-origin',
+  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://hubie-api.juliiocontreras.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+};
+
+function hardenResponse(response){
+  const headers = new Headers(response.headers);
+  for(const [name,value] of Object.entries(SECURITY_HEADERS)){
+    if(!headers.has(name))headers.set(name,value);
+  }
+  return new Response(response.body,{status:response.status,headers});
+}
+
 export default {
- async fetch(request,env){
+  async fetch(request,env){
   const sink=responseSink();
   const req=shimRequest(request);
   const fetchAsset=async(path)=>{
@@ -1564,7 +1583,7 @@ export default {
     sink.res.end(JSON.stringify({error:'Operación temporalmente no disponible'}));
    }
   }
-  return sink.build();
- }
-};
+  return hardenResponse(sink.build());
+    }
+  };
 
