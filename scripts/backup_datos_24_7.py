@@ -107,6 +107,22 @@ def main():
             problemas.append("JSON inválido legado %s: %s" % (name, exc))
             leg_counts[name] = -1
 
+    # 3b. Referencias cruzadas de legados (tools referenciadas en suites)
+    def ids_doc(doc):
+        return [x.get("id") for x in doc if isinstance(x, dict) and x.get("id")]
+
+    if all(n in leg_counts and leg_counts[n] >= 0 for n in ("suites.json", "tools.json", "tools_extras.json")):
+        tools_leg = set(ids_doc(load(os.path.join(LEG, "tools.json")))) | set(ids_doc(load(os.path.join(LEG, "tools_extras.json"))))
+        orph = []
+        for s in load(os.path.join(LEG, "suites.json")):
+            refs = (s.get("tools") or []) if isinstance(s, dict) else []
+            for r in refs:
+                rid = r.get("id") if isinstance(r, dict) else r
+                if rid and rid not in tools_leg:
+                    orph.append((s.get("id"), rid))
+        if orph:
+            problemas.append("herramientas legadas huérfanas en suites: %s" % orph[:8])
+
     # 4. Copias diarias del catálogo deben ser idénticas al vigente
     snapshot = os.path.join(BACKUP, "%s_catalog.json" % stamp)
     if not os.path.exists(snapshot):
@@ -199,8 +215,9 @@ def main():
             fh.write("- ✅ %d/%d JSON del repo parseables (0 inválidos); catálogo v%d intacto: %d suites / %d tools / %d extras / %d reglas, SHA `%s…`.\n" %
                      (len(repo_jsons) - len(invalides_repo), len(repo_jsons), cat.get("version"),
                       len(suites), len(tools), len(extras), reglas, cat_sha[:12]))
-            fh.write("- ✅ 7/7 legados válidos (%s) y %d copias diarias del catálogo con SHA idéntico.\n" %
-                     (", ".join("%s %d" % (n, leg_counts.get(n, -1)) for n in LEGADOS), len(copias_ok)))
+            leg_ok = sum(1 for n in LEGADOS if leg_counts.get(n, -1) >= 0)
+            fh.write("- ✅ %d/7 legados válidos (%s) y %d copias diarias del catálogo con SHA idéntico.\n" %
+                     (leg_ok, ", ".join("%s %d" % (n, leg_counts.get(n, -1)) for n in LEGADOS), len(copias_ok)))
             fh.write("- 💾 Snapshot del día: `data/backup/%s_catalog.json` (%d B).\n" %
                      (stamp, os.path.getsize(snapshot)))
             fh.write("- ⚠️ Errores: %s\n\n" % ("ninguno" if not problemas else " / ".join(problemas)))
