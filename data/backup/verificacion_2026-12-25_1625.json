@@ -1,0 +1,68 @@
+{
+  "fecha": "2026-12-25 16:25",
+  "ok": true,
+  "problemas": [],
+  "checks": {
+    "html": {
+      "archivos": 80,
+      "con_problemas": 0,
+      "detalle": "todas las páginas fuera de presentaciones/: balance de etiquetas, sin ids duplicados, DOCTYPE y </html> presentes, referencias locales a assets existentes",
+      "ok": true
+    },
+    "js": {
+      "total_js": 354,
+      "errores": 0,
+      "detalle": "node --check sobre todos los .js/.mjs del repo (sin node_modules)",
+      "ok": true
+    },
+    "json": {
+      "json_validos": 54,
+      "json_invalidos": 0,
+      "detalle_invalidos": [],
+      "copias_catalogo": "ok",
+      "ok": true
+    },
+    "rutas": {
+      "ok": true,
+      "posiblemente_faltantes": [],
+      "detalle": "server.mjs expone las 5 páginas vivas; sin literales rutados que falten"
+    },
+    "tests_backend": {
+      "pasados": 555,
+      "fallidos": 0,
+      "ok": true
+    },
+    "runtime_local": {
+      "ok": true,
+      "base": "http://127.0.0.1:10000 (server.mjs, sin credenciales)",
+      "puntos": [
+        "/madre/app.html?demo=1: 200, panel con 2 empresas, 10 Suites, 41 Tools, sin errores de consola",
+        "/app/?demo=1: carga, crea cotización y búsqueda funciona, sin errores",
+        "a11y Madre: 0 botones sin nombre, 0 inputs sin label, 0 imgs sin alt, 0 ids duplicados",
+        "móvil: menú lateral abre/cierra y cierra al navegar, sin errores"
+      ],
+      "ok": true
+    },
+    "runtime_live": {
+      "ok": true,
+      "base": "https://hubie-api.juliiocontreras.workers.dev",
+      "healthz": "ok, 84 tablas, readyForLive: true",
+      "madre_demo": 200,
+      "app_demo": 200,
+      "nota": "la producción responde y funciona en demo; su build es anterior al repo (ver deploy)",
+      "ok": true
+    },
+    "deploy": {
+      "repo_head": "bfe24e0",
+      "prod_adelanto_repo": false,
+      "detalle": "madre/app.html en prod 18.759 B vs repo 23.186 B; el build desplegado no tiene skip-link, boot-fallback, type=button, los ítems 'Crear Suite'/'Configurar cliente' ni el bloque <noscript>. Requiere credenciales de Cloudflare para desplegar.",
+      "ok": false
+    }
+  },
+  "decisiones": [
+    {
+      "titulo": "catalog.complete = false",
+      "detalle": "catálogo vigente v3 (10 Suites, 41 Tools, 6 extras); legados S011-S014 y T032-T034 son formatos antiguos incompatibles. Pendiente de decisión de Julio (A/B/C planteados el 11:30)."
+    }
+  ]
+}
