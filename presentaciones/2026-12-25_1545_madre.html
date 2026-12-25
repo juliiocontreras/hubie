@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#111c33; --card:rgba(255,255,255,.045); --card-2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.10); --txt:#e8edf7; --muted:#9aa8c0; --red:#E40613;
+    --green:#22c55e; --amber:#f59e0b; --blue:#60a5fa; --violet:#a78bfa;
+    --radius:16px; --shadow:0 18px 40px rgba(2,6,23,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 92% 8%, rgba(96,165,250,.12), transparent 60%),
+      linear-gradient(180deg,#0b1220 0%, var(--bg) 40%, #0b1220 100%);
+    color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px; line-height:1.55; padding:28px 20px 60px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  header.hero{
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--line); border-radius:22px; padding:26px 26px 22px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  header.hero:before{
+    content:""; position:absolute; inset:0 auto auto 0; width:100%; height:4px;
+    background:linear-gradient(90deg,var(--red),#ff5a68,var(--red));
+  }
+  .kicker{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:900px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:6px}
+  .meta div{font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt);font-weight:600}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--txt)}
+  .badge.red{background:rgba(228,6,19,.16);border-color:rgba(228,6,19,.45);color:#ffd9dd}
+  .badge.green{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#b9f5cb}
+  .badge.amber{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4);color:#fde6b0}
+  section{margin-top:26px}
+  h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em}
+  h2 .ico{margin-right:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;backdrop-filter:blur(6px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .kp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .kp .label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kp .value{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+  .kp .note{font-size:12px;color:var(--muted)}
+  .kp.good{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)}
+  .kp.warn{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
+  .kp.bad{border-color:rgba(228,6,19,.4);background:rgba(228,6,19,.10)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+  th{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(255,255,255,.03)}
+  .sev{font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .sev.high{background:rgba(228,6,19,.18);color:#ffd9dd;border:1px solid rgba(228,6,19,.5)}
+  .sev.med{background:rgba(245,158,11,.16);color:#fde6b0;border:1px solid rgba(245,158,11,.45)}
+  .sev.low{background:rgba(96,165,250,.16);color:#bcd8ff;border:1px solid rgba(96,165,250,.45)}
+  .sev.info{background:rgba(167,139,250,.16);color:#e2d6ff;border:1px solid rgba(167,139,250,.45)}
+  .ok{color:#b9f5cb}
+  .bad{color:#ffd9dd}
+  .muted{color:var(--muted)}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);padding:1px 5px;border-radius:6px}
+  ul{margin:8px 0 0 18px;padding:0}
+  li{margin:6px 0}
+  .bars{margin-top:14px;display:grid;gap:10px}
+  .bar{display:grid;grid-template-columns:190px 1fr 74px;align-items:center;gap:12px;font-size:13px}
+  .bar .track{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .fill.red{background:linear-gradient(90deg,#b91c2c,var(--red))}
+  .fill.green{background:linear-gradient(90deg,#15803d,var(--green))}
+  .fill.gray{background:linear-gradient(90deg,#475569,#64748b)}
+  .fill.amber{background:linear-gradient(90deg,#b45309,var(--amber))}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--card)}
+  .opt .head{font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .opt .desc{font-size:13px;color:var(--muted);margin-top:6px}
+  .opt.rec{border-color:rgba(228,6,19,.55);background:rgba(228,6,19,.10)}
+  .opt.rec .head{color:#ffd9dd}
+  .note{border-left:3px solid var(--amber);background:rgba(245,158,11,.08);padding:10px 12px;border-radius:10px;font-size:13px;color:#fde6b0;margin-top:12px}
+  .foot{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:640px){
+    body{font-size:14px;padding:18px 14px 44px}
+    .bar{grid-template-columns:1fr 58px;gap:6px 10px}
+    .bar .track{grid-column:1/-1;grid-row:2}
+    .bar .val{grid-row:1}
+    th,td{padding:8px 6px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PPA · Project Performance Auditor · v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — Hubie <span>Madre</span></h1>
+    <p class="sub">Panel administrativo multitenant (<code>madre/app.html</code> + <code>assets/admin-console.js</code>) y barrida repo-wide. El panel ya estaba verde; esta barrida corrigió tres temas latentes/UX y añadió una regresión automatizada de foco.</p>
+    <div class="meta">
+      <div>Fecha y hora: <b>2026-12-25 15:45 CDMX (UTC-6)</b></div>
+      <div>Proyecto auditado: <b>Hubie SaaS — PWA Madre (admin)</b></div>
+      <div>Versión: <b>commit 8e763ce</b> · rama <code>feature/ppa-2026-12-25</code> · base <code>0a2a791</code></div>
+      <div>Alcance: <code>madre/app.html</code>, <code>assets/admin-console.js</code>, 4 hojas CSS del panel + gates repo-wide</div>
+      <div>Estado: <span class="badge green">todo verde</span> <span class="badge">0 críticos abiertos</span></div>
+      <div>Despliegue: <span class="badge amber">requiere decisión de release</span> (rama 187 commits ahead / 18 behind)</div>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-top:18px">
+    <div class="kp good"><div class="label">Problemas encontrados</div><div class="value">3</div><div class="note">1 alto latente · 1 medio · 1 bajo — todos corregidos</div></div>
+    <div class="kp good"><div class="label">Optimizaciones aplicadas</div><div class="value">7</div><div class="note">foco, guards, autocomplete, regresión</div></div>
+    <div class="kp good"><div class="label">Compuertas verdes</div><div class="value">8/8</div><div class="note">tests, módulos, flujos, HTML, a11y, JSON, foco, sintaxis</div></div>
+    <div class="kp warn"><div class="label">Riesgo de despliegue</div><div class="value">1</div><div class="note">desalineación de ramas (no tocado sin aprobación)</div></div>
+  </div>
+
+  <section>
+    <h2><span class="ico">🔍</span>Problemas encontrados</h2>
+    <table>
+      <thead><tr><th style="width:110px">Severidad</th><th style="width:230px">Hallazgo</th><th>Evidencia / por qué importa</th><th style="width:150px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="sev high">Alto latente</span></td>
+          <td><code>init()</code> podía romper el arranque en modo demo</td>
+          <td><code>assets/admin-console.js</code> hacía <code>document.querySelector('.sidebar a[href="/app/"]').href=...</code> y lo mismo con <code>.sidebar .brand</code> sin comprobación de <code>null</code>. Con el HTML actual los nodos existen (no se manifestó), pero si faltara uno, el <code>TypeError</code> salía sin capturar y el panel quedaba oculto sin mensaje.</td>
+          <td><span class="badge green">corregido</span></td>
+        </tr>
+        <tr>
+          <td><span class="sev med">Medio</span></td>
+          <td>Foco no gestionado al cambiar de vista</td>
+          <td><code>screen(view)</code> no movía el foco al H1. En escritorio el botón seguía visible; en móvil, al cerrar el sidebar el foco quedaba en un item de navegación fuera de pantalla. Afecta a teclado, switch y screen reader al cambiar de módulo.</td>
+          <td><span class="badge green">corregido</span></td>
+        </tr>
+        <tr>
+          <td><span class="sev low">Bajo</span></td>
+          <td>Sin <code>autocomplete</code> en 6 campos</td>
+          <td><code>create-name</code>, <code>create-slug</code>, <code>detail-name</code>, <code>detail-displayname</code>, <code>detail-logo</code> y <code>member-email</code>. El autofill/móvil infería mal el tipo (organización vs. correo) y el slug se autocompletaba con datos personales.</td>
+          <td><span class="badge green">corregido</span></td>
+        </tr>
+        <tr>
+          <td><span class="sev info">Informativo</span></td>
+          <td>Sin duplicados ni código muerto</td>
+          <td>0 IDs duplicados en <code>madre/app.html</code> (72 IDs) · 0 variables CSS sin uso (20/20) · 0 funciones sin llamar en <code>admin-console.js</code> (33/33) · <code>innerHTML</code> solo con constantes internas (<code>screen()</code>), nunca con datos del usuario → sin XSS. No hubo nada que eliminar.</td>
+          <td><span class="badge">sin acción</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Aclaración honesta:</b> el panel pasaba 24/24 comprobaciones antes de esta barrida. Los dos primeros hallazgos eran latentes/robustez y el tercero era UX; no había un flujo roto. La mejora es preventiva y de accesibilidad, no un parche de caída.</div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span>Optimizaciones realizadas</h2>
+    <ul>
+      <li><code>screen(view, {focus})</code>: mueve el foco al <code>#madre-h1</code> (<code>tabindex="-1"</code>) tras navegar, con <code>preventScroll</code>. No se activa en la búsqueda ni en el arranque, para no robar el foco al usuario.</li>
+      <li><code>openDetail(id, {focus})</code>: foco al detalle al abrirlo desde una interacción, pero <code>focus:false</code> cuando llega por <code>?tenant=</code> (no enfocar en carga).</li>
+      <li><code>closeMobileNav(returnFocus)</code>: devuelve el foco a <code>#sidebar-toggle</code> solo si el menú estaba abierto, el toggle es visible y el foco estaba dentro del <code>.sidebar</code>. Escape lo hace; un click fuera no roba foco.</li>
+      <li>Handlers de navegación: sidebar y botones <code>[data-view]</code> llaman a <code>screen(...,{focus:true})</code>; la búsqueda y <code>init()</code> usan <code>focus:false</code>.</li>
+      <li>Guardas en modo demo para <code>clientLink</code> y <code>brand</code>: si faltaran nodos, <code>init()</code> ya no revienta en silencio.</li>
+      <li><code>autocomplete</code>: <code>organization</code> en nombres, <code>email</code> en correo de miembros, <code>off</code> en slug y URL de logo.</li>
+      <li>Nuevo <code>scripts/qa_madre_focus.mjs</code> (7 comprobaciones: teclado, búsqueda, móvil y Escape) como regresión del fix de accesibilidad.</li>
+      <li>No se tocó <code>server.mjs</code>, <code>platform/</code> ni datos: sin refactors masivos y sin cambios de API.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span>Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes</th><th>Después</th><th>Delta</th></tr></thead>
+      <tbody>
+        <tr><td><code>assets/admin-console.js</code> — líneas</td><td class="mono">636</td><td class="mono">654</td><td class="ok">+18 (+2,8%)</td></tr>
+        <tr><td><code>assets/admin-console.js</code> — bytes</td><td class="mono">38.960</td><td class="mono">39.978</td><td class="ok">+1.018 (+2,6%)</td></tr>
+        <tr><td><code>madre/app.html</code> — bytes</td><td class="mono">23.043</td><td class="mono">23.186</td><td class="ok">+143 (+0,6%)</td></tr>
+        <tr><td>Funciones JS en <code>admin-console.js</code></td><td class="mono">33</td><td class="mono">33</td><td>0 eliminadas · 0 duplicadas</td></tr>
+        <tr><td>IDs duplicados en <code>madre/app.html</code></td><td class="mono">0</td><td class="mono">0</td><td>sin cambio</td></tr>
+        <tr><td>Variables CSS sin uso (4 hojas)</td><td class="mono">0</td><td class="mono">0</td><td>sin cambio</td></tr>
+        <tr><td>Comprobaciones automáticas verdes</td><td class="mono">24</td><td class="mono">31</td><td class="ok">+7 (regresión de foco)</td></tr>
+        <tr><td>Archivos nuevos de QA</td><td class="mono">0</td><td class="mono">1</td><td class="ok"><code>qa_madre_focus.mjs</code></td></tr>
+      </tbody>
+    </table>
+    <div class="bars" aria-label="Cambios de líneas: 34 añadidas, 16 eliminadas, 18 netas">
+      <div class="bar"><div>Líneas añadidas</div><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">+34</div></div>
+      <div class="bar"><div>Líneas eliminadas</div><div class="track"><div class="fill gray" style="width:47%"></div></div><div class="val">−16</div></div>
+      <div class="bar"><div>Líneas netas</div><div class="track"><div class="fill amber" style="width:53%"></div></div><div class="val">+18</div></div>
+      <div class="bar"><div>Comprobaciones verdes</div><div class="track"><div class="fill green" style="width:100%"></div></div><div class="val">31</div></div>
+      <div class="bar"><div>Defectos abiertos críticos</div><div class="track"><div class="fill gray" style="width:0%"></div></div><div class="val">0</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span>Métricas de mejora</h2>
+    <div class="grid">
+      <div class="card">
+        <b>Performance</b>
+        <ul class="muted">
+          <li>0 errores de consola y 0 peticiones fallidas en la demo de Madre.</li>
+          <li>41/41 módulos de la PWA cliente abren; 26/26 flujos E2E OK.</li>
+          <li>Sin recargas forzadas ni cambios de API: el foco se mueve sin re-render.</li>
+          <li>Sin lazy loading que añadir: la página es un shell; los logos ya llevan <code>width</code>/<code>height</code> y <code>decoding="async"</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Accesibilidad</b>
+        <ul class="muted">
+          <li>42/42 HTML con 0 problemas estructurales/a11y (estático).</li>
+          <li>6/6 comprobaciones de comportamiento de foco (nuevo).</li>
+          <li>0 IDs duplicados, 0 imágenes sin <code>alt</code>, skip link y <code>aria-current</code> intactos.</li>
+          <li>Foco visible y restaurado: teclado y móvil no quedan en nodos ocultos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Tamaño</b>
+        <ul class="muted">
+          <li>+1.161 bytes en 2 archivos de panel (+0,6% a +2,6%).</li>
+          <li>+18 líneas netas en JS, 18 insertions / 16 deletions en el diff.</li>
+          <li>Sin dependencias nuevas ni peso de runtime añadido.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Datos y consistencia</b>
+        <ul class="muted">
+          <li>52/52 JSON del repo válidos; 0 inválidos y 0 huérfanos.</li>
+          <li>Catálogo v3 intacto: 10 suites · 41 tools · 6 extras · 3 reglas de cobro.</li>
+          <li>37/37 JSON del repo parseables en la última re-verificación de datos (15:29).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🧪</span>Compuerta de verificación (ejecutada en terminal)</h2>
+    <table>
+      <thead><tr><th>Compuerta</th><th>Comando</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Tests unitarios/E2E</td><td class="mono">node --test tests/*.test.mjs</td><td class="ok">555 pass · 0 fail · 12,2 s</td></tr>
+        <tr><td>Módulos PWA (demo)</td><td class="mono">node scripts/qa_app_all_modules.mjs</td><td class="ok">41/41 · 44 checks · 0 fallos</td></tr>
+        <tr><td>Flujos PWA (demo)</td><td class="mono">node scripts/qa_app_flows.mjs</td><td class="ok">26/26 · 27 checks · 0 fallos</td></tr>
+        <tr><td>Paneles de Madre (demo)</td><td class="mono">node scripts/qa_madre_views.mjs</td><td class="ok">24/24 · 0 errores de consola</td></tr>
+        <tr><td>Foco accesible (nuevo)</td><td class="mono">node scripts/qa_madre_focus.mjs</td><td class="ok">7/7 · 0 fallos · 0 errores</td></tr>
+        <tr><td>HTML / accesibilidad</td><td class="mono">python3 scripts/qa_html_all.py · qa_a11y.py</td><td class="ok">42/42 · 0 problemas</td></tr>
+        <tr><td>Sintaxis JS/MJS</td><td class="mono">node --check (353 archivos)</td><td class="ok">353/353 · 0 errores</td></tr>
+        <tr><td>JSON / referencias</td><td class="mono">python3 scripts/qa_json_all.py · qa_refs_datos.py</td><td class="ok">52/52 válidos · 0 huérfanos</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span>Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="head">A) Rama secundaria <span class="badge red">recomendada</span></div>
+        <div class="desc"><code>feature/ppa-2026-12-25</code> ya existe con 2 commits (fix de foco/autocomplete + regresión). Se fusiona a <code>main</code> solo tras la decisión de release. Reversible con <code>git revert</code>.</div>
+      </div>
+      <div class="opt">
+        <div class="head">B) Sobrescribir directamente</div>
+        <div class="desc">No recomendado: <code>main</code> está 18 commits detrás y HEAD 187 adelante; un push directo mezcla el release con el PPA y dificulta el revert.</div>
+      </div>
+      <div class="opt">
+        <div class="head">C) Solo reporte</div>
+        <div class="desc">Se dejan los 2 commits sin fusionar y se documenta el hallazgo. Útil si Julio prefiere no tocar código hasta la siguiente ventana de release.</div>
+      </div>
+      <div class="opt">
+        <div class="head">D) Ejecutar parcialmente</div>
+        <div class="desc">Aplicar solo <code>86c3884</code> (foco + guards + autocomplete) y mantener el script de QA en working tree; o solo el <code>autocomplete</code>. Menos cobertura, mismo riesgo bajo.</div>
+      </div>
+    </div>
+    <div class="note"><b>Decisión aparte (no tocada por PPA):</b> la desalineación de ramas (HEAD 187 commits sobre <code>origin/main</code>, 18 commits de <code>main</code> no incluidos) requiere una decisión de release/fusión. El PPA no fusiona ni publica nada.</div>
+  </section>
+
+  <div class="foot">
+    <span>PPA v2.0 · 2026-12-25 15:45 CDMX · commit <code>8e763ce</code> · rama <code>feature/ppa-2026-12-25</code></span>
+    <span>0 problemas críticos abiertos · 3 corregidos · 1 riesgo de despliegue documentado</span>
+  </div>
+
+</div>
+</body>
+</html>
