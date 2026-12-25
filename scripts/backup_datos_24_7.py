@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 
 ROOT = "C:/Users/julii/hubie"
 BACKUP = os.path.join(ROOT, "data", "backup")
@@ -59,8 +59,10 @@ def jsons_under(dirpath):
 
 def main():
     now = datetime.now()
+    utcnow = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%d")
     line = now.strftime("%H:%M")
+    utc_line = utcnow.strftime("%H:%M")
     problemas = []
 
     # 1. JSON del repo (excluye node_modules/.git)
@@ -122,7 +124,7 @@ def main():
 
     # 5. Arquivo de respaldo del catálogo completo
     diag = {
-        "fecha_utc": now.strftime("%Y-%m-%d %H:%M UTC"),
+        "fecha_utc": utcnow.strftime("%Y-%m-%d %H:%M UTC"),
         "fecha_cdmx": now.strftime("%Y-%m-%d %H:%M CDMX"),
         "json_repo": {"total": len(repo_jsons), "validos": len(repo_jsons) - len(invalides_repo),
                       "invalidos": invalides_repo},
@@ -139,15 +141,15 @@ def main():
         json.dump(diag, fh, ensure_ascii=False, indent=2)
 
     # 6. Resumen diario
+    estado = "✅ Datos OK" if not problemas else "❌ Hallazgos"
     lineas = [
         "# Respaldo Hubie SaaS — %s" % stamp,
         "",
-        "**Verificación:** %s CDMX / %s UTC (datos) · Estado: %s",
+        "**Verificación:** %s CDMX / %s UTC (datos) · Estado: %s" % (line, utc_line, estado),
         "",
         "## Resumen ejecutivo",
         "",
     ]
-    estado = "✅ Datos OK" if not problemas else "❌ Hallazgos"
     lineas.append("- %s — %d JSON del repo parseables (%d inválidos); catálogo v%d sin duplicados ni referencias huérfanas." %
                   (estado, len(repo_jsons) - len(invalides_repo), len(invalides_repo), cat.get("version")))
     lineas.append("- 📊 **Catálogo vigente:** %d suites (S001–S%03d), %d tools, %d extras, %d reglas de cobro." %
@@ -184,7 +186,7 @@ def main():
                   (cat.get("version"), len(suites), len(tools), len(extras), reglas))
     lineas.append("| SHA-256 catálogo | `%s…` |" % cat_sha[:12])
     lineas.append("")
-    lineas.append("Respaldo ejecutado a las %s CDMX (%s UTC)." % (line, now.strftime("%H:%M")))
+    lineas.append("Respaldo ejecutado a las %s CDMX (%s UTC)." % (line, utc_line))
     # Si ya existe el resumen del día, se conserva y se añade una sección nueva;
     # el detalle completo va a un archivo con hora.
     daily = os.path.join(BACKUP, "%s_resumen.md" % stamp)
