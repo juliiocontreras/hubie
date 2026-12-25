@@ -1,0 +1,45 @@
+{
+  "fecha_utc": "2026-12-25 09:20 UTC",
+  "fecha_local": "2026-12-25 09:20 CDMX",
+  "tipo": "verificacion_datos",
+  "json_repo": {
+    "total": 50,
+    "validos": 50,
+    "invalidos": 0
+  },
+  "catalogo_vigente": {
+    "version": 3,
+    "moneda": "MXN",
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256_16": "51e3436ad3b5cf35"
+  },
+  "legados": {
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46,
+    "servicios.json": 10,
+    "extras.json": 6,
+    "insumos.json": 15,
+    "reglas-cobro.json": 5
+  },
+  "referencias": {
+    "suite_a_tool": 103,
+    "suite_a_tool_orphans": 0,
+    "tool_a_suite": 200,
+    "tool_a_suite_orphans": 0,
+    "tools_extras_a_suite": 145,
+    "tools_extras_a_suite_orphans": 0,
+    "duplicados_id": 0
+  },
+  "copias": {
+    "dated_snapshot_2026-12-25": 10,
+    "legados_vs_snapshot": "7/7 identicos",
+    "catalogo_vigente_vs_copias": "4/4 identicos (assets, worker, snapshot diario, 2026-12-25_catalog.json)"
+  },
+  "errores": [],
+  "archivos_criticos_faltantes": [],
+  "ok": true
+}
