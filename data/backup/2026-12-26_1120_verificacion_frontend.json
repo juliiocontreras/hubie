@@ -1,0 +1,50 @@
+{
+  "fecha_utc": "2026-12-26 17:20 UTC",
+  "fecha_cdmx": "2026-12-26 11:20 CDMX",
+  "frontend": {
+    "madre_app_html": {
+      "bytes": 23186,
+      "html_errors": 0,
+      "duplicate_ids": 0,
+      "missing_assets": 0,
+      "img_sin_alt": 0,
+      "lang": "es",
+      "viewport": "presente",
+      "inline_scripts_js_ok": true
+    },
+    "app_index_html": {
+      "bytes": 14683,
+      "html_errors": 0,
+      "duplicate_ids": 0,
+      "missing_assets": 0,
+      "img_sin_alt": 0,
+      "lang": "es",
+      "viewport": "presente",
+      "inline_scripts_js_ok": true
+    },
+    "copias_worker_public": {
+      "madre_app_idéntica": true,
+      "app_index_idéntica": true
+    },
+    "js_assets_sintaxis": {
+      "archivos_checkeados": 54,
+      "con_errores": 0
+    },
+    "manifest": "madre/manifest.webmanifest válido",
+    "service_worker": "madre/sw.js syntax OK"
+  },
+  "tests": {
+    "ejecutados": 555,
+    "pasados": 555,
+    "fallidos": 0
+  },
+  "estructura": {
+    "madre_index_html": "ausente por decisión de dead-code cleanup (2026-11-13); tests/deadcode-cleanup.test.mjs lo prohíbe",
+    "template_index_html": "ausente por decisión de dead-code cleanup; sustituta vigente app/index.html",
+    "webapp_nextjs": "ausente; eliminado en 68b8134, arquitectura Workers+Turso vigente",
+    "data_root": "solo backup/; JSON históricos en data/backup/legados",
+    "directorios_vacios": ["madres/template"]
+  },
+  "problemas": [],
+  "ok": true
+}
