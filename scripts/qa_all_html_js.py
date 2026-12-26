@@ -103,7 +103,7 @@ report={"html":[], "js":[]}
 n=0
 for p in sorted(html_files):
     rel=os.path.relpath(p,ROOT)
-    if rel.startswith("presentaciones/"):  # artefactos de sesión, fuera del alcance
+    if rel.replace("\\", "/").startswith("presentaciones/"):  # artefactos de sesión, fuera del alcance
         continue
     n+=1
     probs=check_html(p)
