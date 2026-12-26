@@ -62,12 +62,17 @@ export async function renderCommissions(ctx){
  }
  form.addEventListener('submit',async event=>{
   event.preventDefault();
-  await ctx.api(base+'/rules',{method:'POST',body:JSON.stringify({scope:fields.scope.input.value,memberUserId:fields.memberUserId.input.value||undefined,catalogItemId:fields.catalogItemId.input.value||undefined,percentBp:Number(fields.percentBp.input.value),active:true})});
-  await reload();
+  const scope=fields.scope.input.value;
+  const payload={scope,percentBp:Number(fields.percentBp.input.value),active:true};
+  if(scope==='member')payload.memberUserId=fields.memberUserId.input.value||undefined;
+  if(scope==='product')payload.catalogItemId=fields.catalogItemId.input.value||undefined;
+  try{await ctx.api(base+'/rules',{method:'POST',body:JSON.stringify(payload)});}
+  catch(e){ctx.notice('No se pudo crear la regla: '+e.message,true);return;}
+  ctx.notice('Regla de comisión creada.');await reload();
  },{signal:ctx.signal});
  calcForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  const result=await ctx.api(base+'/calculate',{method:'POST',body:JSON.stringify({from:calcFields.from.input.value,to:calcFields.to.input.value})});
+  let result;try{result=await ctx.api(base+'/calculate',{method:'POST',body:JSON.stringify({from:calcFields.from.input.value,to:calcFields.to.input.value})});}catch(e){ctx.notice('No se pudieron calcular las comisiones: '+e.message,true);return;}
   alert(result.created+' comisiones generadas en el periodo.');
   await reload();
  },{signal:ctx.signal});

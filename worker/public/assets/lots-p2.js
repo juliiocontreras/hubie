@@ -1,8 +1,6 @@
 // T011 Lotes y caducidades. Trazabilidad por lote ligada al inventario (C005):
 // lote, cantidad y caducidad, con estado calculado (caducado, próximo a
-// caducar, vigente). Las alertas se listan aquí; la escritura en
-// tenant_notifications está pendiente porque esa tabla la posee el frente
-// search y aún no existe en esta copia.
+// caducar, vigente). Las alertas se listan aquí.
 import {field,line,button,container} from './app-workflows.js';
 export async function renderLots(ctx){
  const base='/api/app/'+encodeURIComponent(ctx.config.tenant.slug)+'/workflows/lots';
@@ -21,7 +19,7 @@ export async function renderLots(ctx){
  const save=button('Registrar lote','btn btn-primary');save.type='submit';
  form.append(save);
  editor.append(line('Lotes y caducidades','group-label'),form);
- const alertsNote=line('Alertas de caducidad: se listan los lotes caducados y próximos a caducar. La notificación automática en tenant_notifications está pendiente (tabla del frente search).','group-label');
+ const alertsNote=line('Alertas de caducidad: aquí se listan los lotes caducados y los próximos a caducar.','group-label');
  host.replaceChildren(stats);
  if(canWrite)host.append(editor);
  host.append(alertsNote,list);
@@ -50,8 +48,10 @@ export async function renderLots(ctx){
  }
  form.addEventListener('submit',async event=>{
   event.preventDefault();
-  await ctx.api(base,{method:'POST',body:JSON.stringify({itemId:fields.itemId.input.value,lotCode:fields.lotCode.input.value,quantity:Number(fields.quantity.input.value),expiresAt:fields.expiresAt.input.value||null,receivedOn:fields.receivedOn.input.value||null})});
-  form.reset();await reload();
+  if(!fields.itemId.input.value){ctx.notice('Elige un ítem de inventario para registrar el lote.',true);fields.itemId.input.focus();return;}
+  try{await ctx.api(base,{method:'POST',body:JSON.stringify({itemId:fields.itemId.input.value,lotCode:fields.lotCode.input.value,quantity:Number(fields.quantity.input.value),expiresAt:fields.expiresAt.input.value||null,receivedOn:fields.receivedOn.input.value||null})});}
+  catch(e){ctx.notice('No se pudo registrar el lote: '+e.message,true);return;}
+  ctx.notice('Lote registrado.');form.reset();await reload();
  },{signal:ctx.signal});
  await reload();
 }

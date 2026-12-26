@@ -50,7 +50,7 @@ export async function renderLoyalty(ctx){
    const card=container('card-soft');
    card.append(line(c.name+(c.company?' · '+c.company:''),'group-label'),line(c.points+' puntos','stat-number'));
    if(canWrite){
-    const earn=button('Otorgar puntos por cobro');earn.addEventListener('click',async()=>{const paymentId=prompt('ID del cobro confirmado (tenant_collections) para este cliente:');if(!paymentId)return;const result=await ctx.api(base+'/earn/'+encodeURIComponent(paymentId),{method:'POST',body:'{}'});alert(result.awarded+' puntos otorgados. Saldo: '+result.balance);await reload();},{signal:ctx.signal});
+    const earn=button('Otorgar puntos por cobro');earn.addEventListener('click',async()=>{const paymentId=prompt('Folio del cobro confirmado de este cliente:');if(!paymentId)return;try{const result=await ctx.api(base+'/earn/'+encodeURIComponent(paymentId),{method:'POST',body:'{}'});ctx.notice(result.awarded+' puntos otorgados. Saldo: '+result.balance);await reload();}catch(e){ctx.notice('No se pudieron otorgar los puntos: '+e.message,true);}},{signal:ctx.signal});
     card.append(earn);
    }
    list.append(card);
@@ -62,10 +62,10 @@ export async function renderLoyalty(ctx){
    list.append(card);
   }
  }
- form.addEventListener('submit',async event=>{event.preventDefault();await ctx.api(base+'/config',{method:'PATCH',body:JSON.stringify({pointsPerPeso:Number(fields.pointsPerPeso.input.value),pointValueCents:Number(fields.pointValueCents.input.value),minRedeemPoints:Number(fields.minRedeemPoints.input.value),active:true})});await reload();},{signal:ctx.signal});
+ form.addEventListener('submit',async event=>{event.preventDefault();try{await ctx.api(base+'/config',{method:'PATCH',body:JSON.stringify({pointsPerPeso:Number(fields.pointsPerPeso.input.value),pointValueCents:Number(fields.pointValueCents.input.value),minRedeemPoints:Number(fields.minRedeemPoints.input.value),active:true})});ctx.notice('Reglas de lealtad guardadas.');await reload();}catch(e){ctx.notice('No se pudieron guardar las reglas: '+e.message,true);}},{signal:ctx.signal});
  redeemForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  const result=await ctx.api(base+'/redeem',{method:'POST',body:JSON.stringify({clientId:redeemFields.clientId.input.value,points:Number(redeemFields.points.input.value),note:redeemFields.note.input.value})});
+  let result;try{result=await ctx.api(base+'/redeem',{method:'POST',body:JSON.stringify({clientId:redeemFields.clientId.input.value,points:Number(redeemFields.points.input.value),note:redeemFields.note.input.value})});}catch(e){ctx.notice('No se pudo aplicar el canje: '+e.message,true);return;}
   alert('Canje aplicado: '+result.redeemed+' puntos = '+money(result.valueCents)+'. Saldo: '+result.balance);
   await reload();
  },{signal:ctx.signal});

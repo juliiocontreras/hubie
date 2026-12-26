@@ -53,7 +53,7 @@ export async function renderSignatures(ctx){
   event.preventDefault();
   if(!hasInk){alert('Dibuja tu firma en el recuadro antes de guardar.');return;}
   if(!consentBox.checked){alert('Marca el consentimiento para firmar.');return;}
-  const created=await ctx.api(base,{method:'POST',body:JSON.stringify({targetType:fields.targetType.input.value,targetId:fields.targetId.input.value,signerName:fields.signerName.input.value,signerEmail:fields.signerEmail.input.value||undefined,consentAccepted:true,signatureData:canvas.toDataURL('image/png')})});
+  let created;try{created=await ctx.api(base,{method:'POST',body:JSON.stringify({targetType:fields.targetType.input.value,targetId:fields.targetId.input.value,signerName:fields.signerName.input.value,signerEmail:fields.signerEmail.input.value||undefined,consentAccepted:true,signatureData:canvas.toDataURL('image/png')})});}catch(e){ctx.notice('No se pudo guardar la firma: '+e.message,true);return;}
   alert('Firma guardada. Hash SHA-256: '+created.signature.signatureHash);
   pad.clearRect(0,0,canvas.width,canvas.height);hasInk=false;form.reset();await reload();
  },{signal:ctx.signal});

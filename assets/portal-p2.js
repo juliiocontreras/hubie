@@ -36,7 +36,7 @@ export async function renderPortal(ctx){
    const card=container('card-soft');
    card.append(line(a.clientName+' · '+a.email,'group-label'),line('Estatus: '+a.status+(a.lastLoginAt?' · último acceso '+a.lastLoginAt:''),'stat-label'));
    if(canWrite&&a.status!=='revoked'){
-    const revoke=button('Revocar acceso');revoke.addEventListener('click',async()=>{await ctx.api(base+'/'+a.id,{method:'DELETE'});await reload();},{signal:ctx.signal});
+    const revoke=button('Revocar acceso');revoke.addEventListener('click',async()=>{try{await ctx.api(base+'/'+a.id,{method:'DELETE'});ctx.notice('Acceso revocado.');await reload();}catch(e){ctx.notice('No se pudo revocar: '+e.message,true);}},{signal:ctx.signal});
     card.append(revoke);
    }
    list.append(card);
@@ -45,7 +45,7 @@ export async function renderPortal(ctx){
    const card=container('card-soft');
    card.append(line(r.clientName+' · '+r.subject,'group-label'),line(r.message,'stat-label'),line('Estatus: '+r.status+' · '+r.createdAt,'stat-label'));
    if(canWrite&&r.status!=='closed'){
-    const close=button('Marcar cerrada');close.addEventListener('click',async()=>{await ctx.api(base+'/requests/'+r.id,{method:'PATCH',body:JSON.stringify({status:'closed'})});await reload();},{signal:ctx.signal});
+    const close=button('Marcar cerrada');close.addEventListener('click',async()=>{try{await ctx.api(base+'/requests/'+r.id,{method:'PATCH',body:JSON.stringify({status:'closed'})});await reload();}catch(e){ctx.notice('No se pudo cerrar la solicitud: '+e.message,true);}},{signal:ctx.signal});
     card.append(close);
    }
    list.append(card);
@@ -53,7 +53,8 @@ export async function renderPortal(ctx){
  }
  form.addEventListener('submit',async event=>{
   event.preventDefault();
-  const created=await ctx.api(base,{method:'POST',body:JSON.stringify({clientId:fields.clientId.input.value,email:fields.email.input.value||undefined})});
+  if(!fields.clientId.input.value){ctx.notice('Elige un cliente para crear su acceso al portal.',true);fields.clientId.input.focus();return;}
+  let created;try{created=await ctx.api(base,{method:'POST',body:JSON.stringify({clientId:fields.clientId.input.value,email:fields.email.input.value||undefined})});}catch(e){ctx.notice('No se pudo crear el acceso: '+e.message,true);return;}
   const card=container('card-soft');
   card.append(line('Enlace de activación (muéstralo una sola vez)','group-label'));
   const link=document.createElement('a');link.href=created.activationUrl;link.textContent=created.activationUrl;link.target='_blank';link.rel='noopener';
