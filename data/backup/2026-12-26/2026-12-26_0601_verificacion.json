@@ -1,0 +1,199 @@
+{
+  "fecha_utc": "2026-12-26T12:01:56.420Z",
+  "estado": "OK",
+  "json_repo": {
+    "total": 79,
+    "validos": 79,
+    "invalidos": []
+  },
+  "catalogo": {
+    "ruta": "assets/catalog.json",
+    "version": 3,
+    "complete": false,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+    "ids_duplicados": {
+      "suites": 0,
+      "tools": 0
+    },
+    "referencias_huerfanas": [],
+    "copias_con_mismo_sha": 4
+  },
+  "snapshot_2026_12_26": {
+    "suites.json": {
+      "bytes": 6442,
+      "sha": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706",
+      "valido": true
+    },
+    "tools.json": {
+      "bytes": 9152,
+      "sha": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a",
+      "valido": true
+    },
+    "tools_extras.json": {
+      "bytes": 15100,
+      "sha": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3",
+      "valido": true
+    },
+    "servicios.json": {
+      "bytes": 2387,
+      "sha": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85",
+      "valido": true
+    },
+    "extras.json": {
+      "bytes": 1379,
+      "sha": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91",
+      "valido": true
+    },
+    "insumos.json": {
+      "bytes": 4464,
+      "sha": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b",
+      "valido": true
+    },
+    "reglas-cobro.json": {
+      "bytes": 662,
+      "sha": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87",
+      "valido": true
+    },
+    "catalog.json": {
+      "bytes": 11491,
+      "sha": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+      "valido": true
+    },
+    "manifest.json": {
+      "bytes": 2563,
+      "sha": "24f165df655b50f1c10d17381dd99815976f70eca9efb2321e8e08dbb36129a1",
+      "valido": true
+    }
+  },
+  "legados": {
+    "suites.json": {
+      "bytes": 6442,
+      "sha": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706",
+      "valido": true
+    },
+    "tools.json": {
+      "bytes": 9152,
+      "sha": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a",
+      "valido": true
+    },
+    "tools_extras.json": {
+      "bytes": 15100,
+      "sha": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3",
+      "valido": true
+    },
+    "servicios.json": {
+      "bytes": 2387,
+      "sha": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85",
+      "valido": true
+    },
+    "extras.json": {
+      "bytes": 1379,
+      "sha": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91",
+      "valido": true
+    },
+    "insumos.json": {
+      "bytes": 4464,
+      "sha": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b",
+      "valido": true
+    },
+    "reglas-cobro.json": {
+      "bytes": 662,
+      "sha": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87",
+      "valido": true
+    }
+  },
+  "manifest": {
+    "entidades": 8,
+    "chequeo": [
+      {
+        "destino": "suites.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 14,
+        "entidades_reales": 14
+      },
+      {
+        "destino": "tools.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 30,
+        "entidades_reales": 30
+      },
+      {
+        "destino": "tools_extras.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 46,
+        "entidades_reales": 46
+      },
+      {
+        "destino": "servicios.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 10,
+        "entidades_reales": 10
+      },
+      {
+        "destino": "extras.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 6,
+        "entidades_reales": 6
+      },
+      {
+        "destino": "insumos.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 15,
+        "entidades_reales": 15
+      },
+      {
+        "destino": "reglas-cobro.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": 5,
+        "entidades_reales": 5
+      },
+      {
+        "destino": "catalog.json",
+        "existe": true,
+        "bytes_ok": true,
+        "sha_ok": true,
+        "entidades_declaradas": "version 3",
+        "entidades_reales": 10
+      }
+    ]
+  },
+  "conteos": {
+    "snapshot": {
+      "suites": 14,
+      "tools": 30,
+      "tools_extras": 46,
+      "servicios": 10,
+      "extras": 6,
+      "insumos": 15,
+      "reglas-cobro": 5
+    },
+    "legados": {
+      "suites": 14,
+      "tools": 30,
+      "tools_extras": 46,
+      "servicios": 10,
+      "extras": 6,
+      "insumos": 15,
+      "reglas-cobro": 5
+    }
+  },
+  "problemas": []
+}
