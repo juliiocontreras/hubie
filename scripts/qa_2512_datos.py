@@ -77,5 +77,12 @@ def ids_dir(name):
     return ids(rows(json.load(open(p, encoding="utf-8"))))
 print("  suites VIVO-legados:", sorted(ids_dir("suites.json") - ids_dir(os.path.join("..", "legados", "suites.json"))) or "0")
 print("  tools VIVO-legados:", sorted(ids_dir("tools.json") - ids_dir(os.path.join("..", "legados", "tools.json"))) or "0")
+live_suites = rows(json.load(open(os.path.join(CUR, "suites.json"), encoding="utf-8")))
+print("  últimas suites del backup:")
+for s in live_suites[-6:]:
+    print("   ", s.get("id"), "|", s.get("nombre") or s.get("name"), "| tools:", len(s.get("tools") or []))
+cat_suites = ids(cat.get("suites", []))
+print("  suites del backup no en catálogo:", sorted(ids_dir("suites.json") - cat_suites) or "0")
+print("  suites del catálogo no en backup:", sorted(cat_suites - ids_dir("suites.json")) or "0")
 
 sys.exit(0 if not bad else 1)
