@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Valida TODOS los JSON de data/backup (recursivo) y los catálogos del worker."""
 import json, os, sys
+from datetime import datetime
 
 ROOT = "C:/Users/julii/hubie"
 REPORT = os.path.join(ROOT, "data", "backup", "qa_json_all.json")
@@ -32,7 +33,7 @@ for f in ["assets/catalog.json", "worker/public/assets/catalog.json"]:
     else:
         problemas.append("falta %s" % f)
 
-out = {"fecha": "2026-12-25", "json_validos": len(info), "problemas": problemas,
+out = {"fecha": datetime.now().strftime("%Y-%m-%d"), "json_validos": len(info), "problemas": problemas,
        "ok": not problemas}
 os.makedirs(os.path.dirname(REPORT), exist_ok=True)
 with open(REPORT, "w", encoding="utf-8") as fh:
