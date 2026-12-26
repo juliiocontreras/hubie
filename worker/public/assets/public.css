@@ -4,49 +4,21 @@
 :root{--ink:#16123a;--ink-soft:#5b5872;--purple:#6d1df2;--lav:#f1eafd;--lav-2:#e7dcfc;--line:#e9e4f7}
 *{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
 body{font-family:Nunito,sans-serif;color:var(--ink);background:#fff}
-.hubie-experience{font-family:Nunito,sans-serif;background:#fff;color:var(--ink)}
-.hubie-experience h1,.hubie-experience h2,.hubie-experience h3{font-family:Nunito,sans-serif}
-h1,.h-hero,.hx-hero h1{font-size:clamp(36px,6vw,64px);line-height:1.06;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-h1 .h1-accent,.hx-hero h1 .h1-accent{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:var(--purple);color:var(--purple)}
-h2,.hx-heading h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h1,.h-hero{font-size:clamp(36px,6vw,64px);line-height:1.06;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+h1 .h1-accent{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:var(--purple);color:var(--purple)}
+h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 p,li{text-align:left}
 /* Hero claro como el inicio: tinta sobre blanco/lavanda, foto manda */
 .hero{background:#fff}
-.hx-hero{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border:0;border-radius:22px;box-shadow:none;min-height:0;margin:16px clamp(12px,2.6vw,44px) 0}
-.hx-hero:before,.hx-hero:after{display:none}
-.hx-hero p{color:var(--ink-soft);font-weight:600}
-.hx-kicker{color:var(--purple)}
-.hx-kicker:before{background:var(--purple)}
-.hx-button{background:var(--purple);color:#fff!important;border:0;border-radius:14px;box-shadow:0 12px 26px #6d1df240}
-.hx-button--outline{background:#fff;color:var(--purple)!important;border:1px solid var(--lav-2);box-shadow:none}
-.hx-orb{background:linear-gradient(135deg,#7c5cfc,#a855f7 50%,#ec4899)}
-.hx-chip{background:#f3ecfe;color:var(--ink);border:0;box-shadow:0 10px 24px #16123a1f}
 .btn--primary{background:var(--purple);border-radius:14px;box-shadow:0 12px 26px #6d1df240}
-.hx-form button{background:var(--purple);border-radius:14px}
-.hx-banner{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border-radius:22px}
-.hx-banner p{color:var(--ink-soft)}
-.hx-banner .hx-button{background:var(--purple);color:#fff!important}
-.hx-contact__aside{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink)}
-.hx-contact__aside p{color:var(--ink-soft)}
-.hx-step b{background:#fff;color:var(--purple)}
-.hx-feature,.hx-tile,.hx-form{border:1px solid var(--line);border-radius:20px;box-shadow:none}
-.hx-feature{background:linear-gradient(135deg,var(--lav),#fff)}
-.hx-feature--sky{background:linear-gradient(135deg,#fdeaf4,#fdf2f8)}
-.hx-tile__icon{background:var(--lav);color:var(--purple)}
-.hx-eyebrow{color:var(--purple)}
-.hx-wrap{padding:48px 30px}
-@media(max-width:760px){.hx-wrap{padding:36px 16px}.hx-hero{margin:12px 12px 0;border-radius:20px}}
 /* Banda de foto reutilizando assets del inicio */
 .pb-photo{max-width:1200px;margin:26px auto 6px;padding:0 20px}
 .pb-photo figure{position:relative;margin:0}
 .pb-photo img{width:100%;height:clamp(240px,42vw,440px);object-fit:cover;border-radius:22px;display:block}
 .pb-photo figcaption{position:absolute;left:14px;bottom:14px;background:#f3ecfe;color:var(--ink);font-weight:800;font-size:15px;padding:9px 16px;border-radius:12px}
 @media(max-width:760px){.pb-photo{padding:0 16px}}
-body h1,body .h-hero,body .hc-intro h1,body .hero h1,body .hx-hero h1{font-size:clamp(36px,6vw,64px);line-height:1.06}
-body h2,body .hx-heading h2,body .hc-wrap h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12}
-.hx-feature--dark{background:linear-gradient(135deg,#16123a,#3b2a8f);color:#fff}
-.hx-feature--dark p{color:#e9e4ff}
-.hx-feature--dark h3,.hx-feature--dark a{color:#fff}
+body h1,body .h-hero,body .hc-intro h1,body .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.06}
+body h2,body .hc-wrap h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12}
 
 /* Foco visible AA (cola 2026-12-26) */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c5cfc;outline-offset:2px}

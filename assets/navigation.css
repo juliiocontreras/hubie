@@ -33,19 +33,12 @@ img,video,svg{max-width:100%}
 .site-header .logo__mark{width:32px;height:32px;flex:none}
 .site-header .logo__type{font-family:Nunito,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.055em;color:#16123a}
 .hubie-site-footer{background:#fff;border-top:1px solid #eceaf6;margin-top:24px}
-.hubie-footer-inner{padding:38px 20px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
-.hubie-footer-brand{font:800 22px Nunito,sans-serif;color:#16123a;text-decoration:none}
-.hubie-footer-inner nav{display:flex;flex-wrap:wrap;gap:14px}
-.hubie-footer-inner nav a{font:500 13px Nunito,sans-serif;color:#5b5872;text-decoration:none}
-.hubie-footer-inner nav a:hover{color:#5b34f0}
-.hubie-footer-inner small{color:#5b5872;font-size:12px}
-@media(max-width:600px){.hubie-footer-inner{align-items:flex-start;flex-direction:column;padding:28px 18px}.hubie-footer-inner nav{gap:12px 20px}}
 
 /* Layout normalization: predictable spacing, responsive grids and consistent hierarchy */
 :root{--maxw:1200px;--header-h:76px;--font:'Nunito',sans-serif}
 html{scroll-padding-top:96px}
 body{overflow-wrap:break-word}
-main,.hero,.hero__grid,.feature-split,.contact-grid{min-width:0}
+main,.hero,.hero__grid,.feature-split{min-width:0}
 .container{width:min(100% - 40px,1200px);max-width:1200px;padding-inline:0;margin-inline:auto}
 .site-header .container{width:min(100% - 40px,1200px)}
 .hubie-brand{display:flex;align-items:center;flex:0 0 auto;min-width:0;text-decoration:none}
@@ -62,13 +55,12 @@ p{max-width:100%}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{max-width:100%;white-space:normal;text-align:center;justify-content:center}
 img{height:auto}
-.mock,.laptop,.laptop__screen{max-width:100%}
-.contact-grid>*{min-width:0}
+.mock{max-width:100%}
 .form input,.form select,.form textarea{max-width:100%;min-width:0}
 .hubie-site-footer .container{max-width:1200px}
 @media(max-width:1180px){.hubie-header-cta{display:none}}
 @media(max-width:1050px){ .site-header .nav{min-height:60px}.hubie-brand img{width:134px}.hubie-menu-toggle{margin-left:auto}}
-@media(max-width:760px){.container,.site-header .container{width:calc(100% - 32px)}.hero__grid{gap:28px}.hero__cta .btn{width:100%}.h-hero{font-size:clamp(32px,9vw,48px)}.contact-grid{gap:24px}.form{padding:20px}}
+@media(max-width:760px){.container,.site-header .container{width:calc(100% - 32px)}.hero__grid{gap:28px}.hero__cta .btn{width:100%}.h-hero{font-size:clamp(32px,9vw,48px)}.form{padding:20px}}
 @media(max-width:440px){.hubie-brand img{width:116px}.site-header .nav{gap:8px}.hubie-menu-toggle{font-size:13px}}
 
 /* Hubie visual refresh: light, vibrant, accessible */
@@ -103,25 +95,22 @@ img{height:auto}
    Va en navigation.css porque enhanceHtml lo inyecta al
    final en todas las públicas.
    ============================================================ */
-.hero h1,.hx-hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em}
-main h2,.hx-heading h2,.hx-banner h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em}
-main h3,.hx-feature h3{font-size:clamp(19px,2vw,23px);line-height:1.25}
+.hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em}
+main h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em}
+main h3{font-size:clamp(19px,2vw,23px);line-height:1.25}
 .lead{font-weight:400;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.6;color:#4c4870}
-.hx-hero p,.hx-heading p{font-weight:400;line-height:1.6}
-.svc-card p,.tool p,.pillar p,.step p,.branch-card p,.hx-tile p,.rama p{
+.svc-card p,.tool p,.step p,.rama p{
  font-weight:400;color:#625e7a;line-height:1.55}
 section{padding:72px 0}
-.hx-wrap{padding-top:72px;padding-bottom:72px}
 .section-head{margin-bottom:40px}
 .container{padding-left:24px;padding-right:24px}
-.svc-card,.pillar,.hx-tile{padding:24px}
+.svc-card{padding:24px}
 .btn{border-radius:999px}
 @media(max-width:760px){
  section{padding:52px 0}
- .hx-wrap{padding:52px 20px}
  .container{padding-left:20px;padding-right:20px}
  .section-head{margin-bottom:30px}
- .svc-card,.pillar,.hx-tile{padding:20px}
+ .svc-card{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 .h-hero,.hc-intro h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em}
@@ -142,27 +131,21 @@ section{padding:72px 0}
    72/52 -> 48/36px y encabezado de sección 40/30 -> 24/18px,
    para que el H2 quede pegado a lo que encabeza.
    ============================================================ */
-main h2,.h-sec,.hx-heading h2,.hx-banner h2,.hc-stage h2,.hc-head h2,
-.hc-home-visual h2,.hc-image-story__copy h2{
+main h2,.h-sec,.hc-stage h2,.hc-head h2{
  font-size:clamp(23px,2.4vw,30px);line-height:1.18;letter-spacing:-.02em;
  max-width:28ch;margin-top:8px;margin-bottom:10px}
-main h3,.hx-feature h3{font-size:clamp(17px,1.6vw,20px);line-height:1.3}
+main h3{font-size:clamp(17px,1.6vw,20px);line-height:1.3}
 section{padding:48px 0}
-.hx-wrap{padding-top:48px;padding-bottom:48px}
 .hc-wrap{padding-top:28px;padding-bottom:48px}
 .section-head{max-width:600px;margin-bottom:24px}
 .section-head h2{margin:0 auto}
 .section-head .lead{margin-top:10px}
-.hx-heading{margin-bottom:22px}
-.hx-form h2{margin-bottom:14px}
 .hc-panel h2{font-size:20px;line-height:1.25;max-width:none;margin:0 0 12px}
 .hc-quote__summary h2{font-size:22px;line-height:1.25;max-width:none;margin:8px 0}
 @media(max-width:760px){
  section{padding:36px 0}
- .hx-wrap{padding:36px 20px}
  .hc-wrap{padding-top:22px;padding-bottom:36px}
  .section-head{margin-bottom:18px}
- .hx-heading{margin-bottom:16px}
 }
 
 /* Pie lavanda compartido, igual que el inicio (2026-12-23) */

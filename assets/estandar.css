@@ -10,7 +10,7 @@ body.std .hero{background:#fff;padding:6px 0 4px}
 body.std .hero::before{display:none}
 body.std .hero h1{margin:26px 0 14px;max-width:16ch}
 body.std .hero .lead{margin:0 0 22px}
-body.std .tag,body.std .hc-kicker,body.std .hx-kicker,body.std .hx-eyebrow{display:none}
+body.std .tag,body.std .hc-kicker{display:none}
 body.std .btn{border-radius:14px;padding:15px 26px;font-size:16px;font-weight:800;box-shadow:none}
 body.std .btn--primary{background:var(--purple);color:#fff;box-shadow:none}
 body.std .btn--primary:hover{background:var(--purple);box-shadow:none;transform:none}
@@ -25,19 +25,16 @@ body.std .h-sec{font-size:clamp(27px,4.4vw,40px);line-height:1.12;max-width:24ch
 body.std .lead{color:var(--ink-soft);font-weight:600;line-height:1.5}
 body.std .link-arrow{color:var(--purple)}
 /* Tarjetas lavanda suaves, iconos morados sobre blanco */
-body.std .rama,body.std .tool,body.std .svc-card,body.std .step,body.std .pillar,body.std .branch-card,body.std .card{background:var(--lav);border:0;border-radius:20px;box-shadow:none}
-body.std .rama:hover,body.std .branch-card:hover{transform:none;box-shadow:none}
+body.std .rama,body.std .tool,body.std .svc-card,body.std .step,body.std .card{background:var(--lav);border:0;border-radius:20px;box-shadow:none}
+body.std .rama:hover{transform:none;box-shadow:none}
 body.std .rama{padding:20px;gap:8px}
 body.std .rama p,body.std .svc-card p,body.std .tool p{color:var(--ink-soft);font-weight:600}
 body.std .tool{text-align:left;align-items:flex-start;padding:18px}
-body.std .ic,body.std .rama .ic,body.std .tool .ic,body.std .benefit .ic,body.std .step .ic,body.std .pillar .ic,body.std .branch-card .ic,body.std .svc-card__ic{background:#fff!important;color:var(--purple)!important}
+body.std .ic,body.std .rama .ic,body.std .tool .ic,body.std .benefit .ic,body.std .step .ic,body.std .svc-card__ic{background:#fff!important;color:var(--purple)!important}
 body.std .svc-card{padding:22px}
 body.std .mock{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:none}
 body.std .mock__bar{background:var(--lav)}
 body.std .stat{background:var(--lav)}
-body.std .mock__row{border-color:var(--line)}
-body.std .float-card{box-shadow:0 10px 24px #16123a1f;border-radius:12px;background:#f3ecfe}
-body.std .float-card .ic{background:#fff!important;color:var(--purple)!important}
 body.std .cta-banner{background:linear-gradient(120deg,var(--lav),#e2d4fd);color:var(--ink);border-radius:22px;padding:32px 30px;box-shadow:none;margin-bottom:40px}
 body.std .cta-banner p{color:var(--ink-soft);font-weight:600}
 body.std .cta-banner .btn{background:var(--purple);color:#fff}
@@ -69,7 +66,6 @@ body.std .hc-suite-explorer .hc-suite__icon,body.std .hc-sector-preview__icon{ba
 body.std .hc-suite-explorer .hc-suite__icon::before,body.std .hc-suite-explorer .hc-suite__icon::after,body.std .hc-sector-preview__icon::before,body.std .hc-sector-preview__icon::after{display:none}
 body.std .hc-suite__head b{font-family:Nunito,sans-serif;font-weight:900}
 body.std .hc-suite__more{color:var(--purple)}
-body.std .hc-suite__chips span{background:#fff}
 body.std .hc-suite__detail .hc-cta{border-radius:14px}
 body.std .hc-sector-preview{background:var(--lav);border:0;border-radius:22px;box-shadow:none}
 body.std .hc-sector-preview__device{border:0;border-radius:18px;box-shadow:none}

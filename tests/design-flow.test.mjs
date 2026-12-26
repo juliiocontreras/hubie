@@ -59,7 +59,7 @@ test('coherencia visual: sin texto azul, botones con gradiente firma', async () 
   assert.doesNotMatch(nav, /color:#365c84|color:#1e3b5f|color:#1e3b60|color:#243f5c|color:#3b597d/,
     'la navegación no debe tener texto azul oscuro');
   const styles = await read('../assets/styles.css');
-  assert.match(styles, /\.tag--blue\{background:#e9f0ff;color:#16123a\}/);
+  assert.match(styles, /\.tag--pink\{background:#fdeaf4;color:#d63384\}/);
   const compact = await read('../assets/compact.css');
   assert.match(compact, /\.hc-cta\{background:linear-gradient\(135deg,#7c5cfc 0%,#a855f7 45%,#ec4899 100%\)/,
     'el CTA del cotizador debe usar el gradiente firma, no el azul');

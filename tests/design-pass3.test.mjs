@@ -55,7 +55,7 @@ test('públicas: fondo sereno, tarjetas sólidas y cotizador parejo',async()=>{
  const styles=await read('assets/styles.css');
  const pass=styles.slice(styles.indexOf('DESIGN PASS 3'));
  assert.ok(pass.length>0,'existe la sección DESIGN PASS 3 pública');
- assert.match(pass,/\.branch-card[^{]*\{[^}]*background:#fff[^}]*backdrop-filter:none/,
+ assert.match(pass,/\.rama,\.svc-card,\.tool,\.step,\.form,\.mock\{[^}]*background:#fff[^}]*backdrop-filter:none/,
   'tarjetas públicas blanco sólido, sin cristal pesado');
  const compact=await read('assets/compact.css');
  const quote=compact.slice(compact.indexOf('DESIGN PASS 3'));

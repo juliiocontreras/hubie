@@ -35,7 +35,6 @@ function saveBlob(text,filename){
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 const paymentTermOptions=[['contado','Contado'],['credito_7','Crédito 7 días'],['credito_15','Crédito 15 días'],['credito_30','Crédito 30 días'],['credito_60','Crédito 60 días']];
-const methodOptions=[['efectivo','Efectivo'],['transferencia','Transferencia'],['tarjeta','Tarjeta']];
 
 export async function renderSuppliers(ctx){
  const path=baseFor(ctx,'suppliers'),host=document.getElementById('record-list');

@@ -27,7 +27,7 @@ test('upgrade general públicas: escala única y apoyo ligero',async()=>{
  const css=await read('assets/navigation.css');
  const pass=css.slice(css.indexOf('UPGRADE GENERAL'));
  assert.ok(pass.length>0,'existe la sección pública de upgrade general');
- assert.match(pass,/\.hero h1,\.hx-hero h1\{font-size:clamp\(34px,4\.2vw,52px\)/,
+ assert.match(pass,/\.hero h1\{font-size:clamp\(34px,4\.2vw,52px\)/,
   'un solo tamaño de H1 hero en todas las públicas');
  assert.match(pass,/\.lead\{font-weight:400/,
   'el texto de apoyo no compite en negrita con el título');
