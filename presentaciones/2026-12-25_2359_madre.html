@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-25 23:59</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:rgba(148,163,184,.16); --txt:#e8edf7; --muted:#9aa8c0;
+    --hubie:#E40613; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--txt); line-height:1.55;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.18), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(56,189,248,.12), transparent 55%);
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 60px; position:relative; z-index:1}
+  header.top{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; justify-content:space-between;
+    border:1px solid var(--line); background:linear-gradient(180deg,var(--card),var(--bg2));
+    border-radius:18px; padding:22px 24px; margin-bottom:22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700}
+  h1{font-size:clamp(24px,3.4vw,38px); line-height:1.15; margin:8px 0 6px; letter-spacing:-.02em}
+  h1 span{color:var(--hubie)}
+  .meta{color:var(--muted); font-size:14px}
+  .meta b{color:var(--txt)}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(34,197,94,.12);
+    border:1px solid rgba(34,197,94,.45); color:#bbf7d0; padding:8px 12px; border-radius:999px;
+    font-size:13px; font-weight:800; white-space:nowrap;
+  }
+  .badge .dot{width:9px; height:9px; border-radius:50%; background:var(--good); box-shadow:0 0 12px var(--good)}
+  .grid{display:grid; gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.22); margin-bottom:16px;
+  }
+  .card h2{font-size:19px; margin:0 0 10px; display:flex; gap:9px; align-items:center}
+  .card h3{font-size:15px; margin:16px 0 6px; color:#cfd8ea}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .kp{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(255,255,255,.02)}
+  .kp .label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700}
+  .kp .value{font-size:26px; font-weight:900; margin:4px 0 2px}
+  .kp .note{font-size:12px; color:var(--muted)}
+  .good .value{color:var(--good)} .warn .value{color:var(--warn)} .bad .value{color:var(--bad)} .info .value{color:var(--info)}
+  ul{margin:8px 0 0 18px; padding:0} li{margin:5px 0}
+  .pill{display:inline-block; font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .pill.ok{color:#bbf7d0; border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.10)}
+  .pill.obs{color:#fde68a; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.10)}
+  .pill.fix{color:#bfdbfe; border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.10)}
+  .pill.info{color:#e0e7ff; border-color:rgba(124,92,252,.45); background:rgba(124,92,252,.10)}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  .bar{height:10px; border-radius:999px; background:rgba(148,163,184,.16); overflow:hidden; min-width:120px}
+  .bar>span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--hubie),#ff6b6b)}
+  .bar.good>span{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .row{display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:13.5px; margin:9px 0}
+  .row .pct{font-variant-numeric:tabular-nums; font-weight:800; color:#bbf7d0}
+  .opts{display:grid; gap:12px; grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(255,255,255,.02)}
+  .opt .t{font-weight:900; font-size:15px; display:flex; gap:8px; align-items:center}
+  .opt .d{font-size:13px; color:var(--muted); margin-top:4px}
+  .opt.rec{border-color:rgba(34,197,94,.6); background:rgba(34,197,94,.07)}
+  .rec{margin-top:12px; border:1px solid rgba(34,197,94,.45); background:rgba(34,197,94,.08); border-radius:14px; padding:14px 16px; font-size:14px}
+  .rec b{color:#bbf7d0}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+  .okline{color:#bbf7d0}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+  footer{color:var(--muted); font-size:12.5px; margin-top:24px; border-top:1px solid var(--line); padding-top:14px}
+  code{background:rgba(148,163,184,.14); padding:1px 5px; border-radius:5px; font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="kicker">PPA v2.0 · Project Performance Auditor · barrida automática</div>
+      <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+      <div class="meta">
+        <b>Fecha/hora:</b> 25/12/2026 23:59 (CST, UTC-06:00) · <br>
+        <b>Commit:</b> <code>b12243d</code> · <b>Rama:</b> <code>feature/ppa-2026-12-25</code> · <br>
+        <b>Proyecto auditado:</b> Hubie SaaS — panel Madre (<code>madre/app.html</code> + <code>assets/admin-console.js</code>) y barrido global del repo · <b>Versión:</b> build 2026-12-25
+      </div>
+    </div>
+    <div class="badge"><span class="dot"></span> BARRIDA LIMPIA · 0 defectos de producto</div>
+  </header>
+
+  <section class="grid g4">
+    <div class="kp good"><div class="label">Defectos en producto</div><div class="value">0</div><div class="note">críticos, altos, medios y bajos</div></div>
+    <div class="kp good"><div class="label">Tests automatizados</div><div class="value">555/555</div><div class="note">0 fallos · 13.6 s</div></div>
+    <div class="kp good"><div class="label">JSON válidos</div><div class="value">65/65</div><div class="note">0 inválidos · 0 ids duplicados</div></div>
+    <div class="kp good"><div class="label">HTML de producto</div><div class="value">42/42</div><div class="note">0 ids duplicados · 0 tags abiertos</div></div>
+    <div class="kp good"><div class="label">JS/MJS sintaxis</div><div class="value">355/355</div><div class="note">0 errores con node --check</div></div>
+    <div class="kp good"><div class="label">Salud del repo</div><div class="value">OK</div><div class="note">working tree limpio · build sincronizado</div></div>
+    <div class="kp good"><div class="label">Imágenes</div><div class="value">40</div><div class="note">0,4 MB · 0 mayores a 300 KB</div></div>
+    <div class="kp info"><div class="label">Inventario analizado</div><div class="value">713</div><div class="note">6,60 MB · 101,461 líneas</div></div>
+  </section>
+
+  <section class="card">
+    <h2>🔍 Problemas encontrados</h2>
+    <p class="muted">Un hallazgo corregido en herramientas de QA y cuatro observaciones no bloqueantes fuera del camino crítico. No se modificó código de producto.</p>
+
+    <h3>1. Corregido — Falso positivo del QA en Windows <span class="pill fix">corregido</span></h3>
+    <p class="small"><code>scripts/qa_all_html_js.py</code> excluía <code>presentaciones/</code> con <code>rel.startswith("presentaciones/")</code>, pero en Windows <code>os.path.relpath</code> devuelve barras invertidas (<code>presentaciones\...</code>), así que la exclusión no funcionaba. Resultado: 4 presentaciones antiguas se auditaron como producto y aparecían 4 “rutas locales inexistentes” por menciones de texto a activos que sí existen.</p>
+    <p class="small"><b>Corrección:</b> normalizar la ruta con <code>rel.replace("\\", "/")</code> antes de comparar (commit <code>b12243d</code>). <b>Verificación:</b> el QA ahora reporta 42/42 HTML de producto con 0 problemas y 355/355 JS sin errores; <code>RESULTADO: OK</code>.</p>
+
+    <h3>2. Deuda técnica estética — 132 <code>!important</code> <span class="pill obs">observación</span></h3>
+    <p class="small">Repartidos en 18 CSS (<code>navigation.css</code> 12, <code>pwa-navigation.css</code> 7, <code>pwa-refined.css</code> 5, <code>styles.css</code> 4, <code>compact.css</code> 4, <code>experience.css</code> 3, <code>pwa-console.css</code> 2, <code>satisfaction-public.css</code> 1). No rompen layouts ni prioridades actuales; reducirlos requiere revisión por hoja y validación visual.</p>
+
+    <h3>3. Nombres de función repetidos — 342 <span class="pill obs">observación</span></h3>
+    <p class="small">Casi todas son copias build (<code>assets/</code> ↔ <code>worker/public/assets/</code>, idénticas por diseño) o fake DB de tests (<code>executeSql</code>/<code>executeBatch</code> en 15 simuladores). No es duplicación de producto: los nombres genéricos se reutilizan por ámbito.</p>
+
+    <h3>4. Imágenes sin <code>loading="lazy"</code> — 22 referencias <span class="pill obs">observación</span></h3>
+    <p class="small">Las 22 son 11 logotipos del encabezado/pie (duplicados en build), es decir, imágenes above the fold: lazearlas dañaría el LCP. Las 60 referencias tienen <code>width</code>/<code>height</code> (0,4 MB totales, 0 mayores a 300 KB), sin riesgo de CLS. El lazy restante (38) ya está aplicado.</p>
+
+    <h3>5. <code>document.write</code> en commerce — 2 copias <span class="pill obs">observación</span></h3>
+    <p class="small"><code>assets/operational-commerce.js</code> y su copia de build generan una ventana nueva con <code>document.write</code>, escapando el título. Funciona y es síncrono; sustituirlo por DOM es un cambio de mayor alcance sin beneficio medible, así que se dejó intacto.</p>
+
+    <h3>6. Working tree con artefactos sin commitear — 6 archivos <span class="pill fix">corregido</span></h3>
+    <p class="small">Había 3 JSON de verificación/respaldo y 3 scripts de QA sin commitear (2 de ellos temporales de inspección). Se commiteó el verificador y los respaldos (<code>a0ba71c</code>) y se eliminaron los temporales; el árbol quedó limpio y <code>health_check.py</code> pasa a <code>TODO OK</code>.</p>
+
+    <h3>Nota: catálogo 10 suites vs respaldo 14 suites <span class="pill info">intencional</span></h3>
+    <p class="small"><code>assets/catalog.json</code> v3 tiene 10 suites y 41 tools; <code>data/backup/legados</code> incluye S011–S014. <code>platform/catalog.mjs</code> indica expresamente que los precios no se derivan del catálogo legado, así que la diferencia es deliberada y no rompe clientes.</p>
+  </section>
+
+  <section class="card">
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <ul>
+      <li><b>1 corrección de QA:</b> ruta de exclusión de <code>presentaciones/</code> con barras invertidas en Windows (<code>scripts/qa_all_html_js.py</code>, commit <code>b12243d</code>). Elimina 4 falsos positivos y devuelve <code>OK</code>.</li>
+      <li><b>1 limpieza de árbol:</b> se commitearon 4 artefactos de respaldo/QA (3 JSON de verificación + <code>verificar_respaldo_251225.py</code>) y se eliminaron 2 scripts temporales de inspección (commits <code>a0ba71c</code>).</li>
+      <li><b>0 cambios de producto:</b> no había defecto que justifique tocar <code>madre/app.html</code>, <code>assets/admin-console.js</code> o el build. Cualquier parche habría introducido regresión sin contrapartida.</li>
+      <li><b>Verificación en vivo:</b> <code>madre/app.html?demo=1</code> carga con 0 errores de consola (2 empresas, 10 suites, 41 tools, 10 core) y <code>app/index.html?demo=1</code> navega a la vista Clientes con 0 errores (1 contacto, formulario, importación CSV, adjuntos y vínculos funcionales).</li>
+    </ul>
+    <p class="small muted">Medidas de control ejecutadas (verificación, no parches): <code>qa_all_html_js.py</code> OK, <code>qa_json.py</code> 65/65, <code>qa_2512_datos.py</code> 0 refs sin solución, <code>qa_2512_dupes.py</code> 0 duplicados, <code>node --test</code> 555/555, <code>health_check.py</code> TODO OK, build <code>assets/</code> ↔ <code>worker/public/assets/</code> idéntico, 36 migraciones Turso presentes.</p>
+  </section>
+
+  <section class="card">
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes (25/12 23:56)</th><th>Después (25/12 23:59)</th><th>Δ</th></tr></thead>
+      <tbody>
+        <tr><td>Resultado del QA HTML/JS</td><td>REVISAR (4 falsos positivos)</td><td class="okline">OK (0 problemas)</td><td>4 → 0</td></tr>
+        <tr><td>HTML de producto sin problemas</td><td>42 (no auditado por la exclusión)</td><td class="okline">42/42</td><td>0</td></tr>
+        <tr><td>JS/MJS con error de sintaxis</td><td>0/355</td><td class="okline">0/355</td><td>0</td></tr>
+        <tr><td>JSON válidos / total</td><td>65/65</td><td class="okline">65/65</td><td>0</td></tr>
+        <tr><td>Tests automatizados</td><td>555 pass</td><td class="okline">555 pass</td><td>0</td></tr>
+        <tr><td>Working tree</td><td>6 sin commitear</td><td class="okline">limpio</td><td>6 → 0</td></tr>
+        <tr><td>Defectos de producto abiertos</td><td>0</td><td class="okline">0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">No hay mejora forzada de producto: la única diferencia medible es la fiabilidad del propio QA y la limpieza del repositorio. La comparación es de control, no de parche inventado.</p>
+  </section>
+
+  <section class="card">
+    <h2>📈 Métricas de mejora</h2>
+    <div class="row"><span>Validez de JSON</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Sintaxis JS/MJS (node --check)</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Balance de tags HTML (producto)</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Tests automatizados verde</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Dimensiones en imágenes (sin CLS)</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Sincronía build assets ↔ worker/public</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Accesibilidad básica (ids/alt/href)</span><span class="pct">100%</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:100%"></span></div>
+    <div class="row"><span>Imágenes por encima de 300 KB</span><span class="pct">0</span></div><div class="bar good" style="margin-bottom:10px"><span style="width:0%"></span></div>
+    <p class="small muted" style="margin-top:12px">Rendimiento: 0,4 MB de imágenes, 0 mayores a 300 KB, 60/60 referencias con dimensiones. Accesibilidad: 0 ids duplicados, 0 alt faltantes y 0 href faltantes en producto. Tamaño: 6,60 MB y 101,461 líneas en el repo analizable.</p>
+  </section>
+
+  <section class="card">
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt">
+        <div class="t">🌿 A) Crear rama secundaria</div>
+        <div class="d">Crear <code>feature/PPA-2026-12-26</code> y aplicar allí el endurecimiento preventivo (revisión de los 132 <code>!important</code>, limpieza de <code>document.write</code> o reducción de duplicados de build). Se fusiona solo si Julio lo aprueba. Riesgo bajo; no toca producción.</div>
+      </div>
+      <div class="opt">
+        <div class="t">⚡ B) Sobrescribir directamente</div>
+        <div class="d">No hay producto que sobrescribir: esta barrida no modificó HTML/CSS/JS de producto. Solo aplica si se decide un cambio puntual y se acepta desplegar sin rama.</div>
+      </div>
+      <div class="opt rec">
+        <div class="t">📋 C) Solo reporte (recomendado)</div>
+        <div class="d">Dejar el repo tal cual: 0 defectos, 555/555 tests, build sincronizado, producción estable. El fix de QA ya está commiteado en la rama PPA y no afecta el despliegue. Es la opción conservadora y la que coincide con la evidencia.</div>
+      </div>
+      <div class="opt">
+        <div class="t">🎯 D) Ejecutar parcialmente</div>
+        <div class="d">Aplicar una acción concreta, por ejemplo reducir <code>!important</code> en <code>assets/navigation.css</code> (12 usos) o sustituir <code>document.write</code> en <code>operational-commerce.js</code>. Requiere elegir alcance y validación visual.</div>
+      </div>
+    </div>
+    <div class="rec"><b>Recomendación:</b> C por ahora (no hay defecto de producto). Si Julio quiere cerrar deuda técnica, A con alcance acotado en rama; D solo con un archivo y validación concreta.</div>
+  </section>
+
+  <section class="card">
+    <h2>✅ Verificación en vivo (navegador)</h2>
+    <div class="two">
+      <div>
+        <h3>Panel Madre — demo offline</h3>
+        <ul class="small">
+          <li>Ruta: <code>madre/app.html?demo=1</code> en <code>http://127.0.0.1:8765</code></li>
+          <li>Título: “Hubie Madre · Demostración sin conexión”</li>
+          <li>KPIs: 2 empresas, 10 suites, 41 tools, 10 herramientas Core</li>
+          <li>Navegación completa (9 vistas) y console sin errores</li>
+        </ul>
+      </div>
+      <div>
+        <h3>PWA cliente — demo offline</h3>
+        <ul class="small">
+          <li>Ruta: <code>app/index.html?demo=1</code></li>
+          <li>41 herramientas habilitadas, guía de primer uso y dashboard</li>
+          <li>Navegación a “Clientes” renderiza ficha, formulario, importación CSV, adjuntos y vínculos</li>
+          <li>Console sin errores y sin excepciones JS</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Ambas demos usan datos ficticios y almacenamiento local; no conectan con Turso ni con la API de producción.</p>
+  </section>
+
+  <footer>
+    PPA v2.0 · Auditoría automática 25/12/2026 23:59 CST · Commit de referencia <code>b12243d</code> · Reporte generado en <code>presentaciones/2026-12-25_2359_madre.html</code>.<br>
+    Los datos provienen de inspección real del repo (terminal, <code>node --test</code>, QA y navegador), no de estimaciones. Este reporte no modificó código de producto.
+  </footer>
+
+</div>
+</body>
+</html>
