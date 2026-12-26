@@ -141,3 +141,6 @@ body.std #quote-message{max-width:760px;margin:0 auto;padding:34px 20px;font-siz
 body.std #quote-public{max-width:760px;margin:0 auto;padding:28px 20px 40px}
 body.std .survey-shell footer{text-align:left}
 body.std .hero .pb-photo img{height:clamp(230px,40vw,380px)}
+
+/* Foco visible AA (cola 2026-12-26) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c5cfc;outline-offset:2px}

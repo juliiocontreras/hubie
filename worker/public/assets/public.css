@@ -47,3 +47,6 @@ body h2,body .hx-heading h2,body .hc-wrap h2{font-size:clamp(27px,4.4vw,40px);li
 .hx-feature--dark{background:linear-gradient(135deg,#16123a,#3b2a8f);color:#fff}
 .hx-feature--dark p{color:#e9e4ff}
 .hx-feature--dark h3,.hx-feature--dark a{color:#fff}
+
+/* Foco visible AA (cola 2026-12-26) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c5cfc;outline-offset:2px}

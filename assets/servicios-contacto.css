@@ -36,3 +36,6 @@
  .pg .pb-photo img{height:250px}
 }
 .pg h1{max-width:18ch}
+
+/* Foco visible AA (cola 2026-12-26) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c5cfc;outline-offset:2px}

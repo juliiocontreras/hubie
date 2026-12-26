@@ -1,6 +1,21 @@
 # hubie
 hubie app
 
+## Estado (2026-12-26)
+
+- Producción: Cloudflare Worker `hubie-api` en
+  https://hubie-api.juliiocontreras.workers.dev (versión `2c25766e`),
+  base Turso viva, `/healthz` ok con 84 tablas.
+- `main` en GitHub: `1499238` (estándar visual del inicio en las 13
+  páginas públicas). Las imágenes `assets/home-*.jpg` viven en el
+  despliegue; su respaldo en GitHub sigue pendiente por ser binarios.
+- Suite de tests: 593/593 antes de la cola del 2026-12-26.
+- Precios: mensualidad $949 MXN/mes + IVA; configuración única desde
+  $9,900 base + IVA según Suite. Stripe en modo prueba.
+- Pendientes de Julio: dominio propio, llaves Stripe live, cron
+  (Workers Paid o liberar slot), username Facebook `hubie.mx`
+  (revisar hacia el 2026-12-29) y veredicto en iPhone.
+
 ## Integración con Hubie Commerce (2026-12-03)
 
 Una empresa de Hubie puede vincular su tienda de Hubie Commerce

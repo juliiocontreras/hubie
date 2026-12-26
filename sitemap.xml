@@ -13,5 +13,6 @@
   <url><loc>https://hubie-api.juliiocontreras.workers.dev/servicios.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hubie-api.juliiocontreras.workers.dev/productos.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hubie-api.juliiocontreras.workers.dev/contacto.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://hubie-api.juliiocontreras.workers.dev/cotizacion.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://hubie-api.juliiocontreras.workers.dev/shop.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://hubie-api.juliiocontreras.workers.dev/marca.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

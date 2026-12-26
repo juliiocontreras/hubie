@@ -105,3 +105,6 @@ body{font-family:Nunito,sans-serif;color:var(--ink);background:#fff;margin:0}
 .hm-photo>img{object-position:28% 30%}
 @media(max-width:760px){.hm-photo>img{height:340px}}
 @media(max-width:760px){.hm-photo>img{height:430px;object-position:32% 18%}.hm-dash{bottom:-78px}.hm-hero-pad{height:92px}}
+
+/* Foco visible AA (cola 2026-12-26) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7c5cfc;outline-offset:2px}
