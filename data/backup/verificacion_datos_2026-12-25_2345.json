@@ -1,0 +1,43 @@
+{
+  "fecha_local": "2026-12-25 23:45 CDMX",
+  "fecha_utc": "2026-12-26 05:45 UTC",
+  "json_repo": {
+    "total": 62,
+    "validos": 62,
+    "invalidos": 0
+  },
+  "catalogo": {
+    "version": 3,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+  },
+  "legados": {
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46,
+    "servicios.json": 10,
+    "extras.json": 6,
+    "insumos.json": 15,
+    "reglas-cobro.json": 5
+  },
+  "legados_validos": true,
+  "snapshot": {
+    "dir": "data/backup/2026-12-25",
+    "manifest_ok": true,
+    "desviaciones": []
+  },
+  "copias_catalogo": {
+    "verificadas": 13,
+    "problemas": []
+  },
+  "duplicados_ids": {
+    "suites": 0,
+    "tools": 0
+  },
+  "referencias_huerfanas": 0,
+  "errores": [],
+  "ok": true
+}
