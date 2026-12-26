@@ -1,0 +1,32 @@
+{
+  "fecha_utc": "2026-12-26T14:07:06.307Z",
+  "fecha_cdmx": "26/12/2026, 8:07:06 a.m.",
+  "tipo": "verificacion_datos",
+  "repo_json_total": 82,
+  "repo_json_validos": 82,
+  "repo_json_invalidos": 0,
+  "catalogo": {
+    "ruta": "assets/catalog.json",
+    "version": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "copias_con_misma_sha": 16
+  },
+  "legados": {
+    "suites": 14,
+    "tools": 30,
+    "tools_extras": 46,
+    "servicios": 10,
+    "insumos": 15,
+    "extras": 6,
+    "reglas_claves": 5,
+    "snapshot_2026_12_26_identico": true
+  },
+  "duplicados": 0,
+  "referencias_huerfanas": 0,
+  "errores": [],
+  "ok": true
+}
