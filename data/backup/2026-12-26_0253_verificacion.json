@@ -1,0 +1,61 @@
+{
+  "verificacion_utc": "2026-12-26 08:54 UTC",
+  "verificacion_local": "2026-12-26 02:54 CDMX",
+  "repo_total_json": 78,
+  "repo_validos": 78,
+  "repo_invalidos": 0,
+  "errores_json": [],
+  "duplicados": [],
+  "referencias_huerfanas": [],
+  "archivos_criticos_faltantes": [],
+  "catalogo": {
+    "version": 3,
+    "complete": false,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+  },
+  "legados": {
+    "suites": 14,
+    "tools": 30,
+    "tools_extras": 46,
+    "servicios": 10,
+    "extras": 6,
+    "insumos": 15,
+    "reglas-cobro": 5
+  },
+  "snapshot_2026_12_26": {
+    "suites": 14,
+    "tools": 30,
+    "tools_extras": 46,
+    "servicios": 10,
+    "extras": 6,
+    "insumos": 15,
+    "reglas-cobro": 5,
+    "catalog": 8
+  },
+  "sha_legados_vs_snapshot_difieren": [],
+  "copias_catalogo": 16,
+  "shas_catalogo_distintos": 1,
+  "manifest_2026_12_26": {
+    "ok": true,
+    "errores": 0,
+    "archivos": 8,
+    "entradas_inconsistentes": []
+  },
+  "data_root": [
+    "data\\backup"
+  ],
+  "json_data_backup": {
+    "total": 72,
+    "validos": 72
+  },
+  "json_snapshot_2026_12_26": {
+    "total": 9,
+    "validos": 9
+  },
+  "json_fuera_data_backup": 6,
+  "ok": true
+}
