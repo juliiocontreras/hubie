@@ -1,0 +1,264 @@
+{
+  "ok": true,
+  "total": 41,
+  "failures": [],
+  "errors": [],
+  "checks": [
+    {
+      "name": "41 herramientas en el dashboard",
+      "ok": true,
+      "cards": 41
+    },
+    {
+      "name": "módulo 1 Clientes abre",
+      "ok": true,
+      "count": "1 contacto",
+      "heading": "Clientes"
+    },
+    {
+      "name": "módulo 2 CRM abre",
+      "ok": true,
+      "count": "1 oportunidades",
+      "heading": "CRM"
+    },
+    {
+      "name": "módulo 3 Expedientes abre",
+      "ok": true,
+      "count": "1 expedientes",
+      "heading": "Expedientes"
+    },
+    {
+      "name": "módulo 4 Agenda abre",
+      "ok": true,
+      "count": "1 citas",
+      "heading": "Agenda"
+    },
+    {
+      "name": "módulo 5 Inventario abre",
+      "ok": true,
+      "count": "1 productos",
+      "heading": "Inventario"
+    },
+    {
+      "name": "módulo 6 Catálogo abre",
+      "ok": true,
+      "count": "3 artículos",
+      "heading": "Catálogo"
+    },
+    {
+      "name": "módulo 7 Control de gastos abre",
+      "ok": true,
+      "count": "0 gastos",
+      "heading": "Control de gastos"
+    },
+    {
+      "name": "módulo 8 Dashboard abre",
+      "ok": true,
+      "count": "Periodo 2026-12-01 → 2026-12-31",
+      "heading": "Dashboard"
+    },
+    {
+      "name": "módulo 9 Usuarios abre",
+      "ok": true,
+      "count": "1 registros",
+      "heading": "Usuarios"
+    },
+    {
+      "name": "módulo 10 Notificaciones abre",
+      "ok": true,
+      "count": "1 registros",
+      "heading": "Notificaciones"
+    },
+    {
+      "name": "módulo 11 Portal de clientes abre",
+      "ok": true,
+      "count": "1 registros",
+      "heading": "Portal de clientes"
+    },
+    {
+      "name": "módulo 12 Programa de lealtad abre",
+      "ok": true,
+      "count": "1 registros",
+      "heading": "Programa de lealtad"
+    },
+    {
+      "name": "módulo 13 Checklists abre",
+      "ok": true,
+      "count": "1 checklists",
+      "heading": "Checklists"
+    },
+    {
+      "name": "módulo 14 Tareas abre",
+      "ok": true,
+      "count": "4 tareas",
+      "heading": "Tareas"
+    },
+    {
+      "name": "módulo 15 Kanban abre",
+      "ok": true,
+      "count": "4 tareas",
+      "heading": "Kanban"
+    },
+    {
+      "name": "módulo 16 Firmas digitales abre",
+      "ok": true,
+      "count": "4 tareas",
+      "heading": "Firmas digitales"
+    },
+    {
+      "name": "módulo 17 Formularios personalizados abre",
+      "ok": true,
+      "count": "1 formularios",
+      "heading": "Formularios personalizados"
+    },
+    {
+      "name": "módulo 18 Compras abre",
+      "ok": true,
+      "count": "0 órdenes de compra",
+      "heading": "Compras"
+    },
+    {
+      "name": "módulo 19 Proveedores abre",
+      "ok": true,
+      "count": "1 proveedores",
+      "heading": "Proveedores"
+    },
+    {
+      "name": "módulo 20 Almacenes abre",
+      "ok": true,
+      "count": "2 almacenes",
+      "heading": "Almacenes"
+    },
+    {
+      "name": "módulo 21 Lotes y caducidades abre",
+      "ok": true,
+      "count": "2 almacenes",
+      "heading": "Lotes y caducidades"
+    },
+    {
+      "name": "módulo 22 Escáner QR/Barras abre",
+      "ok": true,
+      "count": "2 almacenes",
+      "heading": "Escáner QR/Barras"
+    },
+    {
+      "name": "módulo 23 Cotizaciones abre",
+      "ok": true,
+      "count": "0 cotizaciones",
+      "heading": "Cotizaciones"
+    },
+    {
+      "name": "módulo 24 Cobros abre",
+      "ok": true,
+      "count": "0 cobros",
+      "heading": "Cobros"
+    },
+    {
+      "name": "módulo 25 Facturación abre",
+      "ok": true,
+      "count": "0 facturas",
+      "heading": "Facturación"
+    },
+    {
+      "name": "módulo 26 Caja abre",
+      "ok": true,
+      "count": "1 cajas",
+      "heading": "Caja"
+    },
+    {
+      "name": "módulo 27 Cuentas por cobrar abre",
+      "ok": true,
+      "count": "0 cuentas por cobrar",
+      "heading": "Cuentas por cobrar"
+    },
+    {
+      "name": "módulo 28 Cuentas por pagar abre",
+      "ok": true,
+      "count": "1 cuentas por pagar",
+      "heading": "Cuentas por pagar"
+    },
+    {
+      "name": "módulo 29 Comisiones abre",
+      "ok": true,
+      "count": "1 cuentas por pagar",
+      "heading": "Comisiones"
+    },
+    {
+      "name": "módulo 30 Reportes avanzados abre",
+      "ok": true,
+      "count": "Reportes",
+      "heading": "Reportes avanzados"
+    },
+    {
+      "name": "módulo 31 Encuesta de Satisfacción abre",
+      "ok": true,
+      "count": "1 encuestas",
+      "heading": "Encuesta de Satisfacción"
+    },
+    {
+      "name": "módulo 32 Capacitaciones abre",
+      "ok": true,
+      "count": "3 inscripciones",
+      "heading": "Capacitaciones"
+    },
+    {
+      "name": "módulo 33 Contabilidad abre",
+      "ok": true,
+      "count": "1 pólizas",
+      "heading": "Contabilidad"
+    },
+    {
+      "name": "módulo 34 Pedidos de venta abre",
+      "ok": true,
+      "count": "0 pedidos",
+      "heading": "Pedidos de venta"
+    },
+    {
+      "name": "módulo 35 Proyectos abre",
+      "ok": true,
+      "count": "2 proyectos",
+      "heading": "Proyectos"
+    },
+    {
+      "name": "módulo 36 Empleados abre",
+      "ok": true,
+      "count": "3 empleados",
+      "heading": "Empleados"
+    },
+    {
+      "name": "módulo 37 Asistencia y vacaciones abre",
+      "ok": true,
+      "count": "3 registros de jornada",
+      "heading": "Asistencia y vacaciones"
+    },
+    {
+      "name": "módulo 38 Mesa de ayuda abre",
+      "ok": true,
+      "count": "3 tickets",
+      "heading": "Mesa de ayuda"
+    },
+    {
+      "name": "módulo 39 Marketing abre",
+      "ok": true,
+      "count": "1 campañas",
+      "heading": "Marketing"
+    },
+    {
+      "name": "módulo 40 Punto de venta abre",
+      "ok": true,
+      "count": "3 productos",
+      "heading": "Punto de venta"
+    },
+    {
+      "name": "módulo 41 Nómina abre",
+      "ok": true,
+      "count": "1 periodos",
+      "heading": "Nómina"
+    },
+    {
+      "name": "sin errores de consola al recorrer módulos",
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

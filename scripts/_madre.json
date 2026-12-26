@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "HTTP 200",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "nav con 9 paneles",
+      "ok": true,
+      "nav": [
+        "overview",
+        "companies",
+        "notifications",
+        "billing",
+        "create",
+        "catalog",
+        "audit",
+        "detail",
+        "appearance"
+      ]
+    },
+    {
+      "name": "todos los paneles tienen sección",
+      "ok": true,
+      "nav": [
+        "overview",
+        "companies",
+        "notifications",
+        "billing",
+        "create",
+        "catalog",
+        "audit",
+        "detail",
+        "appearance"
+      ],
+      "views": [
+        "overview",
+        "companies",
+        "notifications",
+        "billing",
+        "create",
+        "detail",
+        "appearance",
+        "audit",
+        "catalog"
+      ]
+    },
+    {
+      "name": "panel overview visible",
+      "ok": true,
+      "sel": "#view-overview"
+    },
+    {
+      "name": "panel companies visible",
+      "ok": true,
+      "sel": "#view-companies"
+    },
+    {
+      "name": "panel notifications visible",
+      "ok": true,
+      "sel": "#view-notifications"
+    },
+    {
+      "name": "panel billing visible",
+      "ok": true,
+      "sel": "#view-billing"
+    },
+    {
+      "name": "panel create visible",
+      "ok": true,
+      "sel": "#view-create"
+    },
+    {
+      "name": "panel catalog visible",
+      "ok": true,
+      "sel": "#view-catalog"
+    },
+    {
+      "name": "panel audit visible",
+      "ok": true,
+      "sel": "#view-audit"
+    },
+    {
+      "name": "panel detail visible",
+      "ok": true,
+      "sel": "#view-detail"
+    },
+    {
+      "name": "panel appearance visible",
+      "ok": true,
+      "sel": "#view-appearance"
+    },
+    {
+      "name": "catálogo con 10 Suites",
+      "ok": true,
+      "suites": 10,
+      "toolInputs": 41,
+      "text": "Hubie Beauty Suite\n$9,900 · 2 usuarios\nHubie Health Suite\n$29,900 · 2 usuarios\nHubie Realty Suite\n$18,900 · 2 usuarios\nHubie Commerce Suite\n$11,900 · 2 usuarios\nHubie Food Suite\n$12,900 · 2 usuarios\nH"
+    },
+    {
+      "name": "catálogo con 41 Tools",
+      "ok": true,
+      "suites": 10,
+      "toolInputs": 41,
+      "text": "Hubie Beauty Suite\n$9,900 · 2 usuarios\nHubie Health Suite\n$29,900 · 2 usuarios\nHubie Realty Suite\n$18,900 · 2 usuarios\nHubie Commerce Suite\n$11,900 · 2 usuarios\nHubie Food Suite\n$12,900 · 2 usuarios\nH"
+    },
+    {
+      "name": "auditoría renderiza actividad",
+      "ok": true,
+      "rows": 6,
+      "text": "Empresa\nTodas las empresas\nComercio de demostración\nConsultoría de demostración\nAcción\nTodas las acciones\nagenda.appointment_created\nagenda.appointment_status\nagenda.appointment_updated\nappearance.pla"
+    },
+    {
+      "name": "apariencia renderiza controles",
+      "ok": true,
+      "text": "Apariencia de Hubie Madre\n\nSube imágenes de fondo o utiliza los acabados originales de Hubie.\n\nFondo del dashboard\nMorado Hubie\nMarfil claro\nPlata suave\nArena minimalista\nColor personalizado\nFondo del",
+      "controls": 8
+    },
+    {
+      "name": "empresas renderiza registros",
+      "ok": true,
+      "rows": 2,
+      "text": "Comercio de demostración\ncomercio-demo · Hubie Commerce Suite\nActiva\nConsultoría de demostración\nconsultoria-demo · Hubie Office Suite\nActiva"
+    },
+    {
+      "name": "cobros renderiza resumen y filas",
+      "ok": true,
+      "summary": "2 empresas · 0 al corriente",
+      "rows": 2
+    },
+    {
+      "name": "notificaciones renderiza contador",
+      "ok": true,
+      "pill": "1 sin leer",
+      "children": 2
+    },
+    {
+      "name": "sin errores de consola",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "móvil Madre abre menú con estado",
+      "ok": true,
+      "open": true,
+      "expanded": "true"
+    },
+    {
+      "name": "móvil Madre navega y cierra menú",
+      "ok": true,
+      "closed": true,
+      "catalogVisible": true
+    },
+    {
+      "name": "sin errores en móvil Madre",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "nav": [
+    "overview",
+    "companies",
+    "notifications",
+    "billing",
+    "create",
+    "catalog",
+    "audit",
+    "detail",
+    "appearance"
+  ],
+  "views": [
+    "overview",
+    "companies",
+    "notifications",
+    "billing",
+    "create",
+    "detail",
+    "appearance",
+    "audit",
+    "catalog"
+  ],
+  "catalog": {
+    "suites": 10,
+    "toolInputs": 41,
+    "text": "Hubie Beauty Suite\n$9,900 · 2 usuarios\nHubie Health Suite\n$29,900 · 2 usuarios\nHubie Realty Suite\n$18,900 · 2 usuarios\nHubie Commerce Suite\n$11,900 · 2 usuarios\nHubie Food Suite\n$12,900 · 2 usuarios\nH"
+  },
+  "audit": {
+    "rows": 6,
+    "text": "Empresa\nTodas las empresas\nComercio de demostración\nConsultoría de demostración\nAcción\nTodas las acciones\nagenda.appointment_created\nagenda.appointment_status\nagenda.appointment_updated\nappearance.pla"
+  },
+  "appearance": {
+    "text": "Apariencia de Hubie Madre\n\nSube imágenes de fondo o utiliza los acabados originales de Hubie.\n\nFondo del dashboard\nMorado Hubie\nMarfil claro\nPlata suave\nArena minimalista\nColor personalizado\nFondo del",
+    "controls": 8
+  },
+  "companies": {
+    "rows": 2,
+    "text": "Comercio de demostración\ncomercio-demo · Hubie Commerce Suite\nActiva\nConsultoría de demostración\nconsultoria-demo · Hubie Office Suite\nActiva"
+  },
+  "billing": {
+    "summary": "2 empresas · 0 al corriente",
+    "rows": 2
+  },
+  "notifications": {
+    "pill": "1 sin leer",
+    "children": 2
+  }
+}

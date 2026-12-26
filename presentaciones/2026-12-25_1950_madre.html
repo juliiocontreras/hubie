@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 2026-12-25 19:50</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2742;
+    --line:rgba(148,163,184,.16); --txt:#e8edf7; --muted:#9aa8c0;
+    --hubie:#E40613; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--txt); line-height:1.55;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.18), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(56,189,248,.12), transparent 55%);
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 60px; position:relative; z-index:1}
+  header.top{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; justify-content:space-between;
+    border:1px solid var(--line); background:linear-gradient(180deg,var(--card),var(--bg2));
+    border-radius:18px; padding:22px 24px; margin-bottom:22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700}
+  h1{font-size:clamp(24px,3.4vw,38px); line-height:1.15; margin:8px 0 6px; letter-spacing:-.02em}
+  h1 span{color:var(--hubie)}
+  .meta{color:var(--muted); font-size:14px}
+  .meta b{color:var(--txt)}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(34,197,94,.12);
+    border:1px solid rgba(34,197,94,.45); color:#bbf7d0; padding:8px 12px; border-radius:999px;
+    font-size:13px; font-weight:800; white-space:nowrap;
+  }
+  .badge .dot{width:9px; height:9px; border-radius:50%; background:var(--good); box-shadow:0 0 12px var(--good)}
+  .grid{display:grid; gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+  }
+  .card h2{font-size:19px; margin:0 0 10px; display:flex; gap:9px; align-items:center}
+  .card h3{font-size:15px; margin:16px 0 6px; color:#cfd8ea}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .kp{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(255,255,255,.02)}
+  .kp .label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700}
+  .kp .value{font-size:26px; font-weight:900; margin:4px 0 2px}
+  .kp .note{font-size:12px; color:var(--muted)}
+  .good .value{color:var(--good)} .warn .value{color:var(--warn)} .bad .value{color:var(--bad)} .info .value{color:var(--info)}
+  ul{margin:8px 0 0 18px; padding:0} li{margin:5px 0}
+  .pill{display:inline-block; font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .pill.ok{color:#bbf7d0; border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.10)}
+  .pill.obs{color:#fde68a; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.10)}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  .bar{height:10px; border-radius:999px; background:rgba(148,163,184,.16); overflow:hidden; min-width:120px}
+  .bar>span{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--hubie),#ff6b6b)}
+  .bar.good>span{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .row{display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:13.5px; margin:9px 0}
+  .row .pct{font-variant-numeric:tabular-nums; font-weight:800; color:#bbf7d0}
+  .opts{display:grid; gap:12px; grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.opts{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(255,255,255,.02)}
+  .opt .t{font-weight:900; font-size:15px; display:flex; gap:8px; align-items:center}
+  .opt .d{font-size:13px; color:var(--muted); margin-top:4px}
+  .opt.rec{border-color:rgba(34,197,94,.6); background:rgba(34,197,94,.07)}
+  .tag{font-size:11px; font-weight:900; color:#0b1220; background:var(--good); padding:2px 8px; border-radius:999px}
+  footer{margin-top:26px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px}
+  .warnbox{border-left:4px solid var(--warn); background:rgba(245,158,11,.08); padding:12px 14px; border-radius:10px; font-size:13.5px}
+  .okbox{border-left:4px solid var(--good); background:rgba(34,197,94,.08); padding:12px 14px; border-radius:10px; font-size:13.5px}
+  @media print{
+    body{background:#fff; color:#111} body::before{display:none}
+    .card,.kp,.opt{box-shadow:none; background:#fff; break-inside:avoid}
+    .wrap{padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="kicker">PPA v2.0 · Project Performance Auditor · barrida automática</div>
+      <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+      <div class="meta">
+        <b>Fecha/hora:</b> 25/12/2026 19:50 (CST, UTC-06:00) ·
+        <b>Commit:</b> e0c1de2 (25/12 18:36) ·
+        <b>Rama:</b> feature/ppa-2026-12-25
+      </div>
+      <div class="meta" style="margin-top:6px">
+        <b>Proyecto auditado:</b> Hubie SaaS — panel Madre (madre/app.html + assets/admin-console.js) y barrido global del repo
+      </div>
+    </div>
+    <div class="badge"><span class="dot"></span> BARRIDA LIMPIA · 0 hallazgos accionables</div>
+  </header>
+
+  <section class="grid g4" style="margin-bottom:16px">
+    <div class="kp good"><div class="label">Hallazgos en producto</div><div class="value">0</div><div class="note">críticos, altos, medios y bajos</div></div>
+    <div class="kp good"><div class="label">JSON válidos</div><div class="value">56/56</div><div class="note">0 duplicados de id</div></div>
+    <div class="kp good"><div class="label">JS/MJS sintaxis</div><div class="value">354/354</div><div class="note">node --check sin errores</div></div>
+    <div class="kp good"><div class="label">HTML balanceado</div><div class="value">80/80</div><div class="note">23 páginas de producto OK</div></div>
+  </section>
+
+  <section class="grid g2" style="margin-bottom:16px">
+    <div class="card">
+      <h2>🔍 Problemas encontrados</h2>
+      <div class="okbox"><b>No se encontraron defectos accionables en el producto.</b>
+      El panel Madre, la capa de datos y los scripts de QA pasan las comprobaciones actuales. No se aplicaron cambios de código para no introducir regresión.</div>
+      <h3 style="margin-top:14px">Observaciones no bloqueantes (fuera del camino crítico)</h3>
+      <table>
+        <tr><th>Observación</th><th>Marco</th><th>Estado</th></tr>
+        <tr><td>4 presentaciones antiguas referencian PNG locales ya inexistentes</td><td>documentos de reporte, no producto</td><td><span class="pill obs">bajo</span></td></tr>
+        <tr><td>132 usos de <code>!important</code> en 18 CSS</td><td>deuda técnica estética; no rompe layouts</td><td><span class="pill obs">bajo</span></td></tr>
+        <tr><td>342 nombres de función repetidos entre archivos</td><td>casi todas son copias build (assets/ ↔ worker/public/assets/) o fake de tests</td><td><span class="pill obs">bajo</span></td></tr>
+        <tr><td>Suites S011–S014 solo en legados, no en catálogo</td><td>deliberado: no se rompen clientes existentes</td><td><span class="pill ok">intencional</span></td></tr>
+      </table>
+      <p class="small muted" style="margin:10px 0 0">Detalle verificado: 23/23 páginas de producto sin ids duplicados, sin imágenes sin <code>alt</code> y sin <code>&lt;a&gt;</code> sin <code>href</code>. 30/30 imágenes con width/height y 19 con <code>loading="lazy"</code>.</p>
+    </div>
+
+    <div class="card">
+      <h2>🔧 Optimizaciones realizadas</h2>
+      <div class="warnbox"><b>0 cambios de código aplicados.</b> El barrido no encontró un defecto que justifique modificar un producto verificado. Las mejoras preventivas del hito anterior (foco accesible, guards, autocomplete, regresión 7/7) siguen en <code>main</code>/rama actual.</div>
+      <h3 style="margin-top:14px">Medidas de control ejecutadas (verificación, no parches)</h3>
+      <ul>
+        <li>✅ Inventario completo: 6,102,660 bytes / 89,496 líneas / 532 directorios.</li>
+        <li>✅ <code>qa_all_html_js.py</code>: 354 JS/MJS con 0 errores de sintaxis; 80 HTML balanceados.</li>
+        <li>✅ <code>qa_data_cross.py</code>: 0 referencias sin solución; 76 tools legados resueltos.</li>
+        <li>✅ Escaneo profundo: 0 ids duplicados, 0 <code>alt</code> faltantes, 0 <code>href</code> faltantes en producto.</li>
+        <li>✅ 56/56 JSON válidos y 0 ids duplicados en toda la capa <code>data/</code>.</li>
+        <li>✅ 63/63 assets de <code>assets/</code> idénticos a <code>worker/public/assets/</code> (build sincronizado).</li>
+        <li>✅ 30/30 imágenes con dimensiones (sin CLS) y 19 con lazy loading.</li>
+        <li>✅ Rama y working tree: solo quedó un archivo de backup modificado (<code>data/backup/2026-12-25_resumen.md</code>), sin código tocado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <tr><th>Métrica</th><th>Antes (hito 15:45)</th><th>Después (esta barrida)</th><th>Δ</th></tr>
+      <tr><td>Hallazgos abiertos en producto</td><td>0 (tras 3 correcciones del hito)</td><td>0</td><td>0</td></tr>
+      <tr><td>JSON válidos / total</td><td>56/56</td><td>56/56</td><td>0</td></tr>
+      <tr><td>JS con error de sintaxis</td><td>0/354</td><td>0/354</td><td>0</td></tr>
+      <tr><td>HTML con tags desalineados</td><td>0/80</td><td>0/80</td><td>0</td></tr>
+      <tr><td>Ids duplicados en producto</td><td>0/23 páginas</td><td>0/23 páginas</td><td>0</td></tr>
+      <tr><td>Assets sincronizados</td><td>63/63</td><td>63/63</td><td>0</td></tr>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">No hay brecha medible porque no se aplicó código: la comparación es de control, no de mejora forzada.</p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>📈 Métricas de mejora</h2>
+    <div class="row"><span>Validez de JSON</span><span>56/56</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <div class="row"><span>Sintaxis JS/MJS</span><span>354/354</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <div class="row"><span>Balance de tags HTML</span><span>80/80</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <div class="row"><span>Accesibilidad básica (ids/alt/href)</span><span>23/23 páginas</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <div class="row"><span>Sincronía build assets</span><span>63/63</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <div class="row"><span>Rendimiento de imágenes (dimensiones + lazy)</span><span>30/30 · 19 lazy</span></div>
+    <div class="bar good" style="margin-bottom:12px"><span style="width:100%"></span></div>
+    <p class="small muted" style="margin:8px 0 0">Performance: sin imágenes sin dimensiones ni lazy faltantes en el producto. Accesibilidad: sin ids duplicados ni alt/href faltantes. Tamaño: 6.1 MB totales, con build sincronizado (sin copias divergentes).</p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="t">A) 🌿 Crear rama secundaria <span class="tag">RECOMENDADO SI HAY CAMBIO</span></div>
+        <div class="d">Crear <code>feature/PPA-2026-12-25</code> y aplicar allí el endurecimiento preventivo (revisión de los 132 <code>!important</code>, limpieza de refs PNG en presentaciones antiguas). Se fusiona solo si Julio lo aprueba. Riesgo bajo; no toca producción.</div>
+      </div>
+      <div class="opt">
+        <div class="t">B) ⚡ Sobrescribir directamente</div>
+        <div class="d">No hay nada que sobrescribir: el barrido no modificó archivos. Solo aplica si se decide un cambio puntual y se acepta el riesgo de desplegar sin rama.</div>
+      </div>
+      <div class="opt">
+        <div class="t">C) 📋 Solo reporte (estado actual)</div>
+        <div class="d">Dejar el repo tal cual: 0 hallazgos, build sincronizado, producción estable. Es la opción conservadora y la que coincide con el evidencia.</div>
+      </div>
+      <div class="opt">
+        <div class="t">D) 🎯 Ejecutar parcialmente</div>
+        <div class="d">Aplicar solo una acción concreta: p. ej. corregir las 4 refs PNG de presentaciones antiguas, o reducir <code>!important</code> en un CSS específico. Requiere elegir el alcance.</div>
+      </div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">Recomendación: <b>C</b> por ahora (no hay defecto). Si Julio quiere deuda técnica cerrada, <b>A</b> con alcance acotado en rama.</p>
+  </section>
+
+  <footer>
+    PPA v2.0 · Auditoría automática 25/12/2026 19:50 CST · Commit de referencia e0c1de2 · Reporte generado en <code>presentaciones/2026-12-25_1950_madre.html</code>.
+    Los datos provienen de inspección real del repo (terminal), no de estimaciones. Este reporte no modificó código de producto.
+  </footer>
+
+</div>
+</body>
+</html>
