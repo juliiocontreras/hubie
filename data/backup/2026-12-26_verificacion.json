@@ -1,0 +1,151 @@
+{
+  "fecha_utc": "2026-12-26 07:51 UTC",
+  "fecha_cdmx": "2026-12-26 01:51 CDMX",
+  "json": [
+    {
+      "archivo": "C:/Users/julii/hubie/assets/catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/worker/public/assets/catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-16_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-17_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-18_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-19_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-20_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-21_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-22_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-23_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-24_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-25_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup\\2026-12-26_catalog.json",
+      "ok": true,
+      "bytes": 11491,
+      "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/suites.json",
+      "ok": true,
+      "bytes": 6442,
+      "sha256": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/tools.json",
+      "ok": true,
+      "bytes": 9152,
+      "sha256": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/tools_extras.json",
+      "ok": true,
+      "bytes": 15100,
+      "sha256": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/servicios.json",
+      "ok": true,
+      "bytes": 2387,
+      "sha256": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/extras.json",
+      "ok": true,
+      "bytes": 1379,
+      "sha256": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/insumos.json",
+      "ok": true,
+      "bytes": 4464,
+      "sha256": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b"
+    },
+    {
+      "archivo": "C:/Users/julii/hubie/data/backup/legados/reglas-cobro.json",
+      "ok": true,
+      "bytes": 662,
+      "sha256": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87"
+    }
+  ],
+  "catalog": {
+    "suites": 10,
+    "tools": 41,
+    "extras": 6,
+    "reglas": 3,
+    "servicios": 0,
+    "insumos": 0,
+    "complete": false,
+    "version": 3
+  },
+  "legados": {
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46,
+    "servicios.json": 10,
+    "extras.json": 6,
+    "insumos.json": 15,
+    "reglas-cobro.json": 5
+  },
+  "duplicados": [],
+  "huérfanas": [],
+  "problemas": [],
+  "ok": true,
+  "sha_catalog": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+  "catalog_iguales": true
+}
