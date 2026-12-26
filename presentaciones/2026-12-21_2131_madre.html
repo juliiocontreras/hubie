@@ -124,7 +124,7 @@
   <h3>Verificado y descartado (falsos positivos corregidos en esta barrida)</h3>
   <ul>
     <li><b>2 h1 por página</b> en <span class="mono">madre/app.html</span> y <span class="mono">app/index.html</span>: son vistas mutuamente excluyentes (login vs. aplicación), no duplicados.</li>
-    <li><b>22 <img> sin <code>loading</code></b>: todos son logos de cabecera (arriba de la dobla), no conviene peleterizarlos.</li>
+    <li><b>22 &lt;img&gt; sin <code>loading</code></b>: todos son logos de cabecera (arriba de la dobla), no conviene peleterizarlos.</li>
     <li><b>96 botones sin aria-label</b>: todos tienen texto visible; 0 botones sin nombre accesible.</li>
     <li><b>Variables CSS “muertas”</b>: eran clases <span class="mono">.btn--ghost</span> / <span class="mono">.btn--primary</span> mal parseadas por el analizador. 0 variables custom sin uso real.</li>
     <li><b>190 TODO/FIXME</b>: eran “todo” en español; el marcador real en código es 0.</li>
@@ -168,7 +168,7 @@
     <thead><tr><th>Dimensión</th><th>Métrica</th><th>Resultado</th><th>Estado</th></tr></thead>
     <tbody>
       <tr><td rowspan="3">Performance</td><td>Carga local (load)</td><td>927 ms · 311 KB · 12 recursos</td><td class="ok">✅</td></tr>
-      <tr><td>Imágenes <img> en index.html</td><td>4, todas con <code>src</code> y <code>alt</code> (0 sin origen, 0 sin texto alternativo)</td><td class="ok">✅</td></tr>
+      <tr><td>Imágenes &lt;img&gt; en index.html</td><td>4, todas con <code>src</code> y <code>alt</code> (0 sin origen, 0 sin texto alternativo)</td><td class="ok">✅</td></tr>
       <tr><td>Recursos por página</td><td>Sin fuentes externas bloqueantes</td><td class="ok">✅</td></tr>
       <tr><td rowspan="3">Accesibilidad</td><td>Botones sin nombre accesible</td><td>0</td><td class="ok">✅</td></tr>
       <tr><td>Imágenes sin alt / IDs duplicados / tags sin cerrar</td><td>0 / 0 / 0</td><td class="ok">✅</td></tr>
