@@ -235,9 +235,11 @@ async function searchTenantsServer(q){
   }
   if(!data.tenants.length)host.append(emptyAction('No se encontraron empresas','Ninguna empresa coincide con ese texto, ni por nombre, identificador o correo del propietario.','Limpiar búsqueda',()=>{$('filter-companies').value='';$('global-search').value='';filterCompanies();}));
  }catch(e){
-  host.replaceChildren();
-  host.append(node('div','No se pudo buscar en el servidor: '+e.message+'. Se muestra el filtro local.','empty'));
-  filterCompanies();
+   // El filtro local sigue disponible, pero si se limpia el contenedor sin
+   // dejar rastro el usuario no sabe por qué la búsqueda remota falló.
+   host.replaceChildren();
+   notice('Búsqueda remota no disponible ('+e.message+'). Mostrando resultados locales.',true);
+   filterCompanies();
  }
 }
 // Centro de notificaciones de Madre: avisos de todas las empresas.
@@ -258,6 +260,11 @@ async function renderAdminNotifications(){
  }
 }
 async function loadTenants(){state.tenants=(await api('/api/admin/tenants')).tenants;renderTenants();}
+/**
+ * Carga el resumen de cobros y los pagos recibidos sin empresa asignada.
+ * @returns {Promise<void>} Resuelve cuando ambas listas están pintadas; un
+ * fallo se muestra en lugar de los datos y no conserva listas anteriores.
+ */
 async function renderBilling(){
  const host=$('billing-companies'),ordersHost=$('billing-orders');
  try{
@@ -282,9 +289,18 @@ async function renderBilling(){
   }
   if(!data.pendingOrders.length)ordersHost.append(node('div','Sin pagos pendientes de convertir.','empty'));
  }catch(e){
-  host.replaceChildren();host.append(node('div','No se pudo cargar el estado de cobro: '+e.message,'empty'));
+   host.replaceChildren();host.append(node('div','No se pudo cargar el estado de cobro: '+e.message,'empty'));
+   // No dejar la lista de pagos pendientes con datos de una carga anterior.
+   ordersHost.replaceChildren();ordersHost.append(node('div','No se pudo cargar la lista de pagos pendientes.','empty'));
  }
 }
+/**
+ * Pinta el equipo de una empresa y, bajo demanda, sus permisos por módulo
+ * (TOOLS P0). El alta directa y las invitaciones se documentan en el propio
+ * panel para que el flujo funcione sin el frente de invitaciones.
+ * @param {Array<object>} items Miembros devueltos por la API.
+ * @returns {void}
+ */
 function renderMembers(items){
  const host=$('members');host.replaceChildren();
  // TOOLS P0 (C009): permisos por módulo y por miembro. Las invitaciones por
@@ -552,6 +568,11 @@ function closeMobileNav(returnFocus){
   button.focus({preventScroll:true});
  }
 }
+/**
+ * Registra los eventos estáticos del panel: menú móvil, búsqueda diferida,
+ * formularios, filtro local y cierre de sesión. Se ejecuta una sola vez.
+ * @returns {void}
+ */
 function initEvents(){
  const toggle=$('sidebar-toggle');
  toggle?.addEventListener('click',()=>{
