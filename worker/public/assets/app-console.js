@@ -444,7 +444,14 @@ async function loadHomeInsights(current){
   if(item.id==='C005')fillRows(targets[item.id],low.slice(0,4).map(x=>({icon:'◇',title:x.title,detail:'Existencias: '+x.quantity+' · Mínimo: '+x.lowStock})),'Todos los artículos están por encima del mínimo.');
  }
 }
+/**
+ * Arranca la PWA cliente: oculta el fallback de carga, registra los eventos
+ * globales y carga la organización activa (o el login si no hay sesión).
+ * @returns {Promise<void>}
+ */
 async function init(){
+ const boot=$('boot-fallback');
+ if(boot)boot.hidden=true;
  decorateSidebar(document.querySelector('.sidebar'));
  const toggle=$('sidebar-toggle');
  toggle?.addEventListener('click',()=>{
@@ -482,6 +489,7 @@ async function init(){
   const requested=new URLSearchParams(location.search).get('tenant');
   await openOrganization(organizations.some(o=>o.slug===requested)?requested:organizations[0].slug);
  }catch(e){$('login').hidden=false;if(e.status===503){$('google-entry').hidden=true;$('login-message').textContent='La conexión real con Google y Turso está pendiente. Explora el panel con datos simulados.';}else $('login-message').textContent=e.status===401?'Inicia sesión con Google para continuar.':e.message;}
+ if(boot)boot.hidden=true;
  if('serviceWorker'in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(()=>{});
 }
 init();

@@ -1,6 +1,6 @@
-// v11 — el backend de demo se carga bajo demanda (?demo=1), no se precachea:
-// evitaría descargar ~289 KB en cada instalación de la PWA cliente.
-const CACHE='hubie-client-pwa-surveys-v11';
+// v12 — fallback de arranque en /app/index.html y oculto del fallback en app-console.js;
+// libera caché para no servir el HTML/JS anteriores a la corrección.
+const CACHE='hubie-client-pwa-surveys-v12';
 const FILES=['/app/index.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/app-console.js',
  '/assets/relationships-ui.js','/assets/catalog.json','/assets/app-records.js','/assets/attachments-ui.js',
