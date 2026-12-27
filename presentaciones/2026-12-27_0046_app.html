@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie App</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2946;
+    --line:rgba(148,163,184,.18); --text:#e8eefc; --muted:#93a4c4;
+    --red:#E40613; --red2:#ff4d5e; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 92% 8%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(800px 600px at 50% 120%, rgba(34,197,94,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    padding:20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  .animate{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.animate{animation:none}}
+  header.hero{
+    background:linear-gradient(140deg,rgba(228,6,19,.16),rgba(22,33,58,.6) 45%,rgba(56,189,248,.10));
+    border:1px solid var(--line);border-radius:24px;padding:28px 26px;margin:6px 0 18px;
+    box-shadow:0 24px 60px rgba(2,6,23,.45);
+  }
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);font-weight:800}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:10px 0 8px;letter-spacing:-.02em}
+  h1 span{color:var(--red2)}
+  .sub{color:var(--muted);max-width:820px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.65);border:1px solid var(--line);
+    color:var(--text);padding:8px 12px;border-radius:999px;font-size:13px}
+  .pill b{color:var(--red2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;box-shadow:0 12px 30px rgba(2,6,23,.25)}
+  .card h2{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .muted{color:var(--muted);font-size:14px}
+  .small{font-size:12.5px}
+  .red{color:var(--red2)}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}
+  .section{margin:22px 0}
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;margin:0 0 12px}
+  .sec-title .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;
+    background:rgba(228,6,19,.14);border:1px solid rgba(228,6,19,.35);font-size:18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .sev{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+  .sev-p0{background:rgba(228,6,19,.18);color:#ff8b96;border:1px solid rgba(228,6,19,.45)}
+  .sev-med{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+  .sev-low{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+  .sev-info{background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid var(--line)}
+  .ok{background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+  .code{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
+  .code .add{color:#86efac}
+  .code .del{color:#fca5a5}
+  .code .cm{color:#7f8db0}
+  .bars{display:grid;gap:10px}
+  .bar-row{display:grid;grid-template-columns:210px 1fr 74px;align-items:center;gap:12px;font-size:13.5px}
+  .bar{height:12px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red2))}
+  .bar.g > i{background:linear-gradient(90deg,#16a34a,var(--green))}
+  .bar.b > i{background:linear-gradient(90deg,#0284c7,var(--blue))}
+  .bar.n > i{background:linear-gradient(90deg,#a16207,var(--amber))}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(15,23,42,.55)}
+  .opt.rec{border-color:rgba(228,6,19,.65);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(15,23,42,.6))}
+  .opt .tag{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red2)}
+  .opt h4{margin:6px 0 6px;font-size:16px}
+  .question{margin-top:18px;border:1px solid rgba(228,6,19,.45);background:rgba(228,6,19,.10);
+    border-radius:16px;padding:16px 18px;font-size:15px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin:26px 0 6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 58px;gap:6px 10px}.bar-row .lbl{grid-column:1/-1}}
+  ul.tight{margin:8px 0 0;padding-left:18px}
+  ul.tight li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero animate">
+    <div class="kicker">PPA · Project Performance Auditor v2.0 · barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie App</span></h1>
+    <p class="sub">Auditoría profunda de la PWA cliente (/app), su service worker y sus módulos de consola. Ejecutada en el repositorio real, con pruebas automatizadas contra el servidor local; sin datos inventados.</p>
+    <div class="meta">
+      <span class="pill">📅 27/12/2026 · 00:46 CST (UTC-6)</span>
+      <span class="pill">👤 Proyecto: <b>Hubie SaaS · App (cliente)</b></span>
+      <span class="pill">🔖 Commit: <b>27d091b</b> + 2 cambios en trabajo</span>
+      <span class="pill">✅ Salud: <b>0 P0</b> · 2 hallazgos corregidos · 3 documentados</span>
+    </div>
+  </header>
+
+  <section class="section animate" style="animation-delay:.05s">
+    <div class="sec-title"><span class="ico">🎯</span> Alcance y prioridad</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Por qué Hubie App</h3>
+        <p class="muted">Es el candidato de mayor criticidad: es el espacio privado de cada empresa (clientes, cotizaciones, cobros, inventario). Su última auditoría PPA formal fue 25/12/2026 11:32, la más antigua del bloque PWA, y el código fue refactorizado después (consolidación de helpers en app-workflows.js).</p>
+      </div>
+      <div class="card">
+        <h3>Archivos auditados</h3>
+        <ul class="tight muted">
+          <li><code>app/index.html</code> — shell de login y consola (34 líneas)</li>
+          <li><code>app/sw.js</code> — precaché y versión de caché (v10 → v11)</li>
+          <li><code>assets/app-console.js</code> + 14 módulos operacionales (487 líneas y siguientes)</li>
+          <li>CSS PWA: <code>pwa-console.css</code>, <code>pwa-refined.css</code>, <code>pwa-navigation.css</code>, <code>search.css</code></li>
+          <li>Espejo de build: <code>worker/public/app/*</code> (111 archivos en total)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Rutas del encargo que no existen</h3>
+        <p class="muted"><code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> no están en el repositorio: fueron eliminadas como código muerto en auditorías previas y los tests las prohíben. El candidato vigente es <code>madre/app.html</code> (audita limpio en la barrida de 26/12 20:40) y <code>app/index.html</code> (este informe). No se inventaron hallazgos para rutas inexistentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section animate" style="animation-delay:.1s">
+    <div class="sec-title"><span class="ico">🔍</span> Problemas encontrados</div>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>Hallazgo</th><th style="width:110px">Severidad</th><th style="width:150px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>app/index.html sin <code>meta name="description"</code>.</strong> Madre sí la lleva; el cliente no. Afecta metadatos para previews/enlaces y consistencia entre PWAs.</td>
+          <td><span class="sev sev-low">Bajo</span></td>
+          <td><span class="ok">✅ Corregido</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Service worker de la app en v10 con <code>/app/index.html</code> precacheado.</strong> Si el HTML cambia sin incrementar <code>CACHE</code>, la versión offline puede servir copia anterior.</td>
+          <td><span class="sev sev-low">Bajo</span></td>
+          <td><span class="ok">✅ Bump a v11</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong><code>tabButton</code> duplicada en 10 módulos operacionales</strong> (accounting, attendance, employees, helpdesk, marketing, payroll, pos, projects, sales-orders, training). Cada copia está acoplada a su closure (<code>activeTab</code>, <code>drawTabs</code>, <code>showTab</code>, <code>ctx</code>), así que extraerla es un refactor real, no un copy-paste.</td>
+          <td><span class="sev sev-med">Medio</span></td>
+          <td><span class="sev sev-info">⏸ No aplicado</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>132 <code>!important</code> en 18 archivos CSS.</strong> Riesgo de guerras de especificidad; se dejó intacto para no alterar el diseño aprobado.</td>
+          <td><span class="sev sev-low">Baja</span></td>
+          <td><span class="sev sev-info">⏸ Deuda técnica</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong><code>document.write</code> en el helper de impresión</strong> de <code>operational-commerce.js</code>. Escribe en una ventana nueva, con <code>title</code> y datos escapados; no es una vía de XSS hoy, pero sustituible por DOM.</td>
+          <td><span class="sev sev-info">Info</span></td>
+          <td><span class="sev sev-info">⏸ Sin cambio</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong><code>console.log</code> en scripts de QA/build y en <code>server.mjs</code> (logging), fuera de los bundles de app/madre.</strong></td>
+          <td><span class="sev sev-info">Info</span></td>
+          <td><span class="sev sev-info">⏸ Fuera de alcance</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">Sin <code>console.log</code>, <code>eval</code> ni <code>document.write</code> con datos no escapados en <code>app-console.js</code> o <code>admin-console.js</code>. 0 referencias huérfanas de <code>getElementById</code>. 0 IDs duplicados, 0 imágenes sin <code>alt</code>, 0 botones sin <code>type</code>, 0 diálogos sin nombre accesible y 0 etiquetas sin cerrar en los 87 HTML del repo.</p>
+  </section>
+
+  <section class="section animate" style="animation-delay:.15s">
+    <div class="sec-title"><span class="ico">🔧</span> Optimizaciones realizadas</div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Metadatos completos en el cliente</h3>
+        <p class="muted">Se añadió <code>&lt;meta name="description"&gt;</code> a <code>app/index.html</code>, alineando el cliente con Madre y mejorando previews de enlaces. Cambio: +1 línea, +181 caracteres.</p>
+      </div>
+      <div class="card">
+        <h3>2. Service worker versionado</h3>
+        <p class="muted">Se incrementó <code>CACHE</code> de <code>v10</code> a <code>v11</code> y el comentario, para que el precaché incluya el HTML nuevo. Sin bump, la copia offline quedaría desincronizada.</p>
+      </div>
+      <div class="card">
+        <h3>3. Build regenerado y verificado</h3>
+        <p class="muted"><code>node scripts/build-worker-assets.mjs</code> → 111 archivos en <code>worker/public</code>. Se comprobó que <code>app/index.html</code>, <code>app/sw.js</code>, <code>madre/app.html</code> y <code>madre/sw.js</code> quedan byte-idénticos al origen.</p>
+      </div>
+      <div class="card">
+        <h3>4. Coherencia de caché comprobada</h3>
+        <p class="muted">Precaché app: 25/25 URLs existentes. Precaché Madre: 18/18. Sin archivos faltantes ni drift de build.</p>
+      </div>
+    </div>
+
+    <div class="code" style="margin-top:14px">
+      <span class="cm">// app/index.html — antes</span><br>
+      &lt;meta name="robots" content="noindex,nofollow"&gt;<br>
+      <br>
+      <span class="cm">// app/index.html — después (aplicado)</span><br>
+      <span class="add">&lt;meta name="description" content="Hubie App: espacio privado de la empresa para organizar clientes, citas, cobros e inventario en un solo lugar."&gt;</span><br>
+      <br>
+      <span class="cm">// app/sw.js — antes / después</span><br>
+      <span class="del">const CACHE='hubie-client-pwa-surveys-v10';</span><br>
+      <span class="add">const CACHE='hubie-client-pwa-surveys-v11';</span>
+    </div>
+  </section>
+
+  <section class="section animate" style="animation-delay:.2s">
+    <div class="sec-title"><span class="ico">📊</span> Comparación y métricas</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Tamaño (app)</h3>
+        <table>
+          <tbody>
+            <tr><td>app/index.html</td><td class="num">14,650 → 14,831 chars</td></tr>
+            <tr><td>app/sw.js</td><td class="num">1,784 → 1,791 chars</td></tr>
+            <tr><td>worker/public/app/*</td><td class="num">regenerado (111 total)</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin:8px 0 0">El cambio es de metadatos: no altera JavaScript, estilos ni assets. La mejora real es de consistencia offline y metadatos, no de bytes descargados.</p>
+      </div>
+      <div class="card">
+        <h3>Calidad verificada (post-cambio)</h3>
+        <div class="bars">
+          <div class="bar-row"><span class="lbl">Flujos de la app (Playwright)</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">26/26</span></div>
+          <div class="bar-row"><span class="lbl">Smoke Madre (demo)</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">ok</span></div>
+          <div class="bar-row"><span class="lbl">HTML fuera de presentaciones</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">42/42</span></div>
+          <div class="bar-row"><span class="lbl">JS/MJS con sintaxis válida</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">113/113</span></div>
+          <div class="bar-row"><span class="lbl">JSON válidos</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">100/100</span></div>
+          <div class="bar-row"><span class="lbl">Precaché SW app / Madre</span><span class="bar b"><i style="width:100%"></i></span><span class="num blue">25/25 · 18/18</span></div>
+          <div class="bar-row"><span class="lbl">IDs duplicados / img sin alt</span><span class="bar n"><i style="width:0%"></i></span><span class="num">0 / 0</span></div>
+          <div class="bar-row"><span class="lbl">console.log en bundles PWA</span><span class="bar n"><i style="width:0%"></i></span><span class="num">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Métricas de mejora</h3>
+      <table>
+        <thead><tr><th>Dimensión</th><th>Antes</th><th>Después</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>Accesibilidad estructural (87 HTML)</td><td>0 hallazgos</td><td>0 hallazgos</td><td>=</td></tr>
+          <tr><td>Sintaxis JS (113 archivos)</td><td>0 errores</td><td>0 errores</td><td>=</td></tr>
+          <tr><td>JSON (100 archivos)</td><td>0 inválidos</td><td>0 inválidos</td><td>=</td></tr>
+          <tr><td>Flujos E2E app (26 checks)</td><td>— (no ejecutados hoy)</td><td>26/26, 0 errores de consola</td><td>+26 verificados</td></tr>
+          <tr><td>Offline consistency SW</td><td>v10 / HTML posiblemente viejo</td><td>v11 / HTML actual precachado</td><td>✅ corregido</td></tr>
+          <tr><td>Metadatos SEO/compartir</td><td>sin description</td><td>description presente</td><td>+1 campo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section animate" style="animation-delay:.25s">
+    <div class="sec-title"><span class="ico">🌳</span> Opciones de despliegue</div>
+    <div class="opts">
+      <div class="opt rec">
+        <span class="tag">A · Recomendado</span>
+        <h4>Rama feature/PPA-2026-12-27</h4>
+        <p class="small muted">Commitea los 4 archivos (2 origen + 2 espejo de build) en una rama y revisa el diff antes de fusionar a <code>main</code>. Trazabilidad y rollback limpio para un cambio de metadatos + SW.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">B</span>
+        <h4>Sobrescribir <code>main</code></h4>
+        <p class="small muted">Commit directo en <code>main</code> y listo. Rápido y suficiente para +1 meta y un bump de caché; sin rama de revisión.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">C</span>
+        <h4>Solo reporte (revertir)</h4>
+        <p class="small muted">No se aplica nada: <code>git checkout -- app/index.html app/sw.js worker/public/app/index.html worker/public/app/sw.js</code>. Queda el reporte y el estado original.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">D</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p class="small muted">Solo el HTML sin el espejo de build, o solo el SW sin el HTML. <strong>No recomendado:</strong> genera drift entre origen y <code>worker/public</code>.</p>
+      </div>
+    </div>
+    <div class="question">
+      ❓ <strong>Pregunta de aprobación:</strong> ¿ejecutas <strong>A</strong> (rama <code>feature/PPA-2026-12-27</code> + commit, mi recomendación), <strong>B</strong> (commit directo en <code>main</code>), <strong>C</strong> (solo reporte y revertir) o <strong>D</strong> (parcial)? Los cambios están aplicados en el árbol de trabajo y <strong>no hay commit ni deploy</strong>. Si no hay respuesta, no commiteo ni despliego.
+    </div>
+  </section>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · informe generado el 27/12/2026 a las 00:46 CST · datos verificados en el repositorio, no estimados · siguiente barrida: automática 24/7<br>
+    Nota: el árbol de trabajo también conserva cambios previos no commitados de <code>marca.html</code> y su espejo (barrida 26/12 20:40), fuera del alcance de esta auditoría.
+  </footer>
+
+</div>
+</body>
+</html>

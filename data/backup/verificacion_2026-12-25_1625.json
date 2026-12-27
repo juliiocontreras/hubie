@@ -40,8 +40,7 @@
         "/app/?demo=1: carga, crea cotización y búsqueda funciona, sin errores",
         "a11y Madre: 0 botones sin nombre, 0 inputs sin label, 0 imgs sin alt, 0 ids duplicados",
         "móvil: menú lateral abre/cierra y cierra al navegar, sin errores"
-      ],
-      "ok": true
+      ]
     },
     "runtime_live": {
       "ok": true,
@@ -49,8 +48,7 @@
       "healthz": "ok, 84 tablas, readyForLive: true",
       "madre_demo": 200,
       "app_demo": 200,
-      "nota": "la producción responde y funciona en demo; su build es anterior al repo (ver deploy)",
-      "ok": true
+      "nota": "la producción responde y funciona en demo; su build es anterior al repo (ver deploy)"
     },
     "deploy": {
       "repo_head": "bfe24e0",

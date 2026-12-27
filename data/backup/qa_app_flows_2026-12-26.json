@@ -1,0 +1,213 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "HTTP 200",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "panel cargado (sin login)",
+      "ok": true,
+      "consoleVisible": true,
+      "loginHidden": true,
+      "tools": "41",
+      "role": "Propietario",
+      "suite": "Commerce Suite",
+      "cards": 41,
+      "navTools": 41,
+      "h1": "Bienvenido a Comercio de demostración",
+      "feedback": ""
+    },
+    {
+      "name": "contador de tools",
+      "ok": true,
+      "tools": "41"
+    },
+    {
+      "name": "rol owner",
+      "ok": true,
+      "role": "Propietario"
+    },
+    {
+      "name": "Suite demo",
+      "ok": true,
+      "suite": "Commerce Suite"
+    },
+    {
+      "name": "tarjetas de módulo = tools activas",
+      "ok": true,
+      "cards": 41,
+      "tools": "41"
+    },
+    {
+      "name": "nav de herramientas completa",
+      "ok": true,
+      "navTools": 41,
+      "tools": "41"
+    },
+    {
+      "name": "sin errores de carga",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "módulo Clientes abierto",
+      "ok": true
+    },
+    {
+      "name": "módulo Clientes abre el formulario de alta",
+      "ok": true,
+      "count": "1 contacto",
+      "addVisible": false,
+      "createButtons": [
+        "Guardar cliente",
+        "Cancelar edición",
+        "Descargar plantilla",
+        "Importar archivo",
+        "Ver ficha 360°",
+        "Nueva oportunidad",
+        "Nueva cita",
+        "Expedientes",
+        "Editar",
+        "Archivar",
+        "Revisar duplicados",
+        "Adjuntar archivo",
+        "Vincular registro",
+        "Abrir",
+        "Abrir",
+        "Abrir"
+      ]
+    },
+    {
+      "name": "alta de cliente persistida y visible",
+      "ok": true,
+      "feedback": "Cliente guardado para Comercio de demostración.",
+      "count": "2 contactos",
+      "hasRow": true
+    },
+    {
+      "name": "módulo Cotizaciones carga y tiene acción de creación",
+      "ok": true,
+      "count": "0 cotizaciones",
+      "buttons": [
+        "Agregar partida",
+        "Crear cotización",
+        "Vincular registro"
+      ]
+    },
+    {
+      "name": "formulario de cotización con campos requeridos",
+      "ok": true,
+      "titleRequired": true,
+      "clientRequired": true,
+      "conceptRequired": false
+    },
+    {
+      "name": "alta de cotización persistida y visible",
+      "ok": true,
+      "feedback": "Cotización guardada con totales calculados.",
+      "count": "1 cotizaciones",
+      "hasRow": true
+    },
+    {
+      "name": "Notificaciones abre su vista",
+      "ok": true
+    },
+    {
+      "name": "módulo billing abierto",
+      "ok": true
+    },
+    {
+      "name": "módulo team abierto",
+      "ok": true
+    },
+    {
+      "name": "módulo history abierto",
+      "ok": true
+    },
+    {
+      "name": "módulo appearance abierto",
+      "ok": true
+    },
+    {
+      "name": "módulo migration abierto",
+      "ok": true
+    },
+    {
+      "name": "sin errores tras módulos de cuenta",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "búsqueda global encuentra la empresa demo",
+      "ok": true,
+      "visible": true,
+      "count": 2,
+      "text": "2 resultados para \"Cliente QA\"\n\nCLIENTES · 1\nCliente QA 25/12\ncliente.qa@ejemplo.invalid\nCOTIZACIONES · 1\nCotización QA 25/12\nCliente QA 25/12 · draft"
+    },
+    {
+      "name": "móvil abre menú con estado",
+      "ok": true,
+      "open": true,
+      "expanded": "true"
+    },
+    {
+      "name": "móvil cierra menú al navegar",
+      "ok": true
+    },
+    {
+      "name": "móvil abre el módulo elegido",
+      "ok": true
+    },
+    {
+      "name": "sin errores en móvil",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "initial": {
+    "consoleVisible": true,
+    "loginHidden": true,
+    "tools": "41",
+    "role": "Propietario",
+    "suite": "Commerce Suite",
+    "cards": 41,
+    "navTools": 41,
+    "h1": "Bienvenido a Comercio de demostración",
+    "feedback": ""
+  },
+  "c001": {
+    "count": "1 contacto",
+    "addVisible": false,
+    "createButtons": [
+      "Guardar cliente",
+      "Cancelar edición",
+      "Descargar plantilla",
+      "Importar archivo",
+      "Ver ficha 360°",
+      "Nueva oportunidad",
+      "Nueva cita",
+      "Expedientes",
+      "Editar",
+      "Archivar",
+      "Revisar duplicados",
+      "Adjuntar archivo",
+      "Vincular registro",
+      "Abrir",
+      "Abrir",
+      "Abrir"
+    ]
+  },
+  "afterCreate": {
+    "feedback": "Cotización guardada con totales calculados.",
+    "count": "1 cotizaciones",
+    "hasRow": true
+  },
+  "search": {
+    "visible": true,
+    "count": 2,
+    "text": "2 resultados para \"Cliente QA\"\n\nCLIENTES · 1\nCliente QA 25/12\ncliente.qa@ejemplo.invalid\nCOTIZACIONES · 1\nCotización QA 25/12\nCliente QA 25/12 · draft"
+  }
+}

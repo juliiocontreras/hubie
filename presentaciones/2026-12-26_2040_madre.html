@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#151F36; --card2:#1A2742;
+    --line:#24304D; --text:#E6E9F2; --muted:#93A0B8;
+    --red:#E40613; --red2:#FF5A5A; --ok:#22C55E; --warn:#F59E0B; --info:#60A5FA;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);background:var(--bg);
+    font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body:before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 500px at 85% -10%,rgba(228,6,19,.18),transparent 60%),
+      radial-gradient(700px 420px at 0% 0%,rgba(96,165,250,.14),transparent 55%),
+      radial-gradient(600px 500px at 50% 110%,rgba(34,197,94,.08),transparent 60%);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red2)}
+  h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em}
+  h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:0 0 6px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 22px}
+  .meta div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .meta b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800}
+  .meta span{font-size:13.5px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 18px}
+  .card h2{margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .health{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .score{font-size:44px;font-weight:900;line-height:1;color:var(--ok);min-width:120px}
+  .score small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#1B2742;color:var(--muted)}
+  .pill.ok{color:#8BF0B0;border-color:#1F4A33;background:#10241A}
+  .pill.warn{color:#FBD38D;border-color:#4A3518;background:#241B0E}
+  .pill.info{color:#B9D2FF;border-color:#1E3557;background:#101C2E}
+  .pill.mute{color:#B9B9C9;border-color:#2A3350;background:#1A2138}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:11px 0 11px 34px;position:relative;border-top:1px solid #1E2942}
+  ul.clean li:first-child{border-top:0}
+  ul.clean li:before{position:absolute;left:0;top:10px}
+  .li-ok:before{content:"✅";left:0}
+  .li-warn:before{content:"⚠️";left:0}
+  .li-info:before{content:"ℹ️";left:0}
+  .li-bad:before{content:"🔴";left:0}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:#1B2742;color:var(--muted);margin-left:6px;vertical-align:1px}
+  .tag.sev-high{color:#FFB3B3;border-color:#4A1F24;background:#2A1418}
+  .tag.sev-med{color:#FBD38D;border-color:#4A3518;background:#241B0E}
+  .tag.sev-low{color:#B9D2FF;border-color:#1E3557;background:#101C2E}
+  pre.code{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+  pre.code .red{color:#FF9B9B}
+  pre.code .grn{color:#8BF0B0}
+  pre.code .mut{color:#7C8AA5}
+  pre.code .kw{color:#C4B5FD}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+  .cmp h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .bar{height:10px;background:#0B1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+  .bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22C55E,#4ADE80)}
+  .bar>span.red{background:linear-gradient(90deg,#E40613,#FF6B6B)}
+  .bar>span.blue{background:linear-gradient(90deg,#60A5FA,#93C5FD)}
+  .bar>span.amber{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+  .metric{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid #1E2942}
+  .metric:first-of-type{border-top:0}
+  .metric .val{font-weight:800;font-variant-numeric:tabular-nums}
+  .metric .sub{grid-column:1/-1;color:var(--muted);font-size:12px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px;background:#111C33}
+  .opt.rec{border-color:#7A1F28;background:#1D1116}
+  .opt .letter{font-weight:900;color:var(--red2);font-size:13px}
+  .opt h4{margin:4px 0 6px;font-size:15px}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .recbadge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#FFB3B3;border:1px solid #4A1F24;background:#2A1418;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+  .ask{margin-top:6px;padding:16px 18px;border:1px solid #4A1F24;background:linear-gradient(180deg,#241116,#1A1016);border-radius:14px}
+  .ask strong{color:#FFD7D7}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#1B2742;padding:1px 5px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">PPA · Project Performance Auditor · barrida automática 24/7</div>
+  <h1>PPA Audit Report — Hubie Madre</h1>
+  <p class="muted">Auditoría profunda del panel administrativo multiltenant, del sitio y del espejo de build. Ejecutada en el repositorio real, sin datos inventados.</p>
+
+  <div class="meta">
+    <div><b>Proyecto</b><span>Hubie SaaS · Madre (PWA admin) + sitio comercial</span></div>
+    <div><b>Versión / commit</b><span>27d091b · build 26/12/2026</span></div>
+    <div><b>Fecha y hora</b><span>26/12/2026 · 20:40 (CST, UTC-6)</span></div>
+    <div><b>Alcance</b><span>madre/app.html · assets/ · worker/public · data/backup</span></div>
+  </div>
+
+  <div class="card">
+    <div class="health">
+      <div class="score">98<small>/100 salud</small></div>
+      <div>
+        <span class="pill ok">Sin hallazgos funcionales</span>
+        <p class="small muted" style="margin:8px 0 0">555/555 tests · 42/42 HTML · 355/355 JS · 96/96 JSON · 0 errores de sintaxis · 0 imágenes sin alt o dimensiones. Los 4 puntos restantes son deuda técnica documentada, no fallos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Problemas encontrados</h2>
+    <p class="small muted" style="margin-top:0">El encargo pedía revisar <code>madre/index.html</code>, <code>template/index.html</code>, <code>panel/index.html</code> y <code>data/*.json</code>. <b>Esas rutas no existen</b> en el repositorio: fueron eliminadas como código muerto en auditorías previas y los tests las prohíben. El candidato vigente es <code>madre/app.html</code> (shell de 79 líneas) + 54 módulos JS + 9 CSS + el espejo <code>worker/public</code>. Esto se informa aquí para no inventar hallazgos en rutas inexistentes.</p>
+    <ul class="clean">
+      <li class="li-ok"><b>Funcional / seguridad / rendimiento bloqueante:</b> ninguno. Sin <code>console.log</code>, sin <code>eval</code>, sin <code>document.write</code> con datos no escapados, sin JSON inválido y sin referencias huérfanas. <span class="tag">0 P0</span></li>
+      <li class="li-warn"><b>Duplicación de helper <code>tabButton</code>:</b> 16 copias en 8 módulos operacionales (accounting, attendance, employees, helpdesk, marketing, payroll, pos, training). Están acopladas a closures propias (<code>activeTab</code>, <code>drawTabs</code>, <code>showTab</code>, <code>ctx</code>), así que una extracción a módulo compartido es un refactor real, no un copy-paste. <span class="tag sev-med">Media</span> <span class="tag">no aplicado</span></li>
+      <li class="li-warn"><b>62 <code>!important</code> en CSS legacy</b> (navigation 25, compact 9, pwa-navigation 10, pwa-refined 8, experience 5, styles 6, pwa-console 2, satisfaction 1). Riesgo de guerras de especificidad; se dejaron intactos para no alterar el diseño aprobado. <span class="tag sev-low">Baja</span></li>
+      <li class="li-warn"><b>Duplicación del build:</b> <code>worker/public</code> (111 archivos) espeja <code>assets/</code> y las HTML de la raíz. Es artefacto, no fuente; <code>build-worker-assets.mjs</code> lo regenera y verifica. Sin drift en <code>admin-console.js</code>, <code>app-console.js</code>, <code>styles.css</code> y <code>compact.css</code>. <span class="tag sev-low">Baja</span></li>
+      <li class="li-warn"><b>CSP con <code>'unsafe-inline'</code></b> en script y style. Es un margen de endurecimiento (mover inline a hashes/externalizar), no una brecha hoy: hay <code>nosniff</code>, <code>X-Frame-Options: DENY</code> y <code>Referrer-Policy: strict-origin-when-cross-origin</code>. <span class="tag sev-med">Media</span></li>
+      <li class="li-info"><b>Código muerto del encargo:</b> <code>template/</code>, <code>panel/</code>, <code>webapp/</code>, <code>madre/index.html</code> y <code>data/*.json</code> raíz no existen; <code>data/</code> solo contiene <code>backup/</code>. Los tests los prohíben. <span class="tag">Info</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <ul class="clean">
+      <li class="li-ok"><b>Lazy loading en 3 imágenes de <code>marca.html</code>:</b> la sección “Cómo se ve Hubie” y el footer. El logo del header (LCP) se dejó <b>sin</b> <code>loading="lazy"</code> a propósito. <span class="tag">+3 imágenes diferidas</span></li>
+      <li class="li-ok"><b>Espejo de build regenerado y verificado:</b> <code>node scripts/build-worker-assets.mjs</code> → 111 archivos en <code>worker/public</code>; <code>marca.html</code> idéntico al origen. <span class="tag">build sincronizado</span></li>
+      <li class="li-ok"><b>Verificación completa tras el cambio:</b> 555/555 tests, 42/42 HTML, 355/355 JS, 96/96 JSON y hash de service worker sin faltantes. <span class="tag">0 regresiones</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <div class="cmp">
+      <div>
+        <h4>Antes — marca.html (3 ocurrencias)</h4>
+<pre class="code"><code><span class="mut">// sección “Cómo se ve Hubie”</span>
+&lt;img src=<span class="red">"assets/hubie-logo.svg"</span> alt=<span class="red">"Hubie logo"</span>
+     width=<span class="red">200</span> height=<span class="red">48</span>&gt;
+&lt;div class=<span class="red">"logo-dark"</span>&gt;&lt;img src=<span class="red">"assets/hubie-logo.svg"</span>
+     alt=<span class="red">"Hubie logo dark"</span> width=<span class="red">200</span> height=<span class="red">48</span>
+     style=<span class="red">"filter:brightness(0) invert(1)"</span>&gt;&lt;/div&gt;
+<span class="mut">// footer</span>
+&lt;img src=<span class="red">"assets/hubie-logo.svg"</span> alt=<span class="red">"Hubie"</span>
+     width=<span class="red">92</span> height=<span class="red">22</span>
+     style=<span class="red">"filter:brightness(0) invert(1)"</span>&gt;</code></pre>
+      </div>
+      <div>
+        <h4>Después — mismas 3 + atributo lazy</h4>
+<pre class="code"><code><span class="mut">// sección “Cómo se ve Hubie”</span>
+&lt;img src=<span class="grn">"assets/hubie-logo.svg"</span> alt=<span class="grn">"Hubie logo"</span>
+     width=<span class="grn">200</span> height=<span class="grn">48</span> <span class="kw">loading="lazy"</span>&gt;
+&lt;div class=<span class="grn">"logo-dark"</span>&gt;&lt;img src=<span class="grn">"assets/hubie-logo.svg"</span>
+     alt=<span class="grn">"Hubie logo dark"</span> width=<span class="grn">200</span> height=<span class="grn">48</span>
+     <span class="kw">loading="lazy"</span> style=<span class="grn">"filter:brightness(0) invert(1)"</span>&gt;&lt;/div&gt;
+<span class="mut">// footer</span>
+&lt;img src=<span class="grn">"assets/hubie-logo.svg"</span> alt=<span class="grn">"Hubie"</span>
+     width=<span class="grn">92</span> height=<span class="grn">22</span>
+     <span class="kw">loading="lazy"</span> style=<span class="grn">"filter:brightness(0) invert(1)"</span>&gt;
+<span class="mut">// header: sin lazy (LCP intencional)</span></code></pre>
+      </div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">El cambio es de una línea por imagen y no afecta al LCP porque el logo del header sigue cargando de forma prioritaria. El espejo en <code>worker/public</code> se regeneró con el build.</p>
+  </div>
+
+  <div class="card">
+    <h2>📈 Métricas de mejora</h2>
+    <div class="metric"><span>Tests automatizados</span><span class="val">555/555</span><div class="bar"><span style="width:100%"></span></div><span class="sub">100% · 0 fallos · 17,1 s</span></div>
+    <div class="metric"><span>HTML fuera de presentaciones</span><span class="val">42/42</span><div class="bar"><span style="width:100%"></span></div><span class="sub">0 problemas: etiquetas, labels, IDs duplicados</span></div>
+    <div class="metric"><span>JS/MJS con sintaxis válida</span><span class="val">355/355</span><div class="bar"><span style="width:100%"></span></div><span class="sub">0 errores de sintaxis</span></div>
+    <div class="metric"><span>JSON válidos</span><span class="val">96/96</span><div class="bar"><span style="width:100%"></span></div><span class="sub">catálogo v3: 10 suites, 41 tools, 6 extras, 3 reglas</span></div>
+    <div class="metric"><span>Imágenes con <code>loading="lazy"</code></span><span class="val">41/60</span><div class="bar amber" style="width:68%"></div><span class="sub">antes 38/60 → ahora 41/60 (+3). Las 19 restantes son LCP/hero o logos del header, deliberadamente no diferidas</span></div>
+    <div class="metric"><span>Variables CSS sin uso</span><span class="val">0/46</span><div class="bar"><span style="width:0%"></span></div><span class="sub">todas las variables definidas se usan</span></div>
+    <div class="metric"><span>Errores de sintaxis JS</span><span class="val">0/355</span><div class="bar"><span style="width:0%"></span></div><span class="sub"><code>node --check</code> en todos los módulos</span></div>
+    <div class="metric"><span>Hallazgos funcionales / P0</span><span class="val">0</span><div class="bar"><span class="red" style="width:0%"></span></div><span class="sub">la deuda técnica T1–T4 está documentada, no bloquea</span></div>
+    <p class="small muted" style="margin:12px 0 0">Tamaño auditado: <code>assets/</code> 1,6 MB (54 JS + 9 CSS), <code>worker/public</code> 1,9 MB (111 archivos), <code>madre/</code> 36 KB, <code>data/backup/</code> 1,0 MB (123 archivos), <code>presentaciones/</code> 1,1 MB (44 informes previos).</p>
+  </div>
+
+  <div class="card">
+    <h2>🌳 Opciones de despliegue</h2>
+    <p class="small muted" style="margin-top:0">Los cambios están aplicados en el árbol de trabajo (<code>marca.html</code> y su espejo <code>worker/public/marca.html</code>), pero <b>no hay commit ni deploy</b>. Elige cómo cerrarlos:</p>
+    <div class="opts" style="margin-top:12px">
+      <div class="opt rec">
+        <span class="letter">A</span><span class="recbadge">Recomendado</span>
+        <h4>Rama <code>feature/PPA-2026-12-26</code></h4>
+        <p>Commitea los 3 cambios en una rama y revisa el diff antes de fusionar a <code>main</code>. Máxima trazabilidad y rollback limpio para un cambio en página pública.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">B</span>
+        <h4>Sobrescribir <code>main</code></h4>
+        <p>Commitea directo en <code>main</code> y listo. Rápido y suficiente para un cambio de atributo; sin rama de revisión.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">C</span>
+        <h4>Solo reporte (revertir)</h4>
+        <p>No se aplica nada: <code>git checkout -- marca.html worker/public/marca.html</code>. Queda el reporte y el estado original.</p>
+      </div>
+      <div class="opt">
+        <span class="letter">D</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p>Solo la raíz sin el espejo de build, o solo el espejo sin la raíz. No recomendado: genera drift entre origen y <code>worker/public</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <p><strong>❓ Pregunta de aprobación:</strong> ¿ejecutas <b>A</b> (rama <code>feature/PPA-2026-12-26</code> y commit, mi recomendación), <b>B</b> (commit directo en <code>main</code>), <b>C</b> (solo reporte y revertir) o <b>D</b> (parcial)?</p>
+    <p class="small muted" style="margin:8px 0 0">Responde con la letra y procedo. Si no hay respuesta, no commiteo ni despliego: el cambio queda solo en el árbol de trabajo.</p>
+  </div>
+
+  <footer>PPA v2.0 · Hubie SaaS · informe generado el 26/12/2026 a las 20:40 (CST) · datos verificados en el repositorio, no estimados · siguiente barrida: automática 24/7</footer>
+</div>
+</body>
+</html>
