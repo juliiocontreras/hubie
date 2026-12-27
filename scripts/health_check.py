@@ -3,8 +3,8 @@
 
 Delega las comprobaciones del repo en scripts/validate.py (JSON, catálogo
 vs respaldo, HTML, JS y drift repo/worker/public) y añade lo que ese no
-mira: último commit en GitHub, estado de main vs origin y si la API en
-producción responde.
+mira: última actividad en GitHub (rama actual o main), estado de main vs
+origin, si la rama actual está publicada y si la API en producción responde.
 
 Uso:  python3 scripts/health_check.py
 Salida: resumen por bloque. Código 0 si todo OK, 1 si hay fallo real.
@@ -43,30 +43,51 @@ def http_code(url):
         return "ERR"
 
 
+def gh_last(branch):
+    """Fecha y mensaje del último commit de una rama en GitHub (vía API)."""
+    out, _, _ = sh(["curl", "-s", "-A", "hubie-health-check/1.0",
+                    f"https://api.github.com/repos/{REPO}/commits?sha={branch}&per_page=1"])
+    try:
+        d = json.loads(out)
+        return d[0]["commit"]["committer"]["date"][:10], d[0]["commit"]["message"].splitlines()[0][:70]
+    except Exception:
+        return "", ""
+
+
 def main():
-    # --- GitHub: repo existe y último commit ---
+    # --- GitHub: repo existe y última actividad (rama actual o main) ---
     code = http_code(f"https://api.github.com/repos/{REPO}")
     check(f"Repo GitHub {REPO} (API)", code == "200", f"HTTP {code}")
 
-    out, _, _ = sh(["curl", "-s", "-A", "hubie-health-check/1.0",
-                    f"https://api.github.com/repos/{REPO}/commits?per_page=1"])
-    gh_date = gh_msg = ""
-    try:
-        d = json.loads(out)
-        gh_date = d[0]["commit"]["committer"]["date"][:10]
-        gh_msg = d[0]["commit"]["message"].splitlines()[0][:70]
-    except Exception:
-        pass
+    sh(["git", "fetch", "origin", "--quiet"])
+
+    branch, _, _ = sh(["git", "rev-parse", "--abbrev-ref", "HEAD"])
+    gh_branch = branch if branch != "HEAD" else "main"
+    d_main, m_main = gh_last("main")
+    d_cur, m_cur = gh_last(gh_branch)
+    if d_cur >= d_main:
+        gh_date, gh_msg = d_cur, m_cur
+    else:
+        gh_date, gh_msg = d_main, m_main
     check("Último commit GitHub", bool(gh_date),
           f"{gh_date} — {gh_msg}" if gh_date else "no se pudo consultar")
 
     # --- Git local ---
-    branch, _, _ = sh(["git", "rev-parse", "--abbrev-ref", "HEAD"])
     check("Rama actual", bool(branch), branch or "?")
 
     out, _, _ = sh(["git", "status", "--porcelain"])
     check("Working tree limpio", not out,
           f"{len(out.splitlines())} sin commitear" if out else "limpio")
+
+    # Rama actual publicada en origin (evita perder commits locales).
+    upstream, _, _ = sh(["git", "rev-parse", "--verify", "--quiet", f"origin/{branch}"])
+    if upstream:
+        head_sha, _, _ = sh(["git", "rev-parse", "HEAD"])
+        check("Rama publicada en origin", head_sha == upstream,
+              "sin commits locales" if head_sha == upstream
+              else f"{sh(['git', 'rev-list', '--count', f'origin/{branch}..HEAD'])[0].strip()} local(es) sin empujar")
+    else:
+        check("Rama publicada en origin", False, f"sin upstream origin/{branch}")
 
     # Solo main se compara con origin: las ramas de trabajo esperan estar adelante.
     main_ahead, _, _ = sh(["git", "rev-list", "--count", "main..origin/main"])
