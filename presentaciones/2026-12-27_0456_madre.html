@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111c33; --card:#16213a; --card2:#1b2946;
+    --line:rgba(148,163,184,.18); --text:#e8eefc; --muted:#93a4c4;
+    --red:#E40613; --red2:#ff4d5e; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 420px at 92% 8%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(800px 600px at 50% 120%, rgba(34,197,94,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    padding:20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  .animate{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.animate{animation:none}}
+  header.hero{
+    background:linear-gradient(140deg,rgba(228,6,19,.16),rgba(22,33,58,.6) 45%,rgba(56,189,248,.10));
+    border:1px solid var(--line);border-radius:24px;padding:28px 26px;margin:6px 0 18px;
+    box-shadow:0 24px 60px rgba(2,6,23,.45);
+  }
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);font-weight:800}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:10px 0 8px;letter-spacing:-.02em}
+  h1 span{color:var(--red2)}
+  .sub{color:var(--muted);max-width:860px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.65);border:1px solid var(--line);
+    color:var(--text);padding:8px 12px;border-radius:999px;font-size:13px}
+  .pill b{color:var(--red2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;box-shadow:0 12px 30px rgba(2,6,23,.25)}
+  .card h2{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .muted{color:var(--muted);font-size:14px}
+  .small{font-size:12.5px}
+  .red{color:var(--red2)}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}
+  .section{margin:22px 0}
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;margin:0 0 12px}
+  .sec-title .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;
+    background:rgba(228,6,19,.14);border:1px solid rgba(228,6,19,.35);font-size:18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .sev{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .sev-p0{background:rgba(228,6,19,.18);color:#ff8b96;border:1px solid rgba(228,6,19,.45)}
+  .sev-med{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+  .sev-low{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+  .sev-info{background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid var(--line)}
+  .ok{background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+  .code{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
+  .code .add{color:#86efac}
+  .code .del{color:#fca5a5}
+  .code .cm{color:#7f8db0}
+  .bars{display:grid;gap:10px}
+  .bar-row{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:12px;font-size:13.5px}
+  .bar{height:12px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red2))}
+  .bar.g > i{background:linear-gradient(90deg,#16a34a,var(--green))}
+  .bar.b > i{background:linear-gradient(90deg,#0284c7,var(--blue))}
+  .bar.n > i{background:linear-gradient(90deg,#a16207,var(--amber))}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(15,23,42,.55)}
+  .opt.rec{border-color:rgba(228,6,19,.65);background:linear-gradient(180deg,rgba(228,6,19,.14),rgba(15,23,42,.6))}
+  .opt .tag{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red2)}
+  .opt h4{margin:6px 0 6px;font-size:16px}
+  .question{margin-top:18px;border:1px solid rgba(228,6,19,.45);background:rgba(228,6,19,.10);
+    border-radius:16px;padding:16px 18px;font-size:15px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin:26px 0 6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 74px;gap:6px 10px}.bar-row .lbl{grid-column:1/-1}}
+  ul.tight{margin:8px 0 0;padding-left:18px}
+  ul.tight li{margin:5px 0}
+  code{background:rgba(148,163,184,.12);padding:1px 5px;border-radius:6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero animate">
+    <div class="kicker">PPA · Project Performance Auditor v2.0 · barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Madre</span></h1>
+    <p class="sub">Auditoría profunda del panel administrativo multitenant (<code>madre/app.html</code>, <code>assets/admin-console.js</code>, <code>madre/sw.js</code> y el catálogo), ejecutada sobre el repositorio real con las 555 pruebas Node y 51 de pytest. Sin datos inventados y sin navegador: no se miden Core Web Vitals en caliente.</p>
+    <div class="meta">
+      <span class="pill">📅 27/12/2026 · 04:56 CST (UTC-6)</span>
+      <span class="pill">👤 Proyecto: <b>Hubie Madre</b> · panel admin SaaS</span>
+      <span class="pill">🔖 Commit <b>640df38</b> · rama <code>feature/ppa-2026-12-26</code> · 249 commits sobre <code>origin/main</code></span>
+      <span class="pill">✅ Salud: <b>1 hallazgo corregido</b> · 1 riesgo de despliegue · 0 P0</span>
+    </div>
+  </header>
+
+  <section class="section animate" style="animation-delay:.05s">
+    <div class="sec-title"><span class="ico">🎯</span> Alcance y prioridad</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Por qué Madre</h3>
+        <p class="muted">Es el panel central de Hubie: empresas, Suites, Tools, cobros, notificaciones y auditoría. Su última auditoría PPA formal fue 26/12/2026 16:31 (commit 3b78f1e), la más antigua del bloque PWA, y es la superficie con más criticidad operativa. Además, producción no coincide con el repo (ver más abajo).</p>
+      </div>
+      <div class="card">
+        <h3>Rutas del encargo que no existen</h3>
+        <p class="muted"><code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> fueron eliminadas como código muerto en limpiezas previas y los tests las prohíben (<code>tests/deadcode-cleanup.test.mjs</code>). No se inventaron hallazgos para rutas inexistentes: se auditó lo que está vivo y en despliegue.</p>
+      </div>
+    </div>
+
+    <table style="margin-top:14px">
+      <thead><tr><th style="width:230px">Ruta pedida</th><th>Estado real</th><th>Qué se auditó en su lugar</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/index.html</code></td><td>No existe. La PWA vive en <code>madre/app.html</code> (23,246 B).</td><td><code>madre/app.html</code> + <code>assets/admin-console.js</code> (675 líneas) + <code>madre/sw.js</code></td></tr>
+        <tr><td><code>template/index.html</code></td><td>No existe <code>template/</code>; era un mockup legacy con <code>localStorage</code> y <code>fetch('data/...')</code>.</td><td>Lógica de consola en <code>assets/admin-console.js</code> y módulos <code>assets/*-ui.js</code></td></tr>
+        <tr><td><code>panel/index.html</code></td><td>No existe; era el «Panel de Supervisión de Agentes» autocontenido, sin referencias entrantes.</td><td>Endpoints <code>/api/admin/*</code> y <code>assets/admin-console.js</code></td></tr>
+        <tr><td><code>data/*.json</code> (vivos)</td><td>Solo existe <code>data/backup/</code> (histórico). La fuente vigente es <code>assets/catalog.json</code> (11,491 B: 10 suites, 41 tools, 6 extras, 3 reglas). Legados en <code>data/backup/legados/</code>.</td><td><code>assets/catalog.json</code> + 7 legados + <code>worker/public/assets/catalog.json</code> (idénticos por SHA-256)</td></tr>
+        <tr><td><code>scripts/</code></td><td>55 archivos: build, migraciones, QA 24/7 y respaldos.</td><td>Todos con <code>node --check</code>/parseo OK; 555/555 tests Node y 51/51 pytest</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section animate" style="animation-delay:.1s">
+    <div class="sec-title"><span class="ico">📊</span> Inventario y métricas base</div>
+    <div class="grid">
+      <div class="card"><h3>HTML</h3><div class="num" style="font-size:28px">89</div><p class="small muted">incluye 4 espejos en <code>worker/public</code> y 21 presentaciones</p></div>
+      <div class="card"><h3>JS / MJS / CJS</h3><div class="num" style="font-size:28px">355</div><p class="small muted">100% con <code>node --check</code> válido</p></div>
+      <div class="card"><h3>JSON</h3><div class="num" style="font-size:28px">116</div><p class="small muted">0 inválidos, 0 claves duplicadas</p></div>
+      <div class="card"><h3>CSS</h3><div class="num" style="font-size:28px">18</div><p class="small muted">9 hojas + espejos de build</p></div>
+      <div class="card"><h3><code>worker/public</code></h3><div class="num" style="font-size:28px">111</div><p class="small muted">generado por <code>scripts/build-worker-assets.mjs</code></p></div>
+      <div class="card"><h3>Código (bytes)</h3><div class="num" style="font-size:28px">6.23 M</div><p class="small muted">HTML + JS + CSS + JSON del repo</p></div>
+    </div>
+
+    <table style="margin-top:14px">
+      <thead><tr><th>Activo local de Madre</th><th style="text-align:right">Bytes</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td><code>/assets/pwa-navigation.css</code></td><td class="num">42,308</td><td>Hoja compartida con la app cliente</td></tr>
+        <tr><td><code>/assets/admin-console.js</code></td><td class="num">41,060</td><td>Init del panel, 675 líneas, <code>defer</code></td></tr>
+        <tr><td><code>/assets/pwa-refined.css</code></td><td class="num">27,861</td><td>Design system / componentes</td></tr>
+        <tr><td><code>/assets/pwa-console.css</code></td><td class="num">10,131</td><td>Consola y formularios</td></tr>
+        <tr><td><code>/assets/search.css</code></td><td class="num">4,274</td><td>Búsqueda global</td></tr>
+        <tr><td><code>/assets/icon-192.png</code> + <code>favicon.svg</code></td><td class="num">2,752</td><td>Íconos PWA</td></tr>
+        <tr><td><strong>Total activos locales</strong></td><td class="num"><strong>128,386</strong></td><td>Sin fuentes Google (externas) ni demo-backend (289 KB, bajo demanda)</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:8px 0 0">Para comparación, la PWA cliente (/app/index.html) pesa 118,244 B en activos locales. El service worker de Madre precachea 18 URLs y todas existen en disco; deliberamente omite el backend de demo (~289 KB) y el PNG de logo (156 KB) porque usa el WebP de 26,5 KB.</p>
+  </section>
+
+  <section class="section animate" style="animation-delay:.15s">
+    <div class="sec-title"><span class="ico">🔍</span> Problemas encontrados</div>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>Hallazgo</th><th style="width:110px">Severidad</th><th style="width:160px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Formulario de edición sin límites de longitud.</strong> <code>#detail-name</code> y <code>#detail-displayname</code> solo tenían <code>required</code>; el servidor valida 2–160 caracteres (<code>platform/catalog.mjs:24</code>). Un usuario podía pegar 500+ caracteres y recibir un error 400 genérico después de enviar, sin explicación ni límite visible.</td>
+          <td><span class="sev sev-med">Medio</span></td>
+          <td><span class="ok">✅ Corregido</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Producción no coincide con el repositorio.</strong> 6 de 6 activos comparados tienen distinto contenido (HTML, JS y CSS). El HTML de Madre en el worker es 18,759 B vs 23,186 B en repo; el de App, 13,825 vs 14,831 B. <code>/healthz</code> responde <code>service:"hubie-dev"</code> con 84 tablas y <code>readyForLive:true</code>. No se desplegó: falta autenticación de Cloudflare y aprobación.</td>
+          <td><span class="sev sev-p0">Alto</span></td>
+          <td><span class="sev sev-info">⏸ No aplicado</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong><code>madres/template/</code> vacío</strong> (0 archivos), no trackeado por git y no referenciado por tests ni código. Es residuo de una estructura anterior.</td>
+          <td><span class="sev sev-low">Bajo</span></td>
+          <td><span class="sev sev-info">⏸ Candidato a limpieza</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong><code>app/index.html</code> sin fallback de arranque.</strong> No tiene <code>&lt;noscript&gt;</code> ni <code>boot-fallback</code> (Madre sí: 1 y 1). Si el módulo <code>app-console.js</code> falla al cargar, la página queda en blanco porque login y consola arrancan con <code>hidden</code>.</td>
+          <td><span class="sev sev-low">Bajo</span></td>
+          <td><span class="sev sev-info">⏸ Fuera de alcance</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Verificaciones limpias (no son hallazgos):</strong> 0 errores de sintaxis JS (355/355), 0 JSON inválidos (116/116 con claves duplicadas), 0 IDs duplicados, 0 imágenes sin <code>alt</code>, 0 referencias locales rotas, 0 funciones muertas en <code>admin-console.js</code> (33/33 referenciadas) y sin <code>eval</code>/<code>new Function</code> en bundles de producción. Las 6 menciones a <code>/api/auth/google/start</code> son rutas de API, no archivos.</td>
+          <td><span class="sev sev-info">Info</span></td>
+          <td><span class="ok">✅ Verificado</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">Sin <code>console.log</code> en los bundles de PWA, sin <code>document.write</code> con datos no escapados y sin <code>innerHTML</code> con datos de usuario en <code>admin-console.js</code> (solo una plantilla interna en la línea 91).</p>
+  </section>
+
+  <section class="section animate" style="animation-delay:.2s">
+    <div class="sec-title"><span class="ico">🔧</span> Optimizaciones realizadas</div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Validación cliente coherente con el servidor</h3>
+        <p class="muted">Se añadieron <code>minlength="2"</code> y <code>maxlength="160"</code> a <code>#detail-name</code> y <code>#detail-displayname</code>, igual que el formulario de creación y la validación de <code>platform/catalog.mjs</code>. El navegador ahora impide el envío inválido y muestra el mensaje nativo, en lugar de un error 400 genérico. Delta: +139 B en <code>madre/app.html</code>.</p>
+      </div>
+      <div class="card">
+        <h3>2. Service worker v12 con motivo explícito</h3>
+        <p class="muted">Se incrementó <code>CACHE</code> de <code>premium-v11</code> a <code>premium-v12</code> y se documentó el motivo (validaciones 2–160). Sin bump, los clientes instalados seguirían sirviendo el HTML precacheado antiguo. Delta: +248 B en <code>madre/sw.js</code>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Build regenerado y espejos sincronizados</h3>
+        <p class="muted"><code>node scripts/build-worker-assets.mjs</code> regeneró <code>worker/public</code> (111 archivos) y dejó <code>madre/app.html</code> y <code>madre/sw.js</code> byte-idénticos a su fuente. <code>git status</code> muestra solo los 4 archivos esperados.</p>
+      </div>
+      <div class="card">
+        <h3>4. Verificación post-cambio</h3>
+        <p class="muted">555/555 tests Node, 51/51 pytest, 89/89 HTML sin errores de balance ni IDs duplicados, 116/116 JSON válidos, precache 18/18 y mirrors idénticos. No se tocó CSS, JS de runtime ni datos.</p>
+      </div>
+    </div>
+
+    <div class="code" style="margin-top:14px">
+      <span class="cm">// madre/app.html — formulario de edición (antes)</span><br>
+      &lt;input id="detail-name" type="text" name="name" required autocomplete="organization"&gt;<br>
+      &lt;input id="detail-displayname" type="text" name="displayName" required autocomplete="organization"&gt;<br>
+      <br>
+      <span class="cm">// madre/app.html — después (aplicado)</span><br>
+      <span class="add">&lt;input id="detail-name" type="text" name="name" required minlength="2" maxlength="160" autocomplete="organization"&gt;</span><br>
+      <span class="add">&lt;input id="detail-displayname" type="text" name="displayName" required minlength="2" maxlength="160" autocomplete="organization"&gt;</span><br>
+      <br>
+      <span class="cm">// madre/sw.js — antes / después</span><br>
+      <span class="del">const CACHE='hubie-madre-pwa-premium-v11';</span><br>
+      <span class="add">const CACHE='hubie-madre-pwa-premium-v12';</span><br>
+      <span class="cm">// + comentario de 3 líneas con el motivo y la validación del servidor</span>
+    </div>
+
+    <p class="small muted" style="margin:10px 0 0">Los cambios están aplicados en el árbol de trabajo, <strong>sin commit, sin push y sin deploy</strong>. La rama actual es <code>feature/ppa-2026-12-26</code>; 249 commits están sobre <code>origin/main</code>.</p>
+  </section>
+
+  <section class="section animate" style="animation-delay:.25s">
+    <div class="sec-title"><span class="ico">📊</span> Comparación y métricas</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Tamaño (antes → después)</h3>
+        <table>
+          <tbody>
+            <tr><td><code>madre/app.html</code></td><td class="num">23,107 → 23,246 B</td><td class="num green">+139</td></tr>
+            <tr><td><code>madre/sw.js</code></td><td class="num">1,558 → 1,806 B</td><td class="num green">+248</td></tr>
+            <tr><td>Espejos en <code>worker/public/madre/</code></td><td class="num">idénticos</td><td class="num blue">0 drift</td></tr>
+            <tr><td>Total de cambios</td><td class="num">—</td><td class="num green">+387 B</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin:8px 0 0">No se añadieron CSS ni JS de runtime; el payload inicial de Madre sigue en 128,386 B de activos locales. El cambio es de validación y versión de caché.</p>
+      </div>
+      <div class="card">
+        <h3>Calidad verificada (post-cambio)</h3>
+        <div class="bars">
+          <div class="bar-row"><span class="lbl">Tests Node</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">555/555</span></div>
+          <div class="bar-row"><span class="lbl">Tests Python (pytest)</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">51/51</span></div>
+          <div class="bar-row"><span class="lbl">HTML sin errores de estructura</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">89/89</span></div>
+          <div class="bar-row"><span class="lbl">JSON válidos (sin claves duplicadas)</span><span class="bar g"><i style="width:100%"></i></span><span class="num green">116/116</span></div>
+          <div class="bar-row"><span class="lbl">Precache SW Madre</span><span class="bar b"><i style="width:100%"></i></span><span class="num blue">18/18</span></div>
+          <div class="bar-row"><span class="lbl">IDs duplicados / img sin alt</span><span class="bar n"><i style="width:0%"></i></span><span class="num">0 / 0</span></div>
+          <div class="bar-row"><span class="lbl">Funciones muertas en admin-console.js</span><span class="bar n"><i style="width:0%"></i></span><span class="num">0 / 33</span></div>
+          <div class="bar-row"><span class="lbl">Build vs worker/public</span><span class="bar b"><i style="width:100%"></i></span><span class="num blue">4/4 sincronizados</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Métricas de mejora</h3>
+      <table>
+        <thead><tr><th>Dimensión</th><th>Antes</th><th>Después</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>Validación de nombre/visible en edición</td><td>Solo <code>required</code>; error 400 server-side</td><td><code>minlength=2 maxlength=160</code> + mensaje nativo</td><td>✅ corregido</td></tr>
+          <tr><td>Versión de caché de Madre</td><td>premium-v11 (HTML precacheado antiguo)</td><td>premium-v12 (HTML actual)</td><td>✅ bump</td></tr>
+          <tr><td>Coherencia build / worker/public</td><td>0 diffs esperados</td><td>4 archivos modificados y espejados</td><td>✅ sincronizado</td></tr>
+          <tr><td>Tests automáticos</td><td>555/555 + 51/51 (antes)</td><td>555/555 + 51/51 (después)</td><td>= sin regresiones</td></tr>
+          <tr><td>Accesibilidad estructural</td><td>0 IDs duplicados, 0 img sin alt</td><td>0 IDs duplicados, 0 img sin alt</td><td>= sin regresiones</td></tr>
+          <tr><td>Tamaño</td><td>24,665 B en los 2 archivos fuente</td><td>25,052 B</td><td>+387 B (+1.6%)</td></tr>
+          <tr><td>Core Web Vitals</td><td>No medidos (sin navegador)</td><td>No medidos (sin navegador)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section animate" style="animation-delay:.3s">
+    <div class="sec-title"><span class="ico">🌍</span> Producción vs repositorio (riesgo abierto)</div>
+    <table>
+      <thead><tr><th>Activo</th><th style="text-align:right">Repo</th><th style="text-align:right">Worker</th><th style="text-align:right">Delta</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code></td><td class="num">23,246 B</td><td class="num">18,759 B</td><td class="num red">−4,487</td></tr>
+        <tr><td><code>app/index.html</code></td><td class="num">14,831 B</td><td class="num">13,825 B</td><td class="num red">−1,006</td></tr>
+        <tr><td><code>assets/admin-console.js</code></td><td class="num">41,060 B</td><td class="num">35,049 B</td><td class="num red">−6,011</td></tr>
+        <tr><td><code>assets/app-console.js</code></td><td class="num">31,400 B</td><td class="num">31,899 B</td><td class="num amber">+499</td></tr>
+        <tr><td><code>assets/pwa-navigation.css</code></td><td class="num">42,308 B</td><td class="num">58,778 B</td><td class="num amber">+16,470</td></tr>
+        <tr><td><code>assets/pwa-refined.css</code></td><td class="num">27,861 B</td><td class="num">27,433 B</td><td class="num red">−428</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">Los deltas mixtos indican una build distinta, no simplemente una copia más vieja. El HTML de repo incluye el parche de esta pasada; el worker no. <code>/healthz</code>: <code>status ok</code>, <code>service hubie-dev</code>, 84 tablas, <code>readyForLive true</code>. <code>wrangler whoami</code> falla (sin token/autenticación) y no hay <code>.dev.vars</code>; por eso <strong>no se desplegó</strong>. Antes de desplegar, confirmar si ese dominio es producción o un entorno de desarrollo.</p>
+  </section>
+
+  <section class="section animate" style="animation-delay:.35s">
+    <div class="sec-title"><span class="ico">🌳</span> Opciones de despliegue</div>
+    <div class="opts">
+      <div class="opt rec">
+        <span class="tag">A · Recomendado</span>
+        <h4>Crear rama <code>feature/PPA-2026-12-27</code></h4>
+        <p class="small muted">Commitea los 4 archivos (2 origen + 2 espejos de build) en una rama, revisa el diff y fusiona a <code>main</code>. Trazabilidad y rollback limpio para un cambio de validación + bump de SW. Luego, con credenciales, despliega.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">B</span>
+        <h4>Sobrescribir directamente</h4>
+        <p class="small muted">Commit directo en <code>main</code> o en la rama actual y listo. Rápido y suficiente para +2 atributos y un bump de caché; sin rama de revisión.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">C</span>
+        <h4>Solo reporte (revertir)</h4>
+        <p class="small muted">No se aplica nada: <code>git checkout -- madre/app.html madre/sw.js worker/public/madre/app.html worker/public/madre/sw.js</code>. Queda el reporte y el estado original (v11, sin <code>minlength</code>/<code>maxlength</code>).</p>
+      </div>
+      <div class="opt">
+        <span class="tag">D</span>
+        <h4>Ejecutar parcialmente</h4>
+        <p class="small muted">Solo el HTML sin bump de SW, o solo el SW sin el HTML. <strong>No recomendado:</strong> genera drift entre lo que ve el usuario y lo que está precacheado offline.</p>
+      </div>
+    </div>
+    <div class="question">
+      ❓ <strong>Pregunta de aprobación:</strong> ¿ejecutas <strong>A</strong> (rama <code>feature/PPA-2026-12-27</code> + commit de los 4 archivos, mi recomendación), <strong>B</strong> (commit directo), <strong>C</strong> (solo reporte y revertir) o <strong>D</strong> (parcial)? Los cambios están aplicados en el árbol de trabajo y <strong>no hay commit ni deploy</strong>. Si no hay respuesta, no commiteo ni despliego.<br><br>
+      Además: ¿quieres que en la próxima pasada corrija el fallback de arranque en <code>app/index.html</code> (hallazgo 4, fuera de alcance ahora) y que prepare el deploy cuando me facilites las credenciales de Cloudflare?
+    </div>
+  </section>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · informe generado el 27/12/2026 a las 04:56 CST · datos verificados en el repositorio, no estimados · siguiente barrida: automática 24/7<br>
+    Nota: las rutas <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code> no existen por diseño (eliminadas y protegidas por tests); esta barrida auditó sus equivalentes vivos. El árbol de trabajo conserva 4 archivos modificados sin commit.
+  </footer>
+
+</div>
+</body>
+</html>
