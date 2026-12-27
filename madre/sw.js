@@ -1,6 +1,9 @@
+// v12 — minlength/maxlength 2-160 en el formulario de edición del cliente:
+// coincide con la validación del servidor (platform/catalog.mjs) y evita el
+// error 400 después de enviar. Sin cambios de ruta ni de activos.
 // v11 — el backend de demo se carga bajo demanda (?demo=1), no se precachea:
 // evitaría descargar ~289 KB en cada instalación del PWA.
-const CACHE='hubie-madre-pwa-premium-v11';
+const CACHE='hubie-madre-pwa-premium-v12';
 const FILES=['/madre/app.html','/assets/pwa-console.css','/assets/pwa-refined.css','/assets/pwa-navigation.css',
  '/assets/appearance-ui.js','/assets/media-ui.js','/assets/ui-icons.js','/assets/admin-console.js',
  '/assets/import-ui.js','/assets/notifications.js','/assets/invitations-ui.js','/assets/audit-ui.js','/assets/catalog.json','/assets/search.css','/assets/hubie-logo-official.webp','/assets/icon-192.png','/assets/icon-512.png','/assets/favicon.svg'];
