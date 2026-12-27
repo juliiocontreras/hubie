@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-27",
+  "ejecutado": "11:14 CDMX",
+  "catalog_sha": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+  "catalog_version": 3,
+  "catalog_complete_flag": false,
+  "catalog_counts": {
+    "rules": 3,
+    "suites": 10,
+    "tools": 41,
+    "extras": 6
+  },
+  "legados_counts": {
+    "extras.json": 6,
+    "insumos.json": 15,
+    "reglas-cobro.json": 5,
+    "servicios.json": 10,
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46
+  },
+  "snapshot_sha": {
+    "catalog-worker.json": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+    "catalog.json": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+    "extras.json": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91",
+    "insumos.json": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b",
+    "manifest.json": "90c63730e64e421ec58226ab3a34d75bcfafa22667038b6263e1f044799dac68",
+    "reglas-cobro.json": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87",
+    "servicios.json": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85",
+    "suites.json": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706",
+    "tools.json": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a",
+    "tools_extras.json": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3"
+  },
+  "snapshot_counts": {
+    "catalog-worker.json": 8,
+    "catalog.json": 8,
+    "extras.json": 6,
+    "insumos.json": 15,
+    "manifest.json": 9,
+    "reglas-cobro.json": 5,
+    "servicios.json": 10,
+    "suites.json": 14,
+    "tools.json": 30,
+    "tools_extras.json": 46
+  },
+  "catalog_copies": [
+    [
+      "data\\backup\\2026-12-16_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-17_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-18_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-19_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-20_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-21_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-22_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-23_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-24_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-25_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-26_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-27_catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-25\\catalog-worker.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-25\\catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-26\\catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-27\\catalog-worker.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ],
+    [
+      "data\\backup\\2026-12-27\\catalog.json",
+      "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+    ]
+  ],
+  "catalog_copies_identicos": true,
+  "json_total": 120,
+  "json_validos": 120,
+  "problemas": [],
+  "ok": true,
+  "dupes": {
+    "suites": [],
+    "tools": [],
+    "extras": []
+  },
+  "referencias_huerfanas": 0
+}
