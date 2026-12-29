@@ -36,7 +36,7 @@ def size_lines(path):
 def inventory():
     items = []
     for path in walk((".html", ".js", ".mjs", ".css", ".json", ".py")):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         if rel.startswith("presentaciones/") or rel.startswith("data/backup/"):
             continue
         if "/assets/" in rel and rel.endswith((".png", ".webp", ".svg", ".ico")):
@@ -98,7 +98,7 @@ def duplicate_function_bodies():
     """Funciones con cuerpo idéntico en archivos distintos (duplicación real)."""
     bodies = defaultdict(list)
     for path in walk((".js", ".mjs")):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         text = open(path, encoding="utf-8", errors="ignore").read()
         for m in re.finditer(r"\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{", text):
             name = m.group(1)
@@ -121,7 +121,7 @@ def duplicate_function_bodies():
 def duplicate_functions():
     seen = defaultdict(list)
     for path in walk((".js", ".mjs")):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         for name in js_functions(path):
             seen[name].append(rel)
     dup = {name: sorted(set(paths)) for name, paths in seen.items() if len(set(paths)) > 1}
@@ -152,7 +152,7 @@ def css_unused():
         css_text[os.path.relpath(path, ROOT)] = open(path, encoding="utf-8", errors="ignore").read()
     usage = {}
     for path in walk((".html", ".js", ".mjs")):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         usage[rel] = open(path, encoding="utf-8", errors="ignore").read()
 
     def used(selector):
@@ -190,7 +190,7 @@ def css_variables():
 def duplicate_rules():
     groups = defaultdict(list)
     for path in walk((".css",)):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         css = open(path, encoding="utf-8", errors="ignore").read()
         for sel, body in CSS_BLOCK_RE.findall(css):
             body = " ".join(body.split())
@@ -206,7 +206,7 @@ def html_checks():
     missing_alt = []
     unnamed_buttons = []
     for path in walk((".html",)):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
         text = open(path, encoding="utf-8", errors="ignore").read()
         ids = Counter(re.findall(r"\bid=[\"']([^\"']+)[\"']", text))
         dup = {k: v for k, v in ids.items() if v > 1}

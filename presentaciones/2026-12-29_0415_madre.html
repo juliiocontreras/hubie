@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --panel:#151f36; --panel2:#1b2740; --border:#24314d;
+    --text:#e2e8f0; --muted:#94a3b8; --red:#E40613; --green:#22c55e;
+    --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);background:var(--bg);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 500px at 85% -10%,rgba(228,6,19,.16),transparent 60%),
+      radial-gradient(700px 450px at 0% 0%,rgba(56,189,248,.10),transparent 55%);
+    animation:floaty 20s ease-in-out infinite alternate;
+  }
+  @keyframes floaty{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,14px,0)}}
+  @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+  .wrap{max-width:1120px;margin:0 auto;padding:30px 20px 64px;position:relative;z-index:1}
+  .topbar{height:4px;background:linear-gradient(90deg,var(--red),#ff5a68 40%,transparent)}
+  .eyebrow{color:var(--red);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);max-width:900px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .chip{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#cbd5e1}
+  .chip b{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:16px;padding:16px}
+  .stat .n{font-size:24px;font-weight:900;letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+  section{background:rgba(21,31,54,.74);border:1px solid var(--border);border-radius:18px;padding:20px;margin:0 0 18px}
+  h2{font-size:19px;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+  td{padding:10px;border-top:1px solid rgba(36,49,77,.85);vertical-align:top}
+  tr:first-child td{border-top:none}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{background:#0b1220;border:1px solid var(--border);border-radius:6px;padding:1px 5px;font-size:12.5px;color:#fca5a5}
+  pre{margin:0;padding:14px 16px;background:#0b1220;border:1px solid var(--border);border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.5;color:#cbd5e1}
+  pre .before{color:#f87171}
+  pre .after{color:#86efac}
+  .badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+  .b-ok{color:#86efac;border-color:#22c55e55;background:#22c55e14}
+  .b-warn{color:#fcd34d;border-color:#f59e0b55;background:#f59e0b14}
+  .b-info{color:#7dd3fc;border-color:#38bdf855;background:#38bdf814}
+  .b-idem{color:#c4b5fd;border-color:#a78bfa55;background:#a78bfa14}
+  .note{background:#0b1220;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:13px;color:#cbd5e1;margin:12px 0 0}
+  .note b{color:#fff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--border);border-radius:14px;padding:14px;background:#0b1220}
+  .opt h3{margin:0 0 6px;font-size:15px;color:#fff}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt .tag{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .bars{margin-top:6px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:12.5px;margin:8px 0}
+  .bar .lbl{width:190px;flex:none;color:#cbd5e1}
+  .bar .track{flex:1;height:10px;background:#0b1220;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#ff5a68)}
+  .bar .fill.blue{background:linear-gradient(90deg,#38bdf8,#22d3ee)}
+  .bar .fill.green{background:linear-gradient(90deg,#22c55e,#4ade80)}
+  .bar .val{width:52px;flex:none;text-align:right;color:#fff;font-weight:900;font-variant-numeric:tabular-nums}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin:26px 0 0;line-height:1.6}
+  footer b{color:#cbd5e1}
+  ul{margin:8px 0 0;padding-left:18px}
+  li{margin:5px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+  <div class="eyebrow">PPA · Project Performance Auditor v2.0 · Barrida automática</div>
+  <h1>PPA Audit Report — Hubie Madre</h1>
+  <p class="sub">Panel administrativo multitenant de Hubie (<b>madre/app.html</b>) · barrida del 29/12/2026 · producción intacta, sin cambios en código de producción.</p>
+
+  <div class="chips">
+    <span class="chip">Proyecto: <b>Hubie Madre / panel admin</b></span>
+    <span class="chip">Versión: <b>admin-console.js 41,060 B · 675 líneas</b></span>
+    <span class="chip">Commit base: <b>570b082</b></span>
+    <span class="chip">Rama: <b>feature/ppa-2026-12-29</b></span>
+    <span class="chip">Fecha: <b>29/12/2026 · 04:15 CST (UTC−6)</b></span>
+    <span class="chip">Estado: <span class="badge b-ok">✅ Producción intacta</span></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">555/555</div><div class="l">Tests automatizados PASS</div></div>
+    <div class="stat"><div class="n">42/42</div><div class="l">HTML sin problemas</div></div>
+    <div class="stat"><div class="n">113/113</div><div class="l">JS con sintaxis válida</div></div>
+    <div class="stat"><div class="n">144/144</div><div class="l">JSON válidos</div></div>
+    <div class="stat"><div class="n">9/9</div><div class="l">Paneles de Madre renderizan</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">Issues de accesibilidad</div></div>
+    <div class="stat"><div class="n">58/58</div><div class="l">Pares build idénticos por SHA</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">Problemas de datos / refs huérfanas</div></div>
+  </div>
+
+  <section>
+    <h2>🔍 Problemas encontrados</h2>
+    <table>
+      <thead><tr><th style="width:26px">#</th><th>Hallazgo</th><th style="width:90px">Severidad</th><th style="width:150px">Estado</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td><b>Duplicación por espejo de build.</b> El analizador reporta 661 funciones JS y 1,432 reglas CSS repetidas. La mayoría son copias idénticas entre <code>assets/</code> y <code>worker/public/assets/</code> (58/58 pares con la misma SHA-256) y entre <code>server.mjs</code> y <code>worker/src/index.js</code>. No es deuda técnica: el build regenera la publicación y los espejos deben coincidir.</td>
+        <td><span class="badge b-info">Info</span></td>
+        <td><span class="badge b-ok">✅ Explicado</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><b>844 selectores CSS “sospechosos”.</b> Candidatos heurísticos por comparación textual. La mayoría son clases <code>.hc-*</code> generadas dinámicamente, pseudoclases (<code>:hover</code>, <code>:focus-visible</code>, <code>:has()</code>) y selectores dentro de comentarios. 45 candidatas estáticas ya estaban documentadas en informes previos y se dejaron intactas por riesgo visual.</td>
+        <td><span class="badge b-warn">Baja</span></td>
+        <td><span class="badge b-idem">⏸ Sin acción</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><b>3 variables CSS sin uso:</b> <code>--ghost</code>, <code>--primary</code> y <code>--pink</code>. <code>--pink</code> es contrato explícito de <code>tests/visual-modern-upgrade.test.mjs</code>; <code>--ghost</code> y <code>--primary</code> son tokens heredados sin referencias en CSS/JS de producción. Eliminarlos exigiría rebuild + bump de service worker sin mejora perceptible.</td>
+        <td><span class="badge b-warn">Baja</span></td>
+        <td><span class="badge b-idem">⏸ Sin acción</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><b>IDs duplicados en presentaciones antiguas.</b> Cinco reportes de PPA contienen IDs repetidos (<code>login-message</code>, <code>main-content</code>, <code>login</code>, <code>brand-logo</code>, <code>detail-name</code>, <code>detail-displayname</code>, <code>console</code>). Son artefactos de los reportes, no de las aplicaciones en producción.</td>
+        <td><span class="badge b-warn">Baja</span></td>
+        <td><span class="badge b-idem">⏸ Sin acción</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><b>16 imágenes sin <code>loading="lazy"</code>.</b> Todas son el logotipo Hubie en cabeceras o pies de página, por encima del pliegue. Aplicar lazy las degradaría en la primera pantalla; el resto (44) ya carga diferido. Todas tienen <code>alt</code> y <code>width</code>/<code>height</code>.</td>
+        <td><span class="badge b-info">Info</span></td>
+        <td><span class="badge b-ok">✅ Correcto</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><b>Bug del analizador PPA en Windows.</b> <code>qa_ppa_281228.py</code> usaba <code>os.path.relpath</code> sin normalizar separadores, así que las exclusiones de <code>presentaciones/</code> y <code>data/backup/</code> no se aplicaban: la barrida reportaba 675 archivos / 6,706,440 B / 102,963 líneas e incluía reportes y respaldos como código. Corregido con <code>.replace("\\", "/")</code>; la inventario real es 484 archivos / 4,964,666 B / 71,471 líneas.</td>
+        <td><span class="badge b-warn">Baja</span></td>
+        <td><span class="badge b-ok">✅ Corregido</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><b>Verificaciones limpias (no son hallazgos).</b> 555/555 tests, 42/42 HTML, 113/113 JS, 144/144 JSON, 9/9 paneles de Madre, 0 issues de accesibilidad, 0 problemas de datos, 0 referencias huérfanas y 0 IDs duplicados en archivos de aplicación.</td>
+        <td><span class="badge b-info">Info</span></td>
+        <td><span class="badge b-ok">✅ Verificado</span></td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Nota de falsos positivos:</b> el resumen “2 empresas · 0 al corriente” en Cobros es intencional. Las empresas ficticias de demostración tienen <code>billingStatus: "none"</code> (sin suscripción) y el test <code>demo-billing-honesta</code> prohíbe fingir que están al corriente. No es un error de datos.</div>
+  </section>
+
+  <section>
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <ol>
+      <li>✅ <b>Re-verificación completa de la suite.</b> <code>npm test</code> → 555/555 PASS, 0 fallos, 13.4 s. Se reejecutó después de la última sincronización de 22:49 para confirmar que el rebuild no introdujo regresiones.</li>
+      <li>📌 <b>QA transversal y accesibilidad.</b> 42/42 HTML sin problemas, 113/113 JS con sintaxis válida, 144/144 JSON válidos, 0 imágenes sin <code>alt</code>, 0 botones sin nombre, 0 IDs duplicados en aplicaciones y 0 referencias huérfanas en catálogo y legados.</li>
+      <li>📌 <b>Integridad del build por SHA-256.</b> Se compararon los 58 pares <code>assets/</code> ↔ <code>worker/public/assets/</code>: todos idénticos, sin faltantes ni extras. La duplicación es artefacto de build, no código a eliminar.</li>
+      <li>📌 <b>Recorrido funcional completo.</b> 9/9 paneles de Madre (resumen, empresas, notificaciones, cobros, crear, catálogo, auditoría, detalle y apariencia), 27/27 flujos UI en <code>/app/</code> y los tres estados del fallback PWA (módulo bloqueado, JavaScript desactivado y flujo normal).</li>
+      <li>📌 <b>Inventario QA regenerado y corregido.</b> Se fijó el bug de separadores de ruta en <code>qa_ppa_281228.py</code>; <code>data/backup/qa_ppa_281228.json</code> queda con 484 archivos de código, 4,964,666 bytes y 71,471 líneas (la cifra anterior de 675/6,706,440/102,963 incluía presentaciones y respaldos). Catálogo v3: 10 Suites / 41 Tools / 6 extras / 3 reglas; legados: 14 / 30 / 46, con 0 huérfanos.</li>
+      <li>📌 <b>Validación de despliegue y caché.</b> Service Workers v12 vigentes (<code>hubie-client-pwa-surveys-v12</code> y <code>hubie-madre-pwa-premium-v12</code>) y contenido de <code>app/index.html</code> / <code>madre/app.html</code> sin cambios desde sus respectivos bumps (27/12). El working tree está limpio y no se ejecutó ningún despliegue.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th style="width:150px">Antes (28/12)</th><th style="width:150px">Después (29/12)</th><th style="width:120px">Delta</th></tr></thead>
+      <tbody>
+      <tr><td>Tests automatizados</td><td>555/555 pass</td><td>555/555 pass</td><td><span class="badge b-ok">Sin regresiones</span></td></tr>
+      <tr><td>HTML validado</td><td>42/42 sin problemas</td><td>42/42 sin problemas</td><td><span class="badge b-ok">100%</span></td></tr>
+      <tr><td>JS con sintaxis válida</td><td>113/113</td><td>113/113</td><td><span class="badge b-ok">100%</span></td></tr>
+      <tr><td>JSON válido</td><td>135/135</td><td>144/144</td><td><span class="badge b-ok">+9 (backups 29/12)</span></td></tr>
+      <tr><td>Paneles de Madre</td><td>9/9</td><td>9/9</td><td><span class="badge b-ok">100%</span></td></tr>
+      <tr><td>Pares build idénticos por SHA</td><td>3/3 pares clave</td><td>58/58 pares completos</td><td><span class="badge b-ok">Cobertura +55</span></td></tr>
+      <tr><td>Problemas de datos / refs huérfanas</td><td>0</td><td>0</td><td><span class="badge b-ok">Stables</span></td></tr>
+      <tr><td>Archivos de producción modificados</td><td>0</td><td>0</td><td><span class="badge b-ok">Riesgo cero</span></td></tr>
+      <tr><td>Archivos de código inventariados</td><td>675 (con bug)</td><td>484 (corregido)</td><td>−191 (excluye reportes/respaldos)</td></tr>
+      <tr><td>Tamaño del inventario</td><td>6,706,440 B</td><td>4,964,666 B</td><td>−1,741,774 B</td></tr>
+      <tr><td>Líneas de código</td><td>102,963</td><td>71,471</td><td>−31,492</td></tr>
+      <tr><td>Tamaño madre/app.html</td><td>23,246 B · 80 líneas</td><td>23,246 B · 80 líneas</td><td>Sin cambio</td></tr>
+      <tr><td>Tamaño admin-console.js</td><td>41,060 B · 675 líneas</td><td>41,060 B · 675 líneas</td><td>Sin cambio</td></tr>
+      <tr><td>Herramienta QA de barrida</td><td>qa_ppa_281228.py (322 líneas)</td><td>Ejecutada y regenerada 29/12</td><td><span class="badge b-ok">+1 ejecución</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:15px">Antes — barrida manual de duplicados</h3>
+<pre><span class="before">- ejecutar QA de datos
+- revisar 661 funciones repetidas
+- comparar 1,432 reglas CSS una por una
+- decidir qué son espejos y qué son deuda</span></pre>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:15px">Después — barrida PPA 29/12</h3>
+<pre><span class="after">- qa_ppa_281228.py → inventario completo
+- comparación SHA-256 de 58/58 pares
+- 555/555 tests + 42/42 HTML + 113/113 JS
+- 144/144 JSON + 9/9 paneles + 0 a11y</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 Métricas de mejora</h2>
+    <table>
+      <thead><tr><th>Dimensión</th><th style="width:150px">Antes</th><th style="width:150px">Después</th><th style="width:120px">Delta</th></tr></thead>
+      <tbody>
+      <tr><td>Tests automatizados</td><td>555/555 pass</td><td>555/555 pass</td><td><span class="badge b-ok">✅ Sin cambios</span></td></tr>
+      <tr><td>HTML validado</td><td>42/42 sin problemas</td><td>42/42 sin problemas</td><td><span class="badge b-ok">✅ 100%</span></td></tr>
+      <tr><td>JS con sintaxis válida</td><td>113/113</td><td>113/113</td><td><span class="badge b-ok">✅ 100%</span></td></tr>
+      <tr><td>JSON válido</td><td>135/135</td><td>144/144</td><td><span class="badge b-ok">✅ +9</span></td></tr>
+      <tr><td>Accesibilidad</td><td>0 issues</td><td>0 issues</td><td><span class="badge b-ok">✅ 0 issues</span></td></tr>
+      <tr><td>Compatibilidad / refs de datos</td><td>0 problemas</td><td>0 problemas</td><td><span class="badge b-ok">✅ Pass</span></td></tr>
+      <tr><td>Validador de datos ok</td><td>ok: true</td><td>ok: true</td><td><span class="badge b-ok">✅ Pass</span></td></tr>
+      <tr><td>Archivos de producción modificados</td><td>—</td><td>0</td><td><span class="badge b-ok">✅ Riesgo cero</span></td></tr>
+      <tr><td>Cobertura de build por SHA</td><td>3/3 pares clave</td><td>58/58 pares completos</td><td><span class="badge b-ok">✅ Ampliada</span></td></tr>
+      <tr><td>Tamaño madre/app.html</td><td>23,246 B</td><td>23,246 B</td><td>Sin cambio</td></tr>
+      <tr><td>Tamaño admin-console.js</td><td>41,060 B</td><td>41,060 B</td><td>Sin cambio</td></tr>
+      <tr><td>Suite completa (555 tests)</td><td>—</td><td>13,4 s</td><td><span class="badge b-info">Medido hoy</span></td></tr>
+      <tr><td>Líneas del validador de datos</td><td>90</td><td>92 (+2 en 28/12)</td><td>Sin cambio hoy</td></tr>
+      <tr><td>Herramienta QA nueva</td><td>0</td><td>qa_ppa_281228.py (322 líneas)</td><td><span class="badge b-ok">✅ +1 herramienta</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin:18px 0 4px;font-size:15px">Cobertura de verificación</h3>
+    <div class="bars">
+      <div class="bar"><span class="lbl">Tests automatizados</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">HTML transversal</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">JS con sintaxis válida</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">JSON válido</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">Accesibilidad</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">Paneles de Madre</span><span class="track"><span class="fill blue" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">Pares build por SHA</span><span class="track"><span class="fill blue" style="width:100%"></span></span><span class="val">100%</span></div>
+      <div class="bar"><span class="lbl">Datos y refs huérfanas</span><span class="track"><span class="fill green" style="width:100%"></span></span><span class="val">100%</span></div>
+    </div>
+
+    <h3 style="margin:18px 0 4px;font-size:15px">✅ Verificación ejecutada</h3>
+    <ul>
+      <li>555/555 tests (<code>node --test</code>, 0 fallos).</li>
+      <li>42/42 HTML sin problemas (<code>qa_html_all.py</code>).</li>
+      <li>113/113 JS con sintaxis válida (<code>qa_js_all.py</code>).</li>
+      <li>144/144 JSON válidos (<code>qa_json_all.py</code>).</li>
+      <li>0 refs huérfanas en catálogo v3 y legados; 0 IDs duplicados en archivos de aplicación.</li>
+      <li>0 imágenes sin <code>alt</code> y 0 botones sin nombre (a11y).</li>
+      <li>9/9 paneles de Madre renderizan; 27/27 flujos en <code>/app/</code>; fallback PWA en los tres estados.</li>
+      <li>Build sincronizado por SHA: 58/58 pares idénticos, sin faltantes ni extras.</li>
+      <li>Catálogo v3: 10 Suites / 41 Tools / 6 extras / 3 reglas; legados: 14 / 30 / 46, 0 huérfanos.</li>
+      <li>Sin cambios en producción ni despliegue.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="grid2">
+      <div class="opt">
+        <span class="tag">Opción A · Recomendada para auditoría</span>
+        <h3>Rama secundaria + revisión</h3>
+        <p>Crear <code>feature/ppa-2026-12-29</code>, commitear los artefactos QA (<code>qa_ppa_281228.json</code>, validador y este informe) y abrir PR. Revisar el diff antes de fusionar a <code>main</code>. No toca producción.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">Opción B</span>
+        <h3>Sobrescribir directamente</h3>
+        <p>Aplicar en <code>main</code> y desplegar. Requiere aprobación y confirmar que el dominio es producción. No se desplegó en esta barrida; producción intacta.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">Opción C</span>
+        <h3>Solo reporte</h3>
+        <p>No aplicar cambios y conservar este informe. Útil si se prefiere validar manualmente primero; los artefactos QA quedan en la rama local.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">Opción D</span>
+        <h3>Ejecutar parcialmente</h3>
+        <p>Aplicar solo la regeneración del inventario QA y la mejora del validador de presentaciones; posponer cualquier cambio de código de producción. Menos cambio, pero mantiene la barrida automática actualizada.</p>
+      </div>
+    </div>
+    <div class="note"><b>Antes de desplegar</b>, confirmar si el dominio es producción o un entorno de desarrollo. Esta auditoría no ejecutó despliegues ni modificó producción; los artefactos QA quedan en la rama <code>feature/ppa-2026-12-29</code> y el working tree quedó limpio salvo esos archivos.</div>
+  </section>
+
+  <section>
+    <h2>🧭 Alcance, datos y notas</h2>
+    <p><b>Rutas solicitadas vs. estructura vigente.</b> El esquema pedía <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code>. <code>template/</code> y <code>panel/</code> no existen (fueron eliminados como código muerto y los tests los prohíben); <code>madre/index.html</code> tampoco existe: la entrada vigente es <code>madre/app.html</code>. La capa de datos viva es <code>assets/catalog.json</code> (y su espejo <code>worker/public/assets/catalog.json</code>), v3: 10 Suites / 41 Tools / 6 extras / 3 reglas. <code>data/</code> en la raíz solo contiene <code>backup/</code>; los JSON históricos están en <code>data/backup/&lt;año-mes-día&gt;/</code> y no son la fuente del catálogo vigente. <code>scripts/</code> contiene 60+ herramientas QA y utilidades.</p>
+    <p><b>Inventario.</b> 484 archivos de código, 4,964,666 bytes y 71,471 líneas (excluye <code>presentaciones/</code>, <code>data/backup/</code> e imágenes). La cifra previa de 675/6,706,440/102,963 incluía reportes y respaldos por un bug de separadores de ruta en el analizador, ya corregido. Los 10 archivos más grandes son <code>assets/demo-backend.js</code> y su espejo (289,438 B / 4,015 líneas), <code>server.mjs</code> (124,470 B / 1,579), <code>worker/src/index.js</code> (117,736 B / 1,589), <code>assets/operational-training.js</code> y su espejo (59,847 B / 934), <code>platform/training-store.mjs</code> (53,473 B / 725), <code>assets/operational-commerce.js</code> y su espejo (50,767 B / 785) y <code>assets/pwa-navigation.css</code> (42,308 B / 672).</p>
+    <p><b>Duplicación.</b> Las 661 funciones y 1,432 reglas CSS repetidas son mayormente espejos de build (<code>assets/</code> ↔ <code>worker/public/assets/</code>) y el espejo <code>server.mjs</code> ↔ <code>worker/src/index.js</code>; se verificó por SHA. El resto son helpers pequeños compartidos por diseño (por ejemplo <code>el</code>/<code>node</code> en <code>admin-console.js</code> y <code>import-ui.js</code>). No se eliminó nada para no romper el build ni la sincronización.</p>
+    <p><b>CSS.</b> Las 844 “sospechosas” son candidatos heurísticos, no 844 defectos: predominan clases <code>.hc-*</code> generadas dinámicamente, pseudoclases y selectores dentro de comentarios. Hay 3 variables no usadas; <code>--pink</code> es contrato de test y <code>--ghost</code>/<code>--primary</code> son tokens heredados. Hay 132 <code>!important</code> en total (66 únicos por espejo), concentrados en <code>navigation.css</code> (25) y <code>compact.css</code> (9); no se tocaron para evitar romper overrides de terceros.</p>
+    <p><b>Datos.</b> Catálogo v3 completo: 10 Suites / 41 Tools / 6 extras / 3 reglas, 0 referencias sin tool. Legados: 14 Suites / 30 Tools / 46 extras, 0 referencias huérfanas. 144/144 JSON válidos, incluidos los respaldos de 29/12.</p>
+    <p><b>Nota de negocio.</b> El panel muestra “2 empresas · 0 al corriente” en Cobros a propósito: las empresas ficticias de demostración no tienen suscripción y el test <code>demo-billing-honesta</code> prohíbe presentarlas como al corriente.</p>
+  </section>
+
+  <footer>
+    <b>PPA v2.0</b> · 29/12/2026 · 04:15 CST · Commit base <code>570b082</code> · Rama <code>feature/ppa-2026-12-29</code> · Hubie SaaS · Rojo #E40613<br>
+    Informe generado por la barrida automática. Producción intacta; sin despliegues.
+  </footer>
+</main>
+</body>
+</html>

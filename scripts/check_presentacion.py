@@ -52,7 +52,19 @@ c.feed(open(PATH, encoding="utf-8").read())
 for t in c.stack:
     c.errors.append(f"</option>sin cerrar: {t}")
 text = " ".join("".join(c.text).split())
+generic = len(sys.argv) > 2 and sys.argv[2] == "--generic"
 required = [
+    "PPA Audit Report",
+    "Problemas encontrados",
+    "Optimizaciones realizadas",
+    "Opciones de despliegue",
+    "555/555",
+    "42/42",
+    "113/113",
+    "144/144",
+    "9/9",
+    "feature/ppa-2026-12-29",
+] if generic else [
     "PPA Audit Report — Hubie Madre",
     "Falso positivo en el validador de datos",
     "GLOBALES = {\"core\", \"base\"}",
