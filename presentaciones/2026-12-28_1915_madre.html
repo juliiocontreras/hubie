@@ -282,6 +282,27 @@ if s.get("id") not in comp and tool.get("nivel") not in GLOBALES:
     <p class="muted" style="font-size:13px;margin:0"><strong>Inventario:</strong> 657 archivos de código, 6,563,097 bytes y 100,313 líneas (excluye <code>presentaciones/</code>, <code>data/backup/</code> e imágenes). La duplicación <code>assets/</code> ↔ <code>worker/public/assets/</code> es artefacto de build; las 844 “sospechosas” de CSS son candidatos heurísticos, no 844 defectos. Los IDs duplicados reportados están solo en presentaciones antiguas, no en las apps.</p>
   </section>
 
+  <section>
+    <h2>📋 Inventario de la pasada</h2>
+    <table>
+      <thead><tr><th>Archivo</th><th>Tamaño</th><th>Modificado</th><th>Líneas</th></tr></thead>
+      <tbody>
+        <tr><td>madre/app.html</td><td>23,246 B</td><td>27/12 04:54</td><td>79</td></tr>
+        <tr><td>madre/sw.js</td><td>1,806 B</td><td>27/12 04:54</td><td>23</td></tr>
+        <tr><td>worker/public/app/index.html</td><td>15,284 B</td><td>27/12 09:01</td><td>36</td></tr>
+        <tr><td>assets/admin-console.js</td><td>41,060 B</td><td>26/12 16:30</td><td>675</td></tr>
+        <tr><td>assets/app-console.js</td><td>31,683 B</td><td>27/12 09:04</td><td>495</td></tr>
+        <tr><td>assets/styles.css</td><td>38,186 B</td><td>26/12 09:19</td><td>499</td></tr>
+        <tr><td>assets/pwa-console.css</td><td>10,131 B</td><td>26/12 09:19</td><td>39</td></tr>
+        <tr><td>assets/pwa-refined.css</td><td>27,861 B</td><td>26/12 09:19</td><td>397</td></tr>
+        <tr><td>assets/compact.css</td><td>28,591 B</td><td>26/12 09:19</td><td>247</td></tr>
+        <tr><td>assets/navigation.css</td><td>21,498 B</td><td>26/12 09:19</td><td>199</td></tr>
+        <tr><td>assets/pwa-navigation.css</td><td>42,308 B</td><td>26/12 09:19</td><td>672</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">Total de la pasada: 657 archivos de código, 6,563,097 bytes y 100,313 líneas (excluye <code>presentaciones/</code>, <code>data/backup/</code> e imágenes). Los 11 archivos de arriba son los de mayor impacto en la carga de Madre y sus estilos base.</p>
+  </section>
+
   <footer>
     Generado por PPA v2.0 · 28/12/2026 · 19:15 CST · Commit base ba48c3e · Rama feature/ppa-2026-12-28 · Hubie SaaS · Rojo #E40613
   </footer>
