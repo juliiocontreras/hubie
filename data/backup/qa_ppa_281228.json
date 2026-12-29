@@ -1,0 +1,631 @@
+{
+  "fecha": "2026-12-28 19:04",
+  "proyecto": "Hubie SaaS",
+  "inventario": {
+    "archivos": 657,
+    "bytes": 6563097,
+    "lineas": 100313,
+    "top10": [
+      {
+        "path": "assets\\demo-backend.js",
+        "bytes": 289438,
+        "lines": 4015
+      },
+      {
+        "path": "worker\\public\\assets\\demo-backend.js",
+        "bytes": 289438,
+        "lines": 4015
+      },
+      {
+        "path": "server.mjs",
+        "bytes": 124470,
+        "lines": 1579
+      },
+      {
+        "path": "worker\\src\\index.js",
+        "bytes": 117736,
+        "lines": 1589
+      },
+      {
+        "path": "assets\\operational-training.js",
+        "bytes": 59847,
+        "lines": 934
+      },
+      {
+        "path": "worker\\public\\assets\\operational-training.js",
+        "bytes": 59847,
+        "lines": 934
+      },
+      {
+        "path": "platform\\training-store.mjs",
+        "bytes": 53473,
+        "lines": 725
+      },
+      {
+        "path": "assets\\operational-commerce.js",
+        "bytes": 50767,
+        "lines": 785
+      },
+      {
+        "path": "worker\\public\\assets\\operational-commerce.js",
+        "bytes": 50767,
+        "lines": 785
+      },
+      {
+        "path": "assets\\pwa-navigation.css",
+        "bytes": 42308,
+        "lines": 672
+      }
+    ]
+  },
+  "duplicados": {
+    "funciones_js_repetidas": 662,
+    "detalle": {
+      "{return /^(?:\\/\\.git|\\/platform\\/|\\/turso\\/|\\/scripts\\/|\\/tests\\/|\\/docs\\/|\\/dat": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "decodedProtected"
+        ]
+      },
+      "{return isSameOrigin(req.headers.origin,process.env.HUBIE_PUBLIC_ORIGIN);}": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "sameOrigin"
+        ]
+      },
+      "{ res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "sendApi"
+        ]
+      },
+      "{ if(req.headers['content-type']?.split(';')[0]!=='application/json')throw Error": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "readApiBody"
+        ]
+      },
+      "{ if(!configurationStatus().readyForLive)return sendApi(res,503,{error:'Autentic": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "processApi"
+        ]
+      },
+      "{'.webmanifest':'application/manifest+json','.html':'text/html; charset=utf-8','": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "types"
+        ]
+      },
+      "{ 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-poli": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "SECURITY_HEADERS"
+        ]
+      },
+      "{...quote,suiteId:rowsOf(settings)[0]?.[0]||'S001',buyerUserId:session.userId}": {
+        "files": [
+          "server.mjs",
+          "worker\\src\\index.js"
+        ],
+        "nombres": [
+          "fullQuote"
+        ]
+      },
+      "{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(c": {
+        "files": [
+          "assets\\admin-console.js",
+          "assets\\import-ui.js",
+          "worker\\public\\assets\\admin-console.js",
+          "worker\\public\\assets\\import-ui.js"
+        ],
+        "nombres": [
+          "el",
+          "node"
+        ]
+      },
+      "{ const wrap=node('div',undefined,'empty empty-state'); wrap.append(node('strong": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "emptyAction"
+        ]
+      },
+      "{ if(demoMode)return demoApi(path,options); const r=await fetch(path,{credential": {
+        "files": [
+          "assets\\app-console.js",
+          "worker\\public\\assets\\app-console.js"
+        ],
+        "nombres": [
+          "api"
+        ]
+      },
+      "{return api(path,{method,headers:{'content-type':'application/json'},body:JSON.s": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "write"
+        ]
+      },
+      "{const e=$('feedback');e.textContent=message;e.classList.toggle('error',error);}": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "notice"
+        ]
+      },
+      "{ return node('span',t.status==='active'?'Activa':'Suspendida','status'+(t.statu": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "tenantStatusPill"
+        ]
+      },
+      "{ const label=t.billingStatusLabel||t.billingStatus||'Sin suscripción'; return n": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "billingPill"
+        ]
+      },
+      "{ notice(''); const head=VIEW_HEADS[view]; if(head){ $('madre-eyebrow').textCont": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "screen"
+        ]
+      },
+      "{ select.replaceChildren(); const known=new Set(suiteList().map(s=>s.id)); // Si": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "suiteOptions"
+        ]
+      },
+      "{ const label=node('label',undefined,'tool-option'); const input=document.create": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "toolRow"
+        ]
+      },
+      "{ host.replaceChildren(); const groups=new Map(); for(const tool of items){const": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "groupedTools"
+        ]
+      },
+      "{groupedTools($('create-tools'),toolList(),t=>toolRow(t,!!t.included,null));}": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderCreateTools"
+        ]
+      },
+      "{ const host=$('catalog-suites');host.replaceChildren(); for(const s of suiteLis": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderCatalog"
+        ]
+      },
+      "{ const btn=node('button',undefined,'company');btn.type='button'; const meta=nod": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "companyRow"
+        ]
+      },
+      "{ const host=$('madre-suite-distribution');if(!host)return; host.replaceChildren": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderSuiteDistribution"
+        ]
+      },
+      "{ $('stat-companies').textContent=state.tenants.length; $('stat-suites').textCon": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderTenants"
+        ]
+      },
+      "{ const q=$('filter-companies').value.toLowerCase().trim(); const host=$('compan": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "filterCompanies"
+        ]
+      },
+      "{ const host=$('companies');host.replaceChildren(); host.append(node('div','Busc": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "searchTenantsServer"
+        ]
+      },
+      "{ if(!adminNotificationsCenter){ const {createAdminNotificationCenter}=await imp": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderAdminNotifications"
+        ]
+      },
+      "{state.tenants=(await api('/api/admin/tenants')).tenants;renderTenants();}": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "loadTenants"
+        ]
+      },
+      "{ const host=$('billing-companies'),ordersHost=$('billing-orders'); try{ const d": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderBilling"
+        ]
+      },
+      "{ const host=$('members');host.replaceChildren(); // TOOLS P0 (C009): permisos p": {
+        "files": [
+          "assets\\admin-console.js",
+          "worker\\public\\assets\\admin-console.js"
+        ],
+        "nombres": [
+          "renderMembers"
+        ]
+      }
+    }
+  },
+  "css": {
+    "selectores_posiblemente_no_usados": 844,
+    "muestras": [
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__top"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__body"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__side"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__content"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__heading"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__stats"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__chart"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__chart:after"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-suite:hover"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-cta:hover"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-choice:has(input:checked)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-filter button[aria-pressed=true]"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-mini-tools [hidden]"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-quote__summary button:focus-visible"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-choice:focus-within"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-cta:focus-visible"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": "/* Product preview content: meaningful interface rather than empty skeletons */\n.hc-device__heading"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__chart-label"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__body"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__content"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__side"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-device__stats"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-suite-explorer .hc-suite.is-selected"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-suite-explorer .hc-suite:focus-visible"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(1)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(2)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(3)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(4)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(5)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(6)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__lines i:nth-child(7)"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-sector-preview__bottom>span"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": "/* OPTION B — pearl silver / champagne metallic"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-select-grid .hc-choice>span:last-child"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-editorial-card:hover"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-editorial-card:last-child"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-editorial-card:last-child"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-gallery-section .hc-editorial-card:last-child"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": "/* ============================================================\n   DESIGN FLOW (2026-11-13) — el cotizador (.hc-*) usa l"
+      },
+      {
+        "file": "assets\\compact.css",
+        "selector": ".hc-choice:has(input:checked)"
+      }
+    ],
+    "variables_no_usadas": [
+      "ghost",
+      "pink",
+      "primary"
+    ],
+    "total_variables_no_usadas": 3,
+    "reglas_duplicadas": 1432,
+    "reglas_muestra": [
+      [
+        "/* Hubie compact editorial / product-led experience */\n.hc || font-family:Inter,system-ui,sans-serif;background:#f7faff;color:#102e55",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc h1,.hc h2,.hc h3 || font-family:Outfit,system-ui,sans-serif;letter-spacing:-.05em",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-intro || max-width:1200px;margin:auto;padding:55px 24px 20px",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-kicker || color:#1674ca;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-intro h1 || font-size:clamp(40px,5vw,67px);line-height:1.04;max-width:800px;margin:12px 0",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-intro h1 em || font-style:normal;background:linear-gradient(100deg,#1765dc,#27b8d9);background-clip:text;-webkit-background-clip:text;color:transparent",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-intro p || color:#607996;max-width:670px;font-size:16px;line-height:1.65",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-stage || position:relative;overflow:hidden;max-width:1200px;margin:25px auto 45px;padding:35px;min-height:370px;border-radius:38px;background:radial-gradient(circle at 85% 20%,#3bc6ff75,transparent 38%),linear-gradient(125deg,#09295a,#1556a8 70%,#218bc4);color:white;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:25px",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-stage h2 || font-size:clamp(28px,3.6vw,49px);line-height:1.1;margin:10px 0",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ],
+      [
+        ".hc-stage p || color:#cce9ff;line-height:1.65",
+        [
+          "assets\\compact.css",
+          "worker\\public\\assets\\compact.css"
+        ]
+      ]
+    ]
+  },
+  "html": {
+    "html_files": 90,
+    "duplicate_ids": {
+      "presentaciones\\2026-12-17_0355_madre.html": {
+        "login-message": 2
+      },
+      "presentaciones\\2026-12-18_0224_madre.html": {
+        "main-content": 2,
+        "login": 2
+      },
+      "presentaciones\\2026-12-20_0130_madre.html": {
+        "brand-logo": 2
+      },
+      "presentaciones\\2026-12-27_0456_madre.html": {
+        "detail-name": 2,
+        "detail-displayname": 2
+      },
+      "presentaciones\\2026-12-27_0905_hubie-app.html": {
+        "login": 2,
+        "console": 2
+      }
+    },
+    "imgs_without_alt": 0,
+    "buttons_without_name": 0,
+    "examples": {
+      "missing_alt": [],
+      "buttons": []
+    }
+  },
+  "datos": {
+    "catalog": {
+      "version": 3,
+      "complete": false,
+      "suites": 10,
+      "tools": 41,
+      "extras": 6,
+      "refs_sin_tool": [],
+      "total_refs_faltantes": 0
+    },
+    "legacy": {
+      "suites": 14,
+      "tools": 30,
+      "tools_extras": 46,
+      "refs_orphan": [],
+      "total_orphan": 0
+    },
+    "problemas": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-27",
+  "ejecutado": "21:51 CDMX",
+  "suites": 14,
+  "tools": 30,
+  "tools_extras": 46,
+  "herramientas_huerfanas": [],
+  "compatibilidad_no_declarada": [],
+  "tools_nombre_duplicado": {},
+  "problemas": [],
+  "ok": true
+}
