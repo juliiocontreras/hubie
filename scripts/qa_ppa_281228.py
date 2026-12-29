@@ -42,7 +42,8 @@ def inventory():
         if "/assets/" in rel and rel.endswith((".png", ".webp", ".svg", ".ico")):
             continue
         size, lines = size_lines(path)
-        items.append({"path": rel, "bytes": size, "lines": lines})
+        mtime = datetime.fromtimestamp(os.path.getmtime(path)).strftime("%Y-%m-%d %H:%M")
+        items.append({"path": rel, "bytes": size, "lines": lines, "mtime": mtime})
     items.sort(key=lambda x: (-x["bytes"], x["path"]))
     return items
 
