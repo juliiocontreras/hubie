@@ -1,60 +1,70 @@
 {
-  "fecha": "2026-12-29 08:35",
+  "fecha": "2026-12-29 08:38",
   "proyecto": "Hubie SaaS",
   "inventario": {
     "archivos": 484,
-    "bytes": 4964724,
-    "lineas": 71474,
+    "bytes": 4964830,
+    "lineas": 71475,
     "top10": [
       {
         "path": "assets/demo-backend.js",
         "bytes": 289438,
-        "lines": 4015
+        "lines": 4015,
+        "mtime": "2026-12-28 22:49"
       },
       {
         "path": "worker/public/assets/demo-backend.js",
         "bytes": 289438,
-        "lines": 4015
+        "lines": 4015,
+        "mtime": "2026-12-28 22:49"
       },
       {
         "path": "server.mjs",
         "bytes": 124470,
-        "lines": 1579
+        "lines": 1579,
+        "mtime": "2026-12-28 22:49"
       },
       {
         "path": "worker/src/index.js",
         "bytes": 117736,
-        "lines": 1589
+        "lines": 1589,
+        "mtime": "2026-12-28 22:49"
       },
       {
         "path": "assets/operational-training.js",
         "bytes": 59847,
-        "lines": 934
+        "lines": 934,
+        "mtime": "2026-12-26 09:19"
       },
       {
         "path": "worker/public/assets/operational-training.js",
         "bytes": 59847,
-        "lines": 934
+        "lines": 934,
+        "mtime": "2026-12-26 09:19"
       },
       {
         "path": "platform/training-store.mjs",
         "bytes": 53473,
-        "lines": 725
+        "lines": 725,
+        "mtime": "2026-12-16 11:24"
       },
       {
         "path": "assets/operational-commerce.js",
         "bytes": 50767,
-        "lines": 785
+        "lines": 785,
+        "mtime": "2026-12-26 09:19"
       },
       {
         "path": "worker/public/assets/operational-commerce.js",
         "bytes": 50767,
-        "lines": 785
+        "lines": 785,
+        "mtime": "2026-12-26 09:19"
       },
       {
         "path": "assets/pwa-navigation.css",
         "bytes": 42308,
-        "lines": 672
+        "lines": 672,
+        "mtime": "2026-12-28 22:49"
       }
     ]
   },
@@ -581,7 +591,7 @@
     ]
   },
   "html": {
-    "html_files": 92,
+    "html_files": 93,
     "duplicate_ids": {
       "presentaciones/2026-12-17_0355_madre.html": {
         "login-message": 2
