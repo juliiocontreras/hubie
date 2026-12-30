@@ -1,0 +1,72 @@
+{
+  "generado": "2026-12-29 17:12 CST",
+  "agente": "PPA v2.0",
+  "proyecto": "Hubie Madre — madre/app.html + repositorio",
+  "revision": "main @ 6963657 (respaldo datos 16:55)",
+  "rama": "feature/ppa-2026-12-29",
+  "suite": {
+    "tests": 555,
+    "pass": 555,
+    "fail": 0,
+    "duration_ms": 12698,
+    "ejecutado": "2026-12-29 17:05 CST"
+  },
+  "flujos": {
+    "madre_checks": { "total": 23, "ok": 23, "fallos": 0 },
+    "app_checks": { "total": 26, "ok": 26, "fallos": 0 },
+    "errores_consola": 0
+  },
+  "codigo": {
+    "archivos_app": 153,
+    "bytes": 2749421,
+    "lineas": 37209,
+    "js_archivos": 113,
+    "js_sintaxis_ok": 113,
+    "js_fallos": 0,
+    "css_archivos": 18,
+    "html_app": 22,
+    "html_global_sin_problemas": "42/42"
+  },
+  "duplicados_js": {
+    "nombres_repetidos": 562,
+    "apariciones": 1653,
+    "clasificacion": "helpers genéricos por módulo ($ el q api reset draw write reload), no lógica duplicada",
+    "accion": "documentado, sin acción"
+  },
+  "css": {
+    "variables_declaradas": 46,
+    "variables_no_usadas": 0,
+    "important": 132,
+    "accion": "revisados y documentados, sin acción"
+  },
+  "html": {
+    "ids_duplicados": 0,
+    "img_sin_alt": 0,
+    "controles_sin_nombre": 0,
+    "imagenes_sin_lazy_alcance_app": "12 de 34 (logos above-fold, intencional)"
+  },
+  "datos": {
+    "json_suite_validos": 146,
+    "problemas": 0,
+    "catalogo_version": "v3",
+    "respaldo_1655": "150/150 JSON parseables",
+    "falso_positivo": "Cobros '2 empresas · 0 al corriente' es intencional (billingStatus 'none' en datos demo; test demo-billing-honesta)"
+  },
+  "rama_detalle": {
+    "commits_propios": 22,
+    "commits_main_por_delante": 292,
+    "archivos_distintos": 276,
+    "accion": "rebase + PR pendiente de aprobación; sin merge ni deploy"
+  },
+  "produccion_modificada": 0,
+  "despliegues_ejecutados": 0,
+  "hallazgos": [
+    { "id": 1, "severidad": "media", "titulo": "Rama divergente de main (22 propios / 292 atrás)", "estado": "pendiente de rebase + PR" },
+    { "id": 2, "severidad": "baja", "titulo": "562 nombres de función repetidos (helpers genéricos)", "estado": "documentado" },
+    { "id": 3, "severidad": "baja", "titulo": "132 !important revisados", "estado": "sin acción" },
+    { "id": 4, "severidad": "info", "titulo": "12/34 imágenes sin lazy (logos above-fold)", "estado": "correcto por diseño" },
+    { "id": 5, "severidad": "info", "titulo": "Accesibilidad y estructura: 0 hallazgos", "estado": "verificado" },
+    { "id": 6, "severidad": "info", "titulo": "Falso positivo de negocio en Cobros", "estado": "no acción" }
+  ],
+  "nota": "Medidas reales sobre el repo en C:/Users/julii/hubie. Sin cambios de código y sin despliegues en esta ronda."
+}
