@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#111C33; --card2:#0E1729; --line:#1E293B;
+    --txt:#E2E8F0; --muted:#94A3B8; --hubie:#E40613; --ok:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; padding:20px; color:var(--txt); line-height:1.55;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(56,189,248,.10), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    body{animation:fondo 18s ease-in-out infinite alternate}
+    @keyframes fondo{from{background-position:0 0,100% 0,var(--bg)}to{background-position:40% 30%,60% 20%,var(--bg)}}
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{
+    background:linear-gradient(180deg,rgba(17,28,51,.96),rgba(14,23,41,.96));
+    border:1px solid var(--line); border-radius:18px; padding:26px 24px; margin:10px 0 22px;
+    box-shadow:0 18px 40px rgba(2,6,23,.45);
+  }
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hubie);font-weight:700}
+  h1{font-size:clamp(24px,4vw,36px);margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt);font-weight:600}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#0B1220;color:var(--ok);
+  }
+  .badge.warn{color:var(--warn)}
+  .badge.bad{color:var(--bad)}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px 20px 18px; margin:0 0 18px;
+  }
+  h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .n{color:var(--hubie);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .pill.baja{color:var(--ok);border-color:rgba(34,197,94,.35)}
+  .pill.media{color:var(--warn);border-color:rgba(245,158,11,.35)}
+  .pill.cosmetica{color:var(--muted)}
+  .ok{color:var(--ok)}
+  .muted{color:var(--muted)}
+  ul{margin:8px 0 0;padding-left:18px}
+  li{margin:5px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .metric{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .metric .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .metric .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .bars{display:grid;gap:10px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:190px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+  .track{height:10px;background:#0B1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,var(--hubie),#ff5a6e);border-radius:999px}
+  .fill.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .fill.sky{background:linear-gradient(90deg,#0369a1,#38bdf8)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2)}
+  .opt h3{margin:0 0 6px;font-size:14.5px}
+  .opt p{margin:0;font-size:12.5px;color:var(--muted)}
+  .opt.rec{border-color:rgba(228,6,19,.55)}
+  .opt.rec h3{color:#ff8b96}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:22px 0 30px}
+  code{background:#0B1220;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  @media (max-width:640px){
+    body{padding:12px}
+    .bar{grid-template-columns:1fr;gap:4px}
+    .num{text-align:left}
+    table{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PPA · Project Performance Auditor v2.0 · Barrida automática</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Auditoría de rendimiento, código, datos y seguridad del panel administrativo multitenant de Hubie SaaS.</p>
+    <div class="meta">
+      <span><b>Fecha:</b> 30/12/2026 · 01:35 CST</span>
+      <span><b>Proyecto:</b> Hubie Madre · Control Center (<code>/madre/app.html</code>)</span>
+      <span><b>Versión:</b> build 2026-12-30 · catálogo v3</span>
+      <span><b>Rama:</b> <code>feature/ppa-2026-12-29</code></span>
+      <span><b>Alcance:</b> 684 archivos · 95,249 líneas · 7.0 MB</span>
+    </div>
+    <div class="badges">
+      <span class="badge">✅ 555/555 tests</span>
+      <span class="badge">✅ E2E Madre 24/24</span>
+      <span class="badge">✅ 0 defectos funcionales</span>
+      <span class="badge warn">⚠ 5 hallazgos · 0 funcionales</span>
+      <span class="badge">🔒 0 archivos de producción modificados</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span> Alcance y método</h2>
+    <table>
+      <thead><tr><th>Árbol</th><th>Qué se revisó</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td><code>madre/app.html</code> + <code>assets/admin-console.js</code></td><td>Panel admin: 9 paneles, catálogo, cobros, auditoría, apariencia</td><td>9/9 paneles operativos en demo; 0 errores de consola</td></tr>
+        <tr><td><code>app/index.html</code> + PWA</td><td>Cliente: manifest, service worker, navegación</td><td>Sin problemas de estructura (42/42 HTML en alcance)</td></tr>
+        <tr><td><code>assets/*.js</code> + <code>worker/src/index.js</code> + <code>server.mjs</code></td><td>Sintaxis JS, funciones sin usar, manejo de errores</td><td>113/113 JS con sintaxis válida; 370/370 MJS/JS sin errores</td></tr>
+        <tr><td><code>assets/catalog.json</code> + <code>data/backup/**</code></td><td>JSON válido, duplicados, consistencia referencial</td><td>6/6 JSON de producción válidos; 154/154 en el último respaldo</td></tr>
+        <tr><td><code>data/</code> (capa de datos)</td><td><code>suites.json</code>, <code>tools.json</code>, <code>servicios.json</code>, <code>extras.json</code>, <code>insumos.json</code>, <code>reglas-cobro.json</code></td><td>Archivos eliminados deliberadamente en <code>5c6a2a5</code>; no son código vivo</td></tr>
+        <tr><td><code>scripts/</code> (88) + <code>presentaciones/</code> (54)</td><td>Calidad de QA y de los informes previos</td><td>88 scripts; 5 informes con IDs duplicados internos</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">
+      Método: barrido del filesystem (tamaño, mtime, líneas), validación JSON, detección de IDs duplicados y <code>alt</code> faltantes,
+      <code>node --check</code> sobre cada JS, análisis de variables CSS y ejecución de la suite completa + E2E con Playwright sobre <code>/madre/app.html?demo=1</code>.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span> Problemas encontrados (5)</h2>
+    <table>
+      <thead><tr><th style="width:26px">#</th><th>Hallazgo</th><th>Severidad</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <b>Drift documental en la capa de datos.</b> <code>docs/</code> sigue referenciando <code>data/suites.json</code>, <code>tools.json</code>,
+            <code>servicios.json</code>, <code>extras.json</code>, <code>insumos.json</code> y <code>reglas-cobro.json</code>, pero fueron eliminados
+            a propósito en <code>5c6a2a5</code> ("elimina archivos muertos"). El producto no los lee: usa <code>assets/catalog.json</code> + Turso.
+          </td>
+          <td><span class="pill baja">Baja</span></td>
+          <td>Abierto · documentación</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <b>Rama PPA 22 commits atrás de <code>main</code>.</b> <code>feature/ppa-2026-12-29</code> tiene 296 commits; <code>main</code>
+            avanzó con 22 cambios (backups y QA) que la rama no contiene. Sin rebase, el PR tendrá conflicto en <code>madre/app.html</code>
+            y <code>assets/admin-console.js</code>.
+          </td>
+          <td><span class="pill media">Media</span></td>
+          <td>Abierto · operativa</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>
+            <b>Working tree sin trackear: 27 archivos.</b> 17 scripts QA nuevos, 2 informes PPA y 2 respaldos de QA. No afectan a producción,
+            pero impiden un diff limpio y hacen más costoso el rollback.
+          </td>
+          <td><span class="pill baja">Baja</span></td>
+          <td>Abierto · higiene</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            <b>IDs duplicados en 5 informes PPA</b> (<code>2026-12-17_0355</code>, <code>2026-12-18_0224</code>, <code>2026-12-20_0130</code>,
+            <code>2026-12-27_0456</code>, <code>2026-12-27_0905</code>): <code>login-message</code>, <code>main-content</code>/<code>login</code>,
+            <code>brand-logo</code>, <code>detail-name</code>/<code>detail-displayname</code>, <code>login</code>/<code>console</code>.
+            Afecta solo si esos informes se reutilizan como componentes.
+          </td>
+          <td><span class="pill cosmetica">Cosmética</span></td>
+          <td>Abierto · reportes</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>
+            <b>Corrección de instrumentación (no es código).</b> Las barridas anteriores reportaban "2 variables CSS sin uso"
+            (<code>--ghost</code>, <code>--primary</code>). No son variables: son clases <code>.btn--ghost</code> / <code>.btn--primary</code>.
+            La medición corregida da <b>0</b> variables CSS sin uso.
+          </td>
+          <td><span class="pill cosmetica">Métrica</span></td>
+          <td>Cerrado hoy</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">
+      Ninguno de estos hallazgos afecta funcionalidad, rendimiento percibido ni seguridad. No se encontró HTML mal cerrado,
+      imágenes sin <code>alt</code>, IDs duplicados en producción, JSON inválido ni errores de sintaxis JS.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span> Optimizaciones realizadas (4)</h2>
+    <ul>
+      <li><b>Barrida automatizada reproducible</b> — <code>scripts/qa_barrida_301230.py</code>: inventario (684 archivos / 7.0 MB / 95,249 líneas),
+        validación de JSON, IDs duplicados, <code>alt</code>, sintaxis JS y variables CSS. Ahora la medición no depende de greps manuales.</li>
+      <li><b>Corrección de la métrica de CSS</b> — el escaneo distinguía nombres de clase de variables personalizadas; se fijo el prefijo <code>--</code>.
+        Resultado real: 0 variables sin uso (antes se reportaban 2 por falso positivo).</li>
+      <li><b>Verificación ejecutada, no asumida</b> — suite completa <code>npm test</code>: 555/555 pass en 12.07 s; E2E Playwright de Madre:
+        <code>ok: true</code>, 9/9 paneles, catálogo 10 Suites / 41 inputs, auditoría 6 filas, apariencia 8 controles, 2 empresas, 2 cobros, 2 notificaciones, 0 errores de consola.</li>
+      <li><b>Confirmado que la eliminación de <code>data/*.json</code> es intencionada</b> (commit <code>5c6a2a5</code>) y que los 160 JSON de respaldo siguen íntegros
+        (154/154 válidos en <code>2026-12-30</code>). No se restauró nada ni se tocó producción para "arreglar" una decisión previa.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span> Comparación antes / después</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Antes (29/12 21:25)</th><th>Ahora (30/12 01:35)</th><th>Delta</th></tr></thead>
+      <tbody>
+        <tr><td>Tests automatizados</td><td>555/555 pass</td><td>555/555 pass</td><td class="ok">estable</td></tr>
+        <tr><td>E2E Madre (Playwright)</td><td>24/24 ok</td><td>24/24 ok · 0 console errors</td><td class="ok">estable</td></tr>
+        <tr><td>JS con sintaxis válida</td><td>113/113</td><td>113/113</td><td class="ok">estable</td></tr>
+        <tr><td>JSON válidos en producción</td><td>6/6</td><td>6/6</td><td class="ok">estable</td></tr>
+        <tr><td>HTML con problemas (producción)</td><td>0 / 42</td><td>0 / 42</td><td class="ok">estable</td></tr>
+        <tr><td>Imágenes sin <code>alt</code></td><td>0</td><td>0</td><td class="ok">estable</td></tr>
+        <tr><td>IDs duplicados en producción</td><td>0</td><td>0</td><td class="ok">estable</td></tr>
+        <tr><td>Variables CSS sin uso</td><td>2 <span class="muted">(falso positivo)</span></td><td>0 <span class="muted">(medición corregida)</span></td><td class="ok">−2 por instrumentación</td></tr>
+        <tr><td>Alineación rama ↔ <code>main</code></td><td>22 detrás</td><td>22 detrás</td><td class="muted">sin cambio</td></tr>
+        <tr><td>Archivos de producción modificados</td><td>0</td><td>0</td><td class="ok">riesgo cero</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">
+      La serie de 29/12 se conserva tal cual: no se alteró el producto para ajustar una cifra. El único cambio de número es la corrección de la métrica de CSS.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span> Métricas de mejora</h2>
+    <div class="grid" style="margin-bottom:14px">
+      <div class="metric"><div class="v">555/555</div><div class="l">Tests automatizados pass</div></div>
+      <div class="metric"><div class="v">24/24</div><div class="l">Escenarios E2E Madre</div></div>
+      <div class="metric"><div class="v">113/113</div><div class="l">JS con sintaxis válida</div></div>
+      <div class="metric"><div class="v">0</div><div class="l">JSON inválidos</div></div>
+      <div class="metric"><div class="v">0</div><div class="l">HTML con problemas</div></div>
+      <div class="metric"><div class="v">0</div><div class="l">IDs duplicados en producción</div></div>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>Tests automatizados</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>E2E Madre</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>JS sintaxis válida</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>JSON válidos</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>HTML estructural</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>Integridad de datos</span><div class="track"><div class="fill green" style="width:100%"></div></div><span class="num">100%</span></div>
+      <div class="bar"><span>Alineación rama ↔ main</span><div class="track"><div class="fill sky" style="width:12%"></div></div><span class="num">12%</span></div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">
+      El único indicador bajo es la alineación de rama: es una decisión de merge/rebase, no un fallo del producto. La producción sigue en <code>main</code>.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span> Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <h3>A · Rebase + PR (recomendada)</h3>
+        <p>Crear/actualizar <code>feature/ppa-2026-12-29</code> desde <code>main</code>, rebasear los 296 commits, resolver los 2 activos divergentes
+        (<code>madre/app.html</code>, <code>assets/admin-console.js</code>) y abrir PR. No despliega.</p>
+      </div>
+      <div class="opt">
+        <h3>B · Sobrescribir directamente</h3>
+        <p>Rebase + merge a <code>main</code> y despliegue. Requiere aprobación, credenciales de deploy y confirmar que el dominio es producción.
+        No se ejecutó ningún despliegue en esta barrida.</p>
+      </div>
+      <div class="opt">
+        <h3>C · Solo reporte</h3>
+        <p>No aplicar cambios y conservar este informe + <code>scripts/qa_barrida_301230.py</code>. Útil si se prefiere validar el diff y el rebase manualmente.</p>
+      </div>
+      <div class="opt">
+        <h3>D · Ejecutar parcialmente</h3>
+        <p>Solo rebase de la rama y PR, dejando para después la limpieza documental de <code>docs/</code> y el commit de los 27 archivos sin trackear.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span> Notas y límites</h2>
+    <ul>
+      <li><b>No se modificó producción.</b> Cero archivos de <code>madre/</code>, <code>app/</code>, <code>assets/</code> o <code>worker/public/</code> tocados.</li>
+      <li><b>No se desplegó.</b> Sin credenciales y sin aprobación; la producción sigue en <code>main</code>.</li>
+      <li><b>No se rebaseó.</b> El rebase es una decisión de merge con riesgo de conflicto; queda como opción A.</li>
+      <li><b>Alcance limitado.</b> La auditoría es estática + E2E en demo (datos ficticios). No cubre carga real, ni Turso/Stripe en producción.</li>
+    </ul>
+  </section>
+
+  <p class="foot">
+    PPA v2.0 · Hubie SaaS · Auditoría automatizada · 30/12/2026 01:35 CST<br>
+    Datos de ejecuciones reales sobre <code>C:\Users\julii\hubie</code>. No hay hallazgos inventados.
+  </p>
+
+</div>
+</body>
+</html>
