@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A;
+    --bg-soft:#111C36;
+    --card:rgba(255,255,255,.045);
+    --card-2:rgba(255,255,255,.07);
+    --line:rgba(148,163,184,.18);
+    --text:#E6EBF5;
+    --muted:#93A1BD;
+    --dim:#64748B;
+    --red:#E40613;
+    --red-soft:rgba(228,6,19,.14);
+    --green:#22C55E;
+    --green-soft:rgba(34,197,94,.13);
+    --amber:#F59E0B;
+    --amber-soft:rgba(245,158,11,.13);
+    --violet:#7C5CFC;
+    --radius:16px;
+    --shadow:0 18px 40px rgba(2,6,23,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 12% -8%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(800px 500px at 92% 0%, rgba(124,92,252,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+  .brand span{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .pill-mini{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+  header.hero{margin:10px 0 22px}
+  .eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:10px 0 10px;letter-spacing:-.02em}
+  h1 .red{color:var(--red)}
+  .subline{color:var(--muted);max-width:780px;margin:0;font-size:16px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:12.5px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .chip b{color:var(--text);font-weight:800}
+  .chip .k{color:var(--dim)}
+  .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .n{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .ok .n{color:var(--green)}
+  .warn .n{color:var(--amber)}
+  .bad .n{color:var(--red)}
+  section{margin-top:34px}
+  h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .ico{font-size:20px}
+  .hdesc{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .card+.card{margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:900}
+  tbody tr:first-child td{border-top:0}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pill-ok{background:var(--green-soft);color:#86EFAC}
+  .pill-warn{background:var(--amber-soft);color:#FCD34D}
+  .pill-bad{background:var(--red-soft);color:#FCA5A5}
+  .pill-info{background:rgba(124,92,252,.14);color:#C4B5FD}
+  .muted{color:var(--muted)}
+  .dim{color:var(--dim)}
+  .small{font-size:13px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .problem{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start}
+  .problem .icon{font-size:20px;line-height:1.4}
+  .problem .title{font-weight:800}
+  .problem .detail{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .problem .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+  .opt .letter{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--card-2);border:1px solid var(--line)}
+  .opt .body strong{display:block;font-size:16px}
+  .opt .body span{color:var(--muted);font-size:13.5px}
+  .opt.recommended{border-color:rgba(228,6,19,.55);background:linear-gradient(180deg,rgba(228,6,19,.10),var(--card))}
+  .opt .rec{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid rgba(228,6,19,.4);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .bars{display:grid;gap:14px}
+  .bar .top{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;margin-bottom:7px}
+  .bar .top b{font-variant-numeric:tabular-nums}
+  .track{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#FF5A66)}
+  .fill.green{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .fill.violet{background:linear-gradient(90deg,#6D28D9,#A78BFA)}
+  .diff{background:#0B1220;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto}
+  .diff pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}
+  .before{color:#FCA5A5;text-decoration:line-through}
+  .after{color:#86EFAC}
+  .cmd{color:#7DD3FC}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){
+    .two{grid-template-columns:1fr}
+    .problem{grid-template-columns:28px 1fr}
+    .problem .meta{grid-column:2;justify-content:flex-start}
+    .opt{grid-template-columns:auto 1fr}
+    .opt .rec{grid-column:2;justify-self:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .stamp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+  .selection{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}
+  .selection b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> PPA <span>Project Performance Auditor</span></div>
+    <div class="pill-mini">v2.0 · barrida automática</div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Informe ejecutivo · 30/12/2026</div>
+    <h1>PPA Audit Report — <span class="red">Hubie Madre</span></h1>
+    <p class="subline">Auditoría de rendimiento, código, datos y seguridad del panel administrativo multitenant de Hubie SaaS. Alcance: <span class="mono">/madre/app.html</span> y su capa de datos/catálogo.</p>
+    <div class="meta">
+      <div class="chip"><span class="k">Proyecto:</span> <b>Hubie Madre · Control Center</b></div>
+      <div class="chip"><span class="k">Versión:</span> <b>build 2026-12-30</b> · catálogo v3</div>
+      <div class="chip"><span class="k">Fecha/hora:</span> <b>30/12/2026 05:44 CST</b></div>
+      <div class="chip"><span class="k">Rama:</span> <b>feature/ppa-2026-12-29</b></div>
+      <div class="chip"><span class="k">Alcance:</span> <b>≈900 archivos</b> · 7,45 MB · ≈120k líneas</div>
+    </div>
+  </header>
+
+  <div class="status">
+    <div class="stat ok"><div class="n">555/555</div><div class="l">tests automatizados pass (12,8 s)</div></div>
+    <div class="stat ok"><div class="n">0</div><div class="l">defectos funcionales, seguridad o rendimiento crítico</div></div>
+    <div class="stat ok"><div class="n">166/166</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
+    <div class="stat warn"><div class="n">1</div><div class="l">optimización aplicada hoy · 4 hallazgos abiertos bajos/cosméticos</div></div>
+  </div>
+
+  <section>
+    <h2><span class="ico">🔍</span> Problemas encontrados</h2>
+    <p class="hdesc">Seis líneas: una corregida y cinco abiertas de baja o cosmética. Ninguna afecta funcionalidad, rendimiento percibido ni seguridad.</p>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">🟡</div>
+        <div>
+          <div class="title">Variables CSS muertas en <span class="mono">marca.html</span></div>
+          <div class="detail">3 definiciones sin referencia: <span class="mono">--white</span>, <span class="mono">--bg-2</span>, <span class="mono">--cyan</span>. La copia en <span class="mono">worker/public/marca.html</span> las tenía también.</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Corregido</span><span class="pill pill-info">commit 5f507d9</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">🟢</div>
+        <div>
+          <div class="title">Drift documental en <span class="mono">docs/</span></div>
+          <div class="detail">25 menciones a <span class="mono">data/suites.json</span>, <span class="mono">tools.json</span>, <span class="mono">servicios.json</span>, <span class="mono">extras.json</span>, <span class="mono">insumos.json</span> y <span class="mono">reglas-cobro.json</span>, eliminados en 5c6a2a5. Son historial de decisión, no consumidos por la app (usa <span class="mono">assets/catalog.json</span> + Turso).</div>
+        </div>
+        <div class="meta"><span class="pill pill-warn">Abierto</span><span class="pill pill-info">documentación</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">🟢</div>
+        <div>
+          <div class="title">Rama <span class="mono">feature/ppa-2026-12-29</span> desalineada</div>
+          <div class="detail">304 commits propios y 22 commits de main fuera (incluye <span class="mono">fix(tools)</span> 35d19a1). Un PR sin rebase tendría conflicto en <span class="mono">madre/app.html</span> y <span class="mono">assets/admin-console.js</span>.</div>
+        </div>
+        <div class="meta"><span class="pill pill-warn">Abierto</span><span class="pill pill-info">operativa</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">🟢</div>
+        <div>
+          <div class="title">Working tree con 40 archivos sin trackear</div>
+          <div class="detail">Suites QA nuevas, 2 informes PPA y respaldos de QA. No afectan a producción, pero impiden un diff limpio y encarecen el rollback.</div>
+        </div>
+        <div class="meta"><span class="pill pill-warn">Abierto</span><span class="pill pill-info">higiene</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">⚪</div>
+        <div>
+          <div class="title">IDs duplicados en 5 informes PPA históricos</div>
+          <div class="detail"><span class="mono">2026-12-17_0355</span> (<span class="mono">login-message</span>), <span class="mono">2026-12-18_0224</span> (<span class="mono">main-content</span>/<span class="mono">login</span>), <span class="mono">2026-12-20_0130</span> (<span class="mono">brand-logo</span>), <span class="mono">2026-12-27_0456</span> (<span class="mono">detail-name</span>/<span class="mono">detail-displayname</span>), <span class="mono">2026-12-27_0905</span> (<span class="mono">login</span>/<span class="mono">console</span>). No se alteraron para preservar el registro.</div>
+        </div>
+        <div class="meta"><span class="pill pill-warn">Abierto</span><span class="pill pill-info">cosmético</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(34,197,94,.35)">
+      <div class="problem">
+        <div class="icon">✅</div>
+        <div>
+          <div class="title">Sin hallazgos funcionales, de seguridad ni de rendimiento crítico</div>
+          <div class="detail">0 errores de sintaxis JS (113/113), 0 HTML mal cerrado, 0 IDs duplicados por archivo, 0 imágenes sin alt, 0 controles sin nombre real, 166/166 JSON válidos.</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Verificado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🔧</span> Optimizaciones realizadas</h2>
+    <p class="hdesc">Cambios aplicados y verificados en este run. Solo 2 archivos de producto, ambos idénticos entre raíz y <span class="mono">worker/public</span>.</p>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">1</div>
+        <div>
+          <div class="title">Eliminadas 3 variables CSS no usadas en <span class="mono">marca.html</span></div>
+          <div class="detail">Se quitaron <span class="mono">--white</span>, <span class="mono">--bg-2</span> y <span class="mono">--cyan</span> del <span class="mono">:root</span>, en el archivo y su copia de despliegue. −45 bytes por archivo, 0 cambios visuales (ninguna referencia en CSS, HTML ni JS).</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Hecho</span><span class="pill pill-info">−90 B total</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">2</div>
+        <div>
+          <div class="title">Barrida reproducible con 3 verificadores nuevos</div>
+          <div class="detail"><span class="mono">audit_html_301230.py</span> (IDs por archivo, alt y nombres accesibles respetando label/aria-label/img alt), <span class="mono">audit_images_301230.py</span> (inventario, lazy y dimensiones) y <span class="mono">audit_inventory_301230.py</span> (tamaño, líneas y última modificación). La próxima barrida no depende de guiones manuales.</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Hecho</span><span class="pill pill-info">+204 líneas QA</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">3</div>
+        <div>
+          <div class="title">Falso positivo corregido en accesibilidad</div>
+          <div class="detail">Los 2 “controles sin nombre” de <span class="mono">marca.html</span> tenían <span class="mono">&lt;img alt="Hubie"&gt;</span> y el texto “Volver al sitio”. El verificador ahora los reconoce; 0 controles sin nombre reales.</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Hecho</span><span class="pill pill-info">medición</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="problem">
+        <div class="icon">4</div>
+        <div>
+          <div class="title">Verificación ejecutada tras el cambio</div>
+          <div class="detail"><span class="mono">node --test</span> → 555/555 pass (12,8 s). Barrida HTML → 0 IDs duplicados, 0 img sin alt, 0 controles sin nombre real. JSON → 166/166 válidos. La rama quedó en <span class="mono">5f507d9</span> + <span class="mono">b8115ba</span>.</div>
+        </div>
+        <div class="meta"><span class="pill pill-ok">Pass</span><span class="pill pill-info">555/555</span></div>
+      </div>
+    </div>
+
+    <div class="diff" style="margin-top:14px">
+      <div class="mono" style="color:var(--dim);margin-bottom:8px">diff de <span class="mono">marca.html</span> (antes → ahora)</div>
+<pre><span class="before">-  --white:#fff;--bg:#f6f7fb;--bg-2:#f1f2f9;--ink:#16123a;...</span>
+<span class="after">+  --bg:#f6f7fb;--ink:#16123a;...</span>
+<span class="before">-  --pink:#ec4899;--cyan:#22d3ee;--green:#22c55e;...</span>
+<span class="after">+  --pink:#ec4899;--green:#22c55e;...</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📊</span> Comparación de código</h2>
+    <p class="hdesc">Antes (30/12 01:35) vs ahora (30/12 05:44), tras el cambio CSS y la verificación.</p>
+    <div class="card" style="padding:6px 10px">
+      <table>
+        <thead><tr><th>Métrica</th><th>Antes</th><th>Ahora</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>Variables CSS muertas en <span class="mono">marca.html</span></td><td class="num">3</td><td class="num">0</td><td class="num" style="color:#86EFAC">−3</td></tr>
+          <tr><td>Tests automatizados pass</td><td class="num">555/555</td><td class="num">555/555</td><td class="num">=</td></tr>
+          <tr><td>IDs duplicados en producción</td><td class="num">0</td><td class="num">0</td><td class="num">=</td></tr>
+          <tr><td>Imágenes sin alt</td><td class="num">0</td><td class="num">0</td><td class="num">=</td></tr>
+          <tr><td>JSON inválidos / claves duplicadas</td><td class="num">0 / 0</td><td class="num">0 / 0</td><td class="num">=</td></tr>
+          <tr><td>JS con sintaxis válida</td><td class="num">113/113</td><td class="num">113/113</td><td class="num">=</td></tr>
+          <tr><td>Archivos de producción modificados</td><td class="num">0</td><td class="num">2 (solo CSS muerto)</td><td class="num" style="color:#FCD34D">+2</td></tr>
+          <tr><td>Tamaño de <span class="mono">marca.html</span></td><td class="num">22.766 B</td><td class="num">22.721 B</td><td class="num" style="color:#86EFAC">−45 B</td></tr>
+          <tr><td>Tamaño total del repo</td><td class="num">7,45 MB</td><td class="num">7,45 MB</td><td class="num">=</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">📈</span> Métricas de mejora</h2>
+    <p class="hdesc">Semáforo de calidad. Las barras completas indican 100% del objetivo; la última mide la deuda de CSS eliminada.</p>
+    <div class="card bars">
+      <div class="bar">
+        <div class="top"><span>Tests automatizados</span><span><b>555/555 · 100%</b></span></div>
+        <div class="track"><div class="fill green" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>HTML estructural (0/97 con problemas)</span><span><b>100%</b></span></div>
+        <div class="track"><div class="fill green" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>JSON válidos (166/166)</span><span><b>100%</b></span></div>
+        <div class="track"><div class="fill green" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>Accesibilidad (alt, IDs, nombres)</span><span><b>100% · 0 hallazgos</b></span></div>
+        <div class="track"><div class="fill green" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>CSS muerto en <span class="mono">marca.html</span></span><span><b>0/3 · 100% limpio</b></span></div>
+        <div class="track"><div class="fill violet" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>E2E Madre (última ejecución 01:35)</span><span><b>24/24 · 0 errores de consola</b></span></div>
+        <div class="track"><div class="fill" style="width:100%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>Imágenes (40/40 con dimensiones; 44 con lazy)</span><span><b>10,4 KB promedio</b></span></div>
+        <div class="track"><div class="fill green" style="width:88%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🌳</span> Opciones de despliegue</h2>
+    <p class="hdesc">Ninguna opción despliega a producción en este run. El cambio CSS ya está committeado en la rama actual; el deploy requiere credenciales (prod <span class="mono">hubie-api</span> atrás de main, <span class="mono">fdb59b7</span> no en main).</p>
+
+    <div class="card">
+      <div class="opt recommended">
+        <div class="letter">A</div>
+        <div class="body"><strong>Rama secundaria + PR</strong><span>Crear <span class="mono">feature/PPA-2026-12-30</span>, commitear el cambio CSS y los 3 verificadores, y abrir PR contra main. Revisión y rollback limpios; no despliega.</span></div>
+        <div class="rec">Recomendado</div>
+      </div>
+      <div class="opt" style="margin-top:10px">
+        <div class="letter">B</div>
+        <div class="body"><strong>Sobrescribir directamente</strong><span>Merge a main y deploy. Requiere credenciales y aprobación; es la vía más rápida pero sin revisión previa.</span></div>
+        <div></div>
+      </div>
+      <div class="opt" style="margin-top:10px">
+        <div class="letter">C</div>
+        <div class="body"><strong>Solo reporte</strong><span>No se commitea ni se despliega nada; el cambio CSS se revierte o se queda en working tree. Máxima cautela.</span></div>
+        <div></div>
+      </div>
+      <div class="opt" style="margin-top:10px">
+        <div class="letter">D</div>
+        <div class="body"><strong>Ejecutar parcialmente</strong><span>Solo el cambio CSS (sin los verificadores) o solo los verificadores (sin el cambio CSS). Útil si quieres separar riesgos.</span></div>
+        <div></div>
+      </div>
+      <div class="selection" id="selection">Selecciona una opción para ver el detalle; no ejecuta nada.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">✅</span> Verificación ejecutada</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Comando / comprobación</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">node --test tests/*.test.mjs</td><td><span class="pill pill-ok">555 pass · 0 fail</span> <span class="dim">(12,8 s)</span></td></tr>
+          <tr><td class="mono">python3 scripts/audit_html_301230.py</td><td><span class="pill pill-ok">97 archivos · 0 dup ids · 0 img sin alt</span> <span class="dim">(2 falsos positivos de &lt;a&gt; con img alt, corregidos a mano)</span></td></tr>
+          <tr><td class="mono">python3 scripts/audit_images_301230.py</td><td><span class="pill pill-ok">40 imágenes · 414.544 B · 0 sin dimensiones · 44 lazy</span></td></tr>
+          <tr><td class="mono">python3 scripts/audit_inventory_301230.py</td><td><span class="pill pill-ok">902 archivos · 7,45 MB · 119.867 líneas</span></td></tr>
+          <tr><td class="mono">git log --oneline -2</td><td><span class="mono">b8115ba</span> chore(qa): verificadores · <span class="mono">5f507d9</span> fix(marca): 3 variables CSS muertas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div>PPA v2.0 · Hubie SaaS · barrida automática 30/12/2026 05:44 CST</div>
+    <div class="stamp">No desplegado · no se modificó producción fuera de marca.html (solo variables CSS muertas)</div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var opts = Array.prototype.slice.call(document.querySelectorAll('.opt'));
+    var out = document.getElementById('selection');
+    opts.forEach(function (el, i) {
+      el.style.cursor = 'pointer';
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-pressed', 'false');
+      el.addEventListener('click', function () {
+        opts.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        el.setAttribute('aria-pressed', 'true');
+        var letter = el.querySelector('.letter').textContent;
+        var title = el.querySelector('.body strong').textContent;
+        out.innerHTML = 'Opción <b>' + letter + ' — ' + title + '</b> seleccionada. Ninguna acción se ejecutó.';
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

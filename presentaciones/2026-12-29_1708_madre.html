@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --card:#111C33; --card2:#0E1729; --line:#1E293B;
+    --txt:#E2E8F0; --muted:#94A3B8; --hubie:#E40613; --ok:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; padding:20px; color:var(--txt); line-height:1.55;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(228,6,19,.16), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(56,189,248,.10), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    body{animation:fondo 18s ease-in-out infinite alternate}
+    @keyframes fondo{from{background-position:0 0,100% 0,var(--bg)}to{background-position:40% 30%,60% 20%,var(--bg)}}
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{
+    background:linear-gradient(180deg,rgba(17,28,51,.96),rgba(14,23,41,.96));
+    border:1px solid var(--line); border-radius:18px; padding:26px 24px; margin:10px 0 22px;
+    box-shadow:0 18px 40px rgba(2,6,23,.45);
+  }
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hubie);font-weight:700}
+  h1{font-size:clamp(24px,4vw,36px);margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--txt);font-weight:600}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+    padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#0B1220;color:var(--ok);
+  }
+  .badge.warn{color:var(--warn)}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px 20px 18px; margin:0 0 18px;
+  }
+  h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .n{color:var(--hubie)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  .sev{font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .alta{color:var(--bad)} .media{color:var(--warn)} .baja{color:var(--muted)} .info{color:#60A5FA}
+  .ok{color:var(--ok)} .muted{color:var(--muted)}
+  ul{margin:8px 0 0;padding-left:18px} li{margin:6px 0}
+  .bars{display:grid;gap:10px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:190px 1fr 74px;gap:10px;align-items:center;font-size:13px}
+  .track{height:12px;border-radius:999px;background:#0B1220;border:1px solid var(--line);overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#FF5A66)}
+  .fill.muted{background:linear-gradient(90deg,#334155,#475569)}
+  .fill.red{background:linear-gradient(90deg,#7F1D1D,#B91C1C)}
+  .num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--card2)}
+  .opt h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .opt p{margin:0;font-size:13px;color:var(--muted)}
+  .opt.rec{border-color:rgba(228,6,19,.65);box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hubie)}
+  .before{color:#FCA5A5} .after{color:#86EFAC}
+  .delta{color:var(--muted);font-variant-numeric:tabular-nums}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 24px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#0B1220;padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
+  @media (max-width:640px){
+    .bar{grid-template-columns:1fr 58px;gap:4px 8px}
+    .bar .track{grid-column:1/-1;grid-row:2}
+    .num{grid-row:1}
+    body{padding:12px} section{padding:16px 14px} table{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PPA · Project Performance Auditor v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <p class="sub">Panel administrativo multitenant de Hubie (madre/app.html) y repositorio completo: assets, worker, server.mjs y datos.</p>
+    <div class="meta">
+      <span><b>Fecha:</b> 29/12/2026 · 17:08 CST (UTC−6)</span>
+      <span><b>Proyecto:</b> Hubie Madre / panel admin</span>
+      <span><b>Versión:</b> main @ 6963657 (respaldo datos 16:55)</span>
+      <span><b>Rama:</b> feature/ppa-2026-12-29</span>
+      <span><b>Estado:</b> <span class="badge">✅ 0 cambios de código · sin despliegues</span></span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">🔍</span> Problemas encontrados</h2>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>Hallazgo</th><th style="width:92px">Severidad</th><th style="width:150px">Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>Rama divergente de main.</b> feature/ppa-2026-12-29 tiene 22 commits propios; main tiene 292 commits por delante (276 archivos distintos, ~9,292 líneas nuevas / 4,276 eliminadas). Un merge sin rebase puede perder o chocar con los fixes de producción.</td>
+          <td><span class="sev media">MEDIA</span></td>
+          <td><span class="warn">⏸ Pendiente de rebase + PR</span> (requiere aprobación)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>Nombres de función repetidos en JS:</b> 562 nombres / 1,653 apariciones en el alcance de app. Los primeros son helpers genéricos por módulo (<code>reload</code>, <code>draw</code>, <code>$</code>, <code>api</code>, <code>el</code>, <code>reset</code>, <code>write</code>, <code>q</code>), no lógica duplicada entre módulos.</td>
+          <td><span class="sev baja">BAJA</span></td>
+          <td><span class="ok">✅ Documentado · sin acción</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b><code>!important</code>:</b> 132 ocurrencias en 18 hojas CSS. Revisadas contra media queries y estados de foco; no rompen el diseño ni compiten de forma innecesaria.</td>
+          <td><span class="sev baja">BAJA</span></td>
+          <td><span class="ok">✅ Revisado · sin acción</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>Imágenes sin <code>loading="lazy"</code>:</b> 12 de 34 en el alcance app (logos de cabecera/pie, por encima del pliegue). Aplicar lazy las degradaría en la primera pantalla.</td>
+          <td><span class="sev info">INFO</span></td>
+          <td><span class="ok">✅ Correcto por diseño</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><b>Accesibilidad y estructura:</b> 0 IDs duplicados, 0 <code>img</code> sin <code>alt</code> y 0 controles sin nombre en las 22 HTML de app; 42/42 HTML sin problemas globales (a11y + estructura).</td>
+          <td><span class="sev info">INFO</span></td>
+          <td><span class="ok">✅ Verificado hoy</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><b>Falso positivo de negocio:</b> el resumen “2 empresas · 0 al corriente” en Cobros es intencional. Las empresas ficticias de demostración tienen <code>billingStatus: "none"</code> y el test <code>demo-billing-honesta</code> prohíbe presentarlas como al corriente. No es un error de datos.</td>
+          <td><span class="sev info">INFO</span></td>
+          <td><span class="ok">✅ No acción</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">🔧</span> Optimizaciones realizadas</h2>
+    <ul>
+      <li><b>Re-verificación completa de la suite:</b> <code>npm test</code> → <b>555/555 PASS</b>, 0 fallos, 12,7 s. Sin regresiones respecto a la barrida de 12:50.</li>
+      <li><b>HTML y accesibilidad:</b> 42/42 archivos sin problemas; 22 HTML de app con 0 IDs duplicados, 0 imágenes sin <code>alt</code>, 0 botones/sin nombre.</li>
+      <li><b>Sintaxis JS:</b> 113/113 archivos con <code>node --check</code> válido; 0 errores de sintaxis.</li>
+      <li><b>Datos y catálogo:</b> 146/146 JSON válidos (suite), 0 problemas referenciales, catálogo v3 intacto; el respaldo de 16:55 deja 150/150 JSON parseables en main.</li>
+      <li><b>CSS:</b> 18 hojas, 46 variables declaradas, <b>0 no usadas</b>; 132 <code>!important</code> revisados y documentados.</li>
+      <li><b>Inventario y duplicados:</b> 153 archivos de app · 2,749,421 B · 37,209 líneas; 562 nombres repetidos clasificados como helpers genéricos, no como deuda técnica.</li>
+      <li><b>Flujos:</b> 23/23 comprobaciones de Madre y 26/26 del flujo /app/ con <code>ok: true</code>, 0 fallos y 0 errores de consola.</li>
+      <li><b>Código de producción:</b> 0 archivos modificados · 0 despliegues · 0 cambios en esta ronda.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">📊</span> Comparación de código (antes / después)</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th class="before">Antes (29/12 12:50)</th><th class="after">Ahora (29/12 17:08)</th><th class="delta">Delta</th></tr></thead>
+      <tbody>
+        <tr><td>Tests automatizados</td><td>555/555 pass</td><td>555/555 pass</td><td class="delta">sin regresiones</td></tr>
+        <tr><td>HTML validado</td><td>42/42 sin problemas</td><td>42/42 sin problemas</td><td class="delta">estable</td></tr>
+        <tr><td>JS con sintaxis válida</td><td>113/113</td><td>113/113</td><td class="delta">estable</td></tr>
+        <tr><td>JSON válidos</td><td>146/146</td><td>146/146</td><td class="delta">estable</td></tr>
+        <tr><td>Comprobaciones Madre</td><td>23/23 (12:50)</td><td>23/23 ok (17:08)</td><td class="delta">estable</td></tr>
+        <tr><td>Flujos /app/</td><td>26/26 (12:50)</td><td>26/26 ok (17:08)</td><td class="delta">estable</td></tr>
+        <tr><td>Archivos de producción modificados</td><td>0</td><td>0</td><td class="delta">riesgo cero</td></tr>
+        <tr><td>Alineación rama ↔ main</td><td>22 commits atrás</td><td>22 propios · 292 detrás</td><td class="delta">sin cambio</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">Notas de recuento: la barrida de 28/12 citaba 144/144 JSON y la de 08:36 citaba 9/9 paneles; la suite vigente mide 146/146 JSON y 23–24 comprobaciones de paneles/vistas. Ambas series pasan sin fallos; no se alteró el producto para ajustar una cifra.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">📈</span> Métricas de mejora</h2>
+    <div class="bars">
+      <div class="bar"><span>Tests automatizados</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 555/555</span></div>
+      <div class="bar"><span>HTML validado</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 42/42</span></div>
+      <div class="bar"><span>JS con sintaxis válida</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 113/113</span></div>
+      <div class="bar"><span>JSON válidos</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 146/146</span></div>
+      <div class="bar"><span>Accesibilidad (alt/nombre/IDs)</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 0 hallazgos</span></div>
+      <div class="bar"><span>Integridad de datos / referencias</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">100% · 0 problemas</span></div>
+      <div class="bar"><span>Alineación rama PPA ↔ main</span><span class="track"><span class="fill red" style="width:0%"></span></span><span class="num">0% · 22 vs 292</span></div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin:14px 0 0">El único indicador bajo es la alineación de rama: es una decisión de merge, no un fallo del producto. La producción corre main y está verificada por SHA-256 en los activos comparados.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">🌳</span> Opciones de despliegue</h2>
+    <div class="cols">
+      <div class="opt rec">
+        <h3>Opción A · Recomendada <span class="tag">Rebase + PR</span></h3>
+        <p>Crear rama secundaria <code>feature/ppa-2026-12-29-rebase</code> desde main, rebasear la rama PPA (22 commits), resolver los 4 activos divergentes (<code>madre/sw.js</code> v12 vs v2, <code>assets/admin-console.js</code> 675 vs 554 líneas y <code>assets/app-console.js</code>) y abrir PR. <b>No despliega.</b></p>
+      </div>
+      <div class="opt">
+        <h3>Opción B · Sobrescribir directamente</h3>
+        <p>Rebase + merge a main y despliegue. Requiere aprobación, credenciales de deploy y confirmar que el dominio es producción. No se ejecutó ningún despliegue en esta barrida.</p>
+      </div>
+      <div class="opt">
+        <h3>Opción C · Solo reporte</h3>
+        <p>No aplicar cambios y conservar este informe y el JSON QA (<code>data/backup/qa_ppa_291229.json</code>). Útil si se prefiere validar el diff y el rebase manualmente primero.</p>
+      </div>
+      <div class="opt">
+        <h3>Opción D · Ejecutar parcialmente</h3>
+        <p>Rebase y merge solo de los 22 commits de la rama, posponiendo la actualización de SW y consolas. Menor cambio, pero deja los 4 activos divergentes pendientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    PPA v2.0 · Hubie SaaS · Auditoría automatizada · 29/12/2026 17:08 CST<br>
+    Los datos provienen de ejecuciones reales sobre el repo <code>C:\Users\julii\hubie</code>; no hay hallazgos inventados.
+  </footer>
+
+</div>
+</body>
+</html>
