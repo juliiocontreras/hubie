@@ -1492,12 +1492,12 @@ async function handleRequest(req,res,assets){
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
   let decoded;try{decoded=decodeURIComponent(pathname);}catch{res.writeHead(400);res.end();return;}
   if(decoded.split('/').some(p=>p.startsWith('.'))){res.writeHead(403);res.end();return;}
-  const mapped=decoded==='/'?'/index.html':decoded==='/app/'?'/app/index.html':decoded==='/encuesta/'?'/encuesta/index.html':decoded;
+  const mapped=decoded==='/'?'/index.html':decoded==='/app/'?'/app/index.html':decoded==='/encuesta/'?'/encuesta/index.html':decoded==='/madre/'?'/madre/app.html':decoded;
   const asset=await assets(mapped);
   if(!asset||asset.status!==200){res.writeHead(404);res.end('Not found');return;}
   const ext=mapped.slice(mapped.lastIndexOf('.')).toLowerCase();
   const isHtml=ext==='.html';
-  const appShell=decoded==='/admin.html'||decoded==='/madre/app.html'||decoded==='/auth/configuracion.html'||(decoded.startsWith('/app/')||decoded.startsWith('/encuesta/'));
+  const appShell=decoded==='/admin.html'||decoded==='/madre/app.html'||decoded==='/madre/'||decoded==='/auth/configuracion.html'||(decoded.startsWith('/app/')||decoded.startsWith('/encuesta/'));
   const dataIsHtml=isHtml;
   const isPwaAsset=decoded.startsWith('/assets/pwa-')||['/assets/appearance-ui.js','/assets/ui-icons.js','/assets/media-ui.js','/assets/attachments-ui.js','/assets/admin-console.js','/assets/app-console.js','/assets/demo-backend.js','/assets/operational-surveys.js','/assets/operational-training.js','/assets/operational-accounting.js','/assets/operational-sales-orders.js','/assets/operational-projects.js','/assets/operational-helpdesk.js','/assets/operational-employees.js','/assets/operational-attendance.js','/assets/operational-payroll.js','/assets/operational-marketing.js','/assets/operational-pos.js','/assets/satisfaction-public.js','/assets/invitations-ui.js','/assets/audit-ui.js','/assets/invitation-accept.js'].includes(decoded);
   const contentType=types[ext]||asset.headers.get('content-type')||'application/octet-stream';
