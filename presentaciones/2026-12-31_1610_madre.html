@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre · 31/12/2026 16:10</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg2:#111C33; --card:#16213A; --card2:#1B2942;
+    --line:#26344F; --txt:#E2E8F0; --muted:#94A3B8; --red:#E40613;
+    --green:#22C55E; --amber:#F59E0B; --blue:#3B82F6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header.hero{border:1px solid var(--line);background:linear-gradient(160deg,#16213A,#0F172A);
+    border-radius:18px;padding:26px 24px;margin-bottom:22px;
+    box-shadow:0 18px 40px #0006}
+  .kicker{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta b{color:var(--txt);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:16px;display:flex;gap:8px;align-items:center}
+  .card h3{margin:16px 0 6px;font-size:13.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  ul{margin:0;padding-left:18px}
+  li{margin:7px 0}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card2);color:var(--txt);white-space:nowrap}
+  .pill.bad{color:#FCA5A5;border-color:#7F1D1D;background:#3B0D12}
+  .pill.warn{color:#FCD34D;border-color:#78350F;background:#3B2A0B}
+  .pill.ok{color:#86EFAC;border-color:#14532D;background:#0B2A18}
+  .pill.info{color:#93C5FD;border-color:#1E3A8A;background:#0B1E3B}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .neg{color:#FCA5A5}.pos{color:#86EFAC}.muted{color:var(--muted)}
+  .bars{margin:10px 0 2px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+  .bar{background:#0B1220;border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#E40613,#f97316)}
+  .bar.green > i{background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .bar.blue > i{background:linear-gradient(90deg,#1D4ED8,#3B82F6)}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card2)}
+  .opt .letra{font-weight:900;color:var(--red);font-size:18px}
+  .opt.rec{border-color:#7F1D1D;box-shadow:0 0 0 1px #7F1D1D inset}
+  .note{background:#0B1220;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);margin-top:14px}
+  .note b{color:var(--txt)}
+  footer{margin-top:26px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0B1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+  @media (max-width:560px){.bar-row{grid-template-columns:110px 1fr 52px;font-size:12px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <div class="meta">
+      <span><b>Fecha/hora:</b> 31/12/2026 16:10 CST (UTC−6)</span>
+      <span><b>Proyecto:</b> madre/app.html — Panel administrativo multitenant</span>
+      <span><b>Versión:</b> rama <code>feature/ppa-2026-12-29</code> · HEAD <code>4dce523</code></span>
+      <span><b>Auditoría:</b> barrida consolidada + análisis profundo Madre</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📁 Alcance real</h2>
+      <table>
+        <tr><th>Ruta del brief</th><th>Estado</th></tr>
+        <tr><td>madre/index.html</td><td class="neg">No existe</td></tr>
+        <tr><td>template/index.html</td><td class="neg">No existe</td></tr>
+        <tr><td>panel/index.html</td><td class="neg">No existe</td></tr>
+        <tr><td>data/suites.json, tools, servicios, extras, insumos, reglas-cobro</td><td class="neg">No existe (solo data/backup/)</td></tr>
+      </table>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">
+        Se auditó el entry real <code>madre/app.html</code> (shell + <code>assets/admin-console.js</code>)
+        y los JSON de <code>data/backup/</code>. Las rutas anteriores fueron retiradas como código muerto;
+        la suite de tests las prohíbe explícitamente.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>📊 Inventario verificado</h2>
+      <table>
+        <tr><th>Archivo</th><th class="num">Bytes</th><th class="num">Líneas</th><th>Modificado</th></tr>
+        <tr><td>madre/app.html</td><td class="num">23,246</td><td class="num">79</td><td>28/12 22:49</td></tr>
+        <tr><td>assets/admin-console.js</td><td class="num">40,385</td><td class="num">675</td><td>28/12 22:49</td></tr>
+        <tr><td>madre/sw.js</td><td class="num">1,806</td><td class="num">23</td><td>27/12 04:54</td></tr>
+        <tr><td>madre/manifest.webmanifest</td><td class="num">751</td><td class="num">30</td><td>26/12 09:19</td></tr>
+        <tr><td>Repositorio (994 archivos)</td><td class="num">8,547,301</td><td class="num">137,343</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <div class="card">
+      <h2>🔍 Problemas encontrados</h2>
+      <ul>
+        <li><span class="pill ok">0 bloqueantes</span> 191/191 JSON válidos (sin claves duplicadas), 399/399 JS sin error de sintaxis y 102/102 HTML sin incidencias (IDs duplicados, <code>alt</code>, labels).</li>
+        <li><span class="pill warn">Media</span> 65 reglas CSS huérfanas (38 clases) aplicadas a páginas sin uso: <code>.why</code>, <code>.giro-*</code>, <code>.hubie-nav*</code>, <code>.hx-catalog*</code>, <code>.tools-*</code>, <code>.quote-panel</code>, <code>.text-center</code>, etc.</li>
+        <li><span class="pill warn">Media</span> 57 candidatos heurísticos restantes viven en <code>@media</code>, selectores agrupados o clases dinámicas; no se removieron sin verificación visual.</li>
+        <li><span class="pill info">Info</span> <code>hubie-logo-official.png</code> pesa 156,661 B (1220×320) frente a 26,570 B del WebP. Es solo respaldo para navegadores antiguos (el <code>&lt;picture&gt;</code> usa WebP). No se reemplazó por riesgo visual.</li>
+        <li><span class="pill info">Info</span> 4 funciones duplicadas entre bundles: <code>api</code>, <code>closeMobileNav</code>, <code>init</code>, <code>notice</code>. No compiten en runtime (bundles distintos), pero es deuda de mantenimiento.</li>
+        <li><span class="pill info">Info</span> <code>madre/app.html</code> está minificado en 79 líneas: mantenibilidad, no rendimiento. No se reformateó para no inflar el payload.</li>
+        <li><span class="pill info">Info</span> 3 variables CSS sin uso (<code>--ghost</code>, <code>--pink</code>, <code>--primary</code>); podrían ser hooks temáticos. No se eliminaron.</li>
+        <li><span class="pill ok">OK</span> 106/106 scripts <code>.py</code> sin error de sintaxis (verificación aparte de la barrida JS).</li>
+        <li><span class="pill ok">OK</span> 0 pares root/worker/public desalineados, precache completo (25 + 18 entradas sin faltantes), 0 <code>console.log</code>/<code>eval</code>/<code>innerHTML</code> inseguro en <code>admin-console.js</code> (1 asignación estática).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔧 Optimizaciones aplicadas</h2>
+      <ul>
+        <li><b>65 reglas CSS huérfanas eliminadas</b> — 32 en <code>styles.css</code>, 19 en <code>navigation.css</code>, 14 en <code>experience.css</code>. Solo borrados verificados (0 reglas añadidas, parseo OK).</li>
+        <li><b>−5,885 B por árbol</b> de CSS (root) y <b>−11,770 B</b> en root + <code>worker/public</code>.</li>
+        <li><b>Reconstrucción de <code>worker/public</code></b> con <code>build-worker-assets.mjs</code> para mantener el espejo desplegable sincronizado.</li>
+        <li><b>Verificación completa:</b> 556/556 tests pass y barrida reejecutada con 0 incidencias.</li>
+        <li><b>No se tocó HTML/JS/JSON:</b> no había huecos que justifiquen riesgo (0 errores, 0 funciones muertas, 0 JSON inválidos).</li>
+      </ul>
+      <h3>Antes / después (CSS)</h3>
+      <table>
+        <tr><th>Archivo</th><th class="num">Reglas antes</th><th class="num">Reglas después</th><th class="num">Bytes antes</th><th class="num">Bytes después</th></tr>
+        <tr><td>styles.css</td><td class="num">340</td><td class="num">308</td><td class="num">37,687</td><td class="num">34,529</td></tr>
+        <tr><td>navigation.css</td><td class="num">153</td><td class="num">134</td><td class="num">21,299</td><td class="num">19,632</td></tr>
+        <tr><td>experience.css</td><td class="num">116</td><td class="num">102</td><td class="num">12,253</td><td class="num">11,193</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>609</b></td><td class="num"><b>544</b></td><td class="num"><b>71,239</b></td><td class="num"><b>65,354</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>📈 Métricas de mejora</h2>
+    <div class="bars">
+      <div class="bar-row"><span>Transferencia CSS</span><span class="bar"><i style="width:91.7%"></i></span><span class="val">−8.3%</span></div>
+      <div class="bar-row"><span>Reglas CSS muertas</span><span class="bar green"><i style="width:100%"></i></span><span class="val">−65 (−10.7%)</span></div>
+      <div class="bar-row"><span>Accesibilidad (incidencias)</span><span class="bar green"><i style="width:100%"></i></span><span class="val">0 / 102 HTML</span></div>
+      <div class="bar-row"><span>JSON válidos</span><span class="bar green"><i style="width:100%"></i></span><span class="val">191 / 191</span></div>
+      <div class="bar-row"><span>Tests passing</span><span class="bar blue"><i style="width:100%"></i></span><span class="val">556 / 556</span></div>
+      <div class="bar-row"><span>Tamaño del repo</span><span class="bar"><i style="width:99.85%"></i></span><span class="val">−13,262 B</span></div>
+    </div>
+    <div class="note">
+      <b>Lectura:</b> el 8.3% de peso CSS es el único impacto de payload; el resto de métricas es de salud (no de cantidad).
+      La deuda de mantenimiento (funciones duplicadas, PNG de respaldo, variables huérfanas) queda documentada para la próxima barrida,
+      sin riesgo de regresión en este ciclo.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt rec">
+        <div class="letra">A)</div>
+        <b>Crear rama secundaria</b> (<code>feature/PPA-2026-12-31</code>)<br>
+        <span class="muted">Commit aislado de los 6 archivos CSS + barrida. Revisión y merge cuando Julio lo apruebe.</span>
+      </div>
+      <div class="opt">
+        <div class="letra">B)</div>
+        <b>Sobrescribir directamente</b><br>
+        <span class="muted">Commit en la rama actual (<code>feature/ppa-2026-12-29</code>) y despliegue. Cambios ya aplicados en working tree, sin commit.</span>
+      </div>
+      <div class="opt">
+        <div class="letra">C)</div>
+        <b>Solo reporte (no ejecutar)</b><br>
+        <span class="muted">Revertir los 6 archivos modificados con <code>git checkout --</code> y conservar este informe.</span>
+      </div>
+      <div class="opt">
+        <div class="letra">D)</div>
+        <b>Ejecutar parcialmente</b><br>
+        <span class="muted">Aplicar solo <code>assets/styles.css</code> (−3,158 B) y dejar navigation/experience para la próxima.</span>
+      </div>
+    </div>
+    <div class="note">
+      <b>Recomendación:</b> A. Los cambios son puramente aditivos en rendimiento (solo eliminan reglas no usadas), pero conviene
+      revisión en rama antes de que la copia de backup los incorpore. <b>No se desplegó</b>: el despliegue a producción requiere
+      credenciales y aprobación explícita.
+    </div>
+  </div>
+
+  <footer>
+    PPA v2.0 · Auditoría generada el 31/12/2026 16:10 CST · Evidencia: <code>data/backup/ppa_311231_barrida.json</code>,
+    <code>git diff</code> (6 archivos) y <code>node --test</code> (556/556). Reporte ejecutivo — no desplegado sin aprobación.
+  </footer>
+
+</div>
+</body>
+</html>

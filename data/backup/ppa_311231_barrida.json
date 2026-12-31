@@ -1,8 +1,8 @@
 {
   "summary": {
     "total_files": 994,
-    "total_bytes": 8560563,
-    "total_lines": 137463,
+    "total_bytes": 8547301,
+    "total_lines": 137343,
     "by_ext": {
       ".mjs": 286,
       ".json": 191,
@@ -79,14 +79,14 @@
     },
     "css": {
       "files": 18,
-      "selectors": 4496,
-      "dead_candidates": 72,
+      "selectors": 4360,
+      "dead_candidates": 57,
       "unused_vars": [
         "--ghost",
         "--pink",
         "--primary"
       ],
-      "important": 132,
+      "important": 130,
       "note": "candidatos; no se eliminan por clases dinámicas"
     },
     "unused_functions_main": {

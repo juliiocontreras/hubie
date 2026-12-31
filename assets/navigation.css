@@ -33,12 +33,6 @@ img,video,svg{max-width:100%}
 .site-header .logo__mark{width:32px;height:32px;flex:none}
 .site-header .logo__type{font-family:Nunito,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.055em;color:#16123a}
 .hubie-site-footer{background:#fff;border-top:1px solid #eceaf6;margin-top:24px}
-.hubie-footer-inner{padding:38px 20px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
-.hubie-footer-brand{font:800 22px Nunito,sans-serif;color:#16123a;text-decoration:none}
-.hubie-footer-inner nav{display:flex;flex-wrap:wrap;gap:14px}
-.hubie-footer-inner nav a{font:500 13px Nunito,sans-serif;color:#5b5872;text-decoration:none}
-.hubie-footer-inner nav a:hover{color:#5b34f0}
-.hubie-footer-inner small{color:#5b5872;font-size:12px}
 @media(max-width:600px){.hubie-footer-inner{align-items:flex-start;flex-direction:column;padding:28px 18px}.hubie-footer-inner nav{gap:12px 20px}}
 
 /* Layout normalization: predictable spacing, responsive grids and consistent hierarchy */
@@ -65,7 +59,6 @@ img{height:auto}
 .mock,.laptop,.laptop__screen{max-width:100%}
 .quote-shell,.tools-wrap{width:min(100% - 40px,1200px);max-width:1200px;padding-left:0;padding-right:0;margin-inline:auto}
 .quote-shell section{padding:28px}
-.quote-panel{min-width:0}
 .suite-grid,.tools-grid,.quote-layout{min-width:0}
 .contact-grid>*{min-width:0}
 .form input,.form select,.form textarea{max-width:100%;min-width:0}
@@ -74,20 +67,13 @@ img{height:auto}
 @media(max-width:1050px){.site-header .nav{min-height:70px}.hubie-brand img{width:158px}.hubie-menu-toggle{margin-left:auto}}
 @media(max-width:760px){.container,.site-header .container,.quote-shell,.tools-wrap{width:calc(100% - 32px)}.hero__grid{gap:28px}.hero__cta .btn{width:100%}.h-hero{font-size:clamp(32px,9vw,48px)}.quote-shell section{padding:20px}.contact-grid{gap:24px}.form{padding:20px}}
 @media(max-width:440px){.hubie-brand img{width:138px}.site-header .nav{gap:8px}.hubie-menu-toggle{font-size:13px}.quote-panel{padding:18px!important}}
-
-/* Unified interior pages: consistent visual rhythm and card system */
-.hubie-page{width:100%;min-width:0;background:#fff}
 .hubie-page-hero{padding:clamp(56px,7vw,100px) 0 clamp(48px,6vw,80px);background:linear-gradient(145deg,#fff 20%,#f3edff 100%);border-bottom:1px solid #eceaf6}
 .hubie-page-hero .container{max-width:1200px}
 .hubie-page-hero h1{max-width:850px;font-size:clamp(36px,5.2vw,68px);line-height:1.12;letter-spacing:-.045em;margin:14px 0 20px;color:#16123a}
 .hubie-page-hero h1 span{color:#5b34f0}
 .hubie-page-hero p,.hubie-intro p{max-width:700px;color:#5b5872;font-size:clamp(16px,1.5vw,19px);line-height:1.8}
 .hubie-page-eyebrow{display:inline-block;color:#5b34f0;font-weight:750;font-size:12px;letter-spacing:.11em}
-.hubie-page-actions,.tools-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}
-.tools-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;background:#5b34f0;color:#fff;font-weight:650;text-decoration:none}
-.tools-actions a+a{background:#fff;color:#5b34f0;border:1px solid #e3ddf9}
 .hubie-page-section{padding:clamp(52px,6vw,86px) 0}
-.hubie-page-section--muted{background:#f6f7fb;border-top:1px solid #eceaf6}
 .hubie-section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
 .hubie-section-heading h2,.hubie-bottom-cta h2{font-size:clamp(27px,3vw,40px);line-height:1.2;margin-top:8px;color:#16123a}
 .hubie-section-heading>p{max-width:430px;color:#5b5872;line-height:1.7}
@@ -99,11 +85,7 @@ img{height:auto}
 .hubie-product-card p{color:#5b5872;line-height:1.7;margin-bottom:24px}
 .hubie-product-card a{color:#5b34f0;font-weight:700;margin-top:auto;text-decoration:none}
 .hubie-product-card a:hover{text-decoration:underline}
-.hubie-bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:32px}
-.hubie-bottom-cta p{color:#5b5872;line-height:1.7;margin-top:10px}
 .hubie-bottom-cta .btn{flex-shrink:0}
-.hubie-intro{max-width:760px}
-.hubie-intro h1{font-size:clamp(36px,5.2vw,68px);line-height:1.12;margin:14px 0 20px;color:#16123a}
 @media(max-width:900px){.hubie-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hubie-section-heading{align-items:start;flex-direction:column}}
 @media(max-width:600px){.hubie-card-grid{grid-template-columns:1fr;gap:14px}.hubie-page-hero{padding:52px 0 56px}.hubie-page-section{padding:52px 0}.hubie-bottom-cta{flex-direction:column;align-items:flex-start}.hubie-page-actions>a,.tools-actions>a{width:100%}.hubie-product-card{padding:24px}}
 
@@ -133,15 +115,10 @@ img{height:auto}
 .hubie-core-list span{font-size:13px;background:#ffffffb8;border:1px solid #eceaf6;padding:10px 12px;border-radius:10px;color:#3d3a5c}
 .suite-option,.tool-option{transition:background .18s,border-color .18s,transform .18s}
 .suite-option:hover,.tool-option:hover{border-color:#c9b8fd;transform:translateY(-2px)}
-.quote-panel{box-shadow:0 15px 40px #16123a09}
 @keyframes hubie-ambient{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-35px,35px,0) scale(1.16)}}
 @keyframes hubie-menu-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.hubie-core-list{grid-template-columns:1fr}.hubie-page-hero:before{width:88vw;right:-30%}.hubie-product-card:hover,.suite-option:hover,.tool-option:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.hubie-page-hero:before,.hubie-page-hero:after,.quote-shell:before,.hubie-submenu{animation:none!important}.hubie-product-card,.suite-option,.tool-option,.hubie-navigation summary,.hubie-navigation>a{transition:none!important;transform:none!important}}
-
-/* Editorial image storytelling with gentle scroll-linked depth */
-.hubie-editorial-section{padding:clamp(65px,8vw,110px) 0;background:linear-gradient(180deg,#f6f7fb,#f3edff)}
-.hubie-editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hubie-editorial-card{position:relative;overflow:hidden;min-height:390px;border-radius:24px;background:#eceaf6;box-shadow:0 18px 45px #16123a15;isolation:isolate}
 .hubie-editorial-card img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;transition:transform .6s ease;transform:translateY(var(--hubie-parallax,0px)) scale(1.04)}
 .hubie-editorial-card:hover img{transform:translateY(var(--hubie-parallax,0px)) scale(1.1)}
