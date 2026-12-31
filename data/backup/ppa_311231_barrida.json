@@ -1,14 +1,14 @@
 {
   "summary": {
-    "total_files": 994,
-    "total_bytes": 8547301,
-    "total_lines": 137343,
+    "total_files": 995,
+    "total_bytes": 8561644,
+    "total_lines": 137552,
     "by_ext": {
       ".mjs": 286,
       ".json": 191,
       ".js": 113,
       ".py": 106,
-      ".html": 102,
+      ".html": 103,
       ".md": 85,
       ".sql": 37,
       ".svg": 32,
@@ -47,7 +47,7 @@
       ],
       [
         ".\\presentaciones",
-        60
+        61
       ],
       [
         ".",
@@ -73,14 +73,14 @@
       "errors": []
     },
     "html": {
-      "files": 102,
+      "files": 103,
       "issues": 0,
       "details": []
     },
     "css": {
       "files": 18,
-      "selectors": 4360,
-      "dead_candidates": 57,
+      "selectors": 4372,
+      "dead_candidates": 58,
       "unused_vars": [
         "--ghost",
         "--pink",

@@ -33,6 +33,12 @@ img,video,svg{max-width:100%}
 .site-header .logo__mark{width:32px;height:32px;flex:none}
 .site-header .logo__type{font-family:Nunito,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.055em;color:#16123a}
 .hubie-site-footer{background:#fff;border-top:1px solid #eceaf6;margin-top:24px}
+.hubie-footer-inner{padding:38px 20px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.hubie-footer-brand{font:800 22px Nunito,sans-serif;color:#16123a;text-decoration:none}
+.hubie-footer-inner nav{display:flex;flex-wrap:wrap;gap:14px}
+.hubie-footer-inner nav a{font:500 13px Nunito,sans-serif;color:#5b5872;text-decoration:none}
+.hubie-footer-inner nav a:hover{color:#5b34f0}
+.hubie-footer-inner small{color:#5b5872;font-size:12px}
 @media(max-width:600px){.hubie-footer-inner{align-items:flex-start;flex-direction:column;padding:28px 18px}.hubie-footer-inner nav{gap:12px 20px}}
 
 /* Layout normalization: predictable spacing, responsive grids and consistent hierarchy */
