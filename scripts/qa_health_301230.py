@@ -54,8 +54,22 @@ def main():
             report.append(f"{f}: ERROR {e}")
 
     report.append("\n== TURROS / MIGRACIONES ==")
-    out, rc = sh("ls turso/migrations 2>/dev/null | tail -5; echo count=$(ls turso/migrations 2>/dev/null | wc -l)")
-    report.append(out or "sin migrations")
+    mig_dir = "turso/migrations"
+    if os.path.isdir(mig_dir):
+        migs = sorted(f for f in os.listdir(mig_dir) if f.endswith(".sql"))
+        report.append(f"turso/migrations: {len(migs)} archivos .sql")
+        report.append("  últimos: " + ", ".join(migs[-5:]))
+    else:
+        report.append("turso/migrations AUSENTE")
+
+    report.append("\n== EQUIVALENTES ACTUALES ==")
+    for k in ["app/index.html", "assets/catalog.json", "worker/public", "server.mjs"]:
+        report.append(f"{'OK ' if os.path.exists(k) else 'FALTA'} {k}")
+
+    report.append("\n== NOTA ==")
+    report.append("madre/index.html, template/index.html, data/suites.json y webapp/ fueron")
+    report.append("eliminados deliberadamente (cleanup de código muerto; tests/deadcode-cleanup.test.mjs")
+    report.append("los prohíbe). Su equivalente actual es app/ + worker/public + turso/migrations.")
 
     report.append("\n== WEBAPP (Next.js / Supabase) ==")
     if os.path.isdir("webapp"):
@@ -69,12 +83,13 @@ def main():
         report.append("archivos con 'supabase' fuera de webapp: " + (out or "ninguno"))
 
     report.append("\n== GIT ==")
-    out, _ = sh("git log -1 --date=iso --pretty='%h %ad %s'")
-    report.append("HEAD: " + out)
-    out, _ = sh("git status --porcelain | wc -l")
-    report.append("archivos sin rastrear/modificar: " + out)
-    out, _ = sh("git log --oneline -5")
-    report.append("últimos commits:\n" + out)
+    def git(*args):
+        r = subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT)
+        return r.stdout.strip()
+
+    report.append("HEAD: " + (git("log", "-1", "--date=iso", "--format=%h %ad %s") or "(sin commits)"))
+    report.append("archivos sin rastrear/modificar: " + str(len(git("status", "--porcelain").splitlines())))
+    report.append("últimos commits:\n" + git("log", "--oneline", "-5"))
 
     report.append("\n== JSON REPO (excluye node_modules/.git) ==")
     bad2, ok2, total2 = [], 0, 0
