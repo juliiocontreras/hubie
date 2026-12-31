@@ -1,14 +1,14 @@
 {
   "summary": {
-    "total_files": 980,
-    "total_bytes": 8481387,
-    "total_lines": 135696,
+    "total_files": 981,
+    "total_bytes": 8488931,
+    "total_lines": 135898,
     "by_ext": {
       ".mjs": 284,
       ".json": 185,
       ".js": 113,
+      ".py": 102,
       ".html": 101,
-      ".py": 101,
       ".md": 85,
       ".sql": 37,
       ".svg": 32,
@@ -27,7 +27,7 @@
       ],
       [
         ".\\scripts",
-        144
+        145
       ],
       [
         ".\\tests",
