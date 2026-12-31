@@ -1,0 +1,215 @@
+{
+  "fecha": "2026-12-29 21:04 CST",
+  "agente": "QA 24/7 Hubie",
+  "proyecto": "Hubie SaaS",
+  "repo": "C:/Users/julii/hubie",
+  "revision": "main @ 0c0d990 (respaldo datos 19:04)",
+  "estado": "OK con salvedad: el checklist del encargo apunta a archivos eliminados por diseño",
+  "pruebas": {
+    "suite_unaria": {
+      "comando": "node --test tests/*.test.mjs",
+      "total": 555,
+      "pass": 555,
+      "fail": 0,
+      "duration_ms": 12099
+    },
+    "html_js": {
+      "comando": "python3 scripts/qa_all_html_js.py",
+      "html_fuera_presentaciones": 42,
+      "html_problemas": 0,
+      "js_mjs": 356,
+      "js_errores_sintaxis": 0,
+      "resultado": "OK"
+    },
+    "html_estructura_accesibilidad": {
+      "archivos_html": 95,
+      "imgs_sin_alt": 0,
+      "botones_sin_nombre": 0,
+      "ids_duplicados_total": 5,
+      "ids_duplicados_en_app_viva": 0,
+      "ids_duplicados_presentaciones": 5,
+      "detalle_presentaciones": [
+        "presentaciones/2026-12-17_0355_madre.html — login-message x2",
+        "presentaciones/2026-12-18_0224_madre.html — main-content x2, login x2",
+        "presentaciones/2026-12-20_0130_madre.html — brand-logo x2",
+        "presentaciones/2026-12-27_0456_madre.html — detail-name x2, detail-displayname x2",
+        "presentaciones/2026-12-27_0905_hubie-app.html — login x2, console x2"
+      ]
+    },
+    "datos": {
+      "dias_verificados": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "legados"
+      ],
+      "suites_por_dia": 14,
+      "tools_por_dia": 30,
+      "tools_extras_por_dia": 46,
+      "refs_orphan": 0,
+      "duplicados_ids_suites": 0,
+      "duplicados_ids_tools": 0,
+      "json_data_backup_validos": 148,
+      "json_data_backup_problemas": 0,
+      "json_repo_validos": 152,
+      "json_repo_invalidos": 0,
+      "catalogos": {
+        "copias_comparadas": 16,
+        "hashes_distintos": 1,
+        "sha256": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+        "version": "v3",
+        "suites": 10,
+        "tools": 41,
+        "extras": 6
+      }
+    },
+    "e2e_madre": {
+      "url": "http://127.0.0.1:8787/madre/app.html?demo=1",
+      "checks": 23,
+      "ok": 23,
+      "fallos": 0,
+      "errores_consola": 0,
+      "paneles_nav": [
+        "overview",
+        "companies",
+        "notifications",
+        "billing",
+        "create",
+        "catalog",
+        "audit",
+        "detail",
+        "appearance"
+      ],
+      "catalogo": {
+        "suites": 10,
+        "tools": 41
+      },
+      "audit_rows": 6,
+      "appearance_controls": 8,
+      "companies_rows": 2,
+      "billing_rows": 2,
+      "notifications_children": 2
+    },
+    "e2e_cliente": {
+      "url": "http://127.0.0.1:8787/app/?demo=1",
+      "total_modulos": 41,
+      "fallos": 0,
+      "errores_consola": 0,
+      "modulos": [
+        "Clientes",
+        "CRM",
+        "Expedientes",
+        "Agenda",
+        "Inventario",
+        "Catálogo",
+        "Control de gastos",
+        "Dashboard",
+        "Usuarios",
+        "Notificaciones",
+        "Portal de clientes",
+        "Programa de lealtad",
+        "Checklists",
+        "Tareas",
+        "Kanban",
+        "Firmas digitales",
+        "Formularios personalizados",
+        "Compras",
+        "Proveedores",
+        "Almacenes",
+        "Lotes y caducidades",
+        "Escáner QR/Barras",
+        "Cotizaciones",
+        "Cobros",
+        "Facturación",
+        "Caja",
+        "Cuentas por cobrar",
+        "Cuentas por pagar",
+        "Comisiones",
+        "Reportes avanzados",
+        "Encuesta de Satisfacción",
+        "Capacitaciones",
+        "Contabilidad",
+        "Pedidos de venta",
+        "Proyectos",
+        "Empleados",
+        "Asistencia y vacaciones",
+        "Mesa de ayuda",
+        "Marketing",
+        "Punto de venta",
+        "Nómina"
+      ]
+    },
+    "flujos_cliente": {
+      "checks": 26,
+      "fallos": 0,
+      "cobertura": [
+        "alta de cliente persistida",
+        "formulario de cotización con campos requeridos",
+        "alta de cotización persistida",
+        "búsqueda global",
+        "menú móvil abre/cierra y navega"
+      ]
+    },
+    "flujos_madre_local": {
+      "ok": true,
+      "crear_empresa": "Empresa Test PPA",
+      "companies_despues": 3,
+      "tools_activas_despues": "11 / 41",
+      "validacion_vacia": "name y slug rechazan el envío",
+      "toggle_tool": "10 / 41 activas",
+      "billing_rows": 3,
+      "notifications_children": 2,
+      "errores_consola": 0
+    }
+  },
+  "rutas_pedidas_no_existentes": {
+    "motivo": "eliminadas como código muerto en commits 6b7f9f1 / 54cf32d / f6f02c3 / c189a1b (chore: elimina archivos muertos) y prohibidas por tests/deadcode-cleanup.test.mjs",
+    "archivos": [
+      "madre/index.html",
+      "template/index.html",
+      "data/suites.json",
+      "data/tools.json",
+      "data/tools_extras.json",
+      "data/extras.json",
+      "data/insumos.json",
+      "data/servicios.json",
+      "data/reglas-cobro.json",
+      "panel/index.html"
+    ],
+    "equivalentes_vivos": {
+      "madre": "madre/app.html — 9 paneles (overview, companies, notifications, billing, create, catalog, audit, detail, appearance)",
+      "cliente": "app/index.html — 41 módulos + secciones home, team, history, billing, migration, appearance, notifications"
+    }
+  },
+  "hallazgos": [
+    {
+      "id": 1,
+      "severidad": "info",
+      "titulo": "Checklist del encargo obsoleto",
+      "detalle": "Los 11 paneles listados (dashboard, empresas, cotizador, marketplace, marketing, insumos, actualizaciones, exportaciones, config, billing, analytics) corresponden al mockup legacy madre/index.html, eliminado. La app viva Madre tiene 9 paneles con nombres distintos; el cliente tiene 41 módulos.",
+      "accion": "Ninguna: actualizar el checklist a madre/app.html + app/index.html."
+    },
+    {
+      "id": 2,
+      "severidad": "baja",
+      "titulo": "IDs duplicados en presentaciones",
+      "detalle": "5 archivos de presentaciones tienen IDs duplicados (login, main-content, detail-name, brand-logo, console). No afectan a la app viva ni al flujo de navegación.",
+      "accion": "Corregir solo si esas presentaciones se usan como páginas en vivo."
+    },
+    {
+      "id": 3,
+      "severidad": "info",
+      "titulo": "Cobros demo: '0 al corriente'",
+      "detalle": "La demo muestra 2 empresas y 0 al corriente porque billingStatus='none' en datos demo. Es el comportamiento intencional cubierto por demo-billing-honesta.",
+      "accion": "Sin acción."
+    }
+  ],
+  "scripts_reproducibles": [
+    "scripts/qa_datos_completo_291229.py",
+    "scripts/qa_html_dups_291229.py",
+    "scripts/qa_list_modules_291229.mjs"
+  ],
+  "nota": "Sin cambios de código, sin despliegues y sin modificaciones de datos en esta ronda. Los scripts nuevos son solo QA y quedan como untracked."
+}

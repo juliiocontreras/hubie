@@ -1,0 +1,69 @@
+{
+  "fecha": "2026-12-30",
+  "cliente": "Hubie SaaS - QA 24/7",
+  "estado_global": "con observaciones menores",
+  "tests": {
+    "total": 555,
+    "pass": 555,
+    "fail": 0,
+    "duracion_ms": 10722
+  },
+  "html_js": {
+    "html_revisados": 42,
+    "js_revisados": 389,
+    "problemas": 0,
+    "ids_duplicados": 0,
+    "assets_faltantes": 0,
+    "json_snapshot_dia": 9,
+    "json_invalidos": 0
+  },
+  "runtime_demo": {
+    "madre_app": {
+      "url": "/madre/app.html?demo=1",
+      "vistas": 9,
+      "vistas_con_contenido": 9,
+      "errores_console": 0
+    },
+    "app_cliente": {
+      "url": "/app/?demo=1",
+      "modulos": 41,
+      "modulos_con_contenido": 41,
+      "errores_console": 0
+    }
+  },
+  "datos": {
+    "suites": 14,
+    "tools": 30,
+    "tools_extras": 46,
+    "refs_suite_a_tool_sin_solucion": 0,
+    "ids_duplicados": 0,
+    "asimetrias_compatibilidad": 3,
+    "tools_no_incluidas_en_ninguna_suite": 25
+  },
+  "hallazgos": [
+    {
+      "tipo": "checklist_obsoleto",
+      "gravedad": "info",
+      "detalle": "madre/index.html y template/index.html no existen; fueron eliminados en 54cf32d como código muerto (madres/template/ está vacío). Equivalentes vigentes: madre/app.html (9 vistas) y app/index.html con 41 módulos dinámicos."
+    },
+    {
+      "tipo": "paneles_no_presentes",
+      "gravedad": "info",
+      "detalle": "Las 11 pantallas pedidas (dashboard, empresas, cotizador, marketplace, marketing, insumos, actualizaciones, exportaciones, config, billing, analytics) no existen como navegación en ninguna página HTML actual."
+    },
+    {
+      "tipo": "datos_legados",
+      "gravedad": "bajo",
+      "detalle": "S012 (Logistics) incluye T013/T014/T015 (Costeo de Recetas, Compras de Cocina, Inventario de Cocina) que solo declaran compatibilidad con S005 (Food). 3 asimetrías."
+    },
+    {
+      "tipo": "datos_legados",
+      "gravedad": "bajo",
+      "detalle": "25 herramientas no aparecen en el catálogo de ninguna de las 14 suites legadas (T001-T007 add-ons premium y C017-C030 verticales). suites.json no es la fuente de producción: platform/catalog.mjs lo declara catálogo antiguo y usa assets/catalog.json."
+    }
+  ],
+  "recomendaciones": [
+    "Alinear S012: o quita T013-T015 y añade herramientas logísticas, o declara S012 en compatibilidad de T013-T015.",
+    "Confirmar con el negocio si las 11 pantallas del checklist siguen siendo requisito o el checklist está obsoleto frente a la arquitectura por Suites."
+  ]
+}
