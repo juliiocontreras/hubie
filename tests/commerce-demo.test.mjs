@@ -4,7 +4,7 @@ import {createDemoStore} from '../assets/demo-backend.js';
 import {catalog} from '../platform/catalog.mjs';
 
 const month=new Date().toISOString().slice(0,7);
-const prevMonth=(()=>{const d=new Date();d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7);})();
+const prevMonth=(()=>{const d=new Date(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth()-1,1));return d.toISOString().slice(0,7);})();
 const quoteBody=(over={})=>({title:'Cotización taller',clientName:'Cliente MX',vatRate:16,validUntil:month+'-28',
  lines:[{description:'Instalación',quantity:2,unitPriceCents:150000},{description:'Material',quantity:1,unitPriceCents:50000}],...over});
 
