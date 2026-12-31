@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --line:rgba(148,163,184,.16);
+    --txt:#e8edf7; --dim:#94a3b8; --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;padding:28px 20px 60px;
+    background-image:radial-gradient(900px 500px at 85% -10%,rgba(228,6,19,.14),transparent 60%),
+      radial-gradient(700px 450px at 0% 0%,rgba(56,189,248,.10),transparent 55%);
+    background-attachment:fixed}
+  .wrap{max-width:1080px;margin:0 auto}
+  .topbar{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5a68 40%,transparent);margin-bottom:22px}
+  .hero{border:1px solid var(--line);border-radius:18px;padding:26px 28px;
+    background:linear-gradient(160deg,#16233d,#0f172a 70%);margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:900;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--red)}
+  .sub{color:var(--dim);margin:0;max-width:70ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--dim)}
+  .meta b{color:var(--txt);font-weight:800}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,.12);color:#86efac;
+    border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+  .badge.red{background:rgba(228,6,19,.12);color:#fda7af;border-color:rgba(228,6,19,.4)}
+  h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em}
+  h2 .n{color:var(--red);font-weight:900;margin-right:8px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(22,35,61,.65);margin-bottom:14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(22,35,61,.65)}
+  .stat .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+  .stat .v{font-size:28px;font-weight:900;line-height:1.1;margin-top:6px}
+  .stat .d{font-size:12.5px;color:var(--dim);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:0}
+  td .ok{color:#86efac}
+  .bar{height:10px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden;margin:8px 0 4px}
+  .bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff6b78)}
+  .bar.g>span{background:linear-gradient(90deg,#22c55e,#4ade80)}
+  .bar.b>span{background:linear-gradient(90deg,#38bdf8,#7dd3fc)}
+  .metric{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:9px 0;border-bottom:1px solid rgba(148,163,184,.10)}
+  .metric:last-child{border-bottom:0}
+  .metric .lbl{color:var(--dim)}
+  .metric .val{font-weight:900}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(22,35,61,.55);margin-bottom:12px}
+  .opt .h{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;font-weight:900;font-size:15.5px}
+  .tag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+  .tag.rec{background:rgba(228,6,19,.14);border-color:rgba(228,6,19,.5);color:#ffb3b9}
+  .tag.ok{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4);color:#86efac}
+  .tag.hold{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#fcd34d}
+  .opt ul{margin:10px 0 0;padding-left:18px;color:var(--dim);font-size:13.5px}
+  .opt li{margin:4px 0}
+  .note{font-size:13px;color:var(--dim);background:rgba(148,163,184,.08);border-left:3px solid var(--red);padding:12px 14px;border-radius:0 10px 10px 0}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;font-size:13.5px;color:var(--dim)}
+  .checks div{break-inside:avoid}
+  .checks b{color:var(--txt)}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--dim)}
+  code{background:rgba(148,163,184,.14);padding:1px 6px;border-radius:6px;font-size:12.5px}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"></div>
+
+  <header class="hero">
+    <div class="eyebrow">PPA v2.0 · Barrida automática 24/7</div>
+    <h1>PPA Audit Report — <span>Hubie Madre</span></h1>
+    <p class="sub">Auditoría profunda del panel administrativo multitenant, con cobertura de la PWA cliente y de la capa de datos. Prioridad asignada por última auditoría más antigua (03:20) y criticidad operativa del panel de administración.</p>
+    <div class="meta">
+      <span><b>Fecha</b> 31/12/2026 · 12:00 CST</span>
+      <span><b>Base</b> commit <code>bee520c</code> (11:44)</span>
+      <span><b>Catálogo</b> v3</span>
+      <span><b>Rama</b> main</span>
+      <span><b>Estado</b> <span class="badge">✅ 0 fallos · 619/619</span></span>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-bottom:8px">
+    <div class="stat"><div class="k">Archivos auditados</div><div class="v">863</div><div class="d">101 HTML · 18 CSS · 398 JS/MJS · 109 JSON núcleo</div></div>
+    <div class="stat"><div class="k">Comprobaciones QA</div><div class="v">619</div><div class="d">0 fallos (incluye drift de build y precache)</div></div>
+    <div class="stat"><div class="k">Tests automatizados</div><div class="v">556</div><div class="d">556 pass · 0 fail · 13,1 s</div></div>
+    <div class="stat"><div class="k">JSON del repo</div><div class="v">187</div><div class="d">187/187 válidos · 0 claves duplicadas</div></div>
+  </div>
+
+  <h2><span class="n">1.</span> Alcance y cobertura</h2>
+  <table>
+    <tr><th>Objeto</th><th>Ruta vigente</th><th>Archivos</th><th>Resultado</th></tr>
+    <tr><td>Panel admin multitenant</td><td><code>madre/app.html</code> + <code>assets/admin-console.js</code></td><td>2</td><td><span class="ok">✅ 16/16 recursos · precache 19/19</span></td></tr>
+    <tr><td>PWA cliente</td><td><code>app/index.html</code> + <code>assets/app-console.js</code> y módulos</td><td>1 + 9</td><td><span class="ok">✅ runtime 41 tools / 49 nav · 0 errores</span></td></tr>
+    <tr><td>Páginas públicas</td><td><code>worker/public/*.html</code> (19)</td><td>19</td><td><span class="ok">✅ 0 IDs duplicados · 0 alt faltantes</span></td></tr>
+    <tr><td>Capa de datos</td><td><code>assets/catalog.json</code> + <code>data/backup/legados/</code></td><td>8</td><td><span class="ok">✅ catálogo v3: 10 suites / 41 tools / 6 extras / 3 reglas</span></td></tr>
+    <tr><td>Scripts de QA</td><td><code>scripts/qa_*.py</code>, <code>qa_*.mjs</code>, <code>check_*.py</code></td><td>150</td><td><span class="ok">✅ 0 sintaxis inválida</span></td></tr>
+    <tr><td>Build / deploy</td><td><code>worker/public/</code> vs <code>assets/</code></td><td>—</td><td><span class="ok">✅ 0 pares desalineados</span></td></tr>
+  </table>
+  <div class="note"><b>Nota de rutas:</b> el esquema original pedía <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code>. Esas rutas no existen. La estructura vigente es <code>madre/app.html</code> (admin), <code>app/index.html</code> (PWA cliente) y <code>worker/public/</code> (público). La barrida cubre los 863 archivos reales del repo, sin <code>node_modules</code>/<code>.git</code>.</div>
+
+  <h2><span class="n">2.</span> Problemas encontrados</h2>
+  <div class="card">
+    <div class="badge">0 hallazgos bloqueantes</div>
+    <p style="margin:10px 0 0;font-size:14px">HTML semántico, accesibilidad, sintaxis JS, JSON y build quedan limpios. Las tres observaciones de abajo son de mejora preventiva, no fallos.</p>
+  </div>
+  <table>
+    <tr><th>#</th><th>Observación</th><th>Impacto</th><th>Estado</th></tr>
+    <tr><td>1</td><td>19 páginas públicas (y sus copias en raíz) sin <code>skip-link</code>; el recorrido por teclado empieza en el inicio del documento.</td><td>Bajo (accesibilidad)</td><td>No aplicado · requiere aprobación</td></tr>
+    <tr><td>2</td><td>132 <code>!important</code> en 3.742 reglas CSS (3,5 %), concentrados en <code>pwa-navigation.css</code> (10) y <code>pwa-refined.css</code> (8) por copia.</td><td>Bajo (mantenimiento)</td><td>Revisión manual · no eliminar automático</td></tr>
+    <tr><td>3</td><td><code>catálogo.json</code> copiado 14× (backups, <code>data/backup/2026-12-31/</code> y build) y dos bloques <code>:root</code> con tokens repetidos en <code>styles.css</code>.</td><td>Nulo (0 divergentes por SHA)</td><td>Por diseño · no se toca</td></tr>
+  </table>
+  <div class="note">El filtro crudo de nombres accesibles marca 40 controles; al asociar <code>label for/id</code> y <code>aria-label</code>, <b>0 son reales</b>. Del mismo modo, <code>lang="es-MX"</code> satisface los 4 archivos que el filtro marcó por buscar <code>lang="es"</code> exacto. Los 46 selectores “sin uso” de <code>styles.css</code> incluyen agrupaciones como <code>.btn,.btn--primary,.btn--blue,.btn--orange</code>: no son código muerto.</div>
+
+  <h2><span class="n">3.</span> Optimizaciones realizadas</h2>
+  <table>
+    <tr><th>Acción</th><th>Detalle</th><th>Estado</th></tr>
+    <tr><td>Reejecución completa de la barrida</td><td>Inventario, HTML, CSS, JS, JSON, sintaxis <code>node --check</code> y duplicados sobre 863 archivos.</td><td><span class="ok">✅ ejecutada</span></td></tr>
+    <tr><td>Verificadores de catálogo y referencias legacy</td><td><code>scripts/check_catalog_311231.py</code> y <code>check_legacy_refs_311231.py</code>: 0 errores de referencia y 0 duplicados (v3 + legados 14/76).</td><td><span class="ok">✅ OK</span></td></tr>
+    <tr><td>Regresión a11y del editor de apariencia</td><td>Test nuevo <code>tests/a11y-appearance-labels.test.mjs</code> (17 líneas) ya en <code>main</code>: asocia <code>label</code>/<code>select</code>.</td><td><span class="ok">✅ +1 test</span></td></tr>
+    <tr><td>Informe de evidencia actualizado</td><td><code>data/backup/ppa_311231_barrida.json</code> regenerado con inventario, sintaxis, duplicados y hallazgos.</td><td><span class="ok">✅ regenerado</span></td></tr>
+    <tr><td>Cambios en producto</td><td>Ninguno: no hay defecto accionable y el build está en sync. Se evita regresión por cambios cosméticos no solicitados.</td><td><span class="ok">0 líneas</span></td></tr>
+  </table>
+
+  <h2><span class="n">4.</span> Comparación antes / después</h2>
+  <table>
+    <tr><th>Métrica</th><th>Antes (última barrida)</th><th>Ahora</th><th>Δ</th></tr>
+    <tr><td>Tests <code>node --test</code></td><td>555</td><td>556</td><td>+1 (regresión a11y)</td></tr>
+    <tr><td>Comprobaciones QA</td><td>613</td><td>619</td><td>+6 (catálogo/legacy/health)</td></tr>
+    <tr><td>JSON válidos (repo completo)</td><td>185</td><td>187</td><td>+2 (snapshots del día)</td></tr>
+    <tr><td>HTML con IDs duplicados / tags abiertos / sin alt</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td><td>=</td></tr>
+    <tr><td>JS con sintaxis inválida</td><td>0</td><td>0</td><td>=</td></tr>
+    <tr><td>Pares build root ↔ worker/public desalineados</td><td>0</td><td>0</td><td>=</td></tr>
+    <tr><td>Pares contenido idéntico (build/backups, por diseño)</td><td>95 grupos / 261 archivos</td><td>95 / 261</td><td>=</td></tr>
+  </table>
+
+  <h2><span class="n">5.</span> Métricas de mejora</h2>
+  <div class="card">
+    <div class="metric"><span class="lbl">Conformidad de tests (556/556)</span><span class="val">100%</span></div>
+    <div class="bar g"><span></span></div>
+    <div class="metric"><span class="lbl">JSON válidos y sin claves duplicadas (187/187)</span><span class="val">100%</span></div>
+    <div class="bar g"><span></span></div>
+    <div class="metric"><span class="lbl">HTML sin IDs duplicados, tags abiertos o alt faltante (101/101)</span><span class="val">100%</span></div>
+    <div class="bar g"><span></span></div>
+    <div class="metric"><span class="lbl">Sintaxis JS válida (398/398)</span><span class="val">100%</span></div>
+    <div class="bar g"><span></span></div>
+    <div class="metric"><span class="lbl">Build en sync (0 pares desalineados)</span><span class="val">100%</span></div>
+    <div class="bar g"><span></span></div>
+    <div class="metric"><span class="lbl">Tamaño del repo (sin <code>node_modules</code>/<code>.git</code>)</span><span class="val">7,88 MB</span></div>
+    <div class="bar b"><span></span></div>
+    <div class="metric"><span class="lbl">CSS: reglas / <code>!important</code></span><span class="val">3.742 / 132</span></div>
+    <div class="bar b"><span></span></div>
+    <div class="metric"><span class="lbl">JS: funciones detectadas / <code>console.log</code> en producto</span><span class="val">3.149 / 0</span></div>
+    <div class="bar b"><span></span></div>
+  </div>
+  <p class="note" style="margin-top:12px"><b>Rendimiento:</b> no se midieron LCP/CLS en campo ni se ejecutó axe en este ciclo. La carga está dominada por 9 CSS locales (372 KB totales con build) y 398 JS; el bundle de demo (<code>demo-backend.js</code>, 289 KB) se carga solo en modo demo. No hay imágenes sin optimizar relevantes: el logo PNG de 156 KB tiene su WebP de 26 KB como fuente preferida en <code>&lt;picture&gt;</code>.</p>
+
+  <h2><span class="n">6.</span> Opciones de despliegue</h2>
+  <div class="opt">
+    <div class="h">A) 🌿 Crear rama secundaria <span class="tag">feature/ppa-2026-12-31</span></div>
+    <ul>
+      <li>Incluye los dos verificadores nuevos y el informe de evidencia en <code>main</code>.</li>
+      <li>Producto intacto; diff de 33 líneas en <code>data/backup/</code> + 2 scripts.</li>
+      <li>Requiere: aprobación de Julio y <code>git push</code> de la rama.</li>
+    </ul>
+  </div>
+  <div class="opt">
+    <div class="h">B) ⚡ Sobrescribir directamente <span class="tag">no recomendado</span></div>
+    <ul>
+      <li>No hay nada que corregir en producto; sobrescribir solo añade ruido al historial.</li>
+      <li>Requiere: nada, pero el beneficio es bajo.</li>
+    </ul>
+  </div>
+  <div class="opt">
+    <div class="h">C) 📋 Solo reporte <span class="tag ok">rec. producto</span></div>
+    <ul>
+      <li>No ejecutar cambios; conservar este informe y el JSON de evidencia.</li>
+      <li>Producto intacto; árbol limpio salvo herramientas de QA.</li>
+      <li>Requiere: nada.</li>
+    </ul>
+  </div>
+  <div class="opt">
+    <div class="h">D) 🎯 Ejecutar parcialmente <span class="tag hold">opcional</span></div>
+    <ul>
+      <li>Aplicar solo los <code>skip-link</code> a las 19 páginas públicas (y sus copias) con un script de reemplazo acotado.</li>
+      <li>Requiere: validación posterior de 19 HTML y re-sync de build.</li>
+    </ul>
+  </div>
+  <div class="note"><b>Recomendación:</b> C para el producto (no hay nada que corregir) y A si se quieren los verificadores versionados en <code>main</code>. La opción D solo si Julio prioriza el salto de teclado en el público. No se ejecutó despliegue, no se tocó producción y no se usaron credenciales.</div>
+
+  <h2><span class="n">7.</span> Verificación ejecutada</h2>
+  <div class="checks">
+    <div>✅ <b>556/556</b> tests <code>node --test</code> (0 fallos, 13,1 s)</div>
+    <div>✅ <b>619/619</b> comprobaciones <code>scripts/qa_ppa_311230.py</code></div>
+    <div>✅ <b>187/187</b> JSON parseables · 0 claves duplicadas</div>
+    <div>✅ <b>398/398</b> JS/MJS con sintaxis válida (0 fallos)</div>
+    <div>✅ <b>101/101</b> HTML sin IDs duplicados, tags abiertos o alt faltante</div>
+    <div>✅ <b>19/19</b> recursos locales de Madre · precache 19/19</div>
+    <div>✅ <b>0</b> pares build desalineados root ↔ worker/public</div>
+    <div>✅ <b>0</b> <code>console.log</code>/<code>TODO</code> en <code>assets/</code></div>
+    <div>✅ <b>0</b> handlers inline en HTML</div>
+    <div>✅ Catálogo v3: 10 suites · 41 tools · 6 extras · 3 reglas</div>
+    <div>✅ Legados: 14 suites · 30 tools · 46 tools_extras · 10 servicios · 15 insumos · 6 extras · 5 reglas</div>
+    <div>✅ <code>check_catalog_311231.py</code> y <code>check_legacy_refs_311231.py</code> → OK (0 errores)</div>
+  </div>
+
+  <h2><span class="n">8.</span> Límites y notas</h2>
+  <p class="note" style="margin:0">Análisis local y estático más la suite automatizada. No se usaron credenciales, no se tocó producción y no se ejecutó una pasada de axe ni mediciones de campo (LCP/CLS). Los 556 tests usan store falsa y no reemplazan un E2E con pagos reales. Las copias de contenido son build (root ↔ worker/public) y respaldos por diseño: 95 grupos / 261 archivos, con 0 pares de build desalineados.</p>
+
+  <footer>
+    Generado por PPA v2.0 · 31/12/2026 · 12:00 CST · base <code>bee520c</code> · Hubie SaaS · Rojo #E40613<br>
+    Evidencia: <code>data/backup/ppa_311231_barrida.json</code> · Tests: <code>node --test tests/*.test.mjs</code> · QA: <code>python3 scripts/qa_ppa_311230.py</code>
+  </footer>
+</div>
+</body>
+</html>
