@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext();
+const page = await ctx.newPage();
+const notfound = [];
+page.on("response", r => { if (r.status() >= 400) notfound.push(r.status() + " " + r.url()); });
+await page.goto("http://127.0.0.1:8765/madre/app.html", { waitUntil: "load", timeout: 20000 });
+await page.waitForTimeout(2500);
+console.log("STATUS_URLS", JSON.stringify(notfound, null, 2));
+console.log("BODY_START", (await page.locator("body").innerText().catch(() => "")).slice(0, 400));
+await browser.close();
