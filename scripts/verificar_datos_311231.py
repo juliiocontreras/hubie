@@ -24,6 +24,7 @@ ROOT = Path(r"C:/Users/julii/hubie")
 OUT = ROOT / "data" / "backup"
 EXCLUDE_DIRS = {".git", "node_modules", "__pycache__", ".pytest_cache", ".slim", "html"}
 FECHA = "2026-12-31"
+SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 LEG_FILES = [
     "suites.json",
@@ -62,13 +63,16 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def walk_jsons():
+def walk_jsons(skip=None):
     out = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDE_DIRS)
         for f in filenames:
             if f.endswith(".json"):
-                out.append(Path(dirpath) / f)
+                p = Path(dirpath) / f
+                if skip and p.resolve() == skip.resolve():
+                    continue
+                out.append(p)
     return sorted(out)
 
 
@@ -96,7 +100,7 @@ def main():
     avisos = []
 
     # 1) JSON del repo
-    files = walk_jsons()
+    files = walk_jsons(SALIDA)
     invalidos = []
     for p in files:
         try:
@@ -216,7 +220,7 @@ def main():
     resumen = OUT / f"{FECHA}_resumen.md"
     marcador = f"Re-verificación {cdmx.strftime('%H:%M')} CDMX"
     bloque = ""
-    if resumen.exists():
+    if resumen.exists() and ok:
         texto = resumen.read_text(encoding="utf-8")
         if marcador not in texto and cat_info.get("sha"):
             pref = cat_info["sha"][:12]
@@ -252,7 +256,7 @@ def main():
             with resumen.open("a", encoding="utf-8") as fh:
                 fh.write(bloque)
 
-    print(json.dumps({
+    resultado = json.dumps({
         "fecha": FECHA,
         "hora_cdmx": cdmx.strftime("%H:%M"),
         "hora_utc": ahora.strftime("%H:%M"),
@@ -268,7 +272,11 @@ def main():
         "faltan_criticos": faltan,
         "legados": legados,
         "snapshot_json": len(list(snap.glob("*.json"))) if snap.exists() else 0,
-    }, ensure_ascii=False, indent=1, default=str))
+    }, ensure_ascii=False, indent=1, default=str)
+    if SALIDA:
+        SALIDA.write_text(resultado, encoding="utf-8")
+    else:
+        print(resultado)
     return 0 if ok else 1
 
 
