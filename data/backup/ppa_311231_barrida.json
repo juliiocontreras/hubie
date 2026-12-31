@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "total_files": 980,
+    "total_bytes": 8481387,
+    "total_lines": 135696,
+    "by_ext": {
+      ".mjs": 284,
+      ".json": 185,
+      ".js": 113,
+      ".html": 101,
+      ".py": 101,
+      ".md": 85,
+      ".sql": 37,
+      ".svg": 32,
+      ".css": 18,
+      ".png": 6,
+      ".webmanifest": 4,
+      "(sin ext)": 3,
+      ".yml": 3,
+      ".txt": 2,
+      ".xml": 2
+    },
+    "top_dirs": [
+      [
+        ".\\data\\backup",
+        166
+      ],
+      [
+        ".\\scripts",
+        144
+      ],
+      [
+        ".\\tests",
+        144
+      ],
+      [
+        ".\\platform",
+        93
+      ],
+      [
+        ".\\assets",
+        84
+      ],
+      [
+        ".\\worker\\public\\assets",
+        84
+      ],
+      [
+        ".\\presentaciones",
+        59
+      ],
+      [
+        ".",
+        36
+      ],
+      [
+        ".\\turso\\migrations",
+        36
+      ],
+      [
+        ".\\worker\\public",
+        19
+      ]
+    ],
+    "json": {
+      "total": 185,
+      "invalid": 0,
+      "errors": []
+    },
+    "js": {
+      "files": 397,
+      "syntax_errors": 0,
+      "errors": []
+    },
+    "html": {
+      "files": 101,
+      "issues": 0,
+      "details": []
+    },
+    "css": {
+      "files": 18,
+      "selectors": 4496,
+      "dead_candidates": 72,
+      "unused_vars": [
+        "--ghost",
+        "--pink",
+        "--primary"
+      ],
+      "important": 132,
+      "note": "candidatos; no se eliminan por clases dinámicas"
+    },
+    "unused_functions_main": {
+      "assets/admin-console.js": [],
+      "assets/app-console.js": []
+    },
+    "precache": {
+      "app/sw.js": {
+        "entries": 25,
+        "missing": []
+      },
+      "madre/sw.js": {
+        "entries": 18,
+        "missing": []
+      }
+    },
+    "drift": [],
+    "metrics": {
+      "inline_handlers": 0,
+      "inner_html_assignments": 42,
+      "console_log_assets": 0,
+      "todo_assets": 0,
+      "images_over_150kb": [
+        {
+          "file": ".\\assets\\hubie-logo-official.png",
+          "bytes": 156661
+        },
+        {
+          "file": ".\\worker\\public\\assets\\hubie-logo-official.png",
+          "bytes": 156661
+        }
+      ]
+    }
+  },
+  "html_issues": [],
+  "js_errors": [],
+  "json_errors": [],
+  "drift": [],
+  "precache": {
+    "app/sw.js": {
+      "entries": 25,
+      "missing": []
+    },
+    "madre/sw.js": {
+      "entries": 18,
+      "missing": []
+    }
+  }
+}

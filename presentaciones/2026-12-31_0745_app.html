@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie App</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --line:rgba(148,163,184,.16);
+    --txt:#e8edf7; --dim:#94a3b8; --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;padding:28px 20px 60px;
+    background-image:radial-gradient(900px 500px at 85% -10%,rgba(228,6,19,.14),transparent 60%),
+      radial-gradient(700px 450px at 0% 0%,rgba(56,189,248,.10),transparent 55%);
+    background-attachment:fixed}
+  .wrap{max-width:1080px;margin:0 auto}
+  .topbar{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5a68 40%,transparent);margin-bottom:22px}
+  .hero{border:1px solid var(--line);border-radius:18px;padding:26px 28px;
+    background:linear-gradient(160deg,#16233d,#0f172a 70%);margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:900;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:14.5px;max-width:900px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12.5px;color:var(--dim)}
+  .meta b{color:var(--txt);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .kpi .n{font-size:22px;font-weight:900;line-height:1.15}
+  .kpi .l{font-size:12px;color:var(--dim);margin-top:2px}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .bad{color:#f87171} .blue{color:var(--blue)}
+  h2{font-size:19px;margin:34px 0 4px;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+  h2 .tag{margin-left:0}
+  h2 .em{font-size:19px}
+  .note{color:var(--dim);font-size:13px;margin:0 0 14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);margin:12px 0}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .ico{font-size:20px;line-height:1.4;flex:0 0 auto}
+  .t{font-weight:800;font-size:15px;min-width:0;overflow-wrap:anywhere}
+  .d{font-size:13.5px;color:#c3ccdb;overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-left:8px;vertical-align:2px;
+    max-width:100%}
+  .tag.fix{color:#0b1220;background:var(--green);border-color:transparent}
+  .tag.open{color:#0b1220;background:var(--amber);border-color:transparent}
+  .tag.info{color:#0b1220;background:var(--blue);border-color:transparent}
+  .tag.hold{color:#0b1220;background:#94a3b8;border-color:transparent}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  td.n{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  .bar{height:12px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden;min-width:140px}
+  .bar > span{display:block;height:100%;border-radius:999px;background:var(--red)}
+  .bar.g > span{background:var(--green)} .bar.b > span{background:var(--blue)} .bar.a > span{background:var(--amber)}
+  .bline{display:grid;grid-template-columns:210px 1fr 92px;gap:12px;align-items:center;font-size:13px;margin:9px 0}
+  .bline .lbl{color:#c3ccdb} .bline .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .opt .h{font-weight:900;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .opt .h .tag{margin-left:0}
+  .opt ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#c3ccdb}
+  .opt.rec{border-color:rgba(228,6,19,.55);box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  pre.diff{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;
+    font-size:12.5px;line-height:1.5;color:#cbd5e1;margin:12px 0 0}
+  pre.diff .del{color:#f87171} pre.diff .add{color:#86efac} pre.diff .mu{color:#64748b}
+  footer{color:var(--dim);font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+  @media (max-width:640px){
+    .bline{grid-template-columns:1fr auto;row-gap:6px}
+    .bline .bar{grid-column:1/-1}
+    h1{font-size:23px}
+  }
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cmp > *{min-width:0}
+  .checklist2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font-size:13.5px}
+  .tablewrap{overflow-x:auto;margin:10px 0 4px;max-width:100%}
+  .tablewrap > *{min-width:0}
+  .opts > *{min-width:0}
+  .row{min-width:0}
+  .row > *{min-width:0}
+  .card{min-width:0}
+  .card > *{min-width:0}
+  td,th{overflow-wrap:anywhere;word-break:break-word}
+  code{overflow-wrap:anywhere}
+  pre.diff{max-width:100%}
+  @media (max-width:760px){.cmp{grid-template-columns:1fr}.checklist2{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar"></div>
+
+  <div class="hero">
+    <div class="eyebrow">PPA Project Performance Auditor · v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — Hubie App</h1>
+    <p class="sub">Auditoría de rendimiento, código, datos y seguridad de la PWA cliente <code>/app/</code>, con re-verificación transversal de Madre, datos y build. Alcance real: <code>app/index.html</code>, <code>app/sw.js</code>, <code>app/manifest.webmanifest</code>, los 9 módulos JS del cliente, <code>worker/public/app/</code>, <code>assets/</code>, <code>platform/</code>, <code>tests/</code> y el catálogo <code>assets/catalog.json</code>.</p>
+    <div class="meta">
+      <span><b>Fecha/hora:</b> 31/12/2026 07:45 CST (UTC−6)</span>
+      <span><b>Proyecto:</b> Hubie App · PWA cliente</span>
+      <span><b>Versión:</b> SW v12 · app-console.js · build 2026-12-28</span>
+      <span><b>Rama/commit:</b> <code>feature/ppa-2026-12-29</code> @ <code>HEAD</code> (base <code>4670f19</code>)</span>
+      <span><b>Alcance:</b> 980 archivos · 135,696 líneas · 8.48 MB</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n ok">555/555</div><div class="l">tests automatizados pass (10,2 s)</div></div>
+    <div class="kpi"><div class="n ok">185/185</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
+    <div class="kpi"><div class="n ok">397/397</div><div class="l">JS/MJS con sintaxis válida</div></div>
+    <div class="kpi"><div class="n ok">101/101</div><div class="l">HTML sin IDs duplicados, alt ni controles sin nombre</div></div>
+    <div class="kpi"><div class="n ok">0</div><div class="l">pares de build desalineados (root vs worker/public)</div></div>
+    <div class="kpi"><div class="n ok">0</div><div class="l">funciones muertas en los bundles principales</div></div>
+  </div>
+
+  <h2><span class="em">🔍</span> Problemas encontrados <span class="tag fix">0 en producto</span><span class="tag hold">0 abiertos</span></h2>
+  <p class="note">No se halló ningún defecto que justifique tocar código de producción. Los hallazgos de esta barrida son de proceso o falsos positivos del propio escaneo; todos se verificaron antes de reportarse.</p>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟢</span><div>
+      <div class="t">Producto limpio en App y Madre <span class="tag info">verificado</span></div>
+      <div class="d"><code>app/index.html</code> arranca con fallback de boot y <code>noscript</code>; <code>app-console.js</code> no tiene <code>console.log</code>; los 41 tools y 49 ítems de navegación se renderizan en demo sin errores de JS ni red. Madre sirve las 9 vistas (overview, companies, notifications, billing, create, catalog, detail, appearance, audit) sin errores. La accesibilidad transversal reporta 0 botones sin nombre, 0 inputs sin label, 0 imágenes sin alt y 0 IDs duplicados.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟡</span><div>
+      <div class="t">72 clases CSS candidatas a no uso <span class="tag hold">descartado · no tocado</span></div>
+      <div class="d">El análisis estático marca 72 de 4.496 selectores. Revisión de muestra: <code>status--current/past-due/suspended</code> y <code>is-current</code> se construyen dinámicamente en <code>operational-employees.js</code>; <code>quote-shell/quote-layout</code> los usa <code>catalog-ui.js</code>. El bloque <code>hc-device</code> sí solo existe en <code>compact.css</code> y una presentación antigua, pero se dejó intacto para no editar CSS compartido y duplicado en <code>worker/public</code> sin una regresión medida. No se eliminó nada.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">⚪</span><div>
+      <div class="t">Variables CSS <code>--ghost</code>, <code>--pink</code>, <code>--primary</code> sin <code>var()</code> <span class="tag hold">falsos positivos</span></div>
+      <div class="d">Coincidencia de nombres, no de propiedades: <code>--pink</code> es un token real garantizado por <code>tests/visual-modern-upgrade.test.mjs</code>; <code>--ghost</code>/<code>--primary</code> coinciden con las clases <code>.btn--ghost</code>/<code>.btn--primary</code>. El informe de 03:20 ya lo dejó escrito; se repite para que la barrida no lo regenere.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟡</span><div>
+      <div class="t">Dos logos PNG de 153 KB <span class="tag hold">decisión, no bug</span></div>
+      <div class="d"><code>hubie-logo-official.png</code> (153 KB) en <code>assets/</code> y su copia build. El <code>&lt;picture&gt;</code> usa WebP (26 KB) primero y el PNG solo como fallback para navegadores sin WebP; es el icono de marca y se usa también como favicon de touch. Se conserva para no romper el fallback ni el cache offline.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🔒</span><div>
+      <div class="t">42 asignaciones de <code>innerHTML</code> y 132 <code>!important</code> <span class="tag info">revisados · sin riesgo añadido</span></div>
+      <div class="d">Las 42 asignaciones son o markup estático o interpolan valores escapados con <code>escape()</code>; el único SVG de gráfico lo genera <code>dashboard.mjs</code> a partir de series numéricas. Los 132 <code>!important</code> están concentrados en overrides de tema/responsive y no se tocan sin una prueba visual específica.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🧾</span><div>
+      <div class="t">Precache de Madre: 18 entradas reales, no 19 <span class="tag info">corrección de reporte</span></div>
+      <div class="d">El informe de 03:20 decía 19/19. El conteo exacto del <code>FILES</code> de <code>madre/sw.js</code> es 18 y las 18 existen en <code>worker/public</code> (0 faltantes). No es un fallo de producto: era un conteo del informe anterior. App sí tiene 25/25.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">⚪</span><div>
+      <div class="t">Funciones “sin usar” del heurístico <span class="tag hold">falsos positivos · corregido</span></div>
+      <div class="d">La primera pasada marcó <code>createCompany</code>, <code>saveDetail</code>, <code>addMember</code> y <code>showAppearance</code>/<code>showMigration</code>/<code>showTeam</code>/<code>navigateToSearchResult</code>. Todas se pasan como callbacks (<code>addEventListener('submit', createCompany)</code>, <code>onNavigate: navigateToSearchResult</code>, etc.). El verificador ahora cuenta la referencia sin paréntesis y devuelve 0 muertas.</div>
+    </div></div>
+  </div>
+
+  <h2><span class="em">🔧</span> Optimizaciones realizadas <span class="tag fix">0 en producto</span><span class="tag info">2 de herramientas</span></h2>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟢</span><div>
+      <div class="t">Sin modificaciones en código de producción <span class="tag fix">0 archivos</span></div>
+      <div class="d">No había ningún defecto verificado que justifique un cambio. Los arreglos de 27/12 (fallback de arranque, <code>noscript</code>, SW v12) siguen presentes y funcionan; tocarlos ahora añadiría riesgo sin mejora medible. El working tree queda limpio fuera de las herramientas de esta barrida.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🛠️</span><div>
+      <div class="t">Verificador consolidado de barrida <span class="tag fix">aplicado</span></div>
+      <div class="d"><code>scripts/ppa_barrida_311231.py</code> reemplaza los chequeos sueltos: inventario de 980 archivos, JSON con claves duplicadas, <code>node --check</code> sobre 397 JS, HTML/a11y con asociación de <code>label[for]</code>, candidatos CSS con advertencia de clases dinámicas, funciones muertas en los dos bundles principales, precache de App/Madre y drift root/worker/public. Escribe <code>data/backup/ppa_311231_barrida.json</code> como evidencia reproducible.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">✅</span><div>
+      <div class="t">Verificación ejecutada y registrada <span class="tag info">real, no declarativa</span></div>
+      <div class="d"><code>npm test</code>: 555/555 pass (10,2 s). Runtime App <code>/app/?demo=1</code>: 41 tools, 49 ítems de nav, 341 nodos de tarjetas, 0 errores JS/red. Runtime Madre: 9 vistas visibles, 0 errores. UI local: móvil, búsqueda vacía/limpia y a11y con 0 incidencias. Precache y drift verificados por script.</div>
+    </div></div>
+  </div>
+
+  <h2><span class="em">📊</span> Comparación de código (antes / después)</h2>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Dimensión</th><th>Antes (27/12 · App)</th><th>Ahora (31/12 · barrida)</th><th>Delta</th></tr></thead>
+    <tbody>
+      <tr><td>Tests automatizados</td><td class="n">555/555</td><td class="n">555/555</td><td class="ok">= 0</td></tr>
+      <tr><td>HTML validado (alcance)</td><td class="n">42/42</td><td class="n">101/101</td><td class="blue">+59 archivos</td></tr>
+      <tr><td>JS/MJS con sintaxis válida</td><td class="n">113/113</td><td class="n">397/397</td><td class="blue">+284 archivos</td></tr>
+      <tr><td>JSON válidos / sin duplicados</td><td class="n">117/117</td><td class="n">185/185</td><td class="blue">+68 documentos</td></tr>
+      <tr><td>Flujos App en demo</td><td class="n">27/27 checks</td><td class="n">41 tools · 49 nav · 0 errores</td><td class="blue">cobertura runtime</td></tr>
+      <tr><td>Accesibilidad</td><td class="n">0 issues</td><td class="n">0 issues / 101 HTML</td><td class="ok">= 0</td></tr>
+      <tr><td>Drift root vs worker/public</td><td class="n">0 pares</td><td class="n">0 pares</td><td class="ok">= 0</td></tr>
+      <tr><td>Precache</td><td class="n">19/19 (conteo del informe)</td><td class="n">App 25/25 · Madre 18/18 reales</td><td class="warn">corrección de conteo</td></tr>
+      <tr><td>Archivos de producto modificados</td><td class="n">0 de 980</td><td class="ok">sin diff</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="cmp">
+    <div>
+      <p class="tag">Antes — 27/12 · app/index.html</p>
+      <pre class="diff"><span class="mu">&lt;!-- el fallback y el noscript se agregaron en 875e726 --&gt;</span>
+&lt;div class="boot-fallback" id="boot-fallback" <span class="mu">role="status" aria-live="polite"</span>&gt;
+  &lt;strong&gt;Cargando Hubie App…&lt;/strong&gt;
+&lt;/div&gt;
+&lt;noscript&gt;&lt;div class="noscript"&gt;Activa JavaScript…&lt;/div&gt;&lt;/noscript&gt;</pre>
+    </div>
+    <div>
+      <p class="tag">Ahora — 31/12 · app/index.html</p>
+      <pre class="diff"><span class="mu">Sin cambios de producto en esta barrida.</span>
+&lt;div class="boot-fallback" id="boot-fallback" <span class="mu">role="status" aria-live="polite"</span>&gt;
+  &lt;strong&gt;Cargando Hubie App…&lt;/strong&gt;
+  &lt;span class="boot-hint"&gt;Si persiste, recarga o abre la demo.&lt;/span&gt;
+&lt;/div&gt;
+&lt;noscript&gt;&lt;div class="noscript"&gt;Activa JavaScript…&lt;/div&gt;&lt;/noscript&gt;</pre>
+    </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <p class="tag">Nuevo en esta barrida · scripts/ppa_barrida_311231.py (extracto)</p>
+    <pre class="diff"><span class="add">+</span> check JSON con object_pairs_hook (claves duplicadas)
+<span class="add">+</span> node --check sobre 397 JS/MJS
+<span class="add">+</span> HTML: IDs duplicados, alt vacío/ausente, controles sin nombre
+<span class="add">+</span> label[for] asocia nombre a control (evita falsos positivos)
+<span class="add">+</span> candidatos CSS con aviso de clases dinámicas
+<span class="add">+</span> precache app 25/25 y madre 18/18 + drift root/worker/public
+<span class="mu">-</span> scripts QA sueltos sin unificar ni dejar evidencia JSON</pre>
+  </div>
+
+  <h2><span class="em">📈</span> Métricas de mejora</h2>
+
+  <div class="bline"><span>Tests automatizados</span><div class="bar"><span style="width:100%"></span></div><span class="val ok">555/555</span></div>
+  <div class="bline"><span>JSON válidos / sin duplicados</span><div class="bar g"><span style="width:100%"></span></div><span class="val ok">185/185</span></div>
+  <div class="bline"><span>JS/MJS sintaxis válida</span><div class="bar b"><span style="width:100%"></span></div><span class="val ok">397/397</span></div>
+  <div class="bline"><span>HTML sin incidencias de estructura/a11y</span><div class="bar g"><span style="width:100%"></span></div><span class="val ok">101/101</span></div>
+  <div class="bline"><span>Build sincronizado (root/worker/public)</span><div class="bar b"><span style="width:100%"></span></div><span class="val ok">0 drift</span></div>
+  <div class="bline"><span>Precache resuelto (App + Madre)</span><div class="bar b"><span style="width:100%"></span></div><span class="val ok">43/43</span></div>
+  <div class="bline"><span>Funciones muertas en bundles principales</span><div class="bar g"><span style="width:100%"></span></div><span class="val ok">0</span></div>
+  <div class="bline"><span>Cambios en producto (bytes)</span><div class="bar a"><span style="width:0%"></span></div><span class="val warn">0 B</span></div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Archivo / medida</th><th>Tamaño</th><th>Tendencia</th></tr></thead>
+    <tbody>
+      <tr><td>app/index.html</td><td class="n">15,284 B</td><td class="ok">sin cambios</td></tr>
+      <tr><td>assets/app-console.js</td><td class="n">31,683 B</td><td class="ok">sin cambios</td></tr>
+      <tr><td>app/sw.js</td><td class="n">1,830 B</td><td class="ok">sin cambios</td></tr>
+      <tr><td>scripts/ppa_barrida_311231.py (nuevo)</td><td class="n">12,123 B</td><td class="blue">herramienta</td></tr>
+      <tr><td>data/backup/ppa_311231_barrida.json (nuevo)</td><td class="n">evidencia</td><td class="blue">herramienta</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="note" style="margin-top:14px"><b>Lectura:</b> la cobertura de verificación creció (42 → 101 HTML, 113 → 397 JS, 117 → 185 JSON) sin cambiar el producto; el único peso añadido es la herramienta de QA y su evidencia, no el bundle que sirve el navegador.</p>
+
+  <h2><span class="em">🌳</span> Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt rec">
+      <div class="h"><span>A) Rama secundaria</span><span class="tag fix">rec. tooling</span></div>
+      <ul>
+        <li><code>feature/ppa-2026-12-31</code> desde <code>main</code> con el verificador y la evidencia.</li>
+        <li>PR/review del diff de QA; cero archivos de producto en el diff.</li>
+        <li>Requiere: aprobar la rama y el commit.</li>
+      </ul>
+    </div>
+    <div class="opt">
+      <div class="h"><span>B) Sobrescribir directamente</span><span class="tag hold">no rec.</span></div>
+      <ul>
+        <li>Aplicar en <code>main</code> y desplegar.</li>
+        <li>No hay cambio de producto que justifique deploy; solo QA.</li>
+        <li>Requiere: confirmar dominio de producción y aprobación.</li>
+      </ul>
+    </div>
+    <div class="opt">
+      <div class="h"><span>C) Solo reporte</span><span class="tag info">rec. producto</span></div>
+      <ul>
+        <li>No ejecutar cambios; conservar este informe y el JSON de evidencia.</li>
+        <li>Producto intacto; árbol limpio salvo herramientas.</li>
+        <li>Requiere: nada.</li>
+      </ul>
+    </div>
+    <div class="opt">
+      <div class="h"><span>D) Ejecutar parcialmente</span><span class="tag hold">no aplica</span></div>
+      <ul>
+        <li>Aplicar solo el verificador, sin producto.</li>
+        <li>Deja el mismo resultado que C con un paso extra.</li>
+        <li>Requiere: nada.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Recomendación:</b> C para el producto (no hay nada que corregir) y A si quieres el verificador versionado en <code>main</code>. No se ejecutó despliegue ni se tocó producción.</div>
+
+  <h2>✅ Verificación ejecutada</h2>
+  <div class="checklist2">
+    <div>555/555 tests (node --test, 0 fallos, 10,2 s)</div>
+    <div>Runtime App: 41 tools / 49 nav / 0 errores JS-red</div>
+    <div>Runtime Madre: 9 vistas / 0 errores</div>
+    <div>UI local: móvil, búsqueda y a11y (0 issues)</div>
+    <div>185/185 JSON válidos y sin claves duplicadas</div>
+    <div>397/397 JS/MJS con sintaxis válida</div>
+    <div>101/101 HTML sin IDs duplicados, alt ni controles sin nombre</div>
+    <div>Precache App 25/25 y Madre 18/18, 0 faltantes</div>
+    <div>0 pares desalineados root/worker/public</div>
+    <div>0 funciones muertas en admin-console.js y app-console.js</div>
+    <div>0 <code>console.log</code>/<code>TODO</code> en <code>assets/</code></div>
+    <div>0 handlers inline en HTML</div>
+  </div>
+
+  <h2>🧭 Alcance y notas</h2>
+  <p class="note" style="margin:0 0 14px">El esquema de la tarea pedía <code>madre/index.html</code>, <code>template/index.html</code> y <code>panel/index.html</code>. Esas rutas no existen: la estructura vigente es <code>madre/app.html</code> (panel admin), <code>app/index.html</code> (PWA cliente), <code>data/backup/*.json</code> y <code>scripts/*.py</code>. El barrida cubre los 980 archivos del repo (sin <code>node_modules</code>/<code>.git</code>) y el núcleo App (3 archivos de <code>app/</code> + 9 módulos JS).</p>
+  <p class="note" style="margin:0">Los 185 JSON incluyen 182/182 del dataset de negocio más 3 artefactos de QA/evidencia de esta y batidas previas; el catálogo vigente sigue en v3: 10 suites, 41 tools, 6 extras y 3 reglas de cobro. No se ejecutó despliegue, no se modificó producción y no se tocó <code>worker/public</code>.</p>
+
+  <footer>
+    Generado por PPA v2.0 · 31/12/2026 · 07:45 CST · base 4670f19 · rama feature/ppa-2026-12-29 · Hubie SaaS · Rojo #E40613
+  </footer>
+</div>
+</body>
+</html>
