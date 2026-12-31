@@ -1,11 +1,11 @@
 {
   "summary": {
-    "total_files": 990,
-    "total_bytes": 8594329,
-    "total_lines": 138814,
+    "total_files": 992,
+    "total_bytes": 8552229,
+    "total_lines": 137270,
     "by_ext": {
       ".mjs": 285,
-      ".json": 188,
+      ".json": 190,
       ".js": 113,
       ".py": 106,
       ".html": 102,
@@ -23,7 +23,7 @@
     "top_dirs": [
       [
         ".\\data\\backup",
-        169
+        171
       ],
       [
         ".\\scripts",
@@ -63,7 +63,7 @@
       ]
     ],
     "json": {
-      "total": 188,
+      "total": 190,
       "invalid": 0,
       "errors": []
     },
