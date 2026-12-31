@@ -1,0 +1,173 @@
+{
+ "fecha_cdmx": "2026-12-31",
+ "generado_utc": "2026-12-31 12:25 UTC",
+ "generado_cdmx": "2026-12-31 06:25 CDMX",
+ "json_totales": 181,
+ "json_validos": 181,
+ "json_invalidos": [],
+ "data_raiz": [
+  "backup"
+ ],
+ "legados": {
+  "suites": {
+   "existe": true,
+   "valido": true,
+   "bytes": 6442,
+   "sha": "1d5c971757ed2d57",
+   "entidades": 14,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "tools": {
+   "existe": true,
+   "valido": true,
+   "bytes": 9152,
+   "sha": "4af63e7e26ff1e86",
+   "entidades": 30,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "tools_extras": {
+   "existe": true,
+   "valido": true,
+   "bytes": 15100,
+   "sha": "213283650e4044a1",
+   "entidades": 46,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "servicios": {
+   "existe": true,
+   "valido": true,
+   "bytes": 2387,
+   "sha": "4eab74ca3e1f8654",
+   "entidades": 10,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "extras": {
+   "existe": true,
+   "valido": true,
+   "bytes": 1379,
+   "sha": "1bcd2215a45f3149",
+   "entidades": 6,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "insumos": {
+   "existe": true,
+   "valido": true,
+   "bytes": 4464,
+   "sha": "28967359b1aa8a82",
+   "entidades": 15,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  },
+  "reglas_cobro": {
+   "existe": true,
+   "valido": true,
+   "bytes": 662,
+   "sha": "5dfceaa35d3406b4",
+   "entidades": 5,
+   "ids_duplicados": [],
+   "snapshot_existe": true,
+   "igual_snapshot": true
+  }
+ },
+ "catalogo": {
+  "valido": true,
+  "version": 3,
+  "complete": false,
+  "currency": "MXN",
+  "suites": 10,
+  "tools": 41,
+  "extras": 6,
+  "reglas": 3,
+  "bytes": 11491,
+  "sha": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+  "ids_duplicados": {
+   "suites": [],
+   "tools": [],
+   "extras": []
+  },
+  "reglas_detalle": {
+   "depositRate": 0.5,
+   "maxBalanceInstallments": 6,
+   "monthlyPlatformFee": 949
+  }
+ },
+ "referencias": {
+  "tools_sin_suite": [],
+  "tools_sin_tool": [],
+  "total_referencias_faltantes": 0
+ },
+ "copias_catalogo": {
+  "id_identicas": [
+   "data\\backup\\2026-12-16_catalog.json",
+   "data\\backup\\2026-12-17_catalog.json",
+   "data\\backup\\2026-12-18_catalog.json",
+   "data\\backup\\2026-12-19_catalog.json",
+   "data\\backup\\2026-12-20_catalog.json",
+   "data\\backup\\2026-12-21_catalog.json",
+   "data\\backup\\2026-12-22_catalog.json",
+   "data\\backup\\2026-12-23_catalog.json",
+   "data\\backup\\2026-12-24_catalog.json",
+   "data\\backup\\2026-12-25\\catalog-worker.json",
+   "data\\backup\\2026-12-25\\catalog.json",
+   "data\\backup\\2026-12-25_catalog.json",
+   "data\\backup\\2026-12-26\\catalog.json",
+   "data\\backup\\2026-12-26_catalog.json",
+   "data\\backup\\2026-12-27\\catalog-worker.json",
+   "data\\backup\\2026-12-27\\catalog.json",
+   "data\\backup\\2026-12-27_catalog.json",
+   "data\\backup\\2026-12-28\\catalog-worker.json",
+   "data\\backup\\2026-12-28\\catalog.json",
+   "data\\backup\\2026-12-28_catalog.json",
+   "data\\backup\\2026-12-29\\catalog-worker.json",
+   "data\\backup\\2026-12-29\\catalog.json",
+   "data\\backup\\2026-12-29_catalog.json",
+   "data\\backup\\2026-12-30\\catalog-worker.json",
+   "data\\backup\\2026-12-30\\catalog.json",
+   "data\\backup\\2026-12-30_catalog.json",
+   "data\\backup\\2026-12-31\\catalog-worker.json",
+   "data\\backup\\2026-12-31\\catalog.json",
+   "data\\backup\\2026-12-31_catalog.json",
+   "worker\\public\\assets\\catalog.json"
+  ],
+  "divergentes": [],
+  "total_id_identicas": 30
+ },
+ "errores_criticos": [],
+ "snapshot": {
+  "dir": "data/backup/2026-12-31",
+  "archivos": [
+   "catalog-worker.json",
+   "catalog.json",
+   "extras.json",
+   "insumos.json",
+   "reglas-cobro.json",
+   "servicios.json",
+   "suites.json",
+   "tools.json",
+   "tools_extras.json"
+  ],
+  "sha": {
+   "suites.json": "1d5c971757ed2d57395f5610480afabc15590d76695c87d02d1acbc3eedb8706",
+   "tools.json": "4af63e7e26ff1e8632ae88e4630c0c43faf855ff5bddbb24eaedbcc59862907a",
+   "tools_extras.json": "213283650e4044a1fd3e1b3b2cfe5f8c94d695797f78fa23a33583b028d49dc3",
+   "servicios.json": "4eab74ca3e1f86541bde9ad4b9e41feb0ba86b536aba0c80576d34018d86cf85",
+   "extras.json": "1bcd2215a45f31494ebb65dd47eb5beb5fb2ac207927bc220c57bd6b775fcd91",
+   "insumos.json": "28967359b1aa8a82b82272b1311b5744d69daa8700fe79cf761d332fffc9539b",
+   "reglas-cobro.json": "5dfceaa35d3406b48d178717f3e19534f3ca0a87bcc92284c544441939087c87",
+   "catalog.json": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e",
+   "catalog-worker.json": "51e3436ad3b5cf351b78847853c1607cc56faa612f6b2f8fb15f128b6a68f08e"
+  }
+ },
+ "ok": true
+}
