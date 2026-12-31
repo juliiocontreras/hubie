@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPA Audit Report — Hubie Madre</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#131f36; --card:#16233d; --line:rgba(148,163,184,.16);
+    --txt:#e8edf7; --dim:#94a3b8; --red:#E40613; --green:#22c55e; --amber:#f59e0b; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;padding:28px 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .hero{border:1px solid var(--line);border-radius:18px;padding:26px 28px;
+    background:linear-gradient(160deg,#16233d,#0f172a 70%);margin-bottom:22px}
+  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:30px;line-height:1.15}
+  .sub{color:var(--dim);font-size:14.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--dim)}
+  .meta b{color:var(--txt);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .kpi .n{font-size:24px;font-weight:900;line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--dim)}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .bad{color:#f87171} .blue{color:var(--blue)}
+  h2{font-size:19px;margin:34px 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .em{font-size:19px}
+  .note{color:var(--dim);font-size:13px;margin:0 0 14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);margin:12px 0}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .ico{font-size:20px;line-height:1.4;flex:0 0 auto}
+  .t{font-weight:800;font-size:15px}
+  .d{font-size:13.5px;color:#c3ccdb}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-left:8px;vertical-align:2px}
+  .tag.fix{color:#0b1220;background:var(--green);border-color:transparent}
+  .tag.open{color:#0b1220;background:var(--amber);border-color:transparent}
+  .tag.info{color:#0b1220;background:var(--blue);border-color:transparent}
+  .tag.hold{color:#0b1220;background:#94a3b8;border-color:transparent}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+  td.n{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  .bar{height:12px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden;min-width:140px}
+  .bar > span{display:block;height:100%;border-radius:999px;background:var(--red)}
+  .bar.g > span{background:var(--green)} .bar.b > span{background:var(--blue)} .bar.a > span{background:var(--amber)}
+  .bars{margin:14px 0 4px}
+  .bline{display:grid;grid-template-columns:210px 1fr 92px;gap:12px;align-items:center;font-size:13px;margin:9px 0}
+  .bline .lbl{color:#c3ccdb} .bline .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+  .opt .h{font-weight:900;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+  .opt ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#c3ccdb}
+  .opt.rec{border-color:rgba(228,6,19,.55);box-shadow:0 0 0 1px rgba(228,6,19,.25) inset}
+  pre.diff{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;
+    font-size:12.5px;line-height:1.5;color:#cbd5e1;margin:12px 0 0}
+  pre.diff .del{color:#f87171} pre.diff .add{color:#86efac} pre.diff .mu{color:#64748b}
+  footer{color:var(--dim);font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:640px){.bline{grid-template-columns:150px 1fr 74px}h1{font-size:23px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">PPA Project Performance Auditor · v2.0 · barrida automática</div>
+    <h1>PPA Audit Report — Hubie Madre</h1>
+    <div class="sub">Auditoría de rendimiento, código, datos y seguridad del panel administrativo multitenant. Alcance real: <code>/madre/app.html</code> (shell de 80 líneas), <code>assets/admin-console.js</code>, hojas CSS de la consola, <code>assets/catalog.json</code> y el build en <code>worker/public/</code>.</div>
+    <div class="meta">
+      <span><b>Fecha/hora:</b> 31/12/2026 03:20 CST</span>
+      <span><b>Proyecto:</b> Hubie Madre · Control Center</span>
+      <span><b>Versión:</b> build 2026-12-30 · catálogo v3</span>
+      <span><b>Rama:</b> <code>main</code> @ <code>48380fa</code></span>
+      <span><b>Alcance:</b> 973 archivos · 125,803 líneas · 8.40 MB</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n ok">555/555</div><div class="l">tests automatizados pass (21,4 s)</div></div>
+    <div class="kpi"><div class="n ok">180/180</div><div class="l">JSON válidos · 0 claves duplicadas</div></div>
+    <div class="kpi"><div class="n ok">398/398</div><div class="l">JS/MJS con sintaxis válida</div></div>
+    <div class="kpi"><div class="n ok">613/613</div><div class="l">comprobaciones estáticas OK</div></div>
+    <div class="kpi"><div class="n ok">19/19</div><div class="l">entradas de precache del SW presentes</div></div>
+    <div class="kpi"><div class="n ok">0</div><div class="l">pares de build desalineados (assets vs worker/public)</div></div>
+  </div>
+
+  <h2><span class="em">🔍</span> Problemas encontrados <span class="tag fix">1 corregido</span><span class="tag hold">0 abiertos en producto</span></h2>
+  <p class="note">Un solo hallazgo real, en la suite de pruebas y no en el producto. Dos comprobaciones adicionales se descartaron por falsos positivos del propio escaneo.</p>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟡</span><div>
+      <div class="t">Test C007 no determinista el día 31 <span class="tag fix">corregido</span></div>
+      <div class="d"><code>tests/commerce-demo.test.mjs</code> calculaba el mes anterior con <code>setUTCMonth(getUTCMonth()-1)</code> desde <b>día 31</b>. Noviembre no tiene 31 días, así que la fecha se normalizaba a <b>1 de diciembre</b>: <code>prevMonth</code> quedaba igual a <code>month</code>. El tercer gasto (“Renta anterior”) caía dentro del rango y el filtro por fechas devolvía 3 en vez de 2.<br><br>
+      <b>Impacto:</b> la suite fallaba cada mes en su último día (31/12/2026 lo reprodujo). <b>No afecta al producto:</b> el filtro de gastos por rango es correcto y los tres meses de la serie se calculan con <code>setUTCDate(1)</code> antes de restar meses (<code>platform/operations-reports.mjs</code> y <code>assets/demo-backend.js</code>).</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">⚪</span><div>
+      <div class="t">Falsos positivos del escaneo de variables CSS <span class="tag hold">descartado · no tocado</span></div>
+      <div class="d">El primer barrido reportó <code>--ghost</code> y <code>--primary</code> como no usadas en <code>assets/styles.css</code>. Verificación: <b>no existen como propiedades</b>; las coincidencias eran las clases <code>.btn--ghost</code> y <code>.btn--primary</code>. No se eliminó nada. <code>--pink</code> sí es un token real y está garantizado por <code>tests/visual-modern-upgrade.test.mjs</code>.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟢</span><div>
+      <div class="t">Sin problemas en el producto <span class="tag info">verificado</span></div>
+      <div class="d">0 errores de sintaxis en 398 archivos JS/MJS · 0 JSON inválidos o con claves duplicadas entre 180 · 16/16 referencias locales de <code>madre/app.html</code> resolubles (la excepción <code>/api/auth/google/start</code> es un endpoint, no un archivo) · 19/19 entradas de precache del service worker existen en <code>worker/public</code> · 0 drift entre <code>assets/</code> y <code>worker/public/assets</code>, y entre <code>madre/</code> y <code>worker/public/madre</code> · <code>admin-console.js</code>: 33 funciones, 0 sin usar.</div>
+    </div></div>
+  </div>
+
+  <h2><span class="em">🔧</span> Optimizaciones realizadas <span class="tag fix">2 aplicadas</span><span class="tag hold">0 en producto</span></h2>
+
+  <div class="card">
+    <div class="row"><span class="ico">🟢</span><div>
+      <div class="t">Cálculo del mes anterior reescrito para ser estable <span class="tag fix">aplicado · commit 48380fa</span></div>
+      <div class="d">Se sustituye la aritmética de meses por una construcción directa: <code>new Date(Date.UTC(año, mes-1, 1))</code>. El <code>assert</code> sigue exigiendo lo mismo (2 gastos filtrados, 970.000 cents), así que no se debilitó ninguna aserción: se corrigió la fecha de entrada.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">🔧</span><div>
+      <div class="t">Barrida PPA reproducible <code>scripts/qa_ppa_311230.py</code> <span class="tag fix">aplicado</span></div>
+      <div class="d">Script que reutiliza las cinco comprobaciones (JSON con claves duplicadas, sintaxis JS, referencias locales de Madre, precache del SW y drift de build) y sale con código distinto de 0 si algo falla. 613 comprobaciones, 0 fallos. Permite que la próxima barrida no dependa de análisis manual.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">⚪</span><div>
+      <div class="t">Cambios en producto: 0 <span class="tag hold">intencionado</span></div>
+      <div class="d">No se modificó CSS, JS ni HTML de la app en esta pasada: no había hallazgos accionables y el riesgo de tocar 555 tests verdes sin motivo supera el beneficio. Los dos candidatos iniciales (variables CSS muertas) resultaron ser falsos positivos.</div>
+    </div></div>
+  </div>
+
+  <h2><span class="em">📊</span> Comparación de código (antes / después)</h2>
+  <table>
+    <thead><tr><th>Archivo</th><th>Antes</th><th>Después</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><td><code>tests/commerce-demo.test.mjs</code></td><td class="n">setUTCMonth(getUTCMonth()-1)</td><td class="n">Date.UTC(año, mes-1, 1)</td><td class="n">Día 31 normalizaba el mes a diciembre</td></tr>
+      <tr><td><code>scripts/qa_ppa_311230.py</code></td><td class="n">no existía</td><td class="n">613 comprobaciones</td><td class="n">Barrida reproducible</td></tr>
+      <tr><td>Producto (CSS/JS/HTML)</td><td class="n">—</td><td class="n">sin cambios</td><td class="n">Sin hallazgos accionables</td></tr>
+    </tbody>
+  </table>
+  <pre class="diff"><span class="mu">--- a/tests/commerce-demo.test.mjs</span>
+<span class="mu">+++ b/tests/commerce-demo.test.mjs</span>
+<span class="del">-const prevMonth=(()=>{const d=new Date();d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7);})();</span>
+<span class="add">+const prevMonth=(()=>{const d=new Date(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth()-1,1));return d.toISOString().slice(0,7);})();</span>
+<span class="mu">-  assert.equal(filtered.expenses.length,2);</span>
+<span class="mu">+  assert.equal(filtered.expenses.length,2);  // sin cambios: la aserción se mantiene</span></pre>
+
+  <h2><span class="em">📈</span> Métricas de mejora</h2>
+  <table>
+    <thead><tr><th>Dimensión</th><th>Antes (31/12)</th><th>Después</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Tests automatizados</td><td class="n">554 pass · 1 fail</td><td class="n">555/555 pass</td><td class="ok">✔ arreglado</td></tr>
+      <tr><td>Comprobaciones estáticas</td><td class="n">0/613 (sin herramienta)</td><td class="n">613/613</td><td class="ok">✔ cobertura</td></tr>
+      <tr><td>JSON válidos / claves duplicadas</td><td class="n">180/180 · 0</td><td class="n">180/180 · 0</td><td class="ok">✔ estable</td></tr>
+      <tr><td>Sintaxis JS/MJS</td><td class="n">398/398</td><td class="n">398/398</td><td class="ok">✔ estable</td></tr>
+      <tr><td>Precache service worker</td><td class="n">19/19</td><td class="n">19/19</td><td class="ok">✔ estable</td></tr>
+      <tr><td>Drift de build (assets vs worker/public)</td><td class="n">0</td><td class="n">0</td><td class="ok">✔ estable</td></tr>
+      <tr><td>Tamaño del producto</td><td class="n">8.40 MB · 125,803 líneas</td><td class="n">sin cambio</td><td class="blue">=</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bars">
+    <div class="bline"><span class="lbl">Tests pass</span><span class="bar g"><span style="width:100%"></span></span><span class="val">100% · 555/555</span></div>
+    <div class="bline"><span class="lbl">JSON válidos</span><span class="bar g"><span style="width:100%"></span></span><span class="val">100% · 180/180</span></div>
+    <div class="bline"><span class="lbl">Sintaxis JS</span><span class="bar g"><span style="width:100%"></span></span><span class="val">100% · 398/398</span></div>
+    <div class="bline"><span class="lbl">Comprobaciones estáticas</span><span class="bar b"><span style="width:100%"></span></span><span class="val">100% · 613/613</span></div>
+    <div class="bline"><span class="lbl">Precache SW</span><span class="bar b"><span style="width:100%"></span></span><span class="val">100% · 19/19</span></div>
+    <div class="bline"><span class="lbl">Build sincronizado</span><span class="bar b"><span style="width:100%"></span></span><span class="val">100% · 0 drift</span></div>
+    <div class="bline"><span class="lbl">Fallos abiertos</span><span class="bar a"><span style="width:0%"></span></span><span class="val">0</span></div>
+  </div>
+
+  <h3>Archivos clave auditados</h3>
+  <table>
+    <thead><tr><th>Archivo</th><th>Tamaño</th><th>Líneas</th><th>Última modificación</th></tr></thead>
+    <tbody>
+      <tr><td><code>madre/app.html</code></td><td class="n">23,246 B</td><td class="n">80</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/admin-console.js</code></td><td class="n">41,060 B</td><td class="n">675</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/app-console.js</code></td><td class="n">31,683 B</td><td class="n">495</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/styles.css</code></td><td class="n">38,186 B</td><td class="n">499</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/pwa-navigation.css</code></td><td class="n">42,308 B</td><td class="n">672</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/pwa-console.css</code></td><td class="n">10,131 B</td><td class="n">39</td><td>28/12 22:49</td></tr>
+      <tr><td><code>assets/catalog.json</code></td><td class="n">11,491 B</td><td class="n">441</td><td>16/12 11:24</td></tr>
+      <tr><td><code>assets/demo-backend.js</code></td><td class="n">289,438 B</td><td class="n">4.015</td><td>28/12 22:49</td></tr>
+      <tr><td><code>madre/sw.js</code></td><td class="n">1,806 B</td><td class="n">23</td><td>27/12 04:54</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="em">🌳</span> Opciones de despliegue</h2>
+  <div class="opts">
+    <div class="opt rec"><div class="h">A) Rama secundaria <span class="tag info">recomendado</span></div>
+      <ul><li><code>feature/ppa-2026-12-31</code> con el fix del test y el script QA.</li>
+      <li>PR con diff mínimo (1 línea de test + 1 script).</li>
+      <li>Julio revisa y mergea; el resto de <code>main</code> queda intacto.</li></ul></div>
+    <div class="opt"><div class="h">B) Sobrescribir directamente <span class="tag fix">ya aplicado</span></div>
+      <ul><li>Commit <code>48380fa</code> ya está en <code>main</code>.</li>
+      <li>Cambio acotado y reversible con <code>git revert</code>.</li>
+      <li>No requiere rama ni PR.</li></ul></div>
+    <div class="opt"><div class="h">C) Solo reporte <span class="tag hold">no aplica</span></div>
+      <ul><li>No se ejecutó ningún cambio.</li>
+      <li>El hallazgo seguiría fallando en el próximo mes.</li></ul></div>
+    <div class="opt"><div class="h">D) Ejecutar parcialmente <span class="tag hold">no aplica</span></div>
+      <ul><li>Solo el test sin el script QA, o viceversa.</li>
+      <li>Perdería la barrida reproducible sin ganar nada.</li></ul></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">✅</span><div>
+      <div class="t">Recomendación</div>
+      <div class="d">Mantener <code>48380fa</code> en <code>main</code> (el fix es una línea y el script QA reutilizable) y programar la barrida con <code>python3 scripts/qa_ppa_311230.py</code> seguida de <code>node --test tests/*.test.mjs</code>. Próxima revisión: 01/01/2027. Si se quiere rama propia, crear <code>feature/ppa-2026-12-31</code> y mover el commit; el diff no cambia.</div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="ico">⚫</span><div>
+      <div class="t">Límites de esta barrida</div>
+      <div class="d">Análisis local y estático más la suite automatizada. No se usó credenciales ni se tocó producción. No se midieron métricas de campo (LCP/CLS) ni se ejecutó una pasada de axe en este ciclo; la suite incluye tests de UI y regresión visual. Los 555 tests usan store falsa y no reemplazan un E2E con pagos reales.</div>
+    </div></div>
+  </div>
+
+  <footer>
+    PPA v2.0 · barrida automática · 31/12/2026 03:20 CST · commit <code>48380fa</code><br>
+    Métricas obtenidas de ejecución real en <code>C:\Users\julii\hubie</code>: <code>node --test tests/*.test.mjs</code> (555/555, 21,4 s) y <code>python3 scripts/qa_ppa_311230.py</code> (613/613, 0 fallos).
+  </footer>
+
+</div>
+</body>
+</html>
