@@ -1,138 +1,1830 @@
 {
-  "summary": {
-    "total_files": 981,
-    "total_bytes": 8488931,
-    "total_lines": 135898,
-    "by_ext": {
-      ".mjs": 284,
-      ".json": 185,
-      ".js": 113,
-      ".py": 102,
-      ".html": 101,
-      ".md": 85,
-      ".sql": 37,
-      ".svg": 32,
-      ".css": 18,
-      ".png": 6,
-      ".webmanifest": 4,
-      "(sin ext)": 3,
-      ".yml": 3,
-      ".txt": 2,
-      ".xml": 2
-    },
-    "top_dirs": [
-      [
-        ".\\data\\backup",
-        166
-      ],
-      [
-        ".\\scripts",
-        145
-      ],
-      [
-        ".\\tests",
-        144
-      ],
-      [
-        ".\\platform",
-        93
-      ],
-      [
-        ".\\assets",
-        84
-      ],
-      [
-        ".\\worker\\public\\assets",
-        84
-      ],
-      [
-        ".\\presentaciones",
-        59
-      ],
-      [
-        ".",
-        36
-      ],
-      [
-        ".\\turso\\migrations",
-        36
-      ],
-      [
-        ".\\worker\\public",
-        19
-      ]
-    ],
-    "json": {
-      "total": 185,
-      "invalid": 0,
-      "errors": []
-    },
-    "js": {
-      "files": 397,
-      "syntax_errors": 0,
-      "errors": []
-    },
-    "html": {
-      "files": 101,
-      "issues": 0,
-      "details": []
-    },
-    "css": {
-      "files": 18,
-      "selectors": 4496,
-      "dead_candidates": 72,
-      "unused_vars": [
-        "--ghost",
-        "--pink",
-        "--primary"
-      ],
-      "important": 132,
-      "note": "candidatos; no se eliminan por clases dinámicas"
-    },
-    "unused_functions_main": {
-      "assets/admin-console.js": [],
-      "assets/app-console.js": []
-    },
-    "precache": {
-      "app/sw.js": {
-        "entries": 25,
-        "missing": []
-      },
-      "madre/sw.js": {
-        "entries": 18,
-        "missing": []
-      }
-    },
-    "drift": [],
-    "metrics": {
-      "inline_handlers": 0,
-      "inner_html_assignments": 42,
-      "console_log_assets": 0,
-      "todo_assets": 0,
-      "images_over_150kb": [
-        {
-          "file": ".\\assets\\hubie-logo-official.png",
-          "bytes": 156661
-        },
-        {
-          "file": ".\\worker\\public\\assets\\hubie-logo-official.png",
-          "bytes": 156661
-        }
-      ]
-    }
+  "generated": "2026-12-31",
+  "root": "C:\\Users\\julii\\hubie",
+  "counts": {
+    "files": 863,
+    "html": 101,
+    "css": 18,
+    "js": 398,
+    "json": 109
   },
-  "html_issues": [],
-  "js_errors": [],
-  "json_errors": [],
-  "drift": [],
-  "precache": {
-    "app/sw.js": {
-      "entries": 25,
-      "missing": []
+  "bytes_total": 7876529,
+  "html": {
+    "checked": 101,
+    "dup_ids": [],
+    "unclosed": [],
+    "img_no_alt": [],
+    "controls_no_name": [
+      {
+        "file": "admin.html",
+        "bytes": 1603,
+        "lines": 12,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 1,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "app/index.html",
+        "bytes": 15248,
+        "lines": 37,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 23,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": true
+      },
+      {
+        "file": "auth/configuracion.html",
+        "bytes": 1243,
+        "lines": 2,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 2,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "contacto.html",
+        "bytes": 24355,
+        "lines": 133,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 17,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "cotizacion.html",
+        "bytes": 5987,
+        "lines": 100,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 2,
+        "inline_handlers": 0,
+        "has_lang": false,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "encuesta/index.html",
+        "bytes": 1354,
+        "lines": 16,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 1,
+        "inline_handlers": 0,
+        "has_lang": false,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "gestion-recursos-saltillo.html",
+        "bytes": 19906,
+        "lines": 138,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 22,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "ia-para-empresas.html",
+        "bytes": 21379,
+        "lines": 134,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 22,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 37099,
+        "lines": 215,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 45,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "invitacion.html",
+        "bytes": 1803,
+        "lines": 23,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 3,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "madre/app.html",
+        "bytes": 23167,
+        "lines": 80,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 42,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": true
+      },
+      {
+        "file": "marca.html",
+        "bytes": 22373,
+        "lines": 349,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 12,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "odoo-multitenant.html",
+        "bytes": 21040,
+        "lines": 141,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 23,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "odoo-saltillo.html",
+        "bytes": 19125,
+        "lines": 140,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 19,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "precios.html",
+        "bytes": 3365,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 4,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "productos.html",
+        "bytes": 29276,
+        "lines": 122,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 31,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "servicios.html",
+        "bytes": 7562,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 10,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "shop.html",
+        "bytes": 6245,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 8,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "suite.html",
+        "bytes": 10294,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 14,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "tools.html",
+        "bytes": 5393,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 6,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/admin.html",
+        "bytes": 1603,
+        "lines": 12,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 1,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/app/index.html",
+        "bytes": 15248,
+        "lines": 37,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 23,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": true
+      },
+      {
+        "file": "worker/public/auth/configuracion.html",
+        "bytes": 1243,
+        "lines": 2,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 2,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/contacto.html",
+        "bytes": 24355,
+        "lines": 133,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 17,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/cotizacion.html",
+        "bytes": 5987,
+        "lines": 100,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 2,
+        "inline_handlers": 0,
+        "has_lang": false,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/encuesta/index.html",
+        "bytes": 1354,
+        "lines": 16,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 1,
+        "inline_handlers": 0,
+        "has_lang": false,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/gestion-recursos-saltillo.html",
+        "bytes": 19906,
+        "lines": 138,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 22,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/ia-para-empresas.html",
+        "bytes": 21379,
+        "lines": 134,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 22,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/index.html",
+        "bytes": 37099,
+        "lines": 215,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 45,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/invitacion.html",
+        "bytes": 1803,
+        "lines": 23,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 3,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/madre/app.html",
+        "bytes": 23167,
+        "lines": 80,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 42,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": true
+      },
+      {
+        "file": "worker/public/marca.html",
+        "bytes": 22373,
+        "lines": 349,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 12,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/odoo-multitenant.html",
+        "bytes": 21040,
+        "lines": 141,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 23,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/odoo-saltillo.html",
+        "bytes": 19125,
+        "lines": 140,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 19,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/precios.html",
+        "bytes": 3365,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 4,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/productos.html",
+        "bytes": 29276,
+        "lines": 122,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 31,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/servicios.html",
+        "bytes": 7562,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 10,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/shop.html",
+        "bytes": 6245,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 8,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/suite.html",
+        "bytes": 10294,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 14,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      },
+      {
+        "file": "worker/public/tools.html",
+        "bytes": 5393,
+        "lines": 1,
+        "dup_ids": [],
+        "dup_count": 0,
+        "unclosed_tags": [],
+        "unclosed_count": 0,
+        "img_no_alt": 0,
+        "controls_no_name": 6,
+        "inline_handlers": 0,
+        "has_lang": true,
+        "has_title": true,
+        "has_viewport": true,
+        "has_skip_link": false
+      }
+    ],
+    "inline_handlers": [],
+    "no_lang": [
+      "cotizacion.html",
+      "encuesta/index.html",
+      "worker/public/cotizacion.html",
+      "worker/public/encuesta/index.html"
+    ],
+    "no_title": [],
+    "no_viewport": [],
+    "no_skip": [
+      "admin.html",
+      "auth/configuracion.html",
+      "contacto.html",
+      "cotizacion.html",
+      "encuesta/index.html",
+      "gestion-recursos-saltillo.html",
+      "ia-para-empresas.html",
+      "index.html",
+      "invitacion.html",
+      "marca.html",
+      "odoo-multitenant.html",
+      "odoo-saltillo.html",
+      "portal.html",
+      "precios.html",
+      "presentaciones/2026-12-16_1455_madre.html",
+      "presentaciones/2026-12-16_1935_catalogo.html",
+      "presentaciones/2026-12-16_2350_madre.html",
+      "presentaciones/2026-12-17_0355_madre.html",
+      "presentaciones/2026-12-18_0632_madre.html",
+      "presentaciones/2026-12-18_1950_madre.html",
+      "presentaciones/2026-12-18_2355_madre.html",
+      "presentaciones/2026-12-19_0415_madre.html",
+      "presentaciones/2026-12-19_1245_madre.html",
+      "presentaciones/2026-12-19_1428_madre.html",
+      "presentaciones/2026-12-19_2115_hubie-app.html",
+      "presentaciones/2026-12-19_2255_madre.html",
+      "presentaciones/2026-12-20_1145_madre.html",
+      "presentaciones/2026-12-20_1402_madre.html",
+      "presentaciones/2026-12-20_1555_madre.html",
+      "presentaciones/2026-12-21_0011_madre.html",
+      "presentaciones/2026-12-21_0417_madre.html",
+      "presentaciones/2026-12-21_0830_madre.html",
+      "presentaciones/2026-12-21_1050_madre.html",
+      "presentaciones/2026-12-21_1230_madre.html",
+      "presentaciones/2026-12-21_2120_madre.html",
+      "presentaciones/2026-12-21_2131_madre.html",
+      "presentaciones/2026-12-22_0315_madre.html",
+      "presentaciones/2026-12-22_1207_madre.html",
+      "presentaciones/2026-12-23_1755_madre.html",
+      "presentaciones/2026-12-23_2158_madre.html",
+      "presentaciones/2026-12-24_0215_madre.html",
+      "presentaciones/2026-12-24_0627_madre.html",
+      "presentaciones/2026-12-24_1035_madre.html",
+      "presentaciones/2026-12-24_1447_madre.html",
+      "presentaciones/2026-12-24_1855_madre.html",
+      "presentaciones/2026-12-24_2311_madre.html",
+      "presentaciones/2026-12-25_0319_madre.html",
+      "presentaciones/2026-12-25_0724_madre.html",
+      "presentaciones/2026-12-25_1132_hubie-app.html",
+      "presentaciones/2026-12-25_1545_madre.html",
+      "presentaciones/2026-12-25_1950_madre.html",
+      "presentaciones/2026-12-25_2359_madre.html",
+      "presentaciones/2026-12-26_1631_madre.html",
+      "presentaciones/2026-12-26_2040_madre.html",
+      "presentaciones/2026-12-27_0046_app.html",
+      "presentaciones/2026-12-27_0456_madre.html",
+      "presentaciones/2026-12-27_0905_hubie-app.html",
+      "presentaciones/2026-12-28_1915_madre.html",
+      "presentaciones/2026-12-29_0415_madre.html",
+      "presentaciones/2026-12-29_0836_madre.html",
+      "presentaciones/2026-12-29_1250_madre.html",
+      "presentaciones/2026-12-29_1708_madre.html",
+      "presentaciones/2026-12-29_2125_madre.html",
+      "presentaciones/2026-12-30_0135_madre.html",
+      "presentaciones/2026-12-30_0544_madre.html",
+      "presentaciones/2026-12-30_0955_madre.html",
+      "presentaciones/2026-12-31_0320_madre.html",
+      "presentaciones/2026-12-31_0745_app.html",
+      "productos.html",
+      "servicios.html",
+      "shop.html",
+      "suite.html",
+      "tools.html",
+      "worker/public/admin.html",
+      "worker/public/auth/configuracion.html",
+      "worker/public/contacto.html",
+      "worker/public/cotizacion.html",
+      "worker/public/encuesta/index.html",
+      "worker/public/gestion-recursos-saltillo.html",
+      "worker/public/ia-para-empresas.html",
+      "worker/public/index.html",
+      "worker/public/invitacion.html",
+      "worker/public/marca.html",
+      "worker/public/odoo-multitenant.html",
+      "worker/public/odoo-saltillo.html",
+      "worker/public/portal.html",
+      "worker/public/precios.html",
+      "worker/public/productos.html",
+      "worker/public/servicios.html",
+      "worker/public/shop.html",
+      "worker/public/suite.html",
+      "worker/public/tools.html"
+    ]
+  },
+  "css": {
+    "files": 18,
+    "bytes": 372474,
+    "rules": 3742,
+    "important_total": 132,
+    "dup_vars": [
+      {
+        "file": "assets/compact.css",
+        "bytes": 28344,
+        "rules": 292,
+        "selectors": 292,
+        "important": 9,
+        "dup_vars": 1,
+        "dup_vars_sample": [
+          "--sector-color"
+        ]
+      },
+      {
+        "file": "assets/pwa-navigation.css",
+        "bytes": 41636,
+        "rules": 395,
+        "selectors": 395,
+        "important": 10,
+        "dup_vars": 6,
+        "dup_vars_sample": [
+          "--nav-hover",
+          "--nav-open",
+          "--nav-line",
+          "--nav-chip",
+          "--nav-divider",
+          "--dashboard-scene"
+        ]
+      },
+      {
+        "file": "assets/pwa-refined.css",
+        "bytes": 27464,
+        "rules": 229,
+        "selectors": 229,
+        "important": 8,
+        "dup_vars": 4,
+        "dup_vars_sample": [
+          "--dashboard-scene",
+          "--sidebar-scene",
+          "--sidebar-ink",
+          "--bg-card"
+        ]
+      },
+      {
+        "file": "assets/styles.css",
+        "bytes": 37687,
+        "rules": 395,
+        "selectors": 395,
+        "important": 6,
+        "dup_vars": 19,
+        "dup_vars_sample": [
+          "--grad-primary",
+          "--font-sans",
+          "--primary",
+          "--ghost",
+          "--ink",
+          "--ink-soft",
+          "--ink-faint",
+          "--bg-soft",
+          "--purple",
+          "--purple-deep",
+          "--blue",
+          "--green"
+        ]
+      },
+      {
+        "file": "worker/public/assets/compact.css",
+        "bytes": 28344,
+        "rules": 292,
+        "selectors": 292,
+        "important": 9,
+        "dup_vars": 1,
+        "dup_vars_sample": [
+          "--sector-color"
+        ]
+      },
+      {
+        "file": "worker/public/assets/pwa-navigation.css",
+        "bytes": 41636,
+        "rules": 395,
+        "selectors": 395,
+        "important": 10,
+        "dup_vars": 6,
+        "dup_vars_sample": [
+          "--nav-hover",
+          "--nav-open",
+          "--nav-line",
+          "--nav-chip",
+          "--nav-divider",
+          "--dashboard-scene"
+        ]
+      },
+      {
+        "file": "worker/public/assets/pwa-refined.css",
+        "bytes": 27464,
+        "rules": 229,
+        "selectors": 229,
+        "important": 8,
+        "dup_vars": 4,
+        "dup_vars_sample": [
+          "--dashboard-scene",
+          "--sidebar-scene",
+          "--sidebar-ink",
+          "--bg-card"
+        ]
+      },
+      {
+        "file": "worker/public/assets/styles.css",
+        "bytes": 37687,
+        "rules": 395,
+        "selectors": 395,
+        "important": 6,
+        "dup_vars": 19,
+        "dup_vars_sample": [
+          "--grad-primary",
+          "--font-sans",
+          "--primary",
+          "--ghost",
+          "--ink",
+          "--ink-soft",
+          "--ink-faint",
+          "--bg-soft",
+          "--purple",
+          "--purple-deep",
+          "--blue",
+          "--green"
+        ]
+      }
+    ]
+  },
+  "js": {
+    "files": 398,
+    "bytes": 3779746,
+    "funcs": 3149,
+    "console_log": 166,
+    "todo": 0,
+    "dom_ready": 2
+  },
+  "json": {
+    "files": 109,
+    "valid": 109,
+    "invalid": [],
+    "dup_keys": [],
+    "dup_ids": []
+  },
+  "duplicates_content": [
+    {
+      "sha1": "00c7c81d2514bae68ecd6156c5f207e170b0a4dd",
+      "files": [
+        "admin.html",
+        "worker/public/admin.html"
+      ],
+      "n": 2
     },
-    "madre/sw.js": {
-      "entries": 18,
-      "missing": []
+    {
+      "sha1": "324946846e2b940fa0f99f99b10915b13f655fa8",
+      "files": [
+        "app/index.html",
+        "worker/public/app/index.html"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "c1101af5dbbdaba921fef8b599d0b1e2dfb787f8",
+      "files": [
+        "app/sw.js",
+        "worker/public/app/sw.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "3c4d665fe03378c9a259a1f246b52f4f409f00e1",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "8b1e95249005cfb82fd1c5446aa12cdb81030595",
+      "files": [
+        "assets/ambient-motion.js",
+        "worker/public/assets/ambient-motion.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "ffeea5bfedf96503f913e52431aa067b596efb45",
+      "files": [
+        "assets/app-console.js",
+        "worker/public/assets/app-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "f35c0973166794777188866013b4d181fa910cab",
+      "files": [
+        "assets/app-records.js",
+        "worker/public/assets/app-records.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "c6a83e3f62ab3ae2fa09b8185ec0da8fe5747f6e",
+      "files": [
+        "assets/app-workflows.js",
+        "worker/public/assets/app-workflows.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "7d486c63283a50176e3b2bace026b637d03e75ec",
+      "files": [
+        "assets/appearance-ui.js",
+        "worker/public/assets/appearance-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "e14d4b99e572a266c20139ee6686433cb275e4a1",
+      "files": [
+        "assets/attachments-ui.js",
+        "worker/public/assets/attachments-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "5e08b49cc8dc2c29d91a02b000ca54b768050302",
+      "files": [
+        "assets/audit-ui.js",
+        "worker/public/assets/audit-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "345632c72c6db6337604a88a9f953c19bfb58f65",
+      "files": [
+        "assets/catalog-ui.js",
+        "worker/public/assets/catalog-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "41467d6b8963929133260d521e7d25a73353de40",
+      "files": [
+        "assets/catalog.json",
+        "data/backup/2026-12-16_catalog.json",
+        "data/backup/2026-12-17_catalog.json",
+        "data/backup/2026-12-18_catalog.json",
+        "data/backup/2026-12-19_catalog.json",
+        "data/backup/2026-12-20_catalog.json",
+        "data/backup/2026-12-21_catalog.json",
+        "data/backup/2026-12-22_catalog.json",
+        "data/backup/2026-12-23_catalog.json",
+        "data/backup/2026-12-24_catalog.json",
+        "data/backup/2026-12-31/catalog-worker.json",
+        "data/backup/2026-12-31/catalog.json",
+        "data/backup/2026-12-31_catalog.json",
+        "worker/public/assets/catalog.json"
+      ],
+      "n": 14
+    },
+    {
+      "sha1": "f7ffe61562c58b70c57f4acdbdeee9b7681080d5",
+      "files": [
+        "assets/commissions-p2.js",
+        "worker/public/assets/commissions-p2.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "1ba52d945a4e5a52e784fa08cefffe006c99f807",
+      "files": [
+        "assets/compact.css",
+        "worker/public/assets/compact.css"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "e47f00c3e008a5b892c9d9e8917c2c5eb62e4dd2",
+      "files": [
+        "assets/demo-backend.js",
+        "worker/public/assets/demo-backend.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "a6d4830a8aa10d78df9400a92e2c713c529f448f",
+      "files": [
+        "assets/experience.css",
+        "worker/public/assets/experience.css"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "6bf0577ace01f3922b049707b8452def74c29d15",
+      "files": [
+        "assets/import-ui.js",
+        "worker/public/assets/import-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "93aeb3c204794f4c8d4b647c24a8b3520a0880a8",
+      "files": [
+        "assets/invitation-accept.js",
+        "worker/public/assets/invitation-accept.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "408ce109971f1ff809773d8797e05ff76aaf6e05",
+      "files": [
+        "assets/invitations-ui.js",
+        "worker/public/assets/invitations-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "6b447d2f03e30ac56e888e3a1419e9dc78072496",
+      "files": [
+        "assets/kanban-p2.js",
+        "worker/public/assets/kanban-p2.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "72f6b6f45772d79cc4b744fcc57c9e8faf9a0b8f",
+      "files": [
+        "assets/lots-p2.js",
+        "worker/public/assets/lots-p2.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "ddcb5fefd8817191ee9d3e908297dbfe3e324d15",
+      "files": [
+        "assets/loyalty-p2.js",
+        "worker/public/assets/loyalty-p2.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "7b309012d613126d2a0448784cc1b230fea85df9",
+      "files": [
+        "assets/media-ui.js",
+        "worker/public/assets/media-ui.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "d80e641887c87e066b53ba2cef324ad976afd687",
+      "files": [
+        "assets/navigation.css",
+        "worker/public/assets/navigation.css"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "d4a17da1baef8ed049c6be3f2d72c9cdcc18c4c9",
+      "files": [
+        "assets/navigation.js",
+        "worker/public/assets/navigation.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "d72e2dca9563499523bd0b76364f2f2a3ca49dd0",
+      "files": [
+        "assets/notifications.js",
+        "worker/public/assets/notifications.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "b183b0014df4fbeb74001db34db6e32be5b9b533",
+      "files": [
+        "assets/onboarding.js",
+        "worker/public/assets/onboarding.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "fb63baa50cb1ec30cc65cc4387ca9b90741c7646",
+      "files": [
+        "assets/operational-accounting.js",
+        "worker/public/assets/operational-accounting.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "b6c66914e43757f47ab06682b5162a878ac94f61",
+      "files": [
+        "assets/operational-agenda.js",
+        "worker/public/assets/operational-agenda.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "788e61bab59639024f847beadc0f186f894197cf",
+      "files": [
+        "assets/operational-attendance.js",
+        "worker/public/assets/operational-attendance.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "a4ddbf84258453ef3f351fec898ad24b93c282d7",
+      "files": [
+        "assets/operational-cases.js",
+        "worker/public/assets/operational-cases.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "736f57bf34936bc6cdd50265b6e4a697ebdf7855",
+      "files": [
+        "assets/operational-checklists.js",
+        "worker/public/assets/operational-checklists.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "ee535d1598020f8f7beeb561c884b681f1c6348f",
+      "files": [
+        "assets/operational-clients.js",
+        "worker/public/assets/operational-clients.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "74a2db67e7ae33b632e60f020fb2b4eb5497fbf3",
+      "files": [
+        "assets/operational-commerce.js",
+        "worker/public/assets/operational-commerce.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "89b2892176d8ce1bffbfba54819b9f57f880bc20",
+      "files": [
+        "assets/operational-crm.js",
+        "worker/public/assets/operational-crm.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "adc13aa4ae5699e6e3a855b6ffcbb40e793ce21f",
+      "files": [
+        "assets/operational-dashboard.js",
+        "worker/public/assets/operational-dashboard.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "3bdb8f7c814a2fb93103af32132efa69f0b72b8b",
+      "files": [
+        "assets/operational-employees.js",
+        "worker/public/assets/operational-employees.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "0af822c7999de027042f1f0d8fff8f55e78874fe",
+      "files": [
+        "assets/operational-forms.js",
+        "worker/public/assets/operational-forms.js"
+      ],
+      "n": 2
+    },
+    {
+      "sha1": "6ab08c02db6b3debf6d7ae485a1e8b202ef16fff",
+      "files": [
+        "assets/operational-helpdesk.js",
+        "worker/public/assets/operational-helpdesk.js"
+      ],
+      "n": 2
     }
-  }
+  ],
+  "duplicate_functions": [
+    {
+      "name": "rows",
+      "files": [
+        "admin.mjs",
+        "platform/accounting-store.mjs",
+        "platform/appearance-store.mjs",
+        "platform/attendance-store.mjs",
+        "platform/billing-store.mjs",
+        "platform/case-access-p0.mjs",
+        "platform/client-relations-p0.mjs",
+        "platform/client-summary.mjs",
+        "platform/dashboard.mjs",
+        "platform/deal-work-p0.mjs",
+        "platform/employees-store.mjs",
+        "platform/helpdesk-store.mjs",
+        "platform/implicit-relations.mjs",
+        "platform/import-store.mjs",
+        "platform/marketing-store.mjs",
+        "platform/media-store.mjs",
+        "platform/member-tools-p0.mjs",
+        "platform/notifications.mjs",
+        "platform/onboarding-store.mjs",
+        "platform/operations-cases.mjs",
+        "platform/operations-cashbox.mjs",
+        "platform/operations-catalog.mjs",
+        "platform/operations-checklists.mjs",
+        "platform/operations-clients.mjs",
+        "platform/operations-commissions.mjs",
+        "platform/operations-expenses.mjs",
+        "platform/operations-forms.mjs",
+        "platform/operations-inventory.mjs",
+        "platform/operations-invoices.mjs",
+        "platform/operations-kanban.mjs",
+        "platform/operations-lots.mjs",
+        "platform/operations-loyalty.mjs",
+        "platform/operations-payables.mjs",
+        "platform/operations-payments.mjs",
+        "platform/operations-portal.mjs",
+        "platform/operations-purchases.mjs",
+        "platform/operations-quotes.mjs",
+        "platform/operations-receivables.mjs",
+        "platform/operations-reports.mjs",
+        "platform/operations-scanner.mjs",
+        "platform/operations-signatures.mjs",
+        "platform/operations-suppliers.mjs",
+        "platform/operations-tasks.mjs",
+        "platform/operations-warehouses.mjs",
+        "platform/payroll-store.mjs",
+        "platform/pos-store.mjs",
+        "platform/projects-store.mjs",
+        "platform/sales-orders-store.mjs",
+        "platform/satisfaction-store.mjs",
+        "platform/search.mjs",
+        "platform/staging-qa-seed.mjs",
+        "platform/team-members.mjs",
+        "platform/tool-purchase.mjs",
+        "platform/training-store.mjs",
+        "scripts/qa_data_compare_301230.mjs"
+      ],
+      "n": 55
+    },
+    {
+      "name": "createTenant",
+      "files": [
+        "admin.mjs",
+        "assets/demo-backend.js",
+        "worker/public/assets/demo-backend.js"
+      ],
+      "n": 3
+    },
+    {
+      "name": "demoApi",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js"
+      ],
+      "n": 4
+    },
+    {
+      "name": "$",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "assets/app-records.js",
+        "assets/invitation-accept.js",
+        "assets/operational-accounting.js",
+        "assets/operational-attendance.js",
+        "assets/operational-employees.js",
+        "assets/operational-helpdesk.js",
+        "assets/operational-marketing.js",
+        "assets/operational-payroll.js",
+        "assets/operational-pos.js",
+        "assets/operational-projects.js",
+        "assets/operational-sales-orders.js",
+        "assets/operational-surveys.js",
+        "assets/operational-training.js",
+        "assets/quote.js",
+        "assets/satisfaction-public.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js",
+        "worker/public/assets/app-records.js",
+        "worker/public/assets/invitation-accept.js",
+        "worker/public/assets/operational-accounting.js",
+        "worker/public/assets/operational-attendance.js",
+        "worker/public/assets/operational-employees.js",
+        "worker/public/assets/operational-helpdesk.js",
+        "worker/public/assets/operational-marketing.js",
+        "worker/public/assets/operational-payroll.js",
+        "worker/public/assets/operational-pos.js",
+        "worker/public/assets/operational-projects.js",
+        "worker/public/assets/operational-sales-orders.js",
+        "worker/public/assets/operational-surveys.js",
+        "worker/public/assets/operational-training.js",
+        "worker/public/assets/quote.js",
+        "worker/public/assets/satisfaction-public.js"
+      ],
+      "n": 34
+    },
+    {
+      "name": "money",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-workflows.js",
+        "assets/catalog-ui.js",
+        "assets/suite-explorer.js",
+        "platform/accounting-store.mjs",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-workflows.js",
+        "worker/public/assets/catalog-ui.js",
+        "worker/public/assets/suite-explorer.js"
+      ],
+      "n": 9
+    },
+    {
+      "name": "node",
+      "files": [
+        "assets/admin-console.js",
+        "assets/audit-ui.js",
+        "assets/invitations-ui.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/audit-ui.js",
+        "worker/public/assets/invitations-ui.js"
+      ],
+      "n": 6
+    },
+    {
+      "name": "emptyAction",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "api",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "assets/operational-accounting.js",
+        "assets/operational-attendance.js",
+        "assets/operational-employees.js",
+        "assets/operational-helpdesk.js",
+        "assets/operational-marketing.js",
+        "assets/operational-payroll.js",
+        "assets/operational-pos.js",
+        "assets/operational-projects.js",
+        "assets/operational-sales-orders.js",
+        "assets/operational-training.js",
+        "assets/portal-p2.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js",
+        "worker/public/assets/operational-accounting.js",
+        "worker/public/assets/operational-attendance.js",
+        "worker/public/assets/operational-employees.js",
+        "worker/public/assets/operational-helpdesk.js",
+        "worker/public/assets/operational-marketing.js",
+        "worker/public/assets/operational-payroll.js",
+        "worker/public/assets/operational-pos.js",
+        "worker/public/assets/operational-projects.js",
+        "worker/public/assets/operational-sales-orders.js",
+        "worker/public/assets/operational-training.js",
+        "worker/public/assets/portal-p2.js"
+      ],
+      "n": 26
+    },
+    {
+      "name": "write",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "assets/operational-accounting.js",
+        "assets/operational-attendance.js",
+        "assets/operational-employees.js",
+        "assets/operational-helpdesk.js",
+        "assets/operational-marketing.js",
+        "assets/operational-payroll.js",
+        "assets/operational-pos.js",
+        "assets/operational-projects.js",
+        "assets/operational-sales-orders.js",
+        "assets/operational-training.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js",
+        "worker/public/assets/operational-accounting.js",
+        "worker/public/assets/operational-attendance.js",
+        "worker/public/assets/operational-employees.js",
+        "worker/public/assets/operational-helpdesk.js",
+        "worker/public/assets/operational-marketing.js",
+        "worker/public/assets/operational-payroll.js",
+        "worker/public/assets/operational-pos.js",
+        "worker/public/assets/operational-projects.js",
+        "worker/public/assets/operational-sales-orders.js",
+        "worker/public/assets/operational-training.js"
+      ],
+      "n": 24
+    },
+    {
+      "name": "notice",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js"
+      ],
+      "n": 4
+    },
+    {
+      "name": "roleLabel",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "suiteName",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "tenantStatusPill",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "billingPill",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "screen",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "toolList",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "suiteList",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "suiteOptions",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "toolRow",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "groupedTools",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderCreateTools",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderCatalog",
+      "files": [
+        "assets/admin-console.js",
+        "assets/operational-commerce.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/operational-commerce.js"
+      ],
+      "n": 4
+    },
+    {
+      "name": "companyRow",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderSuiteDistribution",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderTenants",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "filterCompanies",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "searchTenantsServer",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderAdminNotifications",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "loadTenants",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderBilling",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderMembers",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "loadInvitations",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "refresh",
+      "files": [
+        "assets/admin-console.js",
+        "assets/app-console.js",
+        "assets/app-records.js",
+        "assets/notifications.js",
+        "worker/public/assets/admin-console.js",
+        "worker/public/assets/app-console.js",
+        "worker/public/assets/app-records.js",
+        "worker/public/assets/notifications.js"
+      ],
+      "n": 8
+    },
+    {
+      "name": "loadAudit",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderDetail",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "savePhoto",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "renderAdminImport",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "post",
+      "files": [
+        "assets/admin-console.js",
+        "tests/tools-p0-demo.test.mjs",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 3
+    },
+    {
+      "name": "openDetail",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    },
+    {
+      "name": "createCompany",
+      "files": [
+        "assets/admin-console.js",
+        "worker/public/assets/admin-console.js"
+      ],
+      "n": 2
+    }
+  ],
+  "js_syntax": {
+    "checked": 396,
+    "failures": []
+  },
+  "images": [
+    {
+      "file": "assets/hubie-logo-official.png",
+      "bytes": 156661
+    },
+    {
+      "file": "worker/public/assets/hubie-logo-official.png",
+      "bytes": 156661
+    },
+    {
+      "file": "assets/hubie-logo-official.webp",
+      "bytes": 26570
+    },
+    {
+      "file": "worker/public/assets/hubie-logo-official.webp",
+      "bytes": 26570
+    },
+    {
+      "file": "assets/icon-512.png",
+      "bytes": 5287
+    },
+    {
+      "file": "worker/public/assets/icon-512.png",
+      "bytes": 5287
+    },
+    {
+      "file": "assets/hubie-product-preview.svg",
+      "bytes": 3106
+    },
+    {
+      "file": "worker/public/assets/hubie-product-preview.svg",
+      "bytes": 3106
+    },
+    {
+      "file": "assets/icon-192.png",
+      "bytes": 2270
+    },
+    {
+      "file": "worker/public/assets/icon-192.png",
+      "bytes": 2270
+    },
+    {
+      "file": "assets/scene-commerce.svg",
+      "bytes": 1093
+    },
+    {
+      "file": "worker/public/assets/scene-commerce.svg",
+      "bytes": 1093
+    },
+    {
+      "file": "assets/scene-realty.svg",
+      "bytes": 1086
+    },
+    {
+      "file": "worker/public/assets/scene-realty.svg",
+      "bytes": 1086
+    },
+    {
+      "file": "assets/scene-health.svg",
+      "bytes": 1075
+    },
+    {
+      "file": "worker/public/assets/scene-health.svg",
+      "bytes": 1075
+    },
+    {
+      "file": "assets/scene-tools.svg",
+      "bytes": 1072
+    },
+    {
+      "file": "worker/public/assets/scene-tools.svg",
+      "bytes": 1072
+    },
+    {
+      "file": "assets/scene-events.svg",
+      "bytes": 1033
+    },
+    {
+      "file": "worker/public/assets/scene-events.svg",
+      "bytes": 1033
+    },
+    {
+      "file": "assets/scene-office.svg",
+      "bytes": 959
+    },
+    {
+      "file": "worker/public/assets/scene-office.svg",
+      "bytes": 959
+    },
+    {
+      "file": "assets/scene-branding.svg",
+      "bytes": 935
+    },
+    {
+      "file": "worker/public/assets/scene-branding.svg",
+      "bytes": 935
+    },
+    {
+      "file": "assets/scene-marketing.svg",
+      "bytes": 922
+    }
+  ]
 }
