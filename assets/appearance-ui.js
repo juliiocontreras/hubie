@@ -61,8 +61,11 @@ export function applyAppearance(theme,element=document.documentElement,backgroun
  element.classList.toggle('sidebar-light',(t.sidebarPreset==='platinum'||t.sidebarPreset==='custom'&&isLight(t.sidebarColor))&&!side);
  return t;
 }
+let presetId=0;
 function presetField(label,values,current){
+ const id='preset-field-'+(++presetId);
  const wrap=make('div',undefined,'field theme-field'),tag=make('label',label),input=make('select');
+ input.id=id;tag.htmlFor=id;
  for(const [value,title]of values)input.add(new Option(title,value));
  input.value=current;wrap.append(tag,input);return {wrap,input};
 }
