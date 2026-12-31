@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-31",
+  "cdmx": "07:35",
+  "verificacion": {
+    "json_repo": {
+      "total": 184,
+      "invalidos": 0,
+      "con_claves_duplicadas": 0
+    },
+    "html": {
+      "archivos_revisados": 100,
+      "errores_anidados_o_cerrados": 0,
+      "ids_duplicados": 0,
+      "referencias_faltantes": 0
+    },
+    "js_mjs": {
+      "archivos_sintaxis": 396,
+      "errores_sintaxis": 0
+    },
+    "tests": {
+      "ejecutados": 555,
+      "pass": 555,
+      "fail": 0
+    },
+    "runtime_madre": {
+      "url": "http://localhost:8765/madre/app.html?demo=1",
+      "vistas": 9,
+      "vistas_visibles": 9,
+      "errores_console": 0,
+      "errores_red": 0
+    },
+    "runtime_app": {
+      "url": "http://localhost:8765/app/?demo=1",
+      "tools": 41,
+      "nav_items": 49,
+      "errores_console": 0,
+      "errores_red": 0
+    },
+    "drift_repo_worker": {
+      "madre_app_idéntico": true,
+      "app_index_idéntico": true,
+      "manifest_idéntico": true
+    },
+    "webapp": {
+      "existe": false,
+      "motivo": "submódulo eliminado en 68b8134 (2026-09-01); no es un fallo",
+      "referentes_codigo": 0
+    },
+    "a11y": {
+      "imgs_sin_alt": 0,
+      "botones_vacíos": 0,
+      "inputs_sin_etiqueta": 0,
+      "labels_for_inexistentes": 0
+    }
+  },
+  "estado": "OK",
+  "notas": [
+    "data/ solo contiene backup/; los JSON históricos viven en data/backup/legados y no son la fuente del catálogo v3",
+    "catalog.complete=false es bandera de UI, no un error de datos",
+    "webapp/ ausente por diseño (submódulo), no se restaura"
+  ]
+}
