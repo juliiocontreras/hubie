@@ -114,8 +114,10 @@ test('aislamiento entre tenants y tablero',async()=>{
  const {maria}=seedEmployees(fake);
  seedEmployee(fake,fake.orgB,{id:'cccccccc-cccc-4ccc-8ccc-cccccccccccc',name:'Otra María',email:'otra@empresa.mx'});
  await recordWorkday(token,slug,workday(maria.id,{fecha:new Date().toISOString().slice(0,10)}),deps);
- const req=(await createRequest(token,slug,request(maria.id),deps)).request;
- assert.equal((await listWorkdays(token,otherSlug,{},deps)).workdays.length,0);
+  // Fechas en el año actual: el tablero cuenta vacaciones aprobadas del año en curso,
+  // así la prueba no depende del día de la ejecución.
+  const req=(await createRequest(token,slug,request(maria.id,{fechaInicio:`${new Date().getFullYear()}-12-20`,fechaFin:`${new Date().getFullYear()}-12-22`}),deps)).request;
+  assert.equal((await listWorkdays(token,otherSlug,{},deps)).workdays.length,0);
  assert.equal((await listRequests(token,otherSlug,{},deps)).requests.length,0);
  await assert.rejects(()=>resolveRequest(token,otherSlug,req.id,{estado:'aprobada'},deps),/Not found/);
  const dash=await dashboard(token,slug,deps);
