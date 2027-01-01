@@ -103,17 +103,19 @@ test('reportes: solo pólizas registradas entran; balanza, resultados, balance y
  const {deps}=setup();
  const accounts=await seededChart(deps);
  // Mes en curso: venta 10000 + IVA 1600 cobrada, gasto 2000 pagado.
- await registeredEntry(deps,accounts,{date:monthDate(0,10),lines:[
-  {accountId:accounts['1000'].id,debitCents:11600,creditCents:0},
-  {accountId:accounts['4000'].id,debitCents:0,creditCents:10000},
-  {accountId:accounts['2100'].id,debitCents:0,creditCents:1600}]});
- await registeredEntry(deps,accounts,{date:monthDate(0,12),concept:'Gasto de operación',lines:[
-  {accountId:accounts['5100'].id,debitCents:2000,creditCents:0},
-  {accountId:accounts['1000'].id,debitCents:0,creditCents:2000}]});
+ // Se usa el día 1 para que las fechas no queden en el futuro respecto a
+ // `today()` (que usa UTC): el fixture no depende del día del mes.
+ await registeredEntry(deps,accounts,{date:monthDate(0,1),lines:[
+   {accountId:accounts['1000'].id,debitCents:11600,creditCents:0},
+   {accountId:accounts['4000'].id,debitCents:0,creditCents:10000},
+   {accountId:accounts['2100'].id,debitCents:0,creditCents:1600}]});
+ await registeredEntry(deps,accounts,{date:monthDate(0,1),concept:'Gasto de operación',lines:[
+   {accountId:accounts['5100'].id,debitCents:2000,creditCents:0},
+   {accountId:accounts['1000'].id,debitCents:0,creditCents:2000}]});
  // Borrador: no debe entrar en ningún reporte.
- await createEntry(token,slug,{entryDate:monthDate(0,13),concept:'Borrador grande',lines:[
-  {accountId:accounts['1000'].id,debitCents:999900,creditCents:0},
-  {accountId:accounts['4000'].id,debitCents:0,creditCents:999900}]},deps);
+ await createEntry(token,slug,{entryDate:monthDate(0,1),concept:'Borrador grande',lines:[
+   {accountId:accounts['1000'].id,debitCents:999900,creditCents:0},
+   {accountId:accounts['4000'].id,debitCents:0,creditCents:999900}]},deps);
  const balanza=await getTrialBalance(token,slug,{},deps);
  assert.equal(balanza.totalDebitCents,13600);
  assert.equal(balanza.totalCreditCents,13600);
@@ -127,9 +129,9 @@ test('reportes: solo pólizas registradas entran; balanza, resultados, balance y
  assert.equal(sheet.assetsCents,9600);
  assert.equal(sheet.totalLiabilitiesEquityCents,9600);
  assert.equal(sheet.balanced,true);
- // Rango: solo la venta del día 10.
- const range=await getTrialBalance(token,slug,{from:monthDate(0,10),to:monthDate(0,10)},deps);
- assert.equal(range.totalDebitCents,11600);
+ // Rango: solo el día 1 (venta + gasto); el borrador no entra.
+ const range=await getTrialBalance(token,slug,{from:monthDate(0,1),to:monthDate(0,1)},deps);
+ assert.equal(range.totalDebitCents,13600);
  const csv=await exportTrialBalanceCsv(token,slug,{},deps);
  assert.equal(csv.filename,'hubie-contabilidad-balanza.csv');
  assert.match(csv.csv,/Código,Cuenta,Tipo,Debe MXN,Haber MXN,Saldo MXN/);
@@ -143,12 +145,12 @@ test('tablero: KPIs con delta vs mes anterior, alertas de CxC y top clientes',as
  await registeredEntry(deps,accounts,{date:monthDate(-1,10),lines:[
   {accountId:accounts['1000'].id,debitCents:500000,creditCents:0},
   {accountId:accounts['4000'].id,debitCents:0,creditCents:500000}]});
- await registeredEntry(deps,accounts,{date:monthDate(0,10),lines:[
-  {accountId:accounts['1000'].id,debitCents:1000000,creditCents:0},
-  {accountId:accounts['4000'].id,debitCents:0,creditCents:1000000}]});
+ await registeredEntry(deps,accounts,{date:monthDate(0,1),lines:[
+   {accountId:accounts['1000'].id,debitCents:1000000,creditCents:0},
+   {accountId:accounts['4000'].id,debitCents:0,creditCents:1000000}]});
  // CxC vencida real (sin cobros) y pedido para el top de clientes.
  fake.tables.receivables.push({organization_id:fake.orgA,id:'r1',quote_id:'q1',client_name:'Cliente A',
-  total_cents:11600,due_on:'2026-01-01',archived_at:null});
+   total_cents:11600,due_on:'2000-01-01',archived_at:null});
  fake.tables.orders.push({organization_id:fake.orgA,client_name:'Cliente A',total_cents:11600,status:'entregado'});
  const dash=await dashboard(token,slug,deps);
  assert.equal(dash.kpis.activeAccounts,11);
