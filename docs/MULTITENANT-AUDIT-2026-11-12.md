@@ -382,9 +382,9 @@ Esfuerzo: **S** = horas a 1 día · **M** = 2–4 días · **L** = 5–10 días 
 
 **Migraciones (`turso/migrations/`):** `001_core.sql` – `014_satisfaction.sql` (las 14).
 
-**Catálogo y datos:** `assets/catalog.json`, `data/suites.json`, `data/tools.json`, `data/tools_extras.json`, `data/extras.json`, `data/backup/2026-09-01_resumen.md` (encabezado).
+**Catálogo y datos:** `assets/catalog.json` (vigente, v5); `data/suites.json`, `data/tools.json`, `data/tools_extras.json` y `data/extras.json` son legados y viven hoy en `data/backup/legados/` (no en raíz); `data/backup/2026-09-01_resumen.md` (encabezado).
 
-**Cliente y Madre (`assets/`, `app/`, `madre/`):** `demo-backend.js`, `app-console.js`, `admin-console.js`, `appearance-ui.js`, `attachments-ui.js`, `media-ui.js`, `catalog-ui.js`, `quote.js`, `tool-forms.js`, `operational-clients.js`, `operational-crm.js`, `operational-agenda.js`, `operational-cases.js`, `operational-stock.js`, `operational-surveys.js`, `satisfaction-public.js`, `relationships-ui.js`, `app/index.html`, `app/manifest.webmanifest`, `app/sw.js`, `madre/app.html`, `madre/manifest.webmanifest`, `madre/sw.js`, `admin.html`, `auth/configuracion.html`, `precios.html`, `contacto.html`, `index.html` (menciones puntuales), `madre/index.html` y `template/index.html` (solo paneles de configuración legacy).
+**Cliente y Madre (`assets/`, `app/`, `madre/`):** `demo-backend.js`, `app-console.js`, `admin-console.js`, `appearance-ui.js`, `attachments-ui.js`, `media-ui.js`, `catalog-ui.js`, `quote.js`, `tool-forms.js`, `operational-clients.js`, `operational-crm.js`, `operational-agenda.js`, `operational-cases.js`, `operational-stock.js`, `operational-surveys.js`, `satisfaction-public.js`, `relationships-ui.js`, `app/index.html`, `app/manifest.webmanifest`, `app/sw.js`, `madre/app.html`, `madre/manifest.webmanifest`, `madre/sw.js`, `admin.html`, `auth/configuracion.html`, `precios.html`, `contacto.html`, `index.html` (menciones puntuales), `madre/index.html` y `template/index.html` (eliminados el 13/11/2026 como código muerto; ver `docs/DEADCODE-REPORT.md`).
 
 **Docs del repo:** `docs/PWA-MADRE-MULTITENANT.md`, `docs/AUDITORIA-TOOLS-V5-2026-11.md`, `docs/RENDER-PWA-DEPLOY.md`, `docs/ACTIVACION-GOOGLE-TURSO-STAGING.md`, `docs/INFRASTRUCTURE.md`, `SECURITY.md`, `README.md` (menciones puntuales), `.github/workflows/pwa-core-tests.yml`.
 

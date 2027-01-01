@@ -15,7 +15,7 @@
 | Web pública | `/` | Marketing y cotizador, sin cambios de esta rama |
 | PWA Madre | `/madre/app.html` | Administrar empresas, suites, Tools y usuarios |
 | PWA del cliente | `/app/` | Operación privada según membresía y herramientas habilitadas |
-| Antiguos mockups | `/madre/`, `/panel/`, `/template/` | Referencia anterior; no equivalen a la PWA operativa |
+| Antiguos mockups | `/panel/`, `/template/` | Referencia anterior; eliminados el 13/11/2026 como código muerto (`docs/DEADCODE-REPORT.md`). `/madre/` ya no es mockup: sirve la PWA operativa (`/madre/app.html`) |
 
 ## Fuente de verdad
 
