@@ -1,14 +1,14 @@
 {
   "summary": {
-    "total_files": 995,
-    "total_bytes": 8561644,
-    "total_lines": 137552,
+    "total_files": 1005,
+    "total_bytes": 8586166,
+    "total_lines": 138158,
     "by_ext": {
-      ".mjs": 286,
-      ".json": 191,
+      ".mjs": 290,
+      ".json": 192,
       ".js": 113,
-      ".py": 106,
-      ".html": 103,
+      ".py": 110,
+      ".html": 104,
       ".md": 85,
       ".sql": 37,
       ".svg": 32,
@@ -23,11 +23,11 @@
     "top_dirs": [
       [
         ".\\data\\backup",
-        172
+        173
       ],
       [
         ".\\scripts",
-        150
+        158
       ],
       [
         ".\\tests",
@@ -47,7 +47,7 @@
       ],
       [
         ".\\presentaciones",
-        61
+        62
       ],
       [
         ".",
@@ -63,17 +63,17 @@
       ]
     ],
     "json": {
-      "total": 191,
+      "total": 192,
       "invalid": 0,
       "errors": []
     },
     "js": {
-      "files": 399,
+      "files": 403,
       "syntax_errors": 0,
       "errors": []
     },
     "html": {
-      "files": 103,
+      "files": 104,
       "issues": 0,
       "details": []
     },

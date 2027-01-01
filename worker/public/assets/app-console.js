@@ -332,7 +332,7 @@ async function openOrganization(slug){
   // sus propios colores.
   const logo=$('brand-logo');
   logo.onerror=()=>{logo.onerror=null;logo.src='/assets/hubie-logo-official.png';logo.classList.add('logo-official');};
-  logo.src=config.tenant.logoUrl||'/assets/hubie-logo-official.png';
+  logo.src=config.tenant.logoUrl||'/assets/hubie-logo-official.webp';
   logo.classList.toggle('logo-official',!config.tenant.logoUrl);
   $('brand-logo').alt=config.tenant.displayName;
   $('role').textContent=roles[config.tenant.role]||config.tenant.role;

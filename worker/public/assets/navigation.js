@@ -6,7 +6,7 @@
 const header=document.querySelector('header.site-header');if(!header)return;
 const chevron='<svg class="hubie-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const menuIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-header.innerHTML='<div class="container nav"><a href="/index.html" class="hubie-brand" aria-label="Hubie, inicio"><img src="/assets/hubie-logo-official.png" alt="Hubie" width="176" height="46"></a>'
+header.innerHTML='<div class="container nav"><a href="/index.html" class="hubie-brand" aria-label="Hubie, inicio"><picture><source srcset="/assets/hubie-logo-official.webp" type="image/webp"><img src="/assets/hubie-logo-official.png" alt="Hubie" width="176" height="46" decoding="async"></picture></a>'
 +'<button class="hubie-menu-toggle" type="button" aria-expanded="false" aria-controls="hubie-main-nav" aria-label="Abrir menú">'+menuIcon+' <span>Menú</span></button>'
 +'<nav id="hubie-main-nav" class="hubie-navigation" aria-label="Navegación principal">'
 +'<a href="/index.html">Inicio</a>'

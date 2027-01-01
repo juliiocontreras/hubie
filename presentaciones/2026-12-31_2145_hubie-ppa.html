@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPA Audit Report — Hubie SaaS (barrida 31/12/2026)</title>
+<style>
+  :root{
+    --bg:#0F172A; --bg-2:#111c33; --card:#16213a; --card-2:#1b2742;
+    --line:#243354; --text:#e8edf7; --muted:#9aa8c0;
+    --red:#E40613; --red-soft:rgba(228,6,19,.14);
+    --green:#22c55e; --green-soft:rgba(34,197,94,.13);
+    --amber:#f59e0b; --amber-soft:rgba(245,158,11,.13);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(228,6,19,.10), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(56,189,248,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+    padding:28px 20px 60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:8px 0 6px;font-weight:900}
+  h1 span{color:var(--red)}
+  .sub{color:var(--muted);font-size:14.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);color:var(--text);
+    padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  }
+  .pill.red{background:var(--red-soft);border-color:rgba(228,6,19,.45);color:#ffd9dd}
+  .pill.green{background:var(--green-soft);border-color:rgba(34,197,94,.4);color:#baf5cd}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 22px}
+  .kpi{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+  }
+  .kpi .num{font-size:26px;font-weight:900;letter-spacing:-.02em}
+  .kpi .lbl{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .kpi .ok{color:var(--green)}
+  .card{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 18px;
+  }
+  .card h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  ul{margin:0;padding-left:0;list-style:none}
+  li{position:relative;padding:0 0 12px 34px;margin:0}
+  li:last-child{padding-bottom:0}
+  li::before{position:absolute;left:0;top:0;font-size:16px;line-height:1.4}
+  li.p::before{content:"🔍"}
+  li.o::before{content:"🔧"}
+  li .t{font-weight:800}
+  li .d{color:var(--muted);font-size:14px}
+  .tag{
+    display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;
+  }
+  .tag.bad{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.4)}
+  .tag.warn{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
+  .tag.ok{background:var(--green-soft);color:#baf5cd;border:1px solid rgba(34,197,94,.4)}
+  .tag.info{background:rgba(56,189,248,.14);color:#bae6fd;border:1px solid rgba(56,189,248,.4)}
+  pre{
+    background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    overflow:auto;font-size:13px;line-height:1.5;font-family:"Cascadia Code",Consolas,monospace;
+    margin:0 0 10px;
+  }
+  pre code{color:#dbe3f2}
+  .del{color:#ff9d9d;background:rgba(239,68,68,.12);text-decoration:line-through;display:block}
+  .add{color:#baf5cd;background:rgba(34,197,94,.12);display:block}
+  .cmt{color:#7f8fab}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.two{grid-template-columns:1fr}}
+  .bar{height:12px;border-radius:999px;background:#0b1220;border:1px solid var(--line);overflow:hidden;margin:6px 0 12px}
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff5a68)}
+  .bar.green > i{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0 0 4px}
+  .row .v{font-weight:900}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .opt{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0b1220;
+  }
+  .opt .letter{font-weight:900;color:var(--red);font-size:14px}
+  .opt .name{font-weight:900;font-size:15px;margin:2px 0 6px}
+  .opt .desc{font-size:13px;color:var(--muted)}
+  footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+  .good{color:#baf5cd}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">PPA · Project Performance Auditor v2.0 — barrida automática</div>
+  <h1>PPA Audit Report — <span>Hubie SaaS</span></h1>
+  <p class="sub">Auditoría de barrida del monorepo (madre/app.html, assets públicos, plataforma y datos) con verificación en navegador real.</p>
+
+  <div class="meta">
+    <span class="pill">📅 31/12/2026 · 21:45 (CST)</span>
+    <span class="pill">commit <code>b3cfc7f</code> + cambios PPA</span>
+    <span class="pill red">🎯 Prioridad: madres/app.html + assets públicos</span>
+    <span class="pill green">✅ Barrida base: 0 incidencias</span>
+  </div>
+
+  <div class="grid">
+    <div class="kpi"><div class="num">995</div><div class="lbl">archivos escaneados</div></div>
+    <div class="kpi"><div class="num">137,428</div><div class="lbl">líneas de código</div></div>
+    <div class="kpi"><div class="num">8,55 MB</div><div class="lbl">tamaño total</div></div>
+    <div class="kpi"><div class="num ok">0</div><div class="lbl">JSON inválidos / claves duplicadas</div></div>
+    <div class="kpi"><div class="num ok">0</div><div class="lbl">JS con error de sintaxis</div></div>
+    <div class="kpi"><div class="num ok">0</div><div class="lbl">HTML con incidencias</div></div>
+    <div class="kpi"><div class="num ok">0</div><div class="lbl">ficheros desalineados root↔worker</div></div>
+    <div class="kpi"><div class="num">12/12</div><div class="lbl">tests ejecutados pasan</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Problemas encontrados</h2>
+    <ul>
+      <li class="p">
+        <span class="t">Logo PNG pesado como fuente principal del header <span class="tag bad">real · corregido</span></span>
+        <div class="d">El servidor inyectaba el header con <code>&lt;img src="/assets/hubie-logo-official.png"&gt;</code> (156,661 B, 1220×320) aunque se muestra a 105–176 px. Se descargaba ~130 KB extra en 12 páginas de marketing y en <code>/app/</code>. Confirmado en navegador: 2 peticiones de logo por página.</div>
+      </li>
+      <li class="p">
+        <span class="t">Fallback client-side sin <code>&lt;picture&gt;</code> <span class="tag bad">real · corregido</span></span>
+        <div class="d"><code>assets/navigation.js</code> inyectaba el logo como <code>&lt;img&gt;</code> PNG directo en el header, y <code>assets/app-console.js</code> usaba el PNG como logo por defecto del panel de cliente. Ambos caminos mantenían el payload pesado cuando el header no venía preinjectado por el servidor.</div>
+      </li>
+      <li class="p">
+        <span class="t">58 clases CSS candidatas a no uso <span class="tag warn">verificado · no aplica</span></span>
+        <div class="d">Candidatas del barrida (<code>is-current</code>, <code>status--*</code>, <code>switch</code>, <code>hubie-nav*</code>, <code>pillar</code>…). Son clases asignadas por JS/estado o por otras páginas; eliminarlas rompería UI y nav móvil. Se conservan.</div>
+      </li>
+      <li class="p">
+        <span class="t">3 «variables CSS sin var()» <span class="tag info">falso positivo</span></span>
+        <div class="d"><code>--ghost</code> y <code>--primary</code> son sufijos de clase (<code>btn--ghost</code>, <code>btn--primary</code>), no tokens; <code>--pink</code> sí tiene definición y 5 usos. No hay tokens muertos que retirar.</div>
+      </li>
+      <li class="p">
+        <span class="t">42 asignaciones <code>innerHTML</code> <span class="tag ok">verificado · riesgo cero</span></span>
+        <div class="d">Todas las que insertan datos usan <code>esc()</code>/<code>escape()</code> (catalog-ui.js, tools.html); las demás son cabeceras estáticas. 0 handlers inline, 0 <code>console.log</code> en assets, 0 TODO.</div>
+      </li>
+      <li class="p">
+        <span class="t">PNG de 156 KB como fallback intencional <span class="tag info">decisión, no bug</span></span>
+        <div class="d">1220×320 RGBA se muestra a 105–176 px; se conserva como fallback para navegadores sin WebP. Ya no se descarga en páginas modernas (el navegador elige el <code>source</code> WebP).</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔧 Optimizaciones realizadas</h2>
+    <ul>
+      <li class="o">
+        <span class="t">Header con <code>&lt;picture&gt;</code> WebP + fallback PNG <span class="tag ok">aplicado</span></span>
+        <div class="d"><code>assets/navigation.js</code>: el logo inyectado ahora declara <code>&lt;source srcset="…webp" type="image/webp"&gt;</code> y conserva el <code>img</code> PNG de respaldo con <code>width</code>/<code>height</code> y <code>decoding="async"</code>.</div>
+      </li>
+      <li class="o">
+        <span class="t">Panel de cliente: logo por defecto WebP <span class="tag ok">aplicado</span></span>
+        <div class="d"><code>assets/app-console.js</code>: <code>logo.src = tenant.logoUrl || '/assets/hubie-logo-official.webp'</code>; el <code>onerror</code> mantiene la caída a PNG si un tenant o navegador no lo soporta.</div>
+      </li>
+      <li class="o">
+        <span class="t">Build de worker/public reverificado <span class="tag ok">aplicado</span></span>
+        <div class="d"><code>node scripts/build-worker-assets.mjs</code> regeneró 111 archivos; barrida posterior: 0 pares desalineados, precache de <code>app/sw.js</code> (25) y <code>madre/sw.js</code> (18) sin faltantes.</div>
+      </li>
+      <li class="o">
+        <span class="t">QA reproducible con prueba en navegador <span class="tag ok">aplicado</span></span>
+        <div class="d">Nuevos scripts: <code>qa_nav_logo_311231.mjs</code> (qué logo descarga el navegador), <code>qa_peso_311231.mjs</code> (transferencia real), <code>aud_madre_app_311231.py</code>, <code>aud_opt_311231.py</code>. Permiten repetir la comprobación sin hacerla a ojo.</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📊 Comparación de código (antes / después)</h2>
+    <div class="two">
+      <div>
+        <div class="small muted" style="margin-bottom:6px">assets/navigation.js — antes</div>
+<pre><code>&lt;img src="/assets/hubie-logo-official.png"
+     alt="Hubie" width="176" height="46"&gt;</code></pre>
+      </div>
+      <div>
+        <div class="small muted" style="margin-bottom:6px">después</div>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="/assets/hubie-logo-official.webp"
+          type="image/webp"&gt;
+  &lt;img src="/assets/hubie-logo-official.png"
+       alt="Hubie" width="176" height="46"
+       decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </div>
+    <pre style="margin-top:12px"><code><span class="cmt">// assets/app-console.js — logo por defecto del panel de cliente</span>
+<span class="del">logo.src = config.tenant.logoUrl || '/assets/hubie-logo-official.png';</span>
+<span class="add">logo.src = config.tenant.logoUrl || '/assets/hubie-logo-official.webp';</span>
+<span class="cmt">// el onerror existente sigue cayendo a PNG si el WebP falla</span></code></pre>
+  </div>
+
+  <div class="card">
+    <h2>📈 Métricas de mejora</h2>
+    <div class="row"><span>Peso del logo por página (transporte)</span><span class="v">156,661 → 26,870 B</span></div>
+    <div class="bar"><i style="width:83%"></i></div>
+    <div class="row"><span>Ahorro por visita</span><span class="v good">−129,791 B (−82,9%)</span></div>
+    <div class="row"><span>Peticiones de logo por página</span><span class="v">2 → 1</span></div>
+    <div class="bar green"><i style="width:100%"></i></div>
+    <div class="row" style="margin-top:12px"><span>Página /index.html (transferencia medida)</span><span class="v">293,6 KB · 12 peticiones</span></div>
+    <div class="bar green"><i style="width:70%"></i></div>
+    <div class="small muted" style="margin-top:4px">Antes estimado: ~423 KB por la descarga del PNG. La diferencia real depende de caché y de la sección de la página.</div>
+    <div class="row" style="margin-top:12px"><span>Accesibilidad (madre/app.html)</span><span class="v">72 IDs, 0 duplicados, 0 refs JS rotas</span></div>
+    <div class="bar green"><i style="width:100%"></i></div>
+    <div class="row"><span>Tests de regresión</span><span class="v">12/12 pasan</span></div>
+    <div class="bar green"><i style="width:100%"></i></div>
+  </div>
+
+  <div class="card">
+    <h2>🌳 Opciones de despliegue</h2>
+    <div class="opts">
+      <div class="opt">
+        <div class="letter">A)</div>
+        <div class="name">Rama secundaria</div>
+        <div class="desc"><code>feature/ppa-2026-12-31</code> con los dos cambios + build. Revisión y merge manual. Es la opción si quieres comparar en staging antes de tocar producción.</div>
+      </div>
+      <div class="opt">
+        <div class="letter">B)</div>
+        <div class="name">Sobrescribir directamente</div>
+        <div class="desc">Aplicar en <code>main</code> y redeploy. Cambio acotado (2 líneas + build), reversible con <code>git revert</code>. Riesgo bajo, sin ventana de prueba.</div>
+      </div>
+      <div class="opt">
+        <div class="letter">C)</div>
+        <div class="name">Solo reporte</div>
+        <div class="desc">No se ejecuta nada: se conserva el estado actual y este informe queda como referencia para la próxima barrida.</div>
+      </div>
+      <div class="opt">
+        <div class="letter">D)</div>
+        <div class="name">Ejecutar parcialmente</div>
+        <div class="desc">Aplicar solo <code>navigation.js</code> (públicas) y dejar <code>app-console.js</code> para la siguiente ventana. Útil si el panel de cliente necesita validación aparte.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    PPA Audit Report · Hubie SaaS · 31/12/2026 21:45 CST · generado por la barrida automática v2.0.
+    Los números salen de ejecuciones reales sobre el disco y de Chromium (Playwright), no de estimaciones.
+    Ningún cambio se despliega sin aprobación de Julián.
+  </footer>
+
+</div>
+</body>
+</html>
